@@ -17,11 +17,18 @@ import qs.Core.States
 import qs.Services
 
 import "../Components"
+import "./Internet"
 
 Item {
     id: root
 
-    function revealCard(cardTitle: string): bool {
+    readonly property bool isEditing: editingNetwork !== null
+
+    property Network       editingNetwork: null
+
+    function               revealCard(cardTitle: string): bool {
+        if (root.isEditing)
+            root.editingNetwork = null;
         return cardRevealer.reveal(cardTitle);
     }
 
@@ -39,8 +46,26 @@ Item {
         target: pageFlickable
     }
 
+    Loader {
+        id: connectionEditorLoader
+
+        active: root.isEditing
+        visible: root.isEditing
+
+        anchors {
+            fill: parent
+            margins: Appearance.margin.large
+        }
+
+        sourceComponent: ConnectionEditorView {
+            network: root.editingNetwork
+            onBackRequested: root.editingNetwork = null
+        }
+    }
+
     ColumnLayout {
         spacing: Appearance.spacing.normal
+        visible: !root.isEditing
 
         anchors {
             fill: parent
@@ -182,6 +207,10 @@ Item {
                     }
                 }
 
+                WiredDeviceCard {
+                    onEditRequested: targetNetwork => root.editingNetwork = targetNetwork
+                }
+
                 SettingsCard {
                     title: qsTr("Wi-Fi")
 
@@ -215,9 +244,11 @@ Item {
                         delegate: WrapperRectangle {
                             id: networkDelegate
 
-                            required property var modelData
+                            required property var   modelData
 
-                            function              tryConnect() {
+                            readonly property color actionIconColor: modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurfaceVariant
+
+                            function                tryConnect() {
                                 WifiUtils.tryConnect(networkDelegate.modelData, net => wifiPskDialog.show(net));
                             }
 
@@ -293,23 +324,44 @@ Item {
 
                                 FloatingButton {
                                     backgroundRadius: Appearance.rounding.normal
-                                    icon.color: Colours.m3Colors.m3SurfaceVariant
+                                    color: "transparent"
+                                    icon.color: networkDelegate.actionIconColor
                                     icon.name: networkDelegate.modelData?.connected ? "link_off" : "wifi_add"
                                     icon.size: Appearance.fonts.size.large * 1.5
                                     implicitHeight: 28
                                     implicitWidth: 28
                                     tooltipText: networkDelegate.modelData?.connected ? qsTr("Disconnect") : qsTr("Connect")
-                                    onClicked: networkDelegate.modelData?.connected ? networkDelegate.modelData.disconnect() : networkDelegate.tryConnect()
+                                    onClicked: {
+                                        if (networkDelegate.modelData?.connected)
+                                            networkDelegate.modelData.disconnect();
+                                        else
+                                            networkDelegate.tryConnect();
+                                    }
                                 }
 
                                 FloatingButton {
                                     backgroundRadius: Appearance.rounding.normal
-                                    icon.color: Colours.m3Colors.m3SurfaceVariant
+                                    color: "transparent"
+                                    icon.color: networkDelegate.actionIconColor
+                                    icon.name: "edit"
+                                    icon.size: Appearance.fonts.size.large * 1.5
+                                    implicitHeight: 28
+                                    implicitWidth: 28
+                                    tooltipText: qsTr("Edit connection")
+                                    visible: NetworkSettingsUtils.canEdit(networkDelegate.modelData)
+                                    onClicked: root.editingNetwork = networkDelegate.modelData
+                                }
+
+                                FloatingButton {
+                                    backgroundRadius: Appearance.rounding.normal
+                                    color: "transparent"
+                                    icon.color: networkDelegate.actionIconColor
                                     icon.name: "delete"
                                     icon.size: Appearance.fonts.size.large * 1.5
                                     implicitHeight: 28
                                     implicitWidth: 28
                                     tooltipText: qsTr("Forget network")
+                                    visible: networkDelegate.modelData?.known ?? false
                                     onClicked: networkDelegate.modelData?.forget()
                                 }
                             }

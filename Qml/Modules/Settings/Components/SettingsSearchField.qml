@@ -196,8 +196,14 @@ Item {
         {
             page: 15,
             pageLabel: "Network & Internet",
+            card: "Wired",
+            terms: ["Ethernet", "Wired", "Link Speed", "Autoconnect", "Edit Connection", "IPv4", "IPv6", "DNS"]
+        },
+        {
+            page: 15,
+            pageLabel: "Network & Internet",
             card: "Wi-Fi",
-            terms: ["Enable Wi-Fi"]
+            terms: ["Enable Wi-Fi", "Edit Connection", "IPv4", "IPv6", "DNS", "Forget Network"]
         },
         {
             page: 13,
