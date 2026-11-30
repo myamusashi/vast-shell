@@ -21,7 +21,8 @@
     '';
 
     greeterConfig =
-        if lib.hasPrefix "mango" compositorName then
+        if lib.hasPrefix "mango" compositorName
+        then
             pkgs.writeText "mango-greeter.conf" ''
                 animations=0
                 layer_animations=0
@@ -29,26 +30,32 @@
                 ${cfg.greetd.extraConfig}
                 exec_once=${greeterLauncher}
             ''
-        else if lib.hasPrefix "sway" compositorName then
+        else if lib.hasPrefix "sway" compositorName
+        then
             pkgs.writeText "sway-greeter.conf" ''
                 output * bg #000000 solid_color
                 ${cfg.greetd.extraConfig}
                 exec ${greeterLauncher}
             ''
-        else if lib.hasPrefix "hyprland" compositorName && isLegacyHyprland then
-            pkgs.writeText "hyprland-greeter.conf" ''
-                animations {
-                    enabled = false
-                }
-                misc {
-                    disable_hyprland_logo = true
-                    disable_splash_rendering = true
-                    background_color = 0x000000
+        else if lib.hasPrefix "hyprland" compositorName && isLegacyHyprland
+        then
+            pkgs.writeText "hyprland-greeter.lua" ''
+                hl.config {
+                    animations = {
+                        enabled = false
+                    },
+
+                    misc = {
+                        disable_hyprland_logo = true
+                        disable_splash_rendering = true
+                        background_color = 0x1e1e2e,
+                    },
                 }
                 ${cfg.greetd.extraConfig}
                 exec-once = ${greeterLauncher}
             ''
-        else if lib.hasPrefix "hyprland" compositorName then
+        else if lib.hasPrefix "hyprland" compositorName
+        then
             pkgs.writeText "hyprland-greeter.lua" ''
                 hl.config({
                     animations = {
@@ -65,7 +72,8 @@
                     hl.exec_cmd(${builtins.toJSON "${greeterLauncher}"})
                 end)
             ''
-        else if lib.hasPrefix "niri" compositorName then
+        else if lib.hasPrefix "niri" compositorName
+        then
             pkgs.writeText "niri-greeter.kdl" ''
                 animations {
                     off
@@ -83,12 +91,11 @@
             '';
 
     defaultGreeterCommand =
-        if lib.hasPrefix "river" compositorName then
-            "${lib.getExe cfg.greetd.compositorPackage} -c ${greeterLauncher}"
-        else if lib.hasPrefix "labwc" compositorName then
-            "${lib.getExe cfg.greetd.compositorPackage} -S ${greeterLauncher}"
-        else
-            "${lib.getExe cfg.greetd.compositorPackage} -c ${greeterConfig}";
+        if lib.hasPrefix "river" compositorName
+        then "${lib.getExe cfg.greetd.compositorPackage} -c ${greeterLauncher}"
+        else if lib.hasPrefix "labwc" compositorName
+        then "${lib.getExe cfg.greetd.compositorPackage} -S ${greeterLauncher}"
+        else "${lib.getExe cfg.greetd.compositorPackage} -c ${greeterConfig}";
 in {
     options.programs.quickshell-shell = {
         enable = lib.mkEnableOption "quickshell shell";
@@ -210,10 +217,9 @@ in {
 
             settings.default_session = {
                 command =
-                    if cfg.greetd.command != null then
-                        cfg.greetd.command
-                    else
-                        defaultGreeterCommand;
+                    if cfg.greetd.command != null
+                    then cfg.greetd.command
+                    else defaultGreeterCommand;
                 user = cfg.greetd.user;
                 inherit (cfg.greetd) restart;
                 # source_profile = true;
