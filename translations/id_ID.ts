@@ -498,10 +498,6 @@
         <translation>Tetap buka top bar.</translation>
     </message>
     <message>
-        <source>Use a condensed layout.</source>
-        <translation type="vanished">Gunakan layout compact.</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="27"/>
         <source>Bar Height:</source>
         <translation>Tinggi Bilah:</translation>
@@ -525,10 +521,6 @@
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="44"/>
         <source>How many workspace indicators are shown on the bar.</source>
         <translation>Berapa banyak indikator workspace di tampilkan di bar.</translation>
-    </message>
-    <message>
-        <source>Compact Navigation Bar:</source>
-        <translation type="vanished">Bilah Navigasi Kompak:</translation>
     </message>
 </context>
 <context>
@@ -1260,17 +1252,6 @@
     </message>
 </context>
 <context>
-    <name>ClipboardServices</name>
-    <message>
-        <source>Clipboard database not found, created it</source>
-        <translation type="vanished">Database clipboard tidak ditemukan, buat file database</translation>
-    </message>
-    <message>
-        <source>Clipboard</source>
-        <translation type="vanished">Clipboard</translation>
-    </message>
-</context>
-<context>
     <name>Clock</name>
     <message>
         <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
@@ -1511,7 +1492,7 @@
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="210"/>
         <source>Saved and reconnecting &quot;%1&quot;.</source>
-        <translation>Tersimpan dan menyambungkan ulang "%1".</translation>
+        <translation>Tersimpan dan menyambungkan ulang &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="210"/>
@@ -1524,12 +1505,12 @@
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="212"/>
         <source>Saved connection &quot;%1&quot;.</source>
-        <translation>Koneksi "%1" tersimpan.</translation>
+        <translation>Koneksi &quot;%1&quot; tersimpan.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="260"/>
         <source>You have unsaved changes for &quot;%1&quot;. Discard them and go back?</source>
-        <translation>Ada perubahan yang belum disimpan untuk "%1". Buang perubahan dan kembali?</translation>
+        <translation>Ada perubahan yang belum disimpan untuk &quot;%1&quot;. Buang perubahan dan kembali?</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="261"/>
@@ -1549,7 +1530,7 @@
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="273"/>
         <source>Clear all saved passwords and secrets for &quot;%1&quot;? You may be prompted to re-enter them when reconnecting.</source>
-        <translation>Hapus semua kata sandi dan secret yang tersimpan untuk "%1"? Kamu mungkin perlu memasukkannya lagi saat menyambung ulang.</translation>
+        <translation>Hapus semua kata sandi dan secret yang tersimpan untuk &quot;%1&quot;? Kamu mungkin perlu memasukkannya lagi saat menyambung ulang.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="274"/>
@@ -1571,12 +1552,12 @@
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="281"/>
         <source>Cleared saved secrets for &quot;%1&quot;.</source>
-        <translation>Secrets tersimpan untuk "%1" telah dihapus.</translation>
+        <translation>Secrets tersimpan untuk &quot;%1&quot; telah dihapus.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="289"/>
         <source>Delete the saved NetworkManager profile &quot;%1&quot;? This cannot be undone.</source>
-        <translation>Hapus profil NetworkManager "%1" yang tersimpan? Tindakan ini tidak bisa dibatalkan.</translation>
+        <translation>Hapus profil NetworkManager &quot;%1&quot; yang tersimpan? Tindakan ini tidak bisa dibatalkan.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Internet/ConnectionEditorView.qml" line="291"/>
@@ -2997,14 +2978,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="208"/>
         <source>Default app for playing videos.</source>
         <translation>Aplikasi bawaan untuk memutar vidio.</translation>
-    </message>
-    <message>
-        <source>Audio Settings:</source>
-        <translation type="vanished">Pengaturan Audio:</translation>
-    </message>
-    <message>
-        <source>Default app for audio and sound configuration.</source>
-        <translation type="vanished">Aplikasi bawaan untuk pengaturan audio dan suara.</translation>
     </message>
 </context>
 <context>
@@ -6424,6 +6397,11 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>LayerRulesPage</name>
     <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/LayerRulesPage.qml" line="6"/>
+        <source>No layer rules yet.</source>
+        <translation>Belum ada peraturan layer.</translation>
+    </message>
+    <message>
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/LayerRulesPage.qml" line="7"/>
         <source>Rules apply top to bottom and the last matching rule wins. Only the namespace can be matched; click a rule to expand and edit it.</source>
         <translation>Aturan diterapkan dari atas ke bawah dan aturan cocok terakhir yang menang. Hanya namespace yang bisa dicocokkan; klik aturan untuk membentangkan dan mengeditnya.</translation>
@@ -6437,39 +6415,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/LayerRulesPage.qml" line="10"/>
         <source>Filter by name, namespace, or effect...</source>
         <translation>Filter berdasarkan nama, namespace, atau efek...</translation>
-    </message>
-    <message>
-        <source>Hyprland with Lua configuration was not detected. Rules are saved, but only Hyprland applies them.</source>
-        <translation type="vanished">Konfigurasi Hyprland dengan Lua tidak terdeteksi. Aturan tetap disimpan, tetapi hanya Hyprland yang menerapkannya.</translation>
-    </message>
-    <message>
-        <source>Rules</source>
-        <translation type="vanished">Aturan</translation>
-    </message>
-    <message>
-        <source>Rules apply top to bottom and the last matching rule wins. Only the namespace can be matched; the picker lists vast-shell&apos;s own namespaces first, then everything running.</source>
-        <translation type="vanished">Aturan diterapkan dari atas ke bawah dan aturan terakhir yang cocok yang menang. Hanya namespace yang bisa dicocokkan; pemilih menampilkan namespace milik vast-shell terlebih dahulu, lalu semua yang sedang berjalan.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/Hyprland/LayerRulesPage.qml" line="6"/>
-        <source>No layer rules yet.</source>
-        <translation>Belum ada aturan layer.</translation>
-    </message>
-    <message>
-        <source>Add rule</source>
-        <translation type="vanished">Tambah aturan</translation>
-    </message>
-    <message>
-        <source>Fix the marked rules to apply.</source>
-        <translation type="vanished">Perbaiki aturan yang ditandai agar bisa diterapkan.</translation>
-    </message>
-    <message>
-        <source>Revert</source>
-        <translation type="vanished">Kembalikan</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation type="vanished">Terapkan</translation>
     </message>
 </context>
 <context>
@@ -6546,18 +6491,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="136"/>
         <source>Play video wallpaper:</source>
         <translation>Putar wallpaper video:</translation>
-    </message>
-    <message>
-        <source>Window Privacy</source>
-        <translation type="vanished">Privasi Window</translation>
-    </message>
-    <message>
-        <source>Render windows on each monitor&apos;s active workspace blurred behind the lock screen.</source>
-        <translation type="vanished">Tampilkan jendela-jendela di ruang kerja aktif masing-masing monitor dalam keadaan buram di balik layar kunci.</translation>
-    </message>
-    <message>
-        <source>Blur windows on lock:</source>
-        <translation type="vanished">Membuat jendela menjadi buram saat terkunci:</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="104"/>
@@ -7055,12 +6988,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <message>
         <location filename="../Qml/Core/Utils/NetworkSettingsUtils.qml" line="538"/>
         <source>Invalid %1 address: &quot;%2&quot;.</source>
-        <translation>Alamat %1 tidak valid: "%2".</translation>
+        <translation>Alamat %1 tidak valid: &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../Qml/Core/Utils/NetworkSettingsUtils.qml" line="544"/>
         <source>Invalid %1 prefix for &quot;%2&quot;.</source>
-        <translation>Prefix %1 tidak valid untuk "%2".</translation>
+        <translation>Prefix %1 tidak valid untuk &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../Qml/Core/Utils/NetworkSettingsUtils.qml" line="551"/>
@@ -7070,12 +7003,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <message>
         <location filename="../Qml/Core/Utils/NetworkSettingsUtils.qml" line="561"/>
         <source>Invalid %1 gateway address: &quot;%2&quot;.</source>
-        <translation>Alamat gateway %1 tidak valid: "%2".</translation>
+        <translation>Alamat gateway %1 tidak valid: &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../Qml/Core/Utils/NetworkSettingsUtils.qml" line="574"/>
         <source>Invalid %1 DNS server: &quot;%2&quot;.</source>
-        <translation>Server DNS %1 tidak valid: "%2".</translation>
+        <translation>Server DNS %1 tidak valid: &quot;%2&quot;.</translation>
     </message>
 </context>
 <context>
@@ -7344,6 +7277,36 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="74"/>
         <source>Background Dimming Alpha:</source>
         <translation>Alpha Dimming Latar:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="88"/>
+        <source>Kawase blur strength applied to the overview background. Set to 0 to disable blur.</source>
+        <translation>Kekuatan blur Kawase yang diterapkan ke latar belakang ikhtisar. Atur ke 0 untuk menonaktifkan blur.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="89"/>
+        <source>Blur Radius:</source>
+        <translation>Radius Blur:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="103"/>
+        <source>Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.</source>
+        <translation>Jumlah pass downsample/upsample Kawase. Nilai lebih tinggi menghasilkan blur yang lebih lebar dan halus.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="104"/>
+        <source>Blur Passes:</source>
+        <translation>Pass Blur:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="120"/>
+        <source>Initial downsample scale for the Kawase blur (0.1 to 1.0). Lower values improve performance.</source>
+        <translation>Skala downsample awal untuk blur Kawase (0.1 hingga 1.0). Nilai lebih rendah meningkatkan performa.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="121"/>
+        <source>Blur Downsample Scale:</source>
+        <translation>Skala Downsample Blur:</translation>
     </message>
 </context>
 <context>
@@ -8335,10 +8298,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>RuleCard</name>
     <message>
-        <source>Static effects apply once when the window opens; dynamic ones are re-applied when a matched property changes.</source>
-        <translation type="vanished">Efek statis diterapkan sekali saat jendela dibuka; efek dinamis diterapkan ulang saat properti yang cocok berubah.</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/RuleCard.qml" line="159"/>
         <source>Disable rule</source>
         <translation>Nonaktifkan aturan</translation>
@@ -8347,10 +8306,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/RuleCard.qml" line="159"/>
         <source>Enable rule</source>
         <translation>Aktifkan aturan</translation>
-    </message>
-    <message>
-        <source>Unique name (optional)</source>
-        <translation type="vanished">Nama unik (opsional)</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/RuleCard.qml" line="32"/>
@@ -8442,26 +8397,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/RuleCard.qml" line="343"/>
         <source>No effects</source>
         <translation>Tidak ada efek</translation>
-    </message>
-    <message>
-        <source>Match</source>
-        <translation type="vanished">Pencocokan</translation>
-    </message>
-    <message>
-        <source>Add property</source>
-        <translation type="vanished">Tambah properti</translation>
-    </message>
-    <message>
-        <source>Every property must match. Regular expressions must match the whole value; prefix with negative: to invert, e.g. ^(kitty)$.</source>
-        <translation type="vanished">Setiap properti harus cocok. Ekspresi reguler harus cocok dengan seluruh nilai; beri awalan negative: untuk membalik, mis. ^(kitty)$.</translation>
-    </message>
-    <message>
-        <source>Effects</source>
-        <translation type="vanished">Efek</translation>
-    </message>
-    <message>
-        <source>Add effect</source>
-        <translation type="vanished">Tambah efek</translation>
     </message>
 </context>
 <context>
@@ -10393,37 +10328,9 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Filter berdasarkan nama, class, judul, atau efek...</translation>
     </message>
     <message>
-        <source>Hyprland with Lua configuration was not detected. Rules are saved, but only Hyprland applies them.</source>
-        <translation type="vanished">Konfigurasi Hyprland dengan Lua tidak terdeteksi. Aturan tetap disimpan, tetapi hanya Hyprland yang menerapkannya.</translation>
-    </message>
-    <message>
-        <source>Rules</source>
-        <translation type="vanished">Aturan</translation>
-    </message>
-    <message>
-        <source>Rules apply top to bottom and the last matching rule wins. A rule without any match property does nothing.</source>
-        <translation type="vanished">Aturan diterapkan dari atas ke bawah dan aturan terakhir yang cocok yang menang. Aturan tanpa properti pencocokan tidak melakukan apa pun.</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/Hyprland/WindowRulesPage.qml" line="6"/>
         <source>No window rules yet.</source>
         <translation>Belum ada aturan jendela.</translation>
-    </message>
-    <message>
-        <source>Add rule</source>
-        <translation type="vanished">Tambah aturan</translation>
-    </message>
-    <message>
-        <source>Fix the marked rules to apply.</source>
-        <translation type="vanished">Perbaiki aturan yang ditandai agar bisa diterapkan.</translation>
-    </message>
-    <message>
-        <source>Revert</source>
-        <translation type="vanished">Kembalikan</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation type="vanished">Terapkan</translation>
     </message>
 </context>
 <context>
@@ -10506,13 +10413,6 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Widgets/YearMonthPicker.qml" line="91"/>
         <source>Next decade (%1 – %2)</source>
         <translation>Dekade berikutnya (%1 – %2)</translation>
-    </message>
-</context>
-<context>
-    <name>greeter</name>
-    <message>
-        <source>Session Start</source>
-        <translation type="vanished">Sesi Mulai</translation>
     </message>
 </context>
 </TS>
