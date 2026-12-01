@@ -13,9 +13,14 @@ Item {
 
     required property string activeFocusZone
     required property bool   allowHover
+    required property bool   allowTileDrag
+    required property bool   captureEnabled
+    required property point  dragScenePoint
     required property string dragTargetWorkspaceAddress
+    required property string draggedWindowAddress
     required property int    focusedCardIndex
     required property string hoveredWorkspaceAddress
+    required property bool   isDragging
     required property string lockedSourceWorkspaceAddress
     required property string monitorActiveWorkspaceAddress
     required property real   monitorHeight
@@ -32,6 +37,9 @@ Item {
     readonly property int    stripPadding: Appearance.padding.large
 
     signal                   newWorkspaceClicked
+    signal                   toplevelDragEnded(real sceneX, real sceneY)
+    signal                   toplevelDragMoved(real sceneX, real sceneY)
+    signal                   toplevelDragStarted(var toplevel, real sceneX, real sceneY)
     signal                   workspaceClicked(string workspaceAddress, int cardIndex)
     signal                   workspaceDoubleClicked(string workspaceAddress)
     signal                   workspaceHoverEntered(string workspaceAddress)
@@ -79,7 +87,7 @@ Item {
             contentWidth: cardsRow.implicitWidth + root.cardOverflowPadding * 2
             flickableDirection: Flickable.HorizontalFlick
             implicitHeight: cardsRow.implicitHeight + root.cardOverflowPadding * 2
-            interactive: contentWidth > width
+            interactive: contentWidth > width && !root.isDragging
             pressDelay: 0
             onContentWidthChanged: OverviewServices.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
             onWidthChanged: OverviewServices.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
@@ -103,6 +111,9 @@ Item {
                         required property var modelData
 
                         allowHover: root.allowHover
+                        allowTileDrag: root.allowTileDrag
+                        captureEnabled: root.captureEnabled
+                        draggedWindowAddress: root.draggedWindowAddress
                         isDragOver: root.dragTargetWorkspaceAddress === modelData.address
                         isHovered: root.hoveredWorkspaceAddress === modelData.address
                         isKeyboardFocused: root.activeFocusZone === "cards" && root.focusedCardIndex === index
@@ -122,6 +133,9 @@ Item {
                         onDoubleClicked: workspaceAddress => root.workspaceDoubleClicked(workspaceAddress)
                         onHoverEntered: workspaceAddress => root.workspaceHoverEntered(workspaceAddress)
                         onHoverExited: workspaceAddress => root.workspaceHoverExited(workspaceAddress)
+                        onToplevelDragEnded: (sceneX, sceneY) => root.toplevelDragEnded(sceneX, sceneY)
+                        onToplevelDragMoved: (sceneX, sceneY) => root.toplevelDragMoved(sceneX, sceneY)
+                        onToplevelDragStarted: (toplevel, sceneX, sceneY) => root.toplevelDragStarted(toplevel, sceneX, sceneY)
                     }
                 }
 
@@ -131,6 +145,9 @@ Item {
                     readonly property int cardSlotIndex: root.monitorWorkspaces.length
 
                     allowHover: root.allowHover
+                    allowTileDrag: false
+                    captureEnabled: false
+                    draggedWindowAddress: root.draggedWindowAddress
                     isDragOver: root.dragTargetWorkspaceAddress === root.nextWorkspaceAddress
                     isHovered: root.hoveredWorkspaceAddress === root.nextWorkspaceAddress
                     isKeyboardFocused: root.activeFocusZone === "cards" && root.focusedCardIndex === cardSlotIndex
@@ -150,6 +167,39 @@ Item {
                     onHoverEntered: workspaceAddress => root.workspaceHoverEntered(workspaceAddress)
                     onHoverExited: workspaceAddress => root.workspaceHoverExited(workspaceAddress)
                 }
+            }
+        }
+    }
+
+    Timer {
+        id: dragAutoScrollTimer
+
+        readonly property real edgeZone: 64
+        readonly property real maxStepPerTick: 16
+        readonly property real verticalTolerance: 24
+
+        interval: 16
+        repeat: true
+        running: root.isDragging && cardsFlickable.contentWidth > cardsFlickable.width
+        onTriggered: {
+            const localPoint = cardsFlickable.mapFromItem(null, root.dragScenePoint.x, root.dragScenePoint.y);
+            if (localPoint.y < -verticalTolerance || localPoint.y > cardsFlickable.height + verticalTolerance)
+                return;
+            let step = 0;
+            if (localPoint.x >= 0 && localPoint.x < edgeZone) {
+                const ratio = (edgeZone - localPoint.x) / edgeZone;
+                step        = -Math.max(4, Math.round(maxStepPerTick * ratio));
+            } else if (localPoint.x <= cardsFlickable.width && localPoint.x > cardsFlickable.width - edgeZone) {
+                const ratio = (localPoint.x - (cardsFlickable.width - edgeZone)) / edgeZone;
+                step        = Math.max(4, Math.round(maxStepPerTick * ratio));
+            }
+            if (step === 0)
+                return;
+            const maxContentX = Math.max(0, cardsFlickable.contentWidth - cardsFlickable.width);
+            const nextX       = Math.max(0, Math.min(maxContentX, cardsFlickable.contentX + step));
+            if (nextX !== cardsFlickable.contentX) {
+                cardsFlickable.contentX = nextX;
+                root.toplevelDragMoved(root.dragScenePoint.x, root.dragScenePoint.y);
             }
         }
     }

@@ -93,10 +93,61 @@ Variants {
         property string                   hoveredWindowAddress: ""
         property string                   hoveredWorkspaceAddress: ""
         property string                   inputMode: "mouse"
+        property bool                     isGridDropTarget: false
         property point                    lastPointerPosition: Qt.point(-1, -1)
         property var                      lockedToplevel: null
         property string                   pendingFocusedWindowAddress: ""
         property string                   selectedWorkspaceAddress: "1"
+
+        function                          beginToplevelDrag(toplevel: var, sceneX: real, sceneY: real, proxyWidth: real, proxyHeight: real): void {
+            panelWindow.hoveredWorkspaceAddress     = "";
+            panelWindow.hoveredWindowAddress        = "";
+            panelWindow.lockedToplevel              = null;
+            panelWindow.pendingFocusedWindowAddress = "";
+            panelWindow.draggedToplevel             = toplevel;
+            panelWindow.dragScenePoint              = Qt.point(sceneX, sceneY);
+            panelWindow.dragCardSize                = Qt.size(proxyWidth, proxyHeight);
+            panelWindow.updateToplevelDragTarget(sceneX, sceneY);
+        }
+
+        function                          finishToplevelDrag(sceneX: real, sceneY: real): void {
+            const dragged              = panelWindow.draggedToplevel;
+            let targetWorkspaceAddress = "";
+            if (dragged && sceneX >= 0 && sceneY >= 0) {
+                const stripTarget = workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY);
+                if (stripTarget !== "")
+                    targetWorkspaceAddress = stripTarget;
+                else if (previewGrid.containsScenePoint(sceneX, sceneY))
+                    targetWorkspaceAddress = panelWindow.selectedWorkspaceAddress;
+            }
+            panelWindow.draggedToplevel            = null;
+            panelWindow.dragTargetWorkspaceAddress = "";
+            panelWindow.isGridDropTarget           = false;
+            OverviewServices.moveToplevelToWorkspace(dragged, targetWorkspaceAddress);
+        }
+
+        function                          updateToplevelDragTarget(sceneX: real, sceneY: real): void {
+            panelWindow.dragScenePoint = Qt.point(sceneX, sceneY);
+            if (!panelWindow.draggedToplevel) {
+                panelWindow.dragTargetWorkspaceAddress = "";
+                panelWindow.isGridDropTarget           = false;
+                return;
+            }
+            const sourceWorkspaceAddress = Hypr.toplevelWorkspaceAddress(panelWindow.draggedToplevel);
+            const stripTarget            = workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY);
+            if (stripTarget !== "") {
+                panelWindow.dragTargetWorkspaceAddress = stripTarget !== sourceWorkspaceAddress ? stripTarget : "";
+                panelWindow.isGridDropTarget           = false;
+                return;
+            }
+            if (previewGrid.containsScenePoint(sceneX, sceneY) && panelWindow.selectedWorkspaceAddress !== "" && panelWindow.selectedWorkspaceAddress !== sourceWorkspaceAddress) {
+                panelWindow.dragTargetWorkspaceAddress = panelWindow.selectedWorkspaceAddress;
+                panelWindow.isGridDropTarget           = true;
+                return;
+            }
+            panelWindow.dragTargetWorkspaceAddress = "";
+            panelWindow.isGridDropTarget           = false;
+        }
 
         anchors {
             bottom: true
@@ -141,6 +192,7 @@ Variants {
                 panelWindow.hoveredWindowAddress        = "";
                 panelWindow.draggedToplevel             = null;
                 panelWindow.dragTargetWorkspaceAddress  = "";
+                panelWindow.isGridDropTarget            = false;
                 panelWindow.lockedToplevel              = null;
                 panelWindow.pendingFocusedWindowAddress = "";
             }
@@ -277,6 +329,7 @@ Variants {
                     draggedWindowAddress: panelWindow.draggedToplevel?.address ?? ""
                     focusedWindowIndex: panelWindow.focusedWindowIndex
                     hoveredWindowAddress: panelWindow.hoveredWindowAddress
+                    isDropTarget: panelWindow.draggedToplevel !== null && panelWindow.isGridDropTarget
                     lockedWindowAddress: panelWindow.lockedWindowAddress
                     monitorAspectRatio: panelWindow.monitorAspectRatio
                     opacity: contentLayer.openProgress
@@ -285,27 +338,9 @@ Variants {
                     workspaceAddress: panelWindow.effectiveWorkspaceAddress
                     onWindowActivated: toplevel => OverviewServices.activateToplevel(toplevel, panelWindow.effectiveWorkspaceAddress)
                     onWindowCloseRequested: toplevel => toplevel?.wayland?.close()
-                    onWindowDragEnded: (sceneX, sceneY) => {
-                        const targetWorkspaceAddress           = (sceneX >= 0 && sceneY >= 0) ? workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY) : "";
-                        const dragged                          = panelWindow.draggedToplevel;
-                        panelWindow.draggedToplevel            = null;
-                        panelWindow.dragTargetWorkspaceAddress = "";
-                        OverviewServices.moveToplevelToWorkspace(dragged, targetWorkspaceAddress);
-                    }
-                    onWindowDragMoved: (sceneX, sceneY) => {
-                        panelWindow.dragScenePoint             = Qt.point(sceneX, sceneY);
-                        panelWindow.dragTargetWorkspaceAddress = workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY);
-                    }
-                    onWindowDragStarted: (toplevel, sceneX, sceneY, cardWidth, cardHeight) => {
-                        panelWindow.hoveredWorkspaceAddress     = "";
-                        panelWindow.hoveredWindowAddress        = "";
-                        panelWindow.lockedToplevel              = null;
-                        panelWindow.pendingFocusedWindowAddress = "";
-                        panelWindow.draggedToplevel             = toplevel;
-                        panelWindow.dragScenePoint              = Qt.point(sceneX, sceneY);
-                        panelWindow.dragCardSize                = Qt.size(Math.min(260, cardWidth * 0.65), Math.min(165, cardHeight * 0.65));
-                        panelWindow.dragTargetWorkspaceAddress  = workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY);
-                    }
+                    onWindowDragEnded: (sceneX, sceneY) => panelWindow.finishToplevelDrag(sceneX, sceneY)
+                    onWindowDragMoved: (sceneX, sceneY) => panelWindow.updateToplevelDragTarget(sceneX, sceneY)
+                    onWindowDragStarted: (toplevel, sceneX, sceneY, cardWidth, cardHeight) => panelWindow.beginToplevelDrag(toplevel, sceneX, sceneY, Math.min(260, cardWidth * 0.65), Math.min(165, cardHeight * 0.65))
                     onWindowHoverEntered: (windowAddress, cardIndex) => {
                         panelWindow.hoveredWindowAddress = windowAddress;
                         panelWindow.focusedWindowIndex   = cardIndex;
@@ -347,9 +382,14 @@ Variants {
 
                     activeFocusZone: panelWindow.activeFocusZone
                     allowHover: panelWindow.isTargetMonitor && panelWindow.inputMode === "mouse" && panelWindow.draggedToplevel === null
-                    dragTargetWorkspaceAddress: panelWindow.activeMoveTargetWorkspaceAddress
+                    allowTileDrag: panelWindow.isTargetMonitor && panelWindow.lockedToplevel === null
+                    captureEnabled: panelWindow.isTargetMonitor && OverviewServices.isOpen
+                    dragScenePoint: panelWindow.dragScenePoint
+                    dragTargetWorkspaceAddress: panelWindow.isGridDropTarget ? "" : panelWindow.activeMoveTargetWorkspaceAddress
+                    draggedWindowAddress: panelWindow.draggedToplevel?.address ?? ""
                     focusedCardIndex: panelWindow.focusedCardIndex
                     hoveredWorkspaceAddress: panelWindow.hoveredWorkspaceAddress
+                    isDragging: panelWindow.draggedToplevel !== null
                     lockedSourceWorkspaceAddress: panelWindow.lockedSourceWorkspaceAddress
                     monitorActiveWorkspaceAddress: panelWindow.monitorActiveWorkspaceAddress
                     monitorHeight: panelWindow.monitorHeight
@@ -370,6 +410,9 @@ Variants {
                         else
                             OverviewServices.createNewWorkspace(panelWindow);
                     }
+                    onToplevelDragEnded: (sceneX, sceneY) => panelWindow.finishToplevelDrag(sceneX, sceneY)
+                    onToplevelDragMoved: (sceneX, sceneY) => panelWindow.updateToplevelDragTarget(sceneX, sceneY)
+                    onToplevelDragStarted: (toplevel, sceneX, sceneY) => panelWindow.beginToplevelDrag(toplevel, sceneX, sceneY, 220, 140)
                     onWorkspaceClicked: (workspaceAddress, cardIndex) => {
                         panelWindow.inputMode                   = "mouse";
                         panelWindow.pendingFocusedWindowAddress = "";

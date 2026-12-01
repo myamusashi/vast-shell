@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Widgets
 
 import qs.Components.Base
@@ -14,6 +15,9 @@ Item {
     id: root
 
     required property bool   allowHover
+    required property bool   allowTileDrag
+    required property bool   captureEnabled
+    required property string draggedWindowAddress
     required property bool   isDragOver
     required property bool   isHovered
     required property bool   isKeyboardFocused
@@ -46,6 +50,9 @@ Item {
     signal                   doubleClicked(string workspaceAddress)
     signal                   hoverEntered(string workspaceAddress)
     signal                   hoverExited(string workspaceAddress)
+    signal                   toplevelDragEnded(real sceneX, real sceneY)
+    signal                   toplevelDragMoved(real sceneX, real sceneY)
+    signal                   toplevelDragStarted(var toplevel, real sceneX, real sceneY)
 
     implicitHeight: 156
     implicitWidth: 220
@@ -92,6 +99,22 @@ Item {
         Behavior on color {
             CAnim {
                 duration: Appearance.animations.durations.small
+            }
+        }
+
+        MArea {
+            id: cardMouseArea
+
+            acceptedButtons: Qt.LeftButton
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            hoverEnabled: root.allowHover
+            layerColor: Colours.m3Colors.m3Primary
+            layerRadius: cardContainer.radius
+            onClicked: root.clicked(root.workspaceAddress)
+            onDoubleClicked: {
+                if (!root.isNewWorkspaceCard)
+                    root.doubleClicked(root.workspaceAddress);
             }
         }
 
@@ -180,30 +203,114 @@ Item {
                             objectProp: "address"
                             values: (root.workspaceToplevels ?? []).slice(0, 6)
                         }
-                        delegate: StyledRect {
+                        delegate: ClippingRectangle {
                             id: miniTile
 
-                            required property int index
-                            required property var modelData
+                            required property int      index
+                            required property var      modelData
 
-                            readonly property var entry: DockServices.entryForToplevel(modelData)
-                            readonly property var ipc: modelData?.lastIpcObject ?? null
-                            readonly property var tileMetrics: OverviewServices.miniTileMetrics(ipc, index, root.monitorX, root.monitorY, root.monitorWidth, root.monitorHeight)
+                            readonly property var      entry: DockServices.entryForToplevel(modelData)
+                            readonly property var      ipc: modelData?.lastIpcObject ?? null
+                            readonly property bool     isDragged: root.draggedWindowAddress !== "" && root.draggedWindowAddress === (modelData?.address ?? "")
+                            readonly property var      tileMetrics: OverviewServices.miniTileMetrics(ipc, index, root.monitorX, root.monitorY, root.monitorWidth, root.monitorHeight)
+                            readonly property Toplevel waylandHandle: modelData?.wayland ?? null // qmllint disable
 
-                            border.color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.9)
+                            border.color: (miniTileMouseArea.containsMouse && root.allowTileDrag) ? Colours.m3Colors.m3Primary : Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.9)
                             border.width: 1
                             color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.9)
                             height: Math.max(18, Math.round(miniTileContainer.height * tileMetrics.height))
+                            opacity: miniTile.isDragged ? 0.35 : 1.0
                             radius: 4
                             width: Math.max(22, Math.round(miniTileContainer.width * tileMetrics.width))
                             x: Math.round(Math.max(0, Math.min(miniTileContainer.width - width, miniTileContainer.width * tileMetrics.x)))
                             y: Math.round(Math.max(0, Math.min(miniTileContainer.height - height, miniTileContainer.height * tileMetrics.y)))
+                            Behavior on opacity {
+                                NAnim {
+                                    duration: Appearance.animations.durations.small
+                                }
+                            }
+
+                            ScreencopyView {
+                                id: miniScreencopyView
+
+                                anchors.centerIn: parent
+                                captureSource: root.captureEnabled ? miniTile.waylandHandle : null
+                                constraintSize: Qt.size(Math.max(1, miniTile.width), Math.max(1, miniTile.height))
+                                height: implicitHeight
+                                live: Configs.overview.live
+                                paintCursor: false
+                                visible: hasContent
+                                width: implicitWidth
+                            }
 
                             IconImage {
                                 anchors.centerIn: parent
                                 backer.cache: true
                                 implicitSize: Math.max(10, Math.min(18, Math.round(Math.min(miniTile.width, miniTile.height) * 0.6)))
                                 source: Quickshell.iconPath(miniTile.entry?.icon ?? "", "application-x-executable")
+                                visible: !miniScreencopyView.hasContent
+                            }
+
+                            MouseArea {
+                                id: miniTileMouseArea
+
+                                readonly property int dragThreshold: 8
+
+                                property bool         dragActive: false
+                                property point        pressScenePoint: Qt.point(0, 0)
+                                property bool         suppressNextClick: false
+
+                                acceptedButtons: Qt.LeftButton
+                                anchors.fill: parent
+                                cursorShape: dragActive ? Qt.ClosedHandCursor : (root.allowTileDrag ? Qt.OpenHandCursor : Qt.PointingHandCursor)
+                                enabled: root.allowTileDrag && !root.isNewWorkspaceCard
+                                hoverEnabled: root.allowHover
+                                preventStealing: true
+                                onCanceled: {
+                                    if (!dragActive)
+                                        return;
+                                    dragActive = false;
+                                    root.toplevelDragEnded(-1, -1);
+                                }
+                                onClicked: {
+                                    if (suppressNextClick) {
+                                        suppressNextClick = false;
+                                        return;
+                                    }
+                                    root.clicked(root.workspaceAddress);
+                                }
+                                onDoubleClicked: {
+                                    if (suppressNextClick) {
+                                        suppressNextClick = false;
+                                        return;
+                                    }
+                                    if (!root.isNewWorkspaceCard)
+                                        root.doubleClicked(root.workspaceAddress);
+                                }
+                                onPositionChanged: mouse => {
+                                    if (!pressed)
+                                        return;
+                                    const currentScenePoint = mapToItem(null, mouse.x, mouse.y);
+                                    if (!dragActive && OverviewServices.hasExceededDragThreshold(currentScenePoint, pressScenePoint, dragThreshold)) {
+                                        dragActive = true;
+                                        root.toplevelDragStarted(miniTile.modelData, currentScenePoint.x, currentScenePoint.y);
+                                    }
+                                    if (dragActive)
+                                        root.toplevelDragMoved(currentScenePoint.x, currentScenePoint.y);
+                                }
+                                onPressed: mouse => {
+                                    pressScenePoint   = mapToItem(null, mouse.x, mouse.y);
+                                    dragActive        = false;
+                                    suppressNextClick = false;
+                                }
+                                onReleased: mouse => {
+                                    if (!dragActive)
+                                        return;
+                                    const releaseScenePoint = mapToItem(null, mouse.x, mouse.y);
+                                    suppressNextClick       = true;
+                                    dragActive              = false;
+                                    root.toplevelDragEnded(releaseScenePoint.x, releaseScenePoint.y);
+                                }
                             }
                         }
                     }
@@ -235,22 +342,6 @@ Item {
                         }
                     }
                 }
-            }
-        }
-
-        MArea {
-            id: cardMouseArea
-
-            acceptedButtons: Qt.LeftButton
-            anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            hoverEnabled: root.allowHover
-            layerColor: Colours.m3Colors.m3Primary
-            layerRadius: cardContainer.radius
-            onClicked: root.clicked(root.workspaceAddress)
-            onDoubleClicked: {
-                if (!root.isNewWorkspaceCard)
-                    root.doubleClicked(root.workspaceAddress);
             }
         }
 

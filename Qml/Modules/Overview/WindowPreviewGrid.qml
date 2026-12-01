@@ -18,6 +18,7 @@ Item {
     required property string draggedWindowAddress
     required property int    focusedWindowIndex
     required property string hoveredWindowAddress
+    required property bool   isDropTarget
     required property string lockedWindowAddress
     required property real   monitorAspectRatio
     required property var    toplevels
@@ -37,6 +38,11 @@ Item {
     signal                   windowHoverEntered(string windowAddress, int cardIndex)
     signal                   windowHoverExited(string windowAddress)
     signal                   windowLockToggled(var toplevel, int cardIndex)
+
+    function                 containsScenePoint(sceneX: real, sceneY: real): bool {
+        const localPoint = root.mapFromItem(null, sceneX, sceneY);
+        return root.contains(localPoint);
+    }
 
     Grid {
         id: previewGrid
@@ -107,6 +113,62 @@ Item {
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.Medium
                 text: qsTr("No open windows in Workspace %1").arg(root.workspaceAddress)
+            }
+        }
+    }
+
+    StyledRect {
+        id: dropTargetOverlay
+
+        anchors.fill: parent
+        border.color: Colours.m3Colors.m3Tertiary
+        border.width: 2
+        color: Qt.alpha(Colours.m3Colors.m3Tertiary, 0.08)
+        opacity: root.isDropTarget ? 1.0 : 0.0
+        radius: Appearance.rounding.large
+        visible: opacity > 0.001
+        z: 5
+        Behavior on opacity {
+            NAnim {
+                duration: Appearance.animations.durations.small
+            }
+        }
+
+        StyledRect {
+
+            anchors {
+                bottom: parent.bottom
+                bottomMargin: Appearance.margin.large
+                horizontalCenter: parent.horizontalCenter
+            }
+
+            border.color: Colours.m3Colors.m3Tertiary
+            border.width: 1
+            color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.94)
+            implicitHeight: dropBannerRow.implicitHeight + Appearance.padding.small * 2
+            implicitWidth: dropBannerRow.implicitWidth + Appearance.padding.large * 2
+            radius: Appearance.rounding.full
+
+            RowLayout {
+                id: dropBannerRow
+
+                anchors.centerIn: parent
+                spacing: Appearance.spacing.small
+
+                Icon {
+                    Layout.alignment: Qt.AlignVCenter
+                    color: Colours.m3Colors.m3Tertiary
+                    font.pixelSize: Appearance.fonts.size.normal
+                    icon: "arrow_downward"
+                }
+
+                StyledText {
+                    Layout.alignment: Qt.AlignVCenter
+                    color: Colours.m3Colors.m3OnSurface
+                    font.pixelSize: Appearance.fonts.size.small
+                    font.weight: Font.DemiBold
+                    text: qsTr("Drop to move to Workspace %1").arg(root.workspaceAddress)
+                }
             }
         }
     }
