@@ -43,9 +43,32 @@ Variants {
         readonly property string          lockedWindowAddress: panelWindow.lockedToplevel?.address ?? ""
         readonly property string          monitorActiveWorkspaceAddress: OverviewServices.monitorActiveWorkspaceAddress(panelWindow.currentHyprMonitor, panelWindow.isTargetMonitor)
         readonly property real            monitorAspectRatio: panelWindow.monitorHeight > 0 ? panelWindow.monitorWidth / panelWindow.monitorHeight : (16.0 / 9.0)
-        readonly property real            monitorHeight: panelWindow.currentHyprMonitor?.height ?? panelWindow.modelData.height
+        readonly property real            monitorHeight: {
+            const monitor = panelWindow.currentHyprMonitor;
+            if (monitor && monitor.width > 0 && monitor.height > 0)
+                return (panelWindow.monitorSwapsDimensions ? monitor.width : monitor.height) / panelWindow.monitorScale;
+            return panelWindow.modelData.height;
+        }
+        readonly property real            monitorScale: {
+            const monitor = panelWindow.currentHyprMonitor;
+            if (monitor && monitor.scale > 0)
+                return monitor.scale;
+            const fallbackScale = monitor?.lastIpcObject.scale;
+            if (typeof fallbackScale === "number" && fallbackScale > 0)
+                return fallbackScale;
+            return 1.0;
+        }
+        readonly property bool            monitorSwapsDimensions: {
+            const transform = panelWindow.currentHyprMonitor?.lastIpcObject.transform ?? 0;
+            return transform === 1 || transform === 3 || transform === 5 || transform === 7;
+        }
         readonly property var             monitorToplevelsByWorkspace: OverviewServices.monitorToplevelsByWorkspace(panelWindow.modelData.name)
-        readonly property real            monitorWidth: panelWindow.currentHyprMonitor?.width ?? panelWindow.modelData.width
+        readonly property real            monitorWidth: {
+            const monitor = panelWindow.currentHyprMonitor;
+            if (monitor && monitor.width > 0 && monitor.height > 0)
+                return (panelWindow.monitorSwapsDimensions ? monitor.height : monitor.width) / panelWindow.monitorScale;
+            return panelWindow.modelData.width;
+        }
         readonly property var             monitorWorkspaces: OverviewServices.monitorWorkspaces(panelWindow.modelData.name, panelWindow.monitorActiveWorkspaceAddress)
         readonly property real            monitorX: panelWindow.currentHyprMonitor?.x ?? panelWindow.modelData.x
         readonly property real            monitorY: panelWindow.currentHyprMonitor?.y ?? panelWindow.modelData.y
