@@ -46,6 +46,8 @@ SettingsPageBase {
                 ]
                 text: model[selectedIndex] ? model[selectedIndex].display : ""
                 textRole: "display"
+                onClicked: wallpaperButton.openMenu()
+                onMenuItemActivated: index => GreetConfigs.setUseVideoWallpaper(index === 0)
             }
         }
 

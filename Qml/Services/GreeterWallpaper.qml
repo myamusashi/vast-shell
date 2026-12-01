@@ -7,20 +7,22 @@ import Quickshell
 import qs.Core.Utils
 
 Singleton {
+    readonly property string colorsFilePath: "/etc/vast-shell/colors.json"
+    readonly property string configFilePath: "/etc/vast-shell/greeter.json"
 
-    function colorSource(useVideo, videoPath, staticPath) {
+    function                 colorSource(useVideo, videoPath, staticPath) {
         return useVideo ? "file://" + thumbnailFor(videoPath) : "file://" + staticPath;
     }
 
-    function effectiveWallpaper(useVideo, videoPath, staticPath) {
+    function                 effectiveWallpaper(useVideo, videoPath, staticPath) {
         return useVideo ? "file://" + videoPath : staticPath;
     }
 
-    function isVideo(path) {
+    function                 isVideo(path) {
         return MediaKind.isVideo(path);
     }
 
-    function loadConfig(jsonText, fallback) {
+    function                 loadConfig(jsonText, fallback) {
         const defaults = fallback ?? {
             useVideoWallpaper: false,
             staticWallpaper: "/etc/vast-shell/wallpaper.png",
@@ -38,7 +40,7 @@ Singleton {
         }
     }
 
-    function thumbnailFor(path) {
+    function                 thumbnailFor(path) {
         return `${Paths.cacheDir}/vast-shell/greeter-wallpaper-${Qt.md5(String(path ?? ""))}.png`;
     }
 }

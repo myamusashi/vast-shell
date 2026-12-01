@@ -36,9 +36,14 @@ ShellRoot {
 
         Surface {
             auth: authenticator // qmllint disable
+            greeterColors: colorProvider // qmllint disable
             lock: sessionLock
             onExitCompleted: root.beginUnlockAndLaunch()
         }
+    }
+
+    GreeterColors {
+        id: colorProvider
     }
 
     Auth {

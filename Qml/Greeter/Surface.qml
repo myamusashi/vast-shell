@@ -19,27 +19,11 @@ WlSessionLockSurface {
     id: root
 
     required property Auth          auth
+    required property GreeterColors greeterColors
     required property WlSessionLock lock
 
     readonly property string        assetWallpaper: Paths.projectRoot + "/Assets/images/wallpaper.png"
     readonly property url           colorSource: effectiveIsVideo ? GreeterWallpaper.colorSource(true, wallpaperPath) + `?v=${thumbnailVersion}` : effectiveWallpaper
-    readonly property var           fallbackColors: ({
-            scrim: Colours.m3Colors.m3Scrim,
-            onBackground: Colours.m3Colors.m3OnBackground,
-            onSurface: Colours.m3Colors.m3OnSurface,
-            onSurfaceVariant: Colours.m3Colors.m3OnSurfaceVariant,
-            surfaceContainerHigh: Colours.m3Colors.m3SurfaceContainerHigh,
-            surfaceContainerHighest: Colours.m3Colors.m3SurfaceContainerHighest,
-            outlineVariant: Colours.m3Colors.m3OutlineVariant,
-            primaryContainer: Colours.m3Colors.m3PrimaryContainer,
-            onPrimaryContainer: Colours.m3Colors.m3OnPrimaryContainer,
-            primary: Colours.m3Colors.m3Primary,
-            onPrimary: Colours.m3Colors.m3OnPrimary,
-            error: Colours.m3Colors.m3Error,
-            secondary: Colours.m3Colors.m3Secondary,
-            secondaryContainer: Colours.m3Colors.m3SecondaryContainer,
-            onSecondaryContainer: Colours.m3Colors.m3OnSecondaryContainer
-        })
     readonly property bool          useVideoWallpaper: configLoaded ? configUseVideo : false
     readonly property string        wallpaperPath: useVideoWallpaper ? (configLoaded ? configVideoPath : "/etc/vast-shell/wallpaper.mp4") : (configLoaded ? configStaticPath : "/etc/vast-shell/wallpaper.png")
 
@@ -47,7 +31,6 @@ WlSessionLockSurface {
     property string                 configStaticPath: ""
     property bool                   configUseVideo: false
     property string                 configVideoPath: ""
-    property var                    dynColors: fallbackColors
     property bool                   effectiveIsVideo: useVideoWallpaper
     property url                    effectiveWallpaper: GreeterWallpaper.effectiveWallpaper(useVideoWallpaper, wallpaperPath, wallpaperPath)
     property int                    thumbnailVersion: 0
@@ -72,17 +55,13 @@ WlSessionLockSurface {
     }
 
     function                        refreshVideoColorSource() {
-        if (!root.useVideoWallpaper)
+        if (!root.useVideoWallpaper || root.greeterColors.systemColorsLoaded)
             return;
         ThumbnailQueue.generate(root.wallpaperPath, GreeterWallpaper.thumbnailFor(root.wallpaperPath), (path, thumbnailPath) => {
             if (path !== root.wallpaperPath)
                 return;
             if (thumbnailPath !== "")
                 root.thumbnailVersion++;
-            else {
-                root.effectiveWallpaper = root.assetWallpaper;
-                root.effectiveIsVideo   = false;
-            }
         });
     }
 
@@ -103,7 +82,7 @@ WlSessionLockSurface {
     }
 
     FileView {
-        path: "/etc/vast-shell/greeter.json"
+        path: GreeterWallpaper.configFilePath
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {
@@ -140,10 +119,10 @@ WlSessionLockSurface {
     ColorMaterial {
         darkMode: Configs.colors.isDarkMode
         scheme: Colours.schemeEnum(Configs.colors.scheme)
-        source: root.colorSource
+        source: root.greeterColors.systemColorsLoaded ? "" : root.colorSource
         onColorsChanged: {
             if (ready)
-                root.dynColors = colors;
+                root.greeterColors.setDynamicPalette(colors);
         }
     }
 
@@ -248,7 +227,7 @@ WlSessionLockSurface {
 
         StyledText {
             anchors.horizontalCenter: parent.horizontalCenter
-            color: root.dynColors.onBackground
+            color: Colours.m3Colors.m3OnBackground
             font.pixelSize: 72
             font.weight: Font.Medium
             text: Qt.formatDateTime(Time.date, "HH:mm")
@@ -256,7 +235,7 @@ WlSessionLockSurface {
 
         StyledText {
             anchors.horizontalCenter: parent.horizontalCenter
-            color: root.dynColors.onSurfaceVariant
+            color: Colours.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.Medium
             text: Qt.formatDateTime(Time.date, "dddd, d MMMM")
@@ -268,7 +247,6 @@ WlSessionLockSurface {
 
         anchors.centerIn: parent
         auth: root.auth
-        colors: root.dynColors
         opacity: 0
     }
 
@@ -292,8 +270,8 @@ WlSessionLockSurface {
             spacing: Appearance.spacing.small
 
             FloatingButton {
-                color: Qt.alpha(root.dynColors.surfaceContainerHighest, 0.8)
-                icon.color: root.dynColors.onSurface
+                color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.8)
+                icon.color: Colours.m3Colors.m3OnSurface
                 icon.name: "restart_alt"
                 size: "regular"
                 onClicked: Quickshell.execDetached({
@@ -302,8 +280,8 @@ WlSessionLockSurface {
             }
 
             FloatingButton {
-                color: Qt.alpha(root.dynColors.surfaceContainerHighest, 0.8)
-                icon.color: root.dynColors.onSurface
+                color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.8)
+                icon.color: Colours.m3Colors.m3OnSurface
                 icon.name: "power_settings_new"
                 size: "regular"
                 onClicked: Quickshell.execDetached({

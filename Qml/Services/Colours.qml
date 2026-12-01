@@ -16,7 +16,8 @@ Singleton {
     id: root
 
     readonly property alias            animatedMaterialColors: paletteAnimator.currentPalette
-    readonly property var              m3Colors: Configs.colors.useStaticColors ? staticColors : materialColors
+    readonly property bool             hasOverridePalette: overridePalette !== null && overridePalette !== undefined && Object.keys(overridePalette).length > 0
+    readonly property var              m3Colors: hasOverridePalette ? overrideColors : (Configs.colors.useStaticColors ? staticColors : materialColors)
     readonly property M3GeneratedTemplateComponent m3GeneratedColors: M3GeneratedTemplateComponent {}
     readonly property M3TemplateColors materialColors: M3TemplateColors {
         source: root.animatedMaterialColors
@@ -24,10 +25,22 @@ Singleton {
     readonly property var              materialPaletteSource: materialColor.ready ? materialColor.colors : lastValidPalette
     readonly property bool             materialReady: materialColor.ready
     readonly property var              materialTemplateColors: animatedMaterialColors
+    readonly property M3TemplateColors overrideColors: M3TemplateColors {
+        source: root.overridePalette
+    }
     readonly property M3TemplateColors staticColors: M3TemplateColors {
         source: root.staticTemplateColors
     }
-    readonly property var              staticTemplateColors: JSON.parse(staticColorFile.text())
+    readonly property var              staticTemplateColors: {
+        const raw = staticColorFile.text();
+        if (!raw || raw.trim() === "")
+            return {};
+        try {
+            return JSON.parse(raw);
+        } catch (error) {
+            return {};
+        }
+    }
     readonly property string           staticWallpaperSource: {
         const wp = GlobalStates.previewWallpaper !== "" ? GlobalStates.previewWallpaper : Paths.currentWallpaper;
         if (!wp || MediaKind.isVideo(wp))
@@ -43,6 +56,7 @@ Singleton {
     readonly property string           wallpaperSource: staticWallpaperSource !== "" ? staticWallpaperSource : videoWallpaperThumbnail
 
     property var                       lastValidPalette: ({})
+    property var                       overridePalette: ({})
 
     function                           clamp01(x) {
         return Math.min(1, Math.max(0, x));

@@ -6,12 +6,12 @@ import QtQuick.Layouts
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
+import qs.Services
 
 Item {
     id: root
 
     required property Auth   auth
-    required property var    colors
 
     readonly property string initials: auth.currentUser.length > 0 ? auth.currentUser.charAt(0).toUpperCase() : "?"
 
@@ -46,9 +46,9 @@ Item {
         id: cardSurface
 
         anchors.fill: parent
-        border.color: Qt.alpha(root.colors.outlineVariant, 0.4)
+        border.color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.4)
         border.width: 1
-        color: root.colors.surfaceContainerHigh
+        color: Colours.m3Colors.m3SurfaceContainerHigh
         radius: Appearance.rounding.large
     }
 
@@ -71,13 +71,13 @@ Item {
 
             StyledRect {
                 anchors.fill: parent
-                color: root.colors.primaryContainer
+                color: Colours.m3Colors.m3PrimaryContainer
                 radius: Appearance.rounding.full
             }
 
             StyledText {
                 anchors.centerIn: parent
-                color: root.colors.onPrimaryContainer
+                color: Colours.m3Colors.m3OnPrimaryContainer
                 font.pixelSize: Appearance.fonts.size.extraLarge * 1.4
                 font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
@@ -87,7 +87,7 @@ Item {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            color: root.colors.onSurface
+            color: Colours.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.extraLarge
             font.weight: Font.Medium
             text: root.auth.currentUser
@@ -98,7 +98,7 @@ Item {
 
             Layout.alignment: Qt.AlignHCenter
             Layout.fillWidth: true
-            color: root.auth.messageIsError ? root.colors.error : root.colors.primary
+            color: root.auth.messageIsError ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Primary
             font.pixelSize: Appearance.fonts.size.medium
             horizontalAlignment: Text.AlignHCenter
             text: root.auth.statusMessage
@@ -140,13 +140,13 @@ Item {
 
             Layout.fillWidth: true
             Layout.preferredHeight: 48
-            color: root.colors.primary
+            color: Colours.m3Colors.m3Primary
             enabled: !root.auth.unlockInProgress
-            icon.color: root.colors.onPrimary
+            icon.color: Colours.m3Colors.m3OnPrimary
             icon.name: "login"
-            rippleColor: root.colors.onPrimary
+            rippleColor: Colours.m3Colors.m3OnPrimary
             text: qsTr("Sign in")
-            textColor: root.colors.onPrimary
+            textColor: Colours.m3Colors.m3OnPrimary
             onClicked: root.auth.tryUnlock()
         }
 
@@ -163,11 +163,11 @@ Item {
 
                     readonly property bool   isCurrent: modelData === root.auth.currentUser
 
-                    color: isCurrent ? root.colors.secondaryContainer : root.colors.surfaceContainerHighest
-                    icon.color: isCurrent ? root.colors.onSecondaryContainer : root.colors.onSurfaceVariant
+                    color: isCurrent ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
+                    icon.color: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
                     icon.name: "account_circle"
                     text: modelData.charAt(0).toUpperCase()
-                    textColor: isCurrent ? root.colors.onSecondaryContainer : root.colors.onSurfaceVariant
+                    textColor: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
                     onClicked: {
                         root.auth.switchUser(modelData);
                         passwordInput.forceActiveFocus();
