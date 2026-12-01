@@ -3,11 +3,13 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import QtMultimedia
 
+import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
+import qs.Core.Utils
 import qs.Services
-import qs.Components.Base
 
 WlSessionLockSurface {
     id: root
@@ -15,6 +17,7 @@ WlSessionLockSurface {
     required property WlSessionLock lock
     required property Pam           pam
 
+    readonly property bool          isVideoWallpaper: MediaKind.isVideo(Paths.currentWallpaper)
     readonly property list<string>  maskChars: ["║", "║▌█", "║▌", "▌│", "█║", "𝄂▌║", "▌│", "█║", "𝄂▌║"]
     readonly property color         maskColor: {
         if (root.showErrorMessage)
@@ -27,6 +30,20 @@ WlSessionLockSurface {
             return Colours.m3Colors.m3Primary;
         return Colours.m3Colors.m3OnSurface;
     }
+    readonly property bool          playLiveVideo: root.isVideoWallpaper && Configs.lockscreen.playVideoWallpaper
+    readonly property string        staticWallpaperSource: {
+        if (root.playLiveVideo || Paths.currentWallpaper === "")
+            return "";
+        if (root.isVideoWallpaper)
+            return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
+        const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+        return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
+    }
+    readonly property string        videoWallpaperSource: {
+        if (!root.playLiveVideo || Paths.currentWallpaper === "")
+            return "";
+        return Paths.currentWallpaper.startsWith("file://") ? Paths.currentWallpaper : "file://" + Paths.currentWallpaper;
+    }
 
     property string                 inputBuffer: ""
     property bool                   isAllSelected: false
@@ -35,6 +52,8 @@ WlSessionLockSurface {
     property var                    maskEntries: []
     property bool                   showErrorMessage: false
     property bool                   zoomedIn: false
+
+    signal                          fadeOutCompleted
 
     function                        jitterMaskEntry() {
         if (root.maskEntries.length === 0)
@@ -107,7 +126,10 @@ WlSessionLockSurface {
     Connections {
 
         function onUnlock(): void {
+            if (root.isClosing)
+                return;
             root.isClosing = true;
+            lockSequence.stop();
             unlockSequence.start();
         }
 
@@ -210,57 +232,132 @@ WlSessionLockSurface {
             }
         }
 
-        Loader {
-            active: Configs.lockscreen.blurWindowsEnabled
+        Item {
+            id: backgroundLayer
+
             anchors.fill: parent
+            opacity: 0
             z: 0
-            sourceComponent: WindowBlur {
-                screen: root.screen
-            }
-        }
 
-        StyledText {
-            id: passwordDisplay
+            Item {
+                id: wallpaperSource
 
-            color: root.maskColor
-            font.bold: true
-            font.pixelSize: Appearance.fonts.size.extraLarge * 10
-            horizontalAlignment: Text.AlignHCenter
-            opacity: root.inputBuffer.length > 0 || root.showErrorMessage ? 1.0 : 0.3
-            text: root.maskedBuffer.length > 0 ? root.maskedBuffer : (root.showErrorMessage ? "" : "·")
-            z: 3
-            Behavior on opacity {
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                anchors.fill: parent
+                visible: false
+
+                Rectangle {
+                    anchors.fill: parent
+                    color: Colours.m3Colors.m3Surface
+                }
+
+                Image {
+                    anchors.fill: parent
+                    asynchronous: true
+                    cache: false
+                    fillMode: Image.PreserveAspectCrop
+                    source: root.staticWallpaperSource
+                    visible: !root.playLiveVideo && source !== ""
+                }
+
+                Loader {
+                    active: root.playLiveVideo
+                    anchors.fill: parent
+                    sourceComponent: Item {
+                        anchors.fill: parent
+
+                        MediaPlayer {
+                            id: lockVideoPlayer
+
+                            audioOutput: null
+                            loops: MediaPlayer.Infinite
+                            source: root.videoWallpaperSource
+                            videoOutput: lockVideoOutput
+                            Component.onCompleted: play()
+                            onSourceChanged: play()
+                        }
+
+                        VideoOutput {
+                            id: lockVideoOutput
+
+                            anchors.fill: parent
+                            fillMode: VideoOutput.PreserveAspectCrop
+                        }
+                    }
                 }
             }
-            transform: Translate {
-                id: passwordShake
 
-                x: 0
-            }
-
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                verticalCenter: parent.verticalCenter
+            KawaseBlur {
+                anchors.fill: parent
+                passes: Configs.lockscreen.blurPasses
+                radius: Configs.lockscreen.blurRadius
+                source: wallpaperSource
             }
         }
 
-        BottomItem {
-            id: bottomItem
+        Item {
+            id: uiContainer
 
-            inputBuffer: root.inputBuffer
-            isLockscreenOpen: GlobalStates.isLockscreenOpen
-            pam: root.pam
-            showErrorMessage: root.showErrorMessage
+            anchors.fill: parent
+            opacity: 0
             z: 3
+
+            StyledText {
+                id: passwordDisplay
+
+                color: root.maskColor
+                font.bold: true
+                font.pixelSize: Appearance.fonts.size.extraLarge * 10
+                horizontalAlignment: Text.AlignHCenter
+                opacity: root.inputBuffer.length > 0 || root.showErrorMessage ? 1.0 : 0.3
+                text: root.maskedBuffer.length > 0 ? root.maskedBuffer : (root.showErrorMessage ? "" : "·")
+                Behavior on opacity {
+                    NAnim {
+                        duration: Appearance.animations.durations.expressiveDefaultSpatial
+                        easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    }
+                }
+                transform: Translate {
+                    id: passwordShake
+
+                    x: 0
+                }
+
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    verticalCenter: parent.verticalCenter
+                }
+            }
+
+            BottomItem {
+                id: bottomItem
+
+                inputBuffer: root.inputBuffer
+                isLockscreenOpen: GlobalStates.isLockscreenOpen
+                pam: root.pam
+                showErrorMessage: root.showErrorMessage
+            }
         }
 
         SequentialAnimation {
             id: lockSequence
 
+            NAnim {
+                duration: Appearance.animations.durations.emphasizedDecel
+                easing.bezierCurve: Appearance.animations.curves.emphasizedDecel
+                property: "opacity"
+                target: backgroundLayer
+                to: 1
+            }
+
             ParallelAnimation {
+
+                NAnim {
+                    duration: Appearance.animations.durations.expressiveDefaultSpatial
+                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    property: "opacity"
+                    target: uiContainer
+                    to: 1
+                }
 
                 NAnim {
                     duration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -275,14 +372,6 @@ WlSessionLockSurface {
                     easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
                     property: "opacity"
                     target: bottomItem.contentLayout
-                    to: 1
-                }
-
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
-                    property: "opacity"
-                    target: passwordDisplay
                     to: 1
                 }
             }
@@ -359,40 +448,45 @@ WlSessionLockSurface {
             ParallelAnimation {
 
                 NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    duration: Appearance.animations.durations.emphasizedAccel
+                    easing.bezierCurve: Appearance.animations.curves.emphasizedAccel
+                    property: "opacity"
+                    target: uiContainer
+                    to: 0
+                }
+
+                NAnim {
+                    duration: Appearance.animations.durations.emphasizedAccel
+                    easing.bezierCurve: Appearance.animations.curves.emphasizedAccel
                     property: "implicitHeight"
                     target: bottomItem
                     to: 0
                 }
 
                 NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    duration: Appearance.animations.durations.emphasizedAccel
+                    easing.bezierCurve: Appearance.animations.curves.emphasizedAccel
                     property: "opacity"
                     target: bottomItem.contentLayout
                     to: 0
                 }
+            }
 
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
-                    property: "opacity"
-                    target: passwordDisplay
-                    to: 0
-                }
+            NAnim {
+                duration: Appearance.animations.durations.emphasizedAccel
+                easing.bezierCurve: Appearance.animations.curves.emphasizedAccel
+                property: "opacity"
+                target: backgroundLayer
+                to: 0
             }
 
             ScriptAction {
                 script: {
-                    root.lock.locked              = false;
-                    GlobalStates.isLockscreenOpen = false;
-                    root.pam.isUnlock             = false;
-                    root.pam.currentText          = "";
-                    root.inputBuffer              = "";
-                    root.maskEntries              = [];
-                    root.maskedBuffer             = "";
-                    root.zoomedIn                 = false;
+                    root.inputBuffer  = "";
+                    root.maskEntries  = [];
+                    root.maskedBuffer = "";
+                    root.zoomedIn     = false;
+                    root.fadeOutCompleted();
                 }
             }
         }

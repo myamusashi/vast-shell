@@ -280,8 +280,8 @@ Item {
         {
             page: 20,
             pageLabel: "Lockscreen",
-            card: "Window Privacy",
-            terms: ["Blur Windows", "Blur Radius"]
+            card: "Background & Blur",
+            terms: ["Blur Radius", "Blur Passes", "Play Video Wallpaper"]
         },
         {
             page: 12,

@@ -14,7 +14,14 @@ SettingsPageBase {
     id: root
 
     readonly property bool   currentIsVideo: MediaKind.isVideo(Paths.currentWallpaper)
-    readonly property string sourcePreview: currentIsVideo ? "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion : MediaKind.staticPathFor(Paths.currentWallpaper)
+    readonly property string sourcePreview: {
+        if (Paths.currentWallpaper === "")
+            return "";
+        if (currentIsVideo)
+            return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
+        const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+        return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
+    }
 
     pageTitle: qsTr("Lockscreen")
 
@@ -27,17 +34,20 @@ SettingsPageBase {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 120
+                Layout.preferredHeight: 140
+                clip: true
                 color: Colours.m3Colors.m3SurfaceContainerHigh
                 radius: Appearance.rounding.small
 
                 Image {
+                    id: previewSourceImage
+
                     anchors.fill: parent
                     asynchronous: true
                     cache: false
-                    fillMode: Image.PreserveAspectFit
+                    fillMode: Image.PreserveAspectCrop
                     source: root.sourcePreview
-                    sourceSize: Qt.size(480, 240)
+                    sourceSize: Qt.size(480, 270)
                 }
 
                 StyledText {
@@ -54,35 +64,82 @@ SettingsPageBase {
                     }
                 }
             }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 140
+                clip: true
+                color: Colours.m3Colors.m3SurfaceContainerHigh
+                radius: Appearance.rounding.small
+
+                KawaseBlur {
+                    anchors.fill: parent
+                    passes: Configs.lockscreen.blurPasses
+                    radius: Configs.lockscreen.blurRadius
+                    source: root.sourcePreview !== "" ? previewSourceImage : null
+                }
+
+                StyledText {
+                    color: Colours.m3Colors.m3OnSurface
+                    font.pixelSize: Appearance.fonts.size.small
+                    horizontalAlignment: Text.AlignHCenter
+                    text: qsTr("Kawase Blur")
+
+                    anchors {
+                        bottom: parent.bottom
+                        left: parent.left
+                        margins: Appearance.margin.small
+                        right: parent.right
+                    }
+                }
+            }
         }
     }
 
     SettingsCard {
-        title: qsTr("Window Privacy")
+        title: qsTr("Background & Blur")
 
         SettingRow {
-            description: qsTr("Render windows on each monitor's active workspace blurred behind the lock screen.")
-            label: qsTr("Blur windows on lock:")
-
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
-                checked: Configs.lockscreen.blurWindowsEnabled
-                onToggled: Configs.lockscreen.blurWindowsEnabled = checked
-            }
-        }
-
-        SettingRow {
+            description: qsTr("Kawase blur strength applied to the lockscreen wallpaper. Set to 0 to disable blur.")
             label: qsTr("Blur radius:")
 
             StyledSlide {
                 Layout.preferredWidth: 200
-                enabled: Configs.lockscreen.blurWindowsEnabled
-                from: 8
+                from: 0
+                showValuePopup: true
                 stepSize: 1
-                to: 128
+                to: 64
                 value: Configs.lockscreen.blurRadius
                 onMoved: Configs.lockscreen.blurRadius = value
+            }
+        }
+
+        SettingRow {
+            description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
+            label: qsTr("Blur passes:")
+
+            StyledSlide {
+                Layout.preferredWidth: 200
+                enabled: Configs.lockscreen.blurRadius > 0
+                from: 1
+                showValuePopup: true
+                snapEnabled: true
+                stepSize: 1
+                to: 4
+                value: Configs.lockscreen.blurPasses
+                onMoved: Configs.lockscreen.blurPasses = value
+            }
+        }
+
+        SettingRow {
+            description: qsTr("Play live video wallpapers on the lockscreen instead of blurring the static thumbnail.")
+            label: qsTr("Play video wallpaper:")
+
+            StyledSwitch {
+                Layout.preferredHeight: 32
+                Layout.preferredWidth: 52
+                checked: Configs.lockscreen.playVideoWallpaper
+                onToggled: Configs.lockscreen.playVideoWallpaper = checked
             }
         }
     }
