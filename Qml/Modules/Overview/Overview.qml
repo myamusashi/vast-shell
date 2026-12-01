@@ -50,6 +50,14 @@ Variants {
         readonly property real            monitorX: panelWindow.currentHyprMonitor?.x ?? panelWindow.modelData.x
         readonly property real            monitorY: panelWindow.currentHyprMonitor?.y ?? panelWindow.modelData.y
         readonly property string          nextWorkspaceAddress: OverviewServices.nextWorkspaceAddress(panelWindow.monitorActiveWorkspaceAddress)
+        readonly property string          staticWallpaperSource: {
+            if (Paths.currentWallpaper === "")
+                return "";
+            if (MediaKind.isVideo(Paths.currentWallpaper))
+                return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
+            const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+            return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
+        }
         readonly property var             workspaceToplevels: panelWindow.monitorToplevelsByWorkspace[panelWindow.effectiveWorkspaceAddress] ?? []
 
         property string                   activeFocusZone: "cards"
@@ -151,8 +159,6 @@ Variants {
             target: OverviewServices
         }
 
-        // Catch pointer entry on non-focused monitors even over empty workspaces while an exclusive layer surface is open.
-
         HoverHandler {
             enabled: !panelWindow.isTargetMonitor && OverviewServices.isOpen && Configs.generals.followFocusMonitor
             onHoveredChanged: {
@@ -189,6 +195,31 @@ Variants {
                     blocking: false
                     enabled: panelWindow.isTargetMonitor && OverviewServices.isOpen
                     onPointChanged: OverviewServices.updatePointerInputMode(panelWindow, point.position)
+                }
+
+                Item {
+                    id: wallpaperSource
+
+                    anchors.fill: parent
+                    visible: false
+
+                    Image {
+                        anchors.fill: parent
+                        asynchronous: true
+                        cache: false
+                        fillMode: Image.PreserveAspectCrop
+                        source: panelWindow.staticWallpaperSource
+                        visible: source !== ""
+                    }
+                }
+
+                KawaseBlur {
+                    anchors.fill: parent
+                    downsampleScale: Configs.overview.blurDownsampleScale
+                    opacity: contentLayer.openProgress
+                    passes: Configs.overview.blurPasses
+                    radius: Configs.overview.blurRadius
+                    source: wallpaperSource
                 }
 
                 StyledRect {

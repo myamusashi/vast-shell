@@ -83,5 +83,54 @@ SettingsPageBase {
                 onMoved: Configs.overview.alpha = Math.round(value * 10) / 10
             }
         }
+
+        SettingRow {
+            description: qsTr("Kawase blur strength applied to the overview background. Set to 0 to disable blur.")
+            label: qsTr("Blur Radius:")
+
+            StyledSlide {
+                Layout.preferredWidth: 200
+                from: 0
+                showValuePopup: true
+                stepSize: 1
+                to: 64
+                value: Configs.overview.blurRadius
+                onMoved: Configs.overview.blurRadius = value
+            }
+        }
+
+        SettingRow {
+            description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
+            label: qsTr("Blur Passes:")
+
+            StyledSlide {
+                Layout.preferredWidth: 200
+                enabled: Configs.overview.blurRadius > 0
+                from: 1
+                showValuePopup: true
+                snapEnabled: true
+                stepSize: 1
+                to: 4
+                value: Configs.overview.blurPasses
+                onMoved: Configs.overview.blurPasses = value
+            }
+        }
+
+        SettingRow {
+            description: qsTr("Initial downsample scale for the Kawase blur (0.1 to 1.0). Lower values improve performance.")
+            label: qsTr("Blur Downsample Scale:")
+
+            StyledSlide {
+                Layout.preferredWidth: 200
+                enabled: Configs.overview.blurRadius > 0
+                from: 0.1
+                popupDecimals: 1
+                showValuePopup: true
+                stepSize: 0.1
+                to: 1.0
+                value: Configs.overview.blurDownsampleScale
+                onMoved: Configs.overview.blurDownsampleScale = Math.round(value * 10) / 10
+            }
+        }
     }
 }
