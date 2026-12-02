@@ -64,13 +64,22 @@ WrapperRectangle {
                 Layout.fillWidth: true
                 active: root.addingTodo
                 visible: active
-                sourceComponent: MaterialTextField {
-                    placeholderText: qsTr("Add todo…")
-                    text: root.pendingTodoText
-                    Component.onCompleted: forceActiveFocus()
-                    Keys.onEscapePressed: root.addingTodo = false
-                    onAccepted: root.addTodo()
-                    onTextEdited: root.pendingTodoText = text
+                sourceComponent: FocusCage {
+                    active: root.addingTodo && GlobalStates.keyboardFocusOwner === "addTodoList"
+                    defaultFocus: addTodoField
+                    implicitHeight: addTodoField.implicitHeight
+                    owner: "addTodoList"
+
+                    MaterialTextField {
+                        id: addTodoField
+
+                        anchors.fill: parent
+                        placeholderText: qsTr("Add todo…")
+                        text: root.pendingTodoText
+                        Keys.onEscapePressed: root.addingTodo = false
+                        onAccepted: root.addTodo()
+                        onTextEdited: root.pendingTodoText = text
+                    }
                 }
             }
 
@@ -164,9 +173,13 @@ WrapperRectangle {
 
                 property bool         editing: false
 
-                onEditingChanged: GlobalStates.isEditTodoListOpen = editing
                 spacing: Appearance.spacing.small
                 width: todoList.width
+                Component.onDestruction: {
+                    if (editing)
+                        GlobalStates.isEditTodoListOpen = false;
+                }
+                onEditingChanged: GlobalStates.isEditTodoListOpen = editing
 
                 Icon {
                     id: todoCheckbox
@@ -205,13 +218,23 @@ WrapperRectangle {
                     Component {
                         id: editComponent
 
-                        MaterialTextField {
-                            placeholderText: qsTr("Edit todo…")
-                            text: todoRow.modelData.text
-                            Keys.onEscapePressed: todoRow.editing = false
-                            onAccepted: {
-                                TodoModel.update(todoRow.modelData.id, text);
-                                todoRow.editing = false;
+                        FocusCage {
+                            active: todoRow.editing && GlobalStates.keyboardFocusOwner === "editTodoList"
+                            defaultFocus: editTodoField
+                            implicitHeight: editTodoField.implicitHeight
+                            owner: "editTodoList"
+
+                            MaterialTextField {
+                                id: editTodoField
+
+                                anchors.fill: parent
+                                placeholderText: qsTr("Edit todo…")
+                                text: todoRow.modelData.text
+                                Keys.onEscapePressed: todoRow.editing = false
+                                onAccepted: {
+                                    TodoModel.update(todoRow.modelData.id, text);
+                                    todoRow.editing = false;
+                                }
                             }
                         }
                     }

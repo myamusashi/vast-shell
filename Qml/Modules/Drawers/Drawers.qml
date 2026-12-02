@@ -33,23 +33,15 @@ Variants {
         readonly property bool        dockVisible: FocusedMonitor.isOnFocusedMonitor(modelData.name) && Configs.dock.enabled
         readonly property bool        isKeyboardFocusMonitor: modelData.name === FocusedMonitor.targetMonitorName
         readonly property bool        needFocusKeyboard: {
-            if (GlobalStates.hasInlineReply) {
+            if (GlobalStates.keyboardFocusOwner === "inlineReply") {
                 const owner = GlobalStates.inlineReplyOwner;
                 return owner !== null && owner.QsWindow?.window === panelWindow;
             }
             if (!isKeyboardFocusMonitor)
                 return false;
-            if (GlobalStates.activeDrawer !== "")
-                return true;
-            if (GlobalStates.isSessionOpen && !sessionDrawer.showConfirmDialog)
-                return true;
-            if (Configs.clipboard.enabled && GlobalStates.isClipboardOpen)
-                return true;
-            if (GlobalStates.isAddTodoListOpen)
-                return true;
-            if (GlobalStates.isEditTodoListOpen)
-                return true;
-            return false;
+            if (GlobalStates.keyboardFocusOwner === "session" && sessionDrawer.showConfirmDialog)
+                return false;
+            return GlobalStates.hasKeyboardFocusOwner;
         }
 
         property bool                 yieldKeyboardFocus: false

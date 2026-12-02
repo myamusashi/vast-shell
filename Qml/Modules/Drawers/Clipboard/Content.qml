@@ -189,7 +189,8 @@ ColumnLayout {
     Component.onCompleted: {
         if (GlobalStates.isClipboardOpen) {
             entryGrid.resetToBeginning();
-            root.restoreFocus();
+            if (GlobalStates.keyboardFocusOwner === "clipboard")
+                root.restoreFocus();
         }
     }
 
@@ -206,6 +207,10 @@ ColumnLayout {
         interval: 30
         repeat: true
         onTriggered: {
+            if (GlobalStates.keyboardFocusOwner !== "clipboard") {
+                focusRestore.running = false;
+                return;
+            }
             root.focusDefault();
             if (focusRestore.settled || ++focusRestore.attempts >= 20)
                 focusRestore.running = false;
@@ -226,7 +231,7 @@ ColumnLayout {
         }
 
         function onIsDeletePendingChanged() {
-            if (root.uiState.isDeletePending || !GlobalStates.isClipboardOpen)
+            if (root.uiState.isDeletePending || GlobalStates.keyboardFocusOwner !== "clipboard")
                 return;
             root.restoreFocus();
         }
@@ -239,12 +244,19 @@ ColumnLayout {
         function onIsClipboardOpenChanged() {
             if (GlobalStates.isClipboardOpen) {
                 entryGrid.resetToBeginning();
-                root.restoreFocus();
+                if (GlobalStates.keyboardFocusOwner === "clipboard")
+                    root.restoreFocus();
             } else {
+                focusRestore.stop();
                 searchBar.searchField.text = "";
                 root.uiState.clearTransientState();
                 entryGrid.resetToBeginning();
             }
+        }
+
+        function onKeyboardFocusOwnerChanged() {
+            if (GlobalStates.keyboardFocusOwner !== "clipboard")
+                focusRestore.stop();
         }
 
         target: GlobalStates

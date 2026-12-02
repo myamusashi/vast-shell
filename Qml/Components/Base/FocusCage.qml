@@ -2,21 +2,33 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-Item {
+import qs.Core.States
+
+FocusScope {
     id: root
 
     property bool          active: false
     default property alias data: contentItem.data // qmllint disable
     property Item          defaultFocus
+    property string        owner: ""
 
-    Component.onCompleted: {
-        if (active && defaultFocus)
-            defaultFocus.forceActiveFocus();
+    function               restoreFocus(): void {
+        if (!active || !defaultFocus)
+            return;
+        // Defer so async Loader completion and sibling focus teardown settle first.
+        Qt.callLater(() => {
+            if (root.active && root.defaultFocus && !root.activeFocus)
+                root.defaultFocus.forceActiveFocus();
+        });
     }
-    onActiveChanged: {
-        if (active)
-            Qt.callLater(() => defaultFocus?.forceActiveFocus());
+
+    Component.onCompleted: restoreFocus()
+    onActiveChanged: restoreFocus()
+    onActiveFocusChanged: {
+        if (activeFocus && owner !== "")
+            GlobalStates.promoteKeyboardFocus(owner);
     }
+    onDefaultFocusChanged: restoreFocus()
 
     Item {
         id: contentItem

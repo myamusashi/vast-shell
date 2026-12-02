@@ -48,9 +48,10 @@ WrapperRectangle {
         }
 
         sourceComponent: FocusCage {
-            active: Configs.clipboard.enabled && GlobalStates.isClipboardOpen
+            active: Configs.clipboard.enabled && GlobalStates.isClipboardOpen && GlobalStates.keyboardFocusOwner === "clipboard"
             anchors.fill: parent
             defaultFocus: content.defaultFocusItem
+            owner: "clipboard"
 
             Content {
                 id: content
@@ -75,7 +76,7 @@ WrapperRectangle {
         confirmText: qsTr("Delete")
         title: qsTr("Clipboard")
         onActiveChanged: {
-            if (!active && GlobalStates.isClipboardOpen)
+            if (!active && panelWindow.needFocusKeyboard) // qmllint disable
                 panelWindow.reclaimKeyboardFocus(); // qmllint disable
         }
         onAccepted: ClipboardServices.uiState.confirmDelete()

@@ -18,10 +18,12 @@ Singleton {
     readonly property string currentLanguage: TranslationManager.currentLanguage
     readonly property color  drawerColors: Configs.generals.transparent ? Qt.alpha(Colours.m3Colors.m3Background, Configs.generals.alpha) : Colours.m3Colors.m3Background
     readonly property bool   hasInlineReply: inlineReplyOwner !== null
+    readonly property bool   hasKeyboardFocusOwner: keyboardFocus.hasOwner
     readonly property bool   isCapsLockOSDVisible: osd.isActive("capslock")
     readonly property bool   isNumLockOSDVisible: osd.isActive("numlock")
     readonly property bool   isShellKeyboardGrabActive: isLauncherOpen || isSessionOpen || isWallpaperSwitcherOpen || (Configs.clipboard.enabled && isClipboardOpen) || hasInlineReply || isAddTodoListOpen || isEditTodoListOpen || isOverviewOpen
     readonly property bool   isVolumeOSDVisible: osd.isActive("volume")
+    readonly property string keyboardFocusOwner: keyboardFocus.activeOwner
 
     property alias           activeDrawer: panel.activeDrawer
     property var             inlineReplyOwner: null
@@ -76,6 +78,10 @@ Singleton {
         osd.pause(name);
     }
 
+    function                 promoteKeyboardFocus(owner: string): void {
+        keyboardFocus.promote(owner);
+    }
+
     function                 requestGc(): void {
         cleanupTimer.restart();
     }
@@ -122,6 +128,18 @@ Singleton {
             return;
         }
         panel.togglePanel(name);
+    }
+
+    onHasInlineReplyChanged: keyboardFocus.sync("inlineReply", root.hasInlineReply)
+    onIsAddTodoListOpenChanged: keyboardFocus.sync("addTodoList", root.isAddTodoListOpen)
+    onIsClipboardOpenChanged: keyboardFocus.sync("clipboard", Configs.clipboard.enabled && root.isClipboardOpen)
+    onIsEditTodoListOpenChanged: keyboardFocus.sync("editTodoList", root.isEditTodoListOpen)
+    onIsLauncherOpenChanged: keyboardFocus.sync("launcher", root.isLauncherOpen)
+    onIsSessionOpenChanged: keyboardFocus.sync("session", root.isSessionOpen)
+    onIsWallpaperSwitcherOpenChanged: keyboardFocus.sync("wallpaperSwitcher", root.isWallpaperSwitcherOpen)
+
+    KeyboardFocusStack {
+        id: keyboardFocus
     }
 
     OSDManager {

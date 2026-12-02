@@ -14,9 +14,10 @@ Item {
     anchors.fill: parent
 
     FocusCage {
-        active: GlobalStates.isLauncherOpen
+        active: GlobalStates.isLauncherOpen && GlobalStates.keyboardFocusOwner === "launcher"
         anchors.fill: parent
         defaultFocus: search
+        owner: "launcher"
 
         ColumnLayout {
             id: contentLayout

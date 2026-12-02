@@ -13,10 +13,11 @@ Item {
     anchors.fill: parent
 
     FocusCage {
-        active: GlobalStates.isWallpaperSwitcherOpen
+        active: GlobalStates.isWallpaperSwitcherOpen && GlobalStates.keyboardFocusOwner === "wallpaperSwitcher"
         anchors.fill: parent
         anchors.margins: Appearance.spacing.normal
         defaultFocus: content.searchField
+        owner: "wallpaperSwitcher"
 
         Content {
             id: content
