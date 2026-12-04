@@ -16,6 +16,33 @@ import qs.Services
 Drawer {
     id: root
 
+    readonly property var  actions: [
+        {
+            "icon": "power_settings_circle",
+            "name": qsTr("Shutdown"),
+            "action": "shutdown"
+        },
+        {
+            "icon": "restart_alt",
+            "name": qsTr("Reboot"),
+            "action": "reboot"
+        },
+        {
+            "icon": "sleep",
+            "name": qsTr("Sleep"),
+            "action": "suspend"
+        },
+        {
+            "icon": "door_open",
+            "name": qsTr("Logout"),
+            "action": "logout"
+        },
+        {
+            "icon": "lock",
+            "name": qsTr("Lockscreen"),
+            "action": "lockscreen"
+        }
+    ]
     readonly property bool hasKeyboardFocus: shown && !showConfirmDialog && GlobalStates.keyboardFocusOwner === "session"
     readonly property bool shown: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) && GlobalStates.isSessionOpen // qmllint disable
 
@@ -41,6 +68,15 @@ Drawer {
             });
     }
 
+    function               requestAction(actionData): void {
+        if (!actionData)
+            return;
+        root.pendingAction         = actionData.action;
+        root.pendingActionName     = actionData.name + "?";
+        root.showConfirmDialog     = true;
+        GlobalStates.isSessionOpen = false;
+    }
+
     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     clipContent: true
@@ -51,63 +87,54 @@ Drawer {
     filletRadius: 40
     length: parent.height * 0.5
     open: shown
+    onShownChanged: {
+        if (shown)
+            root.currentIndex = 0;
+    }
 
     Loader {
-        active: root.visible
+        active: root.shown || root.visible
         anchors.fill: parent
         asynchronous: true
         sourceComponent: FocusCage {
+            id: focusCage
+
             active: root.hasKeyboardFocus
             anchors.fill: parent
-            defaultFocus: repeater.count > root.currentIndex ? (repeater.itemAt(root.currentIndex)?.focusTarget ?? null) : null // qmllint disable missing-property
+            defaultFocus: contentColumn
             owner: "session"
 
             ColumnLayout {
+                id: contentColumn
+
                 anchors.fill: parent
                 anchors.margins: 10
                 spacing: Appearance.spacing.normal
+                Keys.onDownPressed: {
+                    if (root.currentIndex < root.actions.length - 1)
+                        root.currentIndex++;
+                }
+                Keys.onEnterPressed: root.requestAction(root.actions[root.currentIndex])
+                Keys.onEscapePressed: GlobalStates.isSessionOpen = false
+                Keys.onReturnPressed: root.requestAction(root.actions[root.currentIndex])
+                Keys.onUpPressed: {
+                    if (root.currentIndex > 0)
+                        root.currentIndex--;
+                }
 
                 Repeater {
                     id: repeater
 
-                    model: [
-                        {
-                            "icon": "power_settings_circle",
-                            "name": qsTr("Shutdown"),
-                            "action": "shutdown"
-                        },
-                        {
-                            "icon": "restart_alt",
-                            "name": qsTr("Reboot"),
-                            "action": "reboot"
-                        },
-                        {
-                            "icon": "sleep",
-                            "name": qsTr("Sleep"),
-                            "action": "suspend"
-                        },
-                        {
-                            "icon": "door_open",
-                            "name": qsTr("Logout"),
-                            "action": "logout"
-                        },
-                        {
-                            "icon": "lock",
-                            "name": qsTr("Lockscreen"),
-                            "action": "lockscreen"
-                        }
-                    ]
+                    model: root.actions
                     delegate: StyledRect {
                         id: rectDelegate
 
-                        required property int  index
-                        required property var  modelData
+                        required property int index
+                        required property var modelData
 
-                        readonly property Item focusTarget: iconDelegate
-
-                        property int           animationDelay: GlobalStates.isSessionOpen ? (4 - rectDelegate.index) * 50 : rectDelegate.index * 50
-                        property real          animProgress: 0
-                        property bool          isHighlighted: mouseArea.containsMouse || (iconDelegate.activeFocus && rectDelegate.index === root.currentIndex)
+                        property int          animationDelay: GlobalStates.isSessionOpen ? (4 - rectDelegate.index) * 50 : rectDelegate.index * 50
+                        property real         animProgress: 0
+                        property bool         isHighlighted: mouseArea.containsMouse || (contentColumn.activeFocus && rectDelegate.index === root.currentIndex)
 
                         Layout.alignment: Qt.AlignHCenter
                         Layout.preferredHeight: 70
@@ -134,13 +161,6 @@ Drawer {
                         Icon {
                             id: iconDelegate
 
-                            function handleAction() {
-                                root.pendingAction         = rectDelegate.modelData.action;
-                                root.pendingActionName     = rectDelegate.modelData.name + "?";
-                                root.showConfirmDialog     = true;
-                                GlobalStates.isSessionOpen = false;
-                            }
-
                             anchors.centerIn: parent
                             color: Colours.m3Colors.m3Primary
                             font.pixelSize: Appearance.fonts.size.large * 3
@@ -148,27 +168,6 @@ Drawer {
                             scale: mouseArea.pressed ? 0.95 : 1.0
                             Behavior on scale {
                                 NAnim {}
-                            }
-                            Keys.onDownPressed: {
-                                if (root.currentIndex < 4)
-                                    root.currentIndex++;
-                            }
-                            Keys.onEnterPressed: handleAction()
-                            Keys.onEscapePressed: GlobalStates.isSessionOpen = false
-                            Keys.onReturnPressed: handleAction()
-                            Keys.onUpPressed: {
-                                if (root.currentIndex > 0)
-                                    root.currentIndex--;
-                            }
-
-                            Connections {
-
-                                function onCurrentIndexChanged() {
-                                    if (root.hasKeyboardFocus && root.currentIndex === rectDelegate.index)
-                                        iconDelegate.forceActiveFocus();
-                                }
-
-                                target: root
                             }
 
                             MArea {
@@ -179,13 +178,12 @@ Drawer {
                                 hoverEnabled: true
                                 layerColor: "transparent"
                                 onClicked: {
-                                    parent.focus      = true;
                                     root.currentIndex = rectDelegate.index;
-                                    parent.handleAction();
+                                    root.requestAction(rectDelegate.modelData);
                                 }
                                 onEntered: {
-                                    if (root.hasKeyboardFocus)
-                                        parent.focus = true;
+                                    if (root.hasKeyboardFocus && !contentColumn.activeFocus)
+                                        contentColumn.forceActiveFocus();
                                     root.currentIndex = rectDelegate.index;
                                 }
                             }
