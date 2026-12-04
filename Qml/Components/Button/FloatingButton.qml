@@ -126,6 +126,7 @@ Item {
             anchors.fill: parent
             color: Colours.m3Colors.m3OnSurfaceVariant
             visible: root.isInteractive
+            onStop: rePaint()
         }
 
         ParticleRipple {
@@ -134,6 +135,7 @@ Item {
             opacity: 0.5
             particleCount: 2
             visible: root.isInteractive
+            onStop: rePaint()
         }
     }
 

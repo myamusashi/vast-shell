@@ -339,6 +339,7 @@ Item {
                             color: root.accentColor
                             xClipRadius: itemBg.radius
                             yClipRadius: itemBg.radius
+                            onStop: rePaint()
                         }
                     }
                     contentItem: Row {

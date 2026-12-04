@@ -124,6 +124,7 @@ Item {
             color: Colours.m3Colors.m3OnSurfaceVariant
             xClipRadius: background.radius
             yClipRadius: background.radius
+            onStop: rePaint()
         }
     }
 
