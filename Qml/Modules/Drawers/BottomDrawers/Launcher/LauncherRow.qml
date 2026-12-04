@@ -31,6 +31,13 @@ Item {
     implicitHeight: 50
     implicitWidth: 300
 
+    MArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.rowClicked(root.index)
+        onEntered: root.rowHovered(root.index)
+    }
+
     RowLayout {
         anchors.fill: parent
         spacing: Appearance.spacing.normal
@@ -106,8 +113,8 @@ Item {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 layerRadius: Appearance.rounding.normal
-                z: 1
                 onClicked: DockServices.togglePin(root.itemId)
+                onEntered: root.rowHovered(root.index)
             }
 
             Tooltip {
@@ -116,12 +123,5 @@ Item {
                 text: root.isPinned ? qsTr("Unpin from Dock") : qsTr("Pin to Dock")
             }
         }
-    }
-
-    MArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: root.rowClicked(root.index)
-        onEntered: root.rowHovered(root.index)
     }
 }
