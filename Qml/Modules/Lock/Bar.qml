@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
@@ -8,58 +10,73 @@ import qs.Core.States
 import qs.Core.Utils
 import qs.Services
 
-WrapperRectangle {
+StyledRect {
     id: bottomWrapperRect
 
-    required property var  mediaLayout
     required property bool showErrorMessage
+    required property bool unlockInProgress
 
-    property alias         contentLayout: contentLayout
+    property alias         contentLayout: rowLayout
     property alias         lockIcon: lockIcon
 
-    Layout.fillHeight: true
-    clip: true
+    Layout.alignment: Qt.AlignVCenter
+    border.color: showErrorMessage ? Colours.m3Colors.m3Error : Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.55)
+    border.width: 1
     color: GlobalStates.drawerColors
-    implicitHeight: mediaLayout.implicitHeight + Appearance.margin.small * 2
-    leftMargin: Appearance.margin.normal
-    radius: Appearance.rounding.normal
-    rightMargin: Appearance.margin.normal
+    implicitHeight: Math.max(76, rowLayout.implicitHeight + Appearance.padding.normal * 2)
+    implicitWidth: rowLayout.implicitWidth + Appearance.padding.large * 2
+    radius: Appearance.rounding.large
 
-    FontMetrics {
-        id: lockIconMetrics
-
-        font: lockIcon.font
+    Elevation {
+        anchors.fill: parent
+        level: 2
+        radius: parent.radius
     }
 
     RowLayout {
-        id: contentLayout
+        id: rowLayout
 
+        anchors.centerIn: parent
         opacity: 0
         spacing: Appearance.spacing.normal
 
         ClippingWrapperRectangle {
-            color: "transparent"
-            implicitHeight: 48
-            implicitWidth: 48
+            color: Colours.m3Colors.m3PrimaryContainer
+            implicitHeight: 44
+            implicitWidth: 44
             radius: Appearance.rounding.full
-            z: -1
 
-            IconImage {
-                id: avatar
+            Item {
+                implicitHeight: 44
+                implicitWidth: 44
 
-                asynchronous: true
-                backer.cache: true
-                source: Qt.resolvedUrl(`${Paths.home}/.face`)
-                z: 1
+                Icon {
+                    anchors.centerIn: parent
+                    color: Colours.m3Colors.m3OnPrimaryContainer
+                    font.pixelSize: Appearance.fonts.size.extraLarge
+                    icon: "person"
+                    visible: avatar.status !== Image.Ready
+                }
+
+                Image {
+                    id: avatar
+
+                    anchors.fill: parent
+                    asynchronous: true
+                    cache: true
+                    fillMode: Image.PreserveAspectCrop
+                    source: Qt.resolvedUrl(`${Paths.home}/.face`)
+                    visible: status === Image.Ready
+                }
             }
         }
 
         Icon {
             id: lockIcon
 
-            Layout.alignment: Qt.AlignCenter
+            Layout.alignment: Qt.AlignVCenter
             color: Colours.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large * 1.5
+            font.pixelSize: Appearance.fonts.size.large * 1.4
             icon: "lock"
             transformOrigin: Item.Bottom
 
@@ -130,27 +147,51 @@ WrapperRectangle {
             }
         }
 
-        StyledText {
-            id: errorLabel
-
-            Layout.alignment: Qt.AlignCenter
-            color: Colours.m3Colors.m3Error
-            font.bold: true
-            font.pixelSize: Appearance.fonts.size.medium
-            opacity: bottomWrapperRect.showErrorMessage ? 1 : 0
-            text: "WRONG"
+        StyledRect {
+            Layout.alignment: Qt.AlignVCenter
+            color: Colours.m3Colors.m3ErrorContainer
+            implicitHeight: errorLabel.implicitHeight + 6
+            implicitWidth: errorLabel.implicitWidth + Appearance.padding.normal * 2
+            radius: Appearance.rounding.full
             visible: bottomWrapperRect.showErrorMessage
-            Behavior on opacity {
-                NAnim {
-                    duration: 200
-                }
+
+            StyledText {
+                id: errorLabel
+
+                anchors.centerIn: parent
+                color: Colours.m3Colors.m3OnErrorContainer
+                font.bold: true
+                font.pixelSize: Appearance.fonts.size.small
+                text: qsTr("Incorrect password")
             }
         }
 
-        Clock {
-            id: clockItem
+        StyledRect {
+            Layout.alignment: Qt.AlignVCenter
+            color: Colours.m3Colors.m3TertiaryContainer
+            implicitHeight: capsLabel.implicitHeight + 6
+            implicitWidth: capsLabel.implicitWidth + Appearance.padding.normal * 2
+            radius: Appearance.rounding.full
+            visible: KeylockState.capsLock && !bottomWrapperRect.showErrorMessage
 
-            Layout.alignment: Qt.AlignCenter
+            StyledText {
+                id: capsLabel
+
+                anchors.centerIn: parent
+                color: Colours.m3Colors.m3OnTertiaryContainer
+                font.bold: true
+                font.pixelSize: Appearance.fonts.size.small
+                text: qsTr("CAPS")
+            }
+        }
+
+        StyledText {
+            Layout.alignment: Qt.AlignVCenter
+            color: Colours.m3Colors.m3OnSurfaceVariant
+            font.pixelSize: Appearance.fonts.size.small
+            font.weight: Font.Medium
+            text: bottomWrapperRect.unlockInProgress ? qsTr("Unlocking…") : qsTr("Type password to unlock")
+            visible: !bottomWrapperRect.showErrorMessage && !KeylockState.capsLock
         }
     }
 }

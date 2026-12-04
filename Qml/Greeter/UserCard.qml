@@ -2,21 +2,31 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Widgets
 
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services
 
 Item {
     id: root
 
-    required property Auth   auth
+    required property Auth          auth
+    required property GreeterColors greeterColors
 
-    readonly property string initials: auth.currentUser.length > 0 ? auth.currentUser.charAt(0).toUpperCase() : "?"
+    readonly property string        accountsAvatarSource: auth.currentUser !== "" ? `file:///var/lib/AccountsService/icons/${auth.currentUser}` : ""
+    readonly property string        faceAvatarSource: auth.currentUser !== "" ? `file:///home/${auth.currentUser}/.face` : ""
+    readonly property bool          hasAvatar: accountsAvatar.status === Image.Ready || faceAvatar.status === Image.Ready
+    readonly property string        initials: auth.currentUser.length > 0 ? auth.currentUser.charAt(0).toUpperCase() : "?"
+
+    function                        focusPasswordInput() {
+        passwordInput.forceActiveFocus();
+    }
 
     implicitHeight: contentColumn.implicitHeight + Appearance.padding.large * 2
-    implicitWidth: 380
+    implicitWidth: 400
     transformOrigin: Item.Center
     Behavior on opacity {
         NAnim {
@@ -38,7 +48,7 @@ Item {
 
     Elevation {
         anchors.fill: parent
-        level: 3
+        level: 4
         radius: Appearance.rounding.large
     }
 
@@ -46,10 +56,17 @@ Item {
         id: cardSurface
 
         anchors.fill: parent
-        border.color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.4)
+        border.color: root.greeterColors.cardBorder
         border.width: 1
-        color: Colours.m3Colors.m3SurfaceContainerHigh
+        color: root.greeterColors.cardBackground
         radius: Appearance.rounding.large
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        propagateComposedEvents: true
+        z: -1
+        onClicked: root.focusPasswordInput()
     }
 
     ColumnLayout {
@@ -71,6 +88,8 @@ Item {
 
             StyledRect {
                 anchors.fill: parent
+                border.color: Qt.alpha(Colours.m3Colors.m3Primary, 0.5)
+                border.width: 2
                 color: Colours.m3Colors.m3PrimaryContainer
                 radius: Appearance.rounding.full
             }
@@ -82,6 +101,37 @@ Item {
                 font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
                 text: root.initials
+                visible: !root.hasAvatar
+            }
+
+            ClippingRectangle {
+                anchors.fill: parent
+                anchors.margins: 2
+                color: "transparent"
+                radius: Appearance.rounding.full
+                visible: root.hasAvatar
+
+                Image {
+                    id: faceAvatar
+
+                    anchors.fill: parent
+                    asynchronous: true
+                    cache: false
+                    fillMode: Image.PreserveAspectCrop
+                    source: root.faceAvatarSource
+                    visible: status === Image.Ready && accountsAvatar.status !== Image.Ready
+                }
+
+                Image {
+                    id: accountsAvatar
+
+                    anchors.fill: parent
+                    asynchronous: true
+                    cache: false
+                    fillMode: Image.PreserveAspectCrop
+                    source: root.accountsAvatarSource
+                    visible: status === Image.Ready
+                }
             }
         }
 
@@ -89,32 +139,91 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             color: Colours.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.extraLarge
-            font.weight: Font.Medium
+            font.weight: Font.DemiBold
             text: root.auth.currentUser
         }
 
-        StyledText {
-            id: statusText
+        StyledRect {
+            id: statusBanner
 
-            Layout.alignment: Qt.AlignHCenter
             Layout.fillWidth: true
-            color: root.auth.messageIsError ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Primary
-            font.pixelSize: Appearance.fonts.size.medium
-            horizontalAlignment: Text.AlignHCenter
-            text: root.auth.statusMessage
+            color: root.auth.messageIsError ? root.greeterColors.errorBackground : root.greeterColors.infoBackground
+            implicitHeight: statusText.implicitHeight + Appearance.padding.small * 2
+            radius: Appearance.rounding.normal
             visible: root.auth.statusMessage !== ""
-            wrapMode: Text.WordWrap
+
+            StyledText {
+                id: statusText
+
+                color: root.auth.messageIsError ? root.greeterColors.errorText : root.greeterColors.infoText
+                font.pixelSize: Appearance.fonts.size.small
+                font.weight: Font.Medium
+                horizontalAlignment: Text.AlignHCenter
+                text: root.auth.statusMessage
+                wrapMode: Text.WordWrap
+
+                anchors {
+                    left: parent.left
+                    leftMargin: Appearance.padding.normal
+                    right: parent.right
+                    rightMargin: Appearance.padding.normal
+                    verticalCenter: parent.verticalCenter
+                }
+            }
         }
 
-        StyledTextInput {
-            id: passwordInput
-
+        StyledRect {
             Layout.fillWidth: true
             Layout.preferredHeight: 56
-            autoFocus: true
-            pam: root.auth
-            passwordMode: true
-            placeholderText: qsTr("Password")
+            border.color: passwordInput.isFocused ? Colours.m3Colors.m3Primary : root.greeterColors.inputBorder
+            border.width: passwordInput.isFocused ? 2 : 1
+            color: root.greeterColors.inputBackground
+            radius: 28
+
+            StyledTextInput {
+                id: passwordInput
+
+                anchors.fill: parent
+                autoFocus: true
+                pam: root.auth
+                passwordMode: true
+                placeholderText: qsTr("Password")
+                onKeyPressed: event => {
+                    if (event.key === Qt.Key_Escape && root.auth.currentText.length > 0) {
+                        root.auth.currentText = "";
+                        event.accepted        = true;
+                    }
+                }
+            }
+        }
+
+        StyledRect {
+            Layout.alignment: Qt.AlignHCenter
+            color: root.greeterColors.warningBackground
+            implicitHeight: capsWarningRow.implicitHeight + 6
+            implicitWidth: capsWarningRow.implicitWidth + Appearance.padding.normal * 2
+            radius: Appearance.rounding.full
+            visible: KeylockState.capsLock
+
+            RowLayout {
+                id: capsWarningRow
+
+                anchors.centerIn: parent
+                spacing: Appearance.spacing.smaller
+
+                Icon {
+                    color: root.greeterColors.warningText
+                    font.pixelSize: Appearance.fonts.size.small
+                    icon: "warning"
+                }
+
+                StyledText {
+                    color: root.greeterColors.warningText
+                    font.pixelSize: Appearance.fonts.size.small
+                    font.weight: Font.Medium
+                    text: qsTr("Caps Lock is on")
+                }
+            }
         }
 
         SplitButton {
@@ -143,9 +252,9 @@ Item {
             color: Colours.m3Colors.m3Primary
             enabled: !root.auth.unlockInProgress
             icon.color: Colours.m3Colors.m3OnPrimary
-            icon.name: "login"
+            icon.name: root.auth.unlockInProgress ? "progress_activity" : "login"
             rippleColor: Colours.m3Colors.m3OnPrimary
-            text: qsTr("Sign in")
+            text: root.auth.unlockInProgress ? qsTr("Signing in…") : qsTr("Sign in")
             textColor: Colours.m3Colors.m3OnPrimary
             onClicked: root.auth.tryUnlock()
         }
@@ -166,7 +275,7 @@ Item {
                     color: isCurrent ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
                     icon.color: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
                     icon.name: "account_circle"
-                    text: modelData.charAt(0).toUpperCase()
+                    text: modelData
                     textColor: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
                     onClicked: {
                         root.auth.switchUser(modelData);

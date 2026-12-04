@@ -16,7 +16,14 @@ Item {
     property alias         iconName: bar.lockIcon.icon
     property string        inputBuffer: ""
     property alias         lockIcon: bar.lockIcon
+    property alias         mediaExpanded: mediaPlayer.expanded
     property bool          showErrorMessage: false
+
+    signal                 interactionCompleted
+
+    function               closePopups() {
+        mediaPlayer.expanded = false;
+    }
 
     implicitHeight: 0
     Behavior on implicitHeight {
@@ -25,7 +32,7 @@ Item {
 
     anchors {
         bottom: parent.bottom
-        bottomMargin: Appearance.margin.normal
+        bottomMargin: Appearance.margin.large
         left: parent.left
         right: parent.right
     }
@@ -34,9 +41,9 @@ Item {
         spacing: Appearance.spacing.normal
 
         anchors {
+            bottom: parent.bottom
             left: parent.left
             right: parent.right
-            verticalCenter: parent.verticalCenter
         }
 
         Item {
@@ -46,12 +53,14 @@ Item {
         Bar {
             id: bar
 
-            mediaLayout: mediaPlayer.mediaLayout
             showErrorMessage: root.showErrorMessage
+            unlockInProgress: root.pam?.unlockInProgress ?? false
         }
 
         MediaPlayer {
             id: mediaPlayer
+
+            onInteractionCompleted: root.interactionCompleted()
         }
 
         Item {

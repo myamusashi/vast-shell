@@ -17,6 +17,7 @@ WlSessionLockSurface {
     required property WlSessionLock lock
     required property Pam           pam
 
+    readonly property bool          hasOpenOverlay: islandExpanded || bottomItem.mediaExpanded
     readonly property bool          isVideoWallpaper: MediaKind.isVideo(Paths.currentWallpaper)
     readonly property list<string>  maskChars: ["║", "║▌█", "║▌", "▌│", "█║", "𝄂▌║", "▌│", "█║", "𝄂▌║"]
     readonly property color         maskColor: {
@@ -48,12 +49,18 @@ WlSessionLockSurface {
     property string                 inputBuffer: ""
     property bool                   isAllSelected: false
     property bool                   isClosing: false
+    property bool                   islandExpanded: false
     property string                 maskedBuffer: ""
     property var                    maskEntries: []
     property bool                   showErrorMessage: false
     property bool                   zoomedIn: false
 
     signal                          fadeOutCompleted
+
+    function                        closeAllOverlays() {
+        islandExpanded = false;
+        bottomItem.closePopups();
+    }
 
     function                        jitterMaskEntry() {
         if (root.maskEntries.length === 0)
@@ -82,6 +89,10 @@ WlSessionLockSurface {
 
     function                        randomMaskEntry() {
         return root.maskChars[Math.floor(Math.random() * root.maskChars.length)];
+    }
+
+    function                        restorePasswordFocus() {
+        rectSurface.forceActiveFocus();
     }
 
     color: "transparent"
@@ -129,6 +140,7 @@ WlSessionLockSurface {
             if (root.isClosing)
                 return;
             root.isClosing = true;
+            root.closeAllOverlays();
             lockSequence.stop();
             unlockSequence.start();
         }
@@ -205,6 +217,12 @@ WlSessionLockSurface {
             }
 
             if (event.key === Qt.Key_Escape) {
+                if (root.hasOpenOverlay) {
+                    root.closeAllOverlays();
+                    event.accepted = true;
+                    return;
+                }
+
                 if (root.zoomedIn) {
                     Quickshell.execDetached({
                         command: ["hyprctl", "reload"]
@@ -292,6 +310,12 @@ WlSessionLockSurface {
                 radius: Configs.lockscreen.blurRadius
                 source: wallpaperSource
             }
+
+            Rectangle {
+                anchors.fill: parent
+                color: Colours.m3Colors.m3Scrim
+                opacity: Configs.lockscreen.scrimOpacity
+            }
         }
 
         Item {
@@ -301,6 +325,31 @@ WlSessionLockSurface {
             opacity: 0
             z: 3
 
+            MouseArea {
+                anchors.fill: parent
+                z: 0
+                onClicked: {
+                    if (root.hasOpenOverlay)
+                        root.closeAllOverlays();
+                    root.restorePasswordFocus();
+                }
+            }
+
+            TopBar {
+                id: topBar
+
+                expanded: root.islandExpanded
+                z: 4
+                onExpandedRequested: value => root.islandExpanded = value
+                onInteractionCompleted: root.restorePasswordFocus()
+
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    top: parent.top
+                    topMargin: Appearance.margin.large * 1.5
+                }
+            }
+
             StyledText {
                 id: passwordDisplay
 
@@ -308,8 +357,9 @@ WlSessionLockSurface {
                 font.bold: true
                 font.pixelSize: Appearance.fonts.size.extraLarge * 10
                 horizontalAlignment: Text.AlignHCenter
-                opacity: root.inputBuffer.length > 0 || root.showErrorMessage ? 1.0 : 0.3
+                opacity: root.inputBuffer.length > 0 || root.showErrorMessage ? 1.0 : 0.35
                 text: root.maskedBuffer.length > 0 ? root.maskedBuffer : (root.showErrorMessage ? "" : "·")
+                z: 1
                 Behavior on opacity {
                     NAnim {
                         duration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -335,6 +385,8 @@ WlSessionLockSurface {
                 isLockscreenOpen: GlobalStates.isLockscreenOpen
                 pam: root.pam
                 showErrorMessage: root.showErrorMessage
+                z: 2
+                onInteractionCompleted: root.restorePasswordFocus()
             }
         }
 
@@ -364,7 +416,7 @@ WlSessionLockSurface {
                     easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
                     property: "implicitHeight"
                     target: bottomItem
-                    to: 80
+                    to: 96
                 }
 
                 NAnim {
