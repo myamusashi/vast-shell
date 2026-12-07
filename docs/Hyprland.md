@@ -10,19 +10,21 @@ The Settings window has a **Hyprland Configurations** section for editing Hyprla
 - **Monitors:** per-monitor position, mode, scale, color and more.
 - **General options:** one page per category (general, decoration, input, render, misc, and so on).
 - **Window Rules** and **Layer Rules.**
+- **Environment:** compositor environment variables via `hl.env`, with Hyprland wiki presets and optional D-Bus/systemd export.
 
 ## Setup
 
-Add these lines at the **bottom** of your `~/.config/hypr/hyprland.lua`:
+Add these lines to your `~/.config/hypr/hyprland.lua` (`require("vast_shell_env")` can also be placed near the top before autostart hooks):
 
 ```lua
+require("vast_shell_env")
 require("vast_shell")
 require("vast_shell_rules")
 ```
 
 ## How it works
 
-**Apply** on a page writes your changes to JSON files and runs `hyprctl reload`. On every reload, two Lua files read the JSON and register it with Hyprland.
+**Apply** on a page writes your changes to JSON files and runs `hyprctl reload`. On every reload, three Lua files read the JSON and register it with Hyprland.
 
 | File | Purpose |
 |---|---|
@@ -30,10 +32,12 @@ require("vast_shell_rules")
 | `~/.config/vast-shell/generals.json` | General options, applied with `hl.config{...}` |
 | `~/.config/vast-shell/windowrules.json` | Window rules, applied with `hl.window_rule{...}` |
 | `~/.config/vast-shell/layerrules.json` | Layer rules, applied with `hl.layer_rule{...}` |
+| `~/.config/vast-shell/env.json` | Environment variables, applied with `hl.env(name, value[, true])` |
 | `~/.config/hypr/vast_shell.lua` | Reads the monitor and general JSON |
 | `~/.config/hypr/vast_shell_rules.lua` | Reads the rule JSON, in array order |
+| `~/.config/hypr/vast_shell_env.lua` | Reads the environment JSON, in array order |
 
-The two Lua files are created once, when you first open a Hyprland settings page, and are never overwritten.
+The three Lua files are created once, when you first open a Hyprland settings page, and are never overwritten.
 
 ## Monitors
 
@@ -53,9 +57,16 @@ The two Lua files are created once, when you first open a Hyprland settings page
 - **Pick from running** fills regex fields from live windows, or for layers from `hyprctl layers -j` and the shell's own namespaces (`shell:drawers`, `shell:wallpaper`, `shell:dynamicIsland`, `shell:screenshot-overlay`).
 - Apply is disabled while a rule has no match property, a duplicate name, or a value outside its range. Anything Hyprland itself rejects is reported on reload.
 
+## Environment variables
+
+- **Presets:** includes quick-add presets and value suggestions from the official Hyprland Wiki (Toolkit Backend, XDG Specifications, Qt, Theming & Cursors, NVIDIA, Hyprland, and Aquamarine), plus arbitrary custom `KEY=VALUE` variables.
+- **D-Bus & systemd export:** toggling **Export to systemd and D-Bus** calls `hl.env(name, value, true)` (equivalent to legacy `envd`), propagating the variable to systemd user services and D-Bus activation environments.
+- **Raw values:** Hyprland treats values as raw strings; do not wrap values in quotes.
+- **Restart & UWSM:** compositor-startup variables (`HYPRLAND_*`, `AQ_*`) and already-running apps require restarting Hyprland to take full effect. If you launch Hyprland with UWSM, prefer `~/.config/uwsm/env` and `~/.config/uwsm/env-hyprland` as recommended by the Hyprland Wiki.
+
 ## Not in the UI
 
-- Keybinds, animations and curves, workspace rules, environment variables, permissions, gestures and autostart.
+- Keybinds, animations and curves, workspace rules, permissions, gestures and autostart.
 - Gradient options (`general.col.*`, `group.col.*`, `group.groupbar.col.*`, `decoration.shadow.color` and `color_inactive`).
 - Per-device properties that need `hl.device`. Device-class tables such as `input.touchpad.*` are on the Input page.
 - Monitor fields mirror, vrr, sdr_eotf, reserved_area, luminance and modeline. Set these in your own config.

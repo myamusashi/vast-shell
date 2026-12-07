@@ -12,6 +12,70 @@ import qs.Services
 Singleton {
     id: root
 
+    readonly property string envErrorsFile: `${Paths.cacheDir}/vast-shell-env-errors`
+    readonly property string envLuaPath: `${hyprConfigDir}/vast_shell_env.lua`
+    readonly property string envLuaTemplate: `${luaHeader}
+local errorFilePath = "${envErrorsFile}"
+
+local function writeErrors(messages)
+    local file = io.open(errorFilePath, "w")
+    if not file then
+        return
+    end
+    if #messages > 0 then
+        file:write(table.concat(messages, "\\n"))
+    end
+    file:close()
+end
+
+if not ok then
+    writeErrors({ "vast_shell_json.lua could not be loaded: " .. tostring(json) })
+    return
+end
+if not hl or not hl.env then
+    writeErrors({ "Hyprland Lua env API (hl.env) is not available" })
+    return
+end
+
+${luaHelpers}
+
+local errors = {}
+
+local function applyEnvs()
+    local data, readError = readJson("env.json")
+    if not data then
+        if readError and not tostring(readError):find("No such file or directory", 1, true) then
+            table.insert(errors, "env.json: " .. tostring(readError))
+        end
+        return
+    end
+    if type(data.envs) ~= "table" then
+        table.insert(errors, "env.json: missing envs array")
+        return
+    end
+    for index, entry in ipairs(data.envs) do
+        if type(entry) == "table" and entry.enabled ~= false then
+            if type(entry.key) == "string" and entry.key ~= "" then
+                local value = isNull(entry.value) and "" or tostring(entry.value)
+                local appliedOk, applyError
+                if entry.dbus == true then
+                    appliedOk, applyError = pcall(hl.env, entry.key, value, true)
+                else
+                    appliedOk, applyError = pcall(hl.env, entry.key, value)
+                end
+                if not appliedOk then
+                    table.insert(errors, "env.json (" .. entry.key .. "): " .. tostring(applyError))
+                end
+            else
+                table.insert(errors, "env.json (#" .. tostring(index) .. "): missing variable name")
+            end
+        end
+    end
+end
+
+applyEnvs()
+writeErrors(errors)`
+    readonly property string envRequireLine: "require(\"vast_shell_env\")"
     readonly property string hyprConfigDir: `${Paths.configDir}/hypr`
     readonly property string jsonLuaPath: `${hyprConfigDir}/vast_shell_json.lua`
     readonly property string jsonSourcePath: `${Paths.projectRoot}/lua/json.lua`
@@ -190,6 +254,8 @@ writeErrors(errors)`
     readonly property string rulesRequireLine: "require(\"vast_shell_rules\")"
     readonly property string vastShellLuaPath: `${hyprConfigDir}/vast_shell.lua`
 
+    // vast_shell_env.lua lifecycle: "unknown" | "missing" | "creating" | "exists" | "created"
+    property alias           envLuaFileState: envLuaBootstrap.fileState
     property string          jsonLuaContent: ""
     // vast_shell.lua lifecycle: "unknown" | "missing" | "creating" | "exists" | "created"
     property alias           luaFileState: luaBootstrap.fileState
@@ -197,12 +263,20 @@ writeErrors(errors)`
     // vast_shell_rules.lua lifecycle: "unknown" | "missing" | "creating" | "exists" | "created"
     property alias           rulesLuaFileState: rulesLuaBootstrap.fileState
 
+    function                 copyEnvRequireLine(): void {
+        envLuaBootstrap.copyRequireLine();
+    }
+
     function                 copyRequireLine(): void {
         luaBootstrap.copyRequireLine();
     }
 
     function                 copyRulesRequireLine(): void {
         rulesLuaBootstrap.copyRequireLine();
+    }
+
+    function                 ensureEnvLuaFile(): void {
+        envLuaBootstrap.ensureFile();
     }
 
     function                 ensureLuaFile(): void {
@@ -252,6 +326,29 @@ writeErrors(errors)`
         templateContent: root.rulesLuaTemplate
     }
 
+    LuaBootstrapFile {
+        id: envLuaBootstrap
+
+        createFailedMessage: qsTr("Failed to create vast_shell_env.lua")
+        filePath: root.envLuaPath
+        requireLine: root.envRequireLine
+        templateContent: root.envLuaTemplate
+    }
+
+    FileView {
+        id: envErrorsView
+
+        path: root.envErrorsFile
+        preload: false
+        printErrors: false
+        watchChanges: false
+        onLoaded: {
+            const message = text().trim();
+            if (message !== "")
+                ToastService.show(message, qsTr("Hyprland"), "warning", 5000);
+        }
+    }
+
     FileView {
         id: rulesErrorsView
 
@@ -277,6 +374,7 @@ writeErrors(errors)`
                 return;
             }
             rulesErrorsView.reload();
+            envErrorsView.reload();
         }
     }
 

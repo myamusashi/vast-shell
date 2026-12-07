@@ -607,6 +607,12 @@ Item {
             card: "Rules",
             terms: ["Layer Rules", "Layer Blur", "Blur Bar", "Namespace", "Ignore Alpha", "Dim Around", "Blur Popups", "Above Lock", "No Screen Share"]
         },
+        {
+            page: 36,
+            pageLabel: "Hyprland Environment",
+            card: "Environment Variables",
+            terms: ["Environment Variables", "Env", "GTK", "Qt", "XDG", "Cursor", "Hyprcursor", "XCursor", "NVIDIA", "Aquamarine", "AQ_DRM_DEVICES", "GDK_BACKEND", "QT_QPA_PLATFORM", "SDL_VIDEODRIVER", "DBus", "Systemd", "Wayland"]
+        },
     ]
     readonly property string query: searchField.text.trim()
 

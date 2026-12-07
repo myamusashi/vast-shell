@@ -241,6 +241,10 @@ LazyLoader {
                                     {
                                         icon: "layers",
                                         label: qsTr("Layer Rules")
+                                    },
+                                    {
+                                        icon: "terminal",
+                                        label: qsTr("Environment")
                                     }
                                 ]
                             }
@@ -466,6 +470,11 @@ LazyLoader {
                         PageLoader {
                             pageIndex: 35
                             sourceComponent: LayerRulesPage {}
+                        }
+
+                        PageLoader {
+                            pageIndex: 36
+                            sourceComponent: EnvironmentPage {}
                         }
                     }
                 }
