@@ -247,13 +247,15 @@ diff --git a/src/core/qsintercept.cpp b/src/core/qsintercept.cpp
 index 6687681..484c163 100644
 --- a/src/core/qsintercept.cpp
 +++ b/src/core/qsintercept.cpp
-@@ -48,6 +48,17 @@ QUrl QsUrlInterceptor::intercept(
+@@ -48,6 +48,19 @@ QUrl QsUrlInterceptor::intercept(
  			return QUrl("qrc:/qs-blackhole");
  		}
  
 +		// types are keyed by intercepted url, a second url for a document doubles its singletons
++		auto isDocumentUrl =
++		    path.endsWith(".qml") || path.endsWith(".js") || path.endsWith(".mjs");
 +		if (!this->vfsPath.isEmpty()
-+		    && (type != QQmlAbstractUrlInterceptor::DataType::UrlString || path.endsWith(".qml")))
++		    && (type != QQmlAbstractUrlInterceptor::DataType::UrlString || isDocumentUrl))
 +		{
 +			auto newUrl = url;
 +			newUrl.setScheme("file");
@@ -265,20 +267,22 @@ index 6687681..484c163 100644
  		// Some types such as Image take into account where they are loading from, and force
  		// asynchronous loading over a network. qs: is considered to be over a network.
  		// In those cases we want to return a file:// url so asynchronous loading is not forced.
-@@ -66,9 +77,41 @@ QUrl QsUrlInterceptor::intercept(
+@@ -66,9 +79,50 @@ QUrl QsUrlInterceptor::intercept(
  		}
  	}
  
 +	// documents from real paths (Quickshell.shellDir) go to the mirror for the same reason,
 +	// everything else resolved against a mirror document goes back to the real path
 +	if (!this->vfsPath.isEmpty() && url.scheme() == "file") {
++		auto path = url.path();
++		auto isDocumentUrl =
++		    path.endsWith(".qml") || path.endsWith(".js") || path.endsWith(".mjs");
 +		auto isDocument =
 +		    type == QQmlAbstractUrlInterceptor::DataType::QmlFile
 +		    || type == QQmlAbstractUrlInterceptor::DataType::JavaScriptFile
 +		    || type == QQmlAbstractUrlInterceptor::DataType::QmldirFile
-+		    || (type == QQmlAbstractUrlInterceptor::DataType::UrlString && url.path().endsWith(".qml"));
++		    || (type == QQmlAbstractUrlInterceptor::DataType::UrlString && isDocumentUrl);
 +
-+		auto path = url.path();
 +		auto newPath = isDocument ? this->toVfsPath(path) : this->toConfigPath(path);
 +
 +		if (newPath != path) {
@@ -294,8 +298,15 @@ index 6687681..484c163 100644
  
 +QString QsUrlInterceptor::toVfsPath(const QString& path) const {
 +	const auto& rootPath = this->configRoot.path();
-+	if (!path.startsWith(rootPath % '/')) return path;
-+	return this->vfsPath % "/qs" % path.sliced(rootPath.length());
++	if (path.startsWith(rootPath % '/')) {
++		return this->vfsPath % "/qs" % path.sliced(rootPath.length());
++	}
++	if (!this->canonicalConfigRoot.isEmpty() && this->canonicalConfigRoot != rootPath
++	    && path.startsWith(this->canonicalConfigRoot % '/'))
++	{
++		return this->vfsPath % "/qs" % path.sliced(this->canonicalConfigRoot.length());
++	}
++	return path;
 +}
 +
 +QString QsUrlInterceptor::toConfigPath(const QString& path) const {
@@ -327,13 +338,14 @@ index c3d8b55..c91f96e 100644
  #include <qurl.h>
  
  #include "logcat.hpp"
-@@ -16,12 +19,18 @@ QS_DECLARE_LOGGING_CATEGORY(logQsIntercept);
+@@ -16,12 +19,20 @@ QS_DECLARE_LOGGING_CATEGORY(logQsIntercept);
  
  class QsUrlInterceptor: public QQmlAbstractUrlInterceptor {
  public:
 -	explicit QsUrlInterceptor(const QDir& configRoot): configRoot(configRoot) {}
 +	explicit QsUrlInterceptor(const QDir& configRoot, QString vfsPath)
 +	    : configRoot(configRoot)
++	    , canonicalConfigRoot(configRoot.canonicalPath())
 +	    , vfsPath(std::move(vfsPath)) {}
  
  	QUrl intercept(const QUrl& originalUrl, QQmlAbstractUrlInterceptor::DataType type) override;
@@ -343,6 +355,7 @@ index c3d8b55..c91f96e 100644
 +	[[nodiscard]] QString toConfigPath(const QString& path) const;
 +
  	QDir configRoot;
++	QString canonicalConfigRoot;
 +	QString vfsPath;
  };
  
@@ -351,36 +364,50 @@ diff --git a/src/core/rootwrapper.cpp b/src/core/rootwrapper.cpp
 index 1e75819..05873e0 100644
 --- a/src/core/rootwrapper.cpp
 +++ b/src/core/rootwrapper.cpp
-@@ -21,10 +21,11 @@
+@@ -21,10 +21,12 @@
  #include "scan.hpp"
  #include "toolsupport.hpp"
  
 -RootWrapper::RootWrapper(QString rootPath, QString shellId)
-+RootWrapper::RootWrapper(QString rootPath, QString shellId, bool diskCache)
++RootWrapper::RootWrapper(QString rootPath, QString shellId, bool diskCache, QString diskCacheKey)
      : QObject(nullptr)
      , rootPath(std::move(rootPath))
      , shellId(std::move(shellId))
 +    , diskCache(diskCache)
++    , diskCacheKey(std::move(diskCacheKey))
      , originalWorkingDirectory(QDir::current().absolutePath()) {
  	QObject::connect(
  	    QuickshellSettings::instance(),
-@@ -60,9 +61,14 @@ void RootWrapper::reloadGraph(bool hard) {
+@@ -60,9 +62,27 @@ void RootWrapper::reloadGraph(bool hard) {
  	auto scanner = QmlScanner(rootPath);
  	scanner.scanQmlRoot(this->rootPath);
  
 -	qs::core::QmlToolingSupport::updateTooling(rootPath, scanner);
-+	auto tooling = qs::core::QmlToolingSupport::updateTooling(rootPath, this->diskCache);
++	auto sharedVfs = this->diskCache && this->diskCacheKey.isEmpty();
++	auto tooling = qs::core::QmlToolingSupport::updateTooling(rootPath, sharedVfs);
  	this->configDirWatcher.addPath(rootPath.path());
  
 +	QString mirrorPath;
-+	if (tooling || this->diskCache) {
-+		mirrorPath = qs::core::QmlToolingSupport::updateMirror(rootPath, scanner, this->diskCache);
++	if (tooling) {
++		mirrorPath = qs::core::QmlToolingSupport::updateMirror(rootPath, scanner, sharedVfs);
++	}
++	if (this->diskCache) {
++		if (!this->diskCacheKey.isEmpty()) {
++			mirrorPath = qs::core::QmlToolingSupport::updateMirror(
++			    rootPath,
++			    scanner,
++			    true,
++			    this->diskCacheKey
++			);
++		} else if (!tooling) {
++			mirrorPath = qs::core::QmlToolingSupport::updateMirror(rootPath, scanner, true);
++		}
 +	}
 +
  	// todo: move into EngineGeneration
  	if (this->generation != nullptr) {
  		qInfo() << "Reloading configuration...";
-@@ -95,12 +101,23 @@ void RootWrapper::reloadGraph(bool hard) {
+@@ -95,12 +115,23 @@ void RootWrapper::reloadGraph(bool hard) {
  		return;
  	}
  
@@ -407,7 +434,7 @@ index 1e75819..05873e0 100644
  	auto component = QQmlComponent(generation->engine, url);
  
  	if (!component.isReady()) {
-@@ -109,9 +126,7 @@ void RootWrapper::reloadGraph(bool hard) {
+@@ -109,9 +140,7 @@ void RootWrapper::reloadGraph(bool hard) {
  
  		auto errors = component.errors();
  		for (auto& error: errors) {
@@ -418,15 +445,26 @@ index 1e75819..05873e0 100644
  			auto msg = "  caused by " % rel % '[' % QString::number(error.line()) % ':'
  			         % QString::number(error.column()) % "]: " % error.description();
  			errorString += '\n' % msg;
-@@ -211,5 +226,8 @@ void RootWrapper::onWatchedFilesChanged() { this->reloadGraph(false); }
+@@ -211,5 +240,19 @@ void RootWrapper::onWatchedFilesChanged() { this->reloadGraph(false); }
  void RootWrapper::updateTooling() {
  	if (!this->generation) return;
  	auto configDir = QFileInfo(this->rootPath).dir();
 -	qs::core::QmlToolingSupport::updateTooling(configDir, this->generation->scanner);
-+	auto tooling = qs::core::QmlToolingSupport::updateTooling(configDir, this->diskCache);
-+	if (!tooling && !this->diskCache) return;
-+
-+	qs::core::QmlToolingSupport::updateMirror(configDir, this->generation->scanner, this->diskCache);
++	auto sharedVfs = this->diskCache && this->diskCacheKey.isEmpty();
++	auto tooling = qs::core::QmlToolingSupport::updateTooling(configDir, sharedVfs);
++	if (tooling) {
++		qs::core::QmlToolingSupport::updateMirror(configDir, this->generation->scanner, sharedVfs);
++	}
++	if (this->diskCache && !this->diskCacheKey.isEmpty()) {
++		qs::core::QmlToolingSupport::updateMirror(
++		    configDir,
++		    this->generation->scanner,
++		    true,
++		    this->diskCacheKey
++		);
++	} else if (this->diskCache && !tooling) {
++		qs::core::QmlToolingSupport::updateMirror(configDir, this->generation->scanner, true);
++	}
  }
 diff --git a/src/core/rootwrapper.hpp b/src/core/rootwrapper.hpp
 index 1425d17..2588fcf 100644
@@ -437,15 +475,16 @@ index 1425d17..2588fcf 100644
  
  public:
 -	explicit RootWrapper(QString rootPath, QString shellId);
-+	explicit RootWrapper(QString rootPath, QString shellId, bool diskCache);
++	explicit RootWrapper(QString rootPath, QString shellId, bool diskCache, QString diskCacheKey = QString());
  	~RootWrapper() override;
  	Q_DISABLE_COPY_MOVE(RootWrapper);
  
-@@ -28,6 +28,7 @@ private slots:
+@@ -28,6 +28,8 @@ private slots:
  private:
  	QString rootPath;
  	QString shellId;
 +	bool diskCache;
++	QString diskCacheKey;
  	EngineGeneration* generation = nullptr;
  	QString originalWorkingDirectory;
  	QFileSystemWatcher configDirWatcher;
@@ -453,12 +492,18 @@ diff --git a/src/core/toolsupport.cpp b/src/core/toolsupport.cpp
 index 585656e..cfac6a5 100644
 --- a/src/core/toolsupport.cpp
 +++ b/src/core/toolsupport.cpp
-@@ -1,16 +1,26 @@
+@@ -1,16 +1,31 @@
  #include "toolsupport.hpp"
-+#include <algorithm>
++#include <array>
  #include <cerrno>
++#include <cstdio>
++#include <ctime>
++#include <utility>
  
  #include <fcntl.h>
++#include <sys/file.h>
++#include <sys/stat.h>
++#include <unistd.h>
 +#include <qbytearray.h>
  #include <qcontainerfwd.h>
 +#include <qcryptographichash.h>
@@ -467,37 +512,72 @@ index 585656e..cfac6a5 100644
  #include <qdir.h>
 +#include <qendian.h>
 +#include <qfile.h>
-+#include <qfiledevice.h>
  #include <qfileinfo.h>
++#include <qhash.h>
  #include <qlist.h>
  #include <qlogging.h>
  #include <qloggingcategory.h>
  #include <qqmlengine.h>
-+#include <qsavefile.h>
 +#include <qset.h>
  #include <qtenvironmentvariables.h>
 +#include <qtypes.h>
  
  #include "logcat.hpp"
  #include "paths.hpp"
-@@ -20,9 +30,15 @@ namespace qs::core {
+@@ -20,9 +35,51 @@ namespace qs::core {
  
  namespace {
  QS_LOGGING_CATEGORY(logTooling, "quickshell.tooling", QtWarningMsg);
 +
-+bool scannerVisited(const QmlScanner& scanner, const QString& prefix) {
-+	auto under = [&](const QString& path) { return path.startsWith(prefix); };
-+	return std::ranges::any_of(scanner.scannedFiles, under)
-+	    || std::any_of(scanner.fileIntercepts.keyBegin(), scanner.fileIntercepts.keyEnd(), under);
++QString sanitizeCacheKey(const QString& key) {
++	QString out;
++	out.reserve(key.size());
++	for (const auto ch: key) {
++		if (ch.isLetterOrNumber() || ch == '-' || ch == '_') out.append(ch);
++		else out.append('_');
++	}
++	return out;
  }
 +} // namespace
  
 -bool QmlToolingSupport::updateTooling(const QDir& configRoot, QmlScanner& scanner) {
++struct QmlToolingSupport::MirrorIndex {
++	QSet<QString> visitedDirs;
++	QHash<QString, QList<std::pair<QString, QString>>> interceptsByDir;
++
++	void addAncestorDirs(const QString& filePath, const QString& rootPath, const QString& rootPrefix) {
++		auto dir = QFileInfo(filePath).path();
++		while (dir == rootPath || dir.startsWith(rootPrefix)) {
++			if (this->visitedDirs.contains(dir)) break;
++			this->visitedDirs.insert(dir);
++			auto slash = dir.lastIndexOf('/');
++			if (slash <= 0) break;
++			dir.truncate(slash);
++		}
++	}
++
++	static MirrorIndex build(const QDir& configRoot, const QmlScanner& scanner) {
++		MirrorIndex index;
++		const QString rootPath = configRoot.path();
++		const QString rootPrefix = rootPath == "/" ? rootPath : rootPath % '/';
++
++		for (const auto& path: scanner.scannedFiles) {
++			index.addAncestorDirs(path, rootPath, rootPrefix);
++		}
++		for (auto [path, text]: scanner.fileIntercepts.asKeyValueRange()) {
++			auto info = QFileInfo(path);
++			index.interceptsByDir[info.path()].emplace_back(info.fileName(), text);
++			index.addAncestorDirs(path, rootPath, rootPrefix);
++		}
++		return index;
++	}
++};
++
 +bool QmlToolingSupport::updateTooling(const QDir& configRoot, bool keepMirror) {
  	auto* vfs = QsPaths::instance()->shellVfsDir();
  
  	if (!vfs) {
-@@ -34,15 +50,168 @@ bool QmlToolingSupport::updateTooling(const QDir& configRoot, QmlScanner& scanne
+@@ -34,15 +91,228 @@ bool QmlToolingSupport::updateTooling(const QDir& configRoot, QmlScanner& scanne
  		return false;
  	}
  
@@ -511,24 +591,67 @@ index 585656e..cfac6a5 100644
 +QString QmlToolingSupport::updateMirror(
 +    const QDir& configRoot,
 +    const QmlScanner& scanner,
-+    bool copyDocuments
++    bool copyDocuments,
++    const QString& cacheKey
 +) {
 +	auto* vfs = QsPaths::instance()->shellVfsDir();
 +	if (!vfs) return QString();
-+	if (!QmlToolingSupport::lockTooling()) return QString();
 +
 +	// QQmlTypeLoader::addImportPath canonicalizes, so urls built from this must match
 +	auto vfsPath = vfs->canonicalPath();
 +	if (vfsPath.isEmpty()) return QString();
 +
++	auto sanitizedKey = sanitizeCacheKey(cacheKey);
++	if (!sanitizedKey.isEmpty()) {
++		auto parentDir = QDir(vfsPath);
++		if (!parentDir.cdUp()) return QString();
++
++		auto cacheDirPath = parentDir.filePath("cache-" % sanitizedKey);
++		if (!QDir().mkpath(cacheDirPath)) {
++			qCCritical(logTooling) << "Could not create disk cache mirror dir at" << cacheDirPath;
++			return QString();
++		}
++
++		vfsPath = QDir(cacheDirPath).canonicalPath();
++		if (vfsPath.isEmpty()) return QString();
++		if (!QmlToolingSupport::lockMirror(vfsPath)) return QString();
++	} else {
++		if (!QmlToolingSupport::lockTooling()) return QString();
++	}
++
++	auto index = MirrorIndex::build(configRoot, scanner);
 +	auto target = QDir(vfsPath % "/qs");
-+	if (!QmlToolingSupport::mirrorDir(scanner, configRoot, target, copyDocuments)) return QString();
++	if (!QmlToolingSupport::mirrorDir(index, configRoot, target, copyDocuments)) return QString();
 +
 +	return vfsPath;
 +}
 +
++bool QmlToolingSupport::lockMirror(const QString& dirPath) {
++	const QString lockPath = dirPath % "/mirror.lock";
++	if (QmlToolingSupport::mirrorLock && QmlToolingSupport::mirrorLock->fileName() == lockPath) {
++		return true;
++	}
++
++	auto* file = new QFile(lockPath);
++	if (!file->open(QFile::ReadWrite)) {
++		qCCritical(logTooling) << "Could not open mirror lock at" << lockPath;
++		delete file;
++		return false;
++	}
++
++	if (flock(file->handle(), LOCK_EX | LOCK_NB) != 0) {
++		qCWarning(logTooling) << "Could not lock mirror at" << lockPath << "errno:" << errno;
++		delete file;
++		return false;
++	}
++
++	delete QmlToolingSupport::mirrorLock;
++	QmlToolingSupport::mirrorLock = file;
++	return true;
++}
++
 +bool QmlToolingSupport::mirrorDir(
-+    const QmlScanner& scanner,
++    const MirrorIndex& index,
 +    const QDir& source,
 +    const QDir& target,
 +    bool copyDocuments
@@ -544,17 +667,17 @@ index 585656e..cfac6a5 100644
  	}
  
 -	QmlToolingSupport::updateToolingFs(scanner, configRoot, vfs->filePath("qs"));
-+	const QString prefix = source.path() % '/';
 +	QSet<QString> names;
 +
-+	for (auto [path, text]: scanner.fileIntercepts.asKeyValueRange()) {
-+		if (!path.startsWith(prefix)) continue;
-+
-+		auto name = path.sliced(prefix.length());
-+		if (name.contains('/')) continue;
-+
-+		names.insert(name);
-+		if (!QmlToolingSupport::writeMirrorFile(target.filePath(name), text.toUtf8())) return false;
++	if (auto it = index.interceptsByDir.constFind(source.path());
++	    it != index.interceptsByDir.cend())
++	{
++		for (const auto& [name, text]: *it) {
++			names.insert(name);
++			if (!QmlToolingSupport::writeMirrorFile(target.filePath(name), text.toUtf8())) {
++				return false;
++			}
++		}
 +	}
 +
 +	for (const auto& name: source.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)) {
@@ -564,7 +687,7 @@ index 585656e..cfac6a5 100644
 +		auto path = source.filePath(name);
 +		auto entryTarget = target.filePath(name);
 +
-+		if (!QmlToolingSupport::mirrorEntry(scanner, path, entryTarget, copyDocuments)) return false;
++		if (!QmlToolingSupport::mirrorEntry(index, path, entryTarget, copyDocuments)) return false;
 +	}
 +
 +	auto stale = QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
@@ -577,7 +700,7 @@ index 585656e..cfac6a5 100644
  }
  
 +bool QmlToolingSupport::mirrorEntry(
-+    const QmlScanner& scanner,
++    const MirrorIndex& index,
 +    const QString& path,
 +    const QString& target,
 +    bool copyDocuments
@@ -585,12 +708,12 @@ index 585656e..cfac6a5 100644
 +	auto info = QFileInfo(path);
 +
 +	if (info.isDir()) {
-+		// symlinked dirs can loop, so only the ones the scanner went through are entered
-+		if (info.isSymLink() && !scannerVisited(scanner, path % '/')) {
++		// Symlink directories the scanner did not visit to avoid copying unused subtrees and loops.
++		if (!index.visitedDirs.contains(path)) {
 +			return QmlToolingSupport::linkMirrorEntry(path, target);
 +		}
 +
-+		return QmlToolingSupport::mirrorDir(scanner, QDir(path), QDir(target), copyDocuments);
++		return QmlToolingSupport::mirrorDir(index, QDir(path), QDir(target), copyDocuments);
 +	}
 +
 +	auto name = info.fileName();
@@ -608,32 +731,49 @@ index 585656e..cfac6a5 100644
 +}
 +
 +bool QmlToolingSupport::writeMirrorFile(const QString& path, const QByteArray& data) {
++	// The disk cache compares source mtimes (QV4::CompiledData::Unit::verifyHeader), which
++	// are all 1 in the nix store, so the mtime comes from the content. 2000..2030, never 0.
++	auto hash = QCryptographicHash::hash(data, QCryptographicHash::Md5);
++	auto secs = static_cast<qint64>(
++	    946684800 + qFromBigEndian<quint32>(hash.constData()) % 946684800
++	);
++
 +	auto info = QFileInfo(path);
++	if (info.exists() && info.isFile() && !info.isSymLink() && info.size() == data.size()
++	    && info.lastModified().toSecsSinceEpoch() == secs)
++	{
++		return true;
++	}
++
 +	if (info.isSymLink() || (info.exists() && !info.isFile())) {
 +		QmlToolingSupport::removeMirrorEntry(path);
 +	}
 +
-+	auto current = QFile(path);
-+	if (current.open(QFile::ReadOnly) && current.readAll() == data) return true;
-+	current.close();
-+
-+	auto save = QSaveFile(path);
-+
-+	if (!save.open(QFile::WriteOnly) || save.write(data) != data.length() || !save.commit()) {
++	const QString tmpPath = path % ".qs-tmp." % QString::number(getpid());
++	auto tmp = QFile(tmpPath);
++	if (!tmp.open(QFile::WriteOnly | QFile::Truncate) || tmp.write(data) != data.length()) {
++		tmp.close();
++		QFile::remove(tmpPath);
 +		qCCritical(logTooling) << "Failed to write mirror file" << path;
 +		return false;
 +	}
++	tmp.close();
 +
-+	// The disk cache compares source mtimes (QV4::CompiledData::Unit::verifyHeader), which
-+	// are all 1 in the nix store, so the mtime comes from the content. 2000..2030, never 0.
-+	auto hash = QCryptographicHash::hash(data, QCryptographicHash::Md5);
-+	auto secs = 946684800 + qFromBigEndian<quint32>(hash.constData()) % 946684800;
-+	auto file = QFile(path);
-+
-+	if (!file.open(QFile::ReadWrite)
-+	    || !file.setFileTime(QDateTime::fromSecsSinceEpoch(secs), QFile::FileModificationTime))
-+	{
++	const auto encodedTmp = QFile::encodeName(tmpPath);
++	const std::array<timespec, 2> times = {
++	    timespec {.tv_sec = static_cast<time_t>(secs), .tv_nsec = 0},
++	    timespec {.tv_sec = static_cast<time_t>(secs), .tv_nsec = 0},
++	};
++	if (utimensat(AT_FDCWD, encodedTmp.constData(), times.data(), 0) != 0) {
++		QFile::remove(tmpPath);
 +		qCCritical(logTooling) << "Failed to set mirror file time on" << path;
++		return false;
++	}
++
++	const auto encodedPath = QFile::encodeName(path);
++	if (std::rename(encodedTmp.constData(), encodedPath.constData()) != 0) {
++		QFile::remove(tmpPath);
++		qCCritical(logTooling) << "Failed to commit mirror file" << path;
 +		return false;
 +	}
 +
@@ -669,7 +809,7 @@ index 585656e..cfac6a5 100644
  bool QmlToolingSupport::lockTooling() {
  	if (QmlToolingSupport::toolingLock) return true;
  
-@@ -152,94 +321,4 @@ bool QmlToolingSupport::updateQmllsConfig(const QDir& configRoot, bool create) {
+@@ -152,94 +422,4 @@ bool QmlToolingSupport::updateQmllsConfig(const QDir& configRoot, bool create) {
  	return true;
  }
  
@@ -777,24 +917,35 @@ index 9fb7921..5749a13 100644
  
  #include "scan.hpp"
  
-@@ -8,13 +10,25 @@ namespace qs::core {
+@@ -8,13 +10,37 @@ namespace qs::core {
  
  class QmlToolingSupport {
  public:
 -	static bool updateTooling(const QDir& configRoot, QmlScanner& scanner);
 +	static bool updateTooling(const QDir& configRoot, bool keepMirror);
-+	static QString
-+	updateMirror(const QDir& configRoot, const QmlScanner& scanner, bool copyDocuments);
++	static QString updateMirror(
++	    const QDir& configRoot,
++	    const QmlScanner& scanner,
++	    bool copyDocuments,
++	    const QString& cacheKey = QString()
++	);
  
  private:
++	struct MirrorIndex;
++
  	static QString getQmllsConfig();
  	static bool lockTooling();
++	static bool lockMirror(const QString& dirPath);
  	static bool updateQmllsConfig(const QDir& configRoot, bool create);
 -	static void updateToolingFs(QmlScanner& scanner, const QDir& scanDir, const QDir& linkDir);
-+	static bool
-+	mirrorDir(const QmlScanner& scanner, const QDir& source, const QDir& target, bool copyDocuments);
++	static bool mirrorDir(
++	    const MirrorIndex& index,
++	    const QDir& source,
++	    const QDir& target,
++	    bool copyDocuments
++	);
 +	static bool mirrorEntry(
-+	    const QmlScanner& scanner,
++	    const MirrorIndex& index,
 +	    const QString& path,
 +	    const QString& target,
 +	    bool copyDocuments
@@ -802,6 +953,7 @@ index 9fb7921..5749a13 100644
 +	static bool writeMirrorFile(const QString& path, const QByteArray& data);
 +	static bool linkMirrorEntry(const QString& path, const QString& target);
 +	static void removeMirrorEntry(const QString& path);
++	static inline QFile* mirrorLock = nullptr;
  	static inline bool toolingEnabled = false;
  	static inline QFile* toolingLock = nullptr;
  };
@@ -825,15 +977,16 @@ index 3044d46..060af8d 100644
  		bool desktopSettingsAware = true;
  		bool useSystemStyle = false;
  		QString iconTheme = qEnvironmentVariable("QS_ICON_THEME");
-@@ -80,6 +82,7 @@ int launch(const LaunchArgs& args, char** argv) {
+@@ -80,6 +82,8 @@ int launch(const LaunchArgs& args, char** argv) {
  		QHash<QString, QString> defaultEnv;
  		QString appId = qEnvironmentVariable("QS_APP_ID");
  		bool dropExpensiveFonts = false;
 +		bool diskCache = false;
++		QString diskCacheKey;
  		QString dataDir;
  		QString stateDir;
  		QString cacheDir;
-@@ -110,9 +113,11 @@ int launch(const LaunchArgs& args, char** argv) {
+@@ -110,9 +114,15 @@ int launch(const LaunchArgs& args, char** argv) {
  				else pragmas.envOverrides.insert(var, val);
  			} else if (pragma == "UseQApplication") pragmas.useQApplication = true;
  			else if (pragma == "NativeTextRendering") pragmas.nativeTextRendering = true;
@@ -842,10 +995,14 @@ index 3044d46..060af8d 100644
  			else if (pragma == "RespectSystemStyle") pragmas.useSystemStyle = true;
  			else if (pragma == "DropExpensiveFonts") pragmas.dropExpensiveFonts = true;
 +			else if (pragma == "DiskCache") pragmas.diskCache = true;
++			else if (pragma.startsWith("DiskCache ")) {
++				pragmas.diskCache = true;
++				pragmas.diskCacheKey = pragma.sliced(10).trimmed();
++			}
  			else if (pragma.startsWith("IconTheme ")) pragmas.iconTheme = pragma.sliced(10);
  			else if (pragma.startsWith("AppId ")) {
  				pragmas.appId = pragma.sliced(6).trimmed();
-@@ -313,10 +318,12 @@ int launch(const LaunchArgs& args, char** argv) {
+@@ -313,10 +323,12 @@ int launch(const LaunchArgs& args, char** argv) {
  		QQuickWindow::setTextRenderType(QQuickWindow::NativeTextRendering);
  	}
  
@@ -855,7 +1012,7 @@ index 3044d46..060af8d 100644
  	QsPaths::instance()->createLock();
  
 -	auto root = RootWrapper(args.configPath, shellId);
-+	auto root = RootWrapper(args.configPath, shellId, pragmas.diskCache);
++	auto root = RootWrapper(args.configPath, shellId, pragmas.diskCache, pragmas.diskCacheKey);
  	QGuiApplication::setQuitOnLastWindowClosed(false);
  
  	exitDaemon(0);
@@ -1717,7 +1874,7 @@ new file mode 100644
 index 0000000..8baaf2f
 --- /dev/null
 +++ b/src/window/damage.cpp
-@@ -0,0 +1,712 @@
+@@ -0,0 +1,734 @@
 +#include "damage.hpp"
 +#include <algorithm>
 +#include <array>
@@ -1894,8 +2051,8 @@ index 0000000..8baaf2f
 +	Subtree measureGeometry(QSGGeometryNode* node);
 +	void recordGlyphAtlas(QSGGeometryNode* node);
 +
-+	std::array<QShader, EFFECT_SHADERS.size()> effectShaders {};
 +	QHash<QSGMaterialType*, bool> glyphShaders;
++	QHash<QSGMaterialType*, bool> effectShaderCache;
 +	QHash<QSGMaterialType*, CustomShader> customShaders;
 +	QHash<QSGNode*, Subtree> subtrees;
 +	QHash<QSGNode*, Subtree> localBounds;
@@ -1948,6 +2105,11 @@ index 0000000..8baaf2f
 +	auto shader = std::unique_ptr<QSGMaterialShader>(
 +	    material->createShader(QSGRendererInterface::RenderMode2D)
 +	);
++	if (!shader) {
++		this->glyphShaders.insert(material->type(), false);
++		return false;
++	}
++
 +	auto file =
 +	    QSGMaterialShaderPrivate::get(shader.get())->shaderFileNames.value(QShader::VertexStage);
 +	auto bounded =
@@ -1959,21 +2121,36 @@ index 0000000..8baaf2f
 +}
 +
 +bool SceneDamageTracker::boundedEffectShader(QSGMaterial* material) {
++	auto* materialType = material->type();
++	if (materialType) {
++		auto cached = this->effectShaderCache.constFind(materialType);
++		if (cached != this->effectShaderCache.cend()) return *cached;
++	}
++
++	auto cacheResult = [this, materialType](bool bounded) {
++		if (materialType) this->effectShaderCache.insert(materialType, bounded);
++		return bounded;
++	};
++
 +	auto shader = std::unique_ptr<QSGMaterialShader>(
 +	    material->createShader(QSGRendererInterface::RenderMode2D)
 +	);
++	if (!shader) return cacheResult(false);
++
 +	auto vertex = QSGMaterialShaderPrivate::get(shader.get())->shader(QShader::VertexStage);
-+	if (!vertex.isValid()) return false;
-+	if (std::ranges::find(this->effectShaders, vertex) != this->effectShaders.end()) return true;
++	if (!vertex.isValid()) return cacheResult(false);
++
++	static std::array<QShader, EFFECT_SHADERS.size()> effectShaders {};
++	if (std::ranges::find(effectShaders, vertex) != effectShaders.end()) return cacheResult(true);
 +
 +	for (size_t i = 0; i < EFFECT_SHADERS.size(); i++) {
-+		auto& cached = this->effectShaders.at(i);
++		auto& cached = effectShaders.at(i);
 +		if (cached.isValid()) continue;
 +
 +		auto file = QFile(QString(EFFECT_SHADERS.at(i)));
 +		if (!file.open(QIODevice::ReadOnly)) continue;
 +		cached = QShader::fromSerialized(file.readAll());
-+		if (cached == vertex) return true;
++		if (cached == vertex) return cacheResult(true);
 +	}
 +
 +	if (!this->loggedEffectShader) {
@@ -1981,7 +2158,7 @@ index 0000000..8baaf2f
 +		qCDebug(logDamage) << "Unrecognized effect vertex shader; using full damage.";
 +	}
 +
-+	return false;
++	return cacheResult(false);
 +}
 +
 +SceneDamageTracker::CustomShader SceneDamageTracker::boundedCustomShader(QSGMaterial* material) {
@@ -2308,7 +2485,9 @@ index 0000000..8baaf2f
 +
 +	// Track atlas resizing separately from node dirtiness; see QSGRhiDistanceFieldGlyphCache::resizeTexture().
 +	for (auto [node, atlas]: this->glyphAtlases.asKeyValueRange()) {
-+		const auto& size = atlas.material->texture()->size;
++		const auto* texture = atlas.material->texture();
++		if (!texture) continue;
++		const auto& size = texture->size;
 +		if (size == atlas.size) continue;
 +		atlas.size = size;
 +		this->addDamage(this->windowRect(node));

@@ -1,4 +1,4 @@
-//@ pragma DiskCache
+//@ pragma DiskCache vast-shell
 //@ pragma RenderControl
 //@ pragma UseQApplication
 //@ pragma NativeTextRendering

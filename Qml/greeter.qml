@@ -1,4 +1,4 @@
-//@ pragma DiskCache
+//@ pragma DiskCache vast-greeter
 //@ pragma RenderControl
 //@ pragma NativeTextRendering
 //@ pragma DropExpensiveFonts
