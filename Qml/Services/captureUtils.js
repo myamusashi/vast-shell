@@ -15,9 +15,10 @@ function screenshotPath(screenshotDir) {
     return screenshotDir + "/" + generateTimestamp() + ".png";
 }
 
-function tempCapturePath() {
+function tempCapturePath(ext) {
     tempCaptureCounter = (tempCaptureCounter + 1) % 1000000;
-    return "/tmp/quickshell-capture-" + Date.now() + "-" + tempCaptureCounter + "-" + Math.floor(Math.random() * 100000) + ".png";
+    const suffix = ext || "png";
+    return "/tmp/quickshell-capture-" + Date.now() + "-" + tempCaptureCounter + "-" + Math.floor(Math.random() * 100000) + "." + suffix;
 }
 
 function videoPath(videoDir) {
@@ -50,6 +51,75 @@ function totalBounds(screens) {
     // Origin of the virtual desktop bounding box — screens left of / above the
     // primary output produce negative coordinates that callers must normalize by.
     return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+}
+
+function buildSelectionSlices(screens, selectionRect) {
+    const slices = [];
+    if (!screens || !selectionRect || selectionRect.width < 1 || selectionRect.height < 1)
+        return slices;
+    for (let i = 0; i < screens.length; i++) {
+        const screen = screens[i];
+        const hit = intersectRect(selectionRect, {
+            x: screen.x,
+            y: screen.y,
+            width: screen.width,
+            height: screen.height
+        });
+        if (!hit)
+            continue;
+        const localLeft = Math.max(0, Math.min(screen.width - 1, Math.round(hit.x - screen.x)));
+        const localTop = Math.max(0, Math.min(screen.height - 1, Math.round(hit.y - screen.y)));
+        const localRight = Math.max(localLeft + 1, Math.min(screen.width, Math.round(hit.x + hit.width - screen.x)));
+        const localBottom = Math.max(localTop + 1, Math.min(screen.height, Math.round(hit.y + hit.height - screen.y)));
+        slices.push({
+            screen: screen,
+            localX: localLeft,
+            localY: localTop,
+            localWidth: localRight - localLeft,
+            localHeight: localBottom - localTop,
+            outputX: Math.round(hit.x - selectionRect.x),
+            outputY: Math.round(hit.y - selectionRect.y),
+            outputWidth: Math.max(1, Math.round(hit.width)),
+            outputHeight: Math.max(1, Math.round(hit.height))
+        });
+    }
+    return slices;
+}
+
+function buildAllOutputSlices(screens) {
+    const bounds = totalBounds(screens);
+    const slices = [];
+    if (!screens || bounds.width < 1 || bounds.height < 1)
+        return { bounds: bounds, slices: slices };
+    for (let i = 0; i < screens.length; i++) {
+        const screen = screens[i];
+        slices.push({
+            screen: screen,
+            localX: 0,
+            localY: 0,
+            localWidth: Math.max(1, Math.round(screen.width)),
+            localHeight: Math.max(1, Math.round(screen.height)),
+            outputX: Math.round(screen.x - bounds.x),
+            outputY: Math.round(screen.y - bounds.y),
+            outputWidth: Math.max(1, Math.round(screen.width)),
+            outputHeight: Math.max(1, Math.round(screen.height))
+        });
+    }
+    return { bounds: bounds, slices: slices };
+}
+
+function buildFfmpegCompositeFilter(slices) {
+    if (!slices || slices.length === 0)
+        return "";
+    const parts = ["[0:v]format=rgb24[base]"];
+    for (let i = 0; i < slices.length; i++) {
+        const inLabel = i === 0 ? "[base]" : `[v${i - 1}]`;
+        const outLabel = i === slices.length - 1 ? "[out]" : `[v${i}]`;
+        const x = Math.max(0, Math.round(slices[i].x));
+        const y = Math.max(0, Math.round(slices[i].y));
+        parts.push(`${inLabel}[${i + 1}:v]overlay=${x}:${y}:format=rgb${outLabel}`);
+    }
+    return parts.join(";");
 }
 
 function buildGpuScreenRecorderArgs(cfg, geometry) {

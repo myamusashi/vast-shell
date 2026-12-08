@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 pragma Singleton
 
 import QtQuick
@@ -177,6 +178,16 @@ Singleton {
             elapsedTimer.start();
     }
 
+    function                 verifyStoppedRecordingFile(videoPath) {
+        if (!videoPath)
+            return;
+        stoppedFileCheckComponent.createObject(root, {
+            command: ["test", "-s", videoPath],
+            running: true,
+            videoPath: videoPath
+        });
+    }
+
     Component.onCompleted: {
         Quickshell.execDetached({
             command: ["mkdir", "-p", videoDir, thumbnailDir]
@@ -270,6 +281,8 @@ Singleton {
                 root.cleanupFiles();
                 if (!wasWaiting)
                     root.onRecordingStopped(vid);
+                else if (vid)
+                    root.verifyStoppedRecordingFile(vid);
             }
         }
         onStarted: {
@@ -313,6 +326,25 @@ Singleton {
             if (!fileCheckProcess.running) {
                 fileCheckProcess.command = ["stat", "-c", "%s", root.currentOutputFile];
                 fileCheckProcess.running = true;
+            }
+        }
+    }
+
+    Component {
+        id: stoppedFileCheckComponent
+
+        Process {
+            id: stoppedFileCheckProcess
+
+            property string videoPath: ""
+
+            // qmllint disable
+            onExited: (code, status) => {
+                // qmllint enable
+                const path = stoppedFileCheckProcess.videoPath;
+                stoppedFileCheckProcess.destroy();
+                if (code === 0 && path)
+                    root.onRecordingStopped(path);
             }
         }
     }

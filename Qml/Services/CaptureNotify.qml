@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 Singleton {
+    id: root
 
     function sendNotification(summary, body, urgency, icon, app, actions) {
         const args = ["notify-send", "-a", app || "screengrab"];
@@ -25,26 +26,50 @@ Singleton {
             });
             return;
         }
-        actionProcess.filePath = body;
-        actionProcess.dirPath  = body.substring(0, Math.max(body.lastIndexOf("/"), 0)) || "/";
-        actionProcess.command  = args;
-        actionProcess.running  = true;
+
+        const dirPath = body.substring(0, Math.max(body.lastIndexOf("/"), 0)) || "/";
+        actionProcessComponent.createObject(root, {
+            command: args,
+            directoryPath: dirPath,
+            filePath: body,
+            running: true
+        });
     }
 
-    Process {
-        id: actionProcess
+    Component {
+        id: actionProcessComponent
 
-        property string dirPath: ""
-        property string filePath: ""
+        Process {
+            id: actionProcess
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const action = text.trim();
-                const target = action === "folder" ? actionProcess.dirPath : actionProcess.filePath;
-                if ((action === "open" || action === "folder" || action === "default") && target)
-                    Quickshell.execDetached({
-                        command: ["xdg-open", target]
-                    });
+            property string directoryPath: ""
+            property bool   exited: false
+            property string filePath: ""
+            property bool   streamFinished: false
+
+            function        cleanupIfDone() {
+                if (exited && streamFinished)
+                    actionProcess.destroy();
+            }
+
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    const action = text.trim();
+                    const target = action === "folder" ? actionProcess.directoryPath : actionProcess.filePath;
+                    if ((action === "open" || action === "folder" || action === "default") && target)
+                        Quickshell.execDetached({
+                            command: ["xdg-open", target]
+                        });
+                    actionProcess.streamFinished = true;
+                    actionProcess.cleanupIfDone();
+                }
+            }
+
+            // qmllint disable
+            onExited: (code, status) => {
+                // qmllint enable
+                actionProcess.exited = true;
+                actionProcess.cleanupIfDone();
             }
         }
     }

@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Widgets
 
@@ -20,89 +19,126 @@ Scope {
 
     required property string screenshotDir
 
-    property var             allScreenPaths: []
     property var             captureDoneCallback: null
+    property var             capturedSlices: []
     property bool            isMultiCapturing: false
-    property string          pendingAction: ""
+    property string          multiCaptureAction: "save+copy"
+    property int             multiCaptureHeight: 0
+    property real            multiCaptureScale: 1
+    property var             multiCaptureSlices: []
+    property int             multiCaptureWidth: 0
+    property string          pendingAction: "save+copy"
     property int             pendingCaptureCount: 0
-    property string          pendingWindowAction: ""
-    property real            regionScale: 1
-    property rect            selectionCropRect: Qt.rect(0, 0, 0, 0)
+    property string          pendingSelectionAction: "save+copy"
+    property real            pendingSelectionEndX: 0
+    property real            pendingSelectionEndY: 0
+    property string          pendingWindowAction: "save+copy"
     property bool            selectionDragging: false
-    property point           selectionEnd: Qt.point(0, 0)
+    property real            selectionEndX: 0
+    property real            selectionEndY: 0
     property bool            selectionOpen: false
-
-    // Shared selection state in virtual desktop logical pixels
-    property point           selectionStart: Qt.point(0, 0)
+    property real            selectionStartX: 0
+    property real            selectionStartY: 0
     property bool            windowPickerOpen: false
 
     signal                   notify(string summary, string body, string urgency, string icon, string app, var actions)
 
-    function                 captureSelectedRegion() {
-        const bounds           = Utils.totalBounds(Quickshell.screens);
-        const scale            = root.regionScale;
-        root.selectionCropRect = Qt.rect(Math.round((Math.min(root.selectionStart.x, root.selectionEnd.x) - bounds.x) * scale), Math.round((Math.min(root.selectionStart.y, root.selectionEnd.y) - bounds.y) * scale), Math.round(Math.abs(root.selectionEnd.x - root.selectionStart.x) * scale), Math.round(Math.abs(root.selectionEnd.y - root.selectionStart.y) * scale));
-        root.selectionOpen     = false;
-
-        delayTimer.interval    = 100;
-        delayTimer.pendingFn   = () => {
-            if (Quickshell.screens.length > 1) {
-                root.freezeAllScreens(path => {
-                    if (!path) {
-                        root.notify("Screenshot Failed", "Failed to capture screens.", "critical", "dialog-error", "Screenshot");
-                        return;
-                    }
-                    root.cropCapturedRegion(path);
-                });
-                return;
-            }
-
-            const screen = Quickshell.screens[0];
-            if (!screen) {
-                root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
-                return;
-            }
-            root.pendingAction           = "region";
-            captureLoader.targetToplevel = null;
-            captureLoader.targetScreen   = screen;
-            captureLoader.targetWidth    = screen.width;
-            captureLoader.targetHeight   = screen.height;
-            captureLoader.active         = true;
-        };
-        delayTimer.running     = true;
-    }
-
-    function                 compositeAllCaptures() {
-        multiCaptureWatchdog.stop();
-        if (root.allScreenPaths.length === 0) {
-            root.isMultiCapturing = false;
-            root.notify("Screenshot Failed", "No screens captured.", "critical", "dialog-error", "Screenshot");
-            if (root.captureDoneCallback) {
-                const cb                 = root.captureDoneCallback;
-                root.captureDoneCallback = null;
-                cb("");
-            }
+    function                 beginMultiCapture(slices, logicalWidth, logicalHeight, action, callback) {
+        if (!slices || slices.length === 0 || logicalWidth <= 0 || logicalHeight <= 0) {
+            if (callback)
+                callback("");
+            else
+                root.notify("Screenshot Failed", "No screens found.", "critical", "dialog-error", "Screenshot");
             return;
         }
-        compositeLoader.active = true;
+
+        let maxScale = 1;
+        for (let i = 0; i < slices.length; i++) {
+            const monitorScale = Hyprland.monitorFor(slices[i].screen)?.scale ?? 1;
+            if (monitorScale > maxScale)
+                maxScale = monitorScale;
+        }
+
+        root.capturedSlices      = [];
+        root.captureDoneCallback = callback || null;
+        root.multiCaptureAction  = action || "save+copy";
+        root.multiCaptureScale   = maxScale;
+        root.multiCaptureWidth   = Math.max(1, Math.round(logicalWidth * maxScale));
+        root.multiCaptureHeight  = Math.max(1, Math.round(logicalHeight * maxScale));
+        root.multiCaptureSlices  = slices;
+        root.pendingCaptureCount = slices.length;
+        root.isMultiCapturing    = true;
+        multiCaptureWatchdog.restart();
+    }
+
+    function                 captureSelectedRegion() {
+        const selectionRect = {
+            x: Math.min(root.selectionStartX, root.selectionEndX),
+            y: Math.min(root.selectionStartY, root.selectionEndY),
+            width: Math.abs(root.selectionEndX - root.selectionStartX),
+            height: Math.abs(root.selectionEndY - root.selectionStartY)
+        };
+        const slices        = Utils.buildSelectionSlices(Quickshell.screens, selectionRect);
+        const action        = root.pendingSelectionAction || "save+copy";
+        root.selectionOpen  = false;
+
+        if (slices.length === 0) {
+            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
+            return;
+        }
+
+        delayTimer.interval  = 100;
+        delayTimer.pendingFn = () => {
+            if (slices.length === 1) {
+                const slice                  = slices[0];
+                root.pendingAction           = action;
+                captureLoader.targetToplevel = null;
+                captureLoader.targetScreen   = slice.screen;
+                captureLoader.targetX        = 0;
+                captureLoader.targetY        = 0;
+                captureLoader.targetWidth    = slice.screen.width;
+                captureLoader.targetHeight   = slice.screen.height;
+                captureLoader.cropRect       = Qt.rect(slice.localX, slice.localY, slice.localWidth, slice.localHeight);
+                captureLoader.active         = true;
+                return;
+            }
+            root.beginMultiCapture(slices, selectionRect.width, selectionRect.height, action, null);
+        };
+        delayTimer.running   = true;
     }
 
     function                 copyToClipboard(img) {
         saver.copyFile(img);
     }
 
-    function                 cropCapturedRegion(sourceUrl) {
-        const crop        = root.selectionCropRect;
-        cropEngine.active = true;
-        cropEngine.item.doCrop(sourceUrl, crop.x, crop.y, crop.width, crop.height);
+    function                 finishMultiCapture() {
+        multiCaptureWatchdog.stop();
+        const slices             = root.capturedSlices;
+        const width              = root.multiCaptureWidth;
+        const height             = root.multiCaptureHeight;
+        const action             = root.multiCaptureAction;
+        const callback           = root.captureDoneCallback;
+
+        root.capturedSlices      = [];
+        root.multiCaptureSlices  = [];
+        root.captureDoneCallback = null;
+        root.isMultiCapturing    = false;
+
+        if (slices.length === 0) {
+            if (callback)
+                callback("");
+            else
+                root.notify("Screenshot Failed", "No screens captured.", "critical", "dialog-error", "Screenshot");
+            return;
+        }
+
+        const customPath = callback ? Utils.tempCapturePath("png") : "";
+        saver.compositeAndSave(slices, width, height, action, customPath, callback);
     }
 
     function                 freezeAllScreens(callback) {
-        root.allScreenPaths      = [];
-        root.captureDoneCallback = callback;
-        root.pendingCaptureCount = Quickshell.screens.length;
-        root.isMultiCapturing    = true;
-        multiCaptureWatchdog.restart();
+        const result = Utils.buildAllOutputSlices(Quickshell.screens);
+        root.beginMultiCapture(result.slices, result.bounds.width, result.bounds.height, "", callback);
     }
 
     function                 getMonitors(callback) {
@@ -126,19 +162,22 @@ Scope {
     function                 screenshotAllOutputs(action) {
         delayTimer.running   = false;
         delayTimer.pendingFn = null;
+        const resolvedAction = action || "save+copy";
+
+        if (Quickshell.screens.length === 0) {
+            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
+            return;
+        }
+
+        if (Quickshell.screens.length === 1) {
+            root.screenshotOutput(Quickshell.screens[0].name, resolvedAction);
+            return;
+        }
+
         delayTimer.interval  = 500;
         delayTimer.pendingFn = () => {
-            root.freezeAllScreens(path => {
-                if (!path) {
-                    root.notify("Screenshot Failed", "Failed to capture all outputs.", "critical", "dialog-error", "Screenshot");
-                    return;
-                }
-                const srcPath            = path.startsWith("file://") ? path.slice(7) : path;
-                const outPath            = Utils.screenshotPath(root.screenshotDir);
-                fileCopyProcess.destPath = outPath;
-                fileCopyProcess.command  = ["cp", srcPath, outPath];
-                fileCopyProcess.running  = true;
-            });
+            const result = Utils.buildAllOutputSlices(Quickshell.screens);
+            root.beginMultiCapture(result.slices, result.bounds.width, result.bounds.height, resolvedAction, null);
         };
         delayTimer.running   = true;
     }
@@ -154,8 +193,11 @@ Scope {
         }
         captureLoader.targetToplevel = null;
         captureLoader.targetScreen   = screen;
+        captureLoader.targetX        = 0;
+        captureLoader.targetY        = 0;
         captureLoader.targetWidth    = screen.width;
         captureLoader.targetHeight   = screen.height;
+        captureLoader.cropRect       = Qt.rect(0, 0, 0, 0);
         delayTimer.interval          = 500;
         delayTimer.pendingFn         = () => {
             captureLoader.active = true;
@@ -164,24 +206,28 @@ Scope {
     }
 
     function                 screenshotSelection(action) {
-        if (GlobalStates.isSelectionOpen)
+        if (GlobalStates.isSelectionOpen || root.selectionOpen)
             return;
         delayTimer.running   = false;
         delayTimer.pendingFn = null;
 
-        const screen         = Quickshell.screens[0];
-        if (!screen) {
+        if (Quickshell.screens.length === 0) {
             root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
             return;
         }
 
-        root.regionScale       = Hyprland.monitorFor(screen)?.scale ?? 1;
-        root.selectionDragging = false;
-        root.selectionOpen     = true;
+        root.pendingSelectionAction = action || "save+copy";
+        root.selectionStartX        = 0;
+        root.selectionStartY        = 0;
+        root.selectionEndX          = 0;
+        root.selectionEndY          = 0;
+        root.pendingSelectionEndX   = 0;
+        root.pendingSelectionEndY   = 0;
+        root.selectionDragging      = false;
+        root.selectionOpen          = true;
     }
 
     function                 screenshotWindow(action) {
-        console.log("screenshotWindow: opening window picker, action:", action);
         root.pendingWindowAction = action || "save+copy";
         Hyprland.refreshToplevels();
         Hyprland.refreshWorkspaces();
@@ -197,28 +243,16 @@ Scope {
         onSaved: path => root.notifySaved(path)
     }
 
-    Process {
-        id: fileCopyProcess
-
-        property string destPath: ""
-
-        running: false
-        onExited: (code, status) => { // qmllint disable
-            if (code === 0 && destPath) {
-                root.notifySaved(destPath);
-                saver.copyFile(destPath);
-            }
-            destPath = "";
-        }
-    }
-
     LazyLoader {
         id: captureLoader
 
+        property rect        cropRect: Qt.rect(0, 0, 0, 0)
         property int         targetHeight: 1
         property ShellScreen targetScreen: null
         property Toplevel    targetToplevel: null
         property int         targetWidth: 1
+        property int         targetX: 0
+        property int         targetY: 0
 
         activeAsync: false
         component: PanelWindow {
@@ -228,73 +262,54 @@ Scope {
             property int  grabRetries: 0
 
             function      doGrab() {
-                if (screencopyView.width <= 0 || screencopyView.height <= 0) {
+                if (captureWindow.width <= 0 || captureWindow.height <= 0 || cropViewport.width <= 0 || cropViewport.height <= 0) {
                     if (captureWindow.grabRetries < 20) {
                         captureWindow.grabRetries++;
                         grabRetryTimer.restart();
                     } else {
-                        console.log("grabToImage: giving up after retries, closing overlays");
+                        captureWatchdog.stop();
                         root.notify("Screenshot Failed", "Capture timed out, please try again.", "critical", "dialog-error", "Screenshot");
-                        root.isMultiCapturing = false;
-                        root.selectionOpen    = false;
-                        captureLoader.active  = false;
-                        if (root.captureDoneCallback) {
-                            const cb                 = root.captureDoneCallback;
-                            root.captureDoneCallback = null;
-                            cb("");
-                        }
+                        captureLoader.active = false;
                     }
                     return;
                 }
 
-                if (root.isMultiCapturing) {
-                    screencopyView.grabToImage(result => {
-                        const screen = captureLoader.targetScreen;
-                        const path   = Utils.tempCapturePath();
-                        if (result && result.saveToFile(path)) {
-                            root.allScreenPaths.push({
-                                screen: screen,
-                                path: "file://" + path
-                            });
-                        } else {
-                            console.log("multi capture failed for screen", screen?.name);
-                        }
-                        captureLoader.active = false;
-                    });
-                } else if (root.pendingAction === "region") {
-                    screencopyView.grabToImage(result => {
-                        const path = Utils.tempCapturePath();
-                        if (!result) {
-                            root.notify("Screenshot Failed", "grabToImage returned null.", "critical", "dialog-error", "Screenshot");
-                            captureLoader.active = false;
-                            return;
-                        }
-                        if (result.saveToFile(path)) {
-                            root.cropCapturedRegion("file://" + path);
-                            captureLoader.active = false;
-                        } else {
-                            root.notify("Screenshot Failed", "Failed to save region preview.", "critical", "dialog-error", "Screenshot");
-                            captureLoader.active = false;
-                        }
-                    });
-                } else {
-                    console.log("windowCapture: grabbing, source:", captureLoader.targetToplevel ? "toplevel" : "screen", "targetSize:", captureLoader.targetWidth, "x", captureLoader.targetHeight, "viewSize:", screencopyView.width, "x", screencopyView.height);
-                    screencopyView.grabToImage(result => {
-                        console.log("windowCapture: grabToImage done, result:", !!result, "pendingAction:", root.pendingAction);
-                        saver.saveResult(result, root.pendingAction);
-                        captureLoader.active = false;
-                    });
-                }
+                const scaleX   = screencopyView.sourceSize.width > 0 ? screencopyView.sourceSize.width / captureWindow.width : 1;
+                const scaleY   = screencopyView.sourceSize.height > 0 ? screencopyView.sourceSize.height / captureWindow.height : 1;
+                const grabSize = Qt.size(Math.max(1, Math.round(cropViewport.width * scaleX)), Math.max(1, Math.round(cropViewport.height * scaleY)));
+
+                cropViewport.grabToImage(result => {
+                    captureWatchdog.stop();
+                    if (!captureLoader.active)
+                        return;
+                    const action         = root.pendingAction || "save+copy";
+                    captureLoader.active = false;
+                    saver.saveResult(result, action);
+                }, grabSize);
             }
 
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+            WlrLayershell.layer: WlrLayer.Background
+            WlrLayershell.namespace: LayerNamespaces.screenshotOverlay
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             implicitHeight: captureLoader.targetHeight
             implicitWidth: captureLoader.targetWidth
+            mask: Region {}
             screen: captureLoader.targetScreen
             visible: true
+
+            anchors {
+                bottom: captureLoader.targetToplevel === null
+                left: true
+                right: captureLoader.targetToplevel === null
+                top: true
+            }
+
+            margins { // qmllint disable
+                left: captureLoader.targetToplevel !== null ? Math.max(0, captureLoader.targetX) : 0
+                top: captureLoader.targetToplevel !== null ? Math.max(0, captureLoader.targetY) : 0
+            }
 
             Timer {
                 id: grabRetryTimer
@@ -304,18 +319,48 @@ Scope {
                 onTriggered: captureWindow.doGrab()
             }
 
-            ScreencopyView {
-                id: screencopyView
+            Timer {
+                id: captureWatchdog
 
-                anchors.fill: parent
-                captureSource: captureLoader.targetToplevel ?? captureLoader.targetScreen
-                live: false
-                paintCursor: false
-                onHasContentChanged: {
-                    if (!hasContent || captureWindow.done)
+                interval: 4000
+                repeat: false
+                running: true
+                onTriggered: {
+                    if (!captureLoader.active)
                         return;
-                    captureWindow.done = true;
-                    captureWindow.doGrab();
+                    captureWindow.done   = true;
+                    captureLoader.active = false;
+                    root.notify("Screenshot Failed", "Capture timed out, please try again.", "critical", "dialog-error", "Screenshot");
+                }
+            }
+
+            Item {
+                id: cropViewport
+
+                readonly property bool hasCrop: captureLoader.cropRect.width > 0 && captureLoader.cropRect.height > 0
+
+                clip: true
+                height: hasCrop ? captureLoader.cropRect.height : captureWindow.height
+                width: hasCrop ? captureLoader.cropRect.width : captureWindow.width
+                x: hasCrop ? captureLoader.cropRect.x : 0
+                y: hasCrop ? captureLoader.cropRect.y : 0
+
+                ScreencopyView {
+                    id: screencopyView
+
+                    captureSource: captureLoader.targetToplevel ?? captureLoader.targetScreen
+                    height: captureWindow.height
+                    live: false
+                    paintCursor: false
+                    width: captureWindow.width
+                    x: -cropViewport.x
+                    y: -cropViewport.y
+                    onHasContentChanged: {
+                        if (!hasContent || captureWindow.done)
+                            return;
+                        captureWindow.done = true;
+                        captureWindow.doGrab();
+                    }
                 }
             }
         }
@@ -324,95 +369,9 @@ Scope {
                 item.done        = false;
                 item.grabRetries = 0;
             }
-            if (!active)
+            if (!active) {
                 targetToplevel = null;
-        }
-    }
-
-    LazyLoader {
-        id: compositeLoader
-
-        property string resultPath: ""
-
-        activeAsync: false
-        component: PanelWindow {
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-            WlrLayershell.layer: WlrLayer.Overlay
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            screen: Quickshell.screens[0]
-            visible: true
-            onVisibleChanged: {
-                if (!visible)
-                    return;
-                const screens = root.allScreenPaths;
-                if (screens.length === 0) {
-                    compositeLoader.active = false;
-                    return;
-                }
-                const bounds                 = Utils.totalBounds(screens.map(entry => entry.screen));
-                compositeCanvas.width        = bounds.width;
-                compositeCanvas.height       = bounds.height;
-                compositeCanvas.imagesToLoad = screens.length;
-                compositeCanvas.imagesLoaded = 0;
-                Qt.callLater(() => {
-                    for (let i = 0; i < screens.length; i++)
-                        compositeCanvas.loadImage(screens[i].path);
-                });
-            }
-
-            Canvas {
-                id: compositeCanvas
-
-                property int imagesLoaded: 0
-                property int imagesToLoad: 0
-
-                onImageLoaded: {
-                    imagesLoaded++;
-                    if (imagesLoaded >= imagesToLoad)
-                        requestPaint();
-                }
-                onPaint: {
-                    const ctx = getContext("2d");
-                    if (!ctx)
-                        return;
-                    if (compositeCanvas.width <= 0 || compositeCanvas.height <= 0)
-                        return;
-                    const screens = root.allScreenPaths;
-                    const bounds  = Utils.totalBounds(screens.map(entry => entry.screen));
-                    ctx.clearRect(0, 0, bounds.width, bounds.height);
-                    for (let i = 0; i < screens.length; i++) {
-                        const s = screens[i].screen;
-                        ctx.drawImage(screens[i].path, s.x - bounds.x, s.y - bounds.y, s.width, s.height);
-                    }
-                    grabTimer.restart();
-                }
-            }
-
-            Timer {
-                id: grabTimer
-
-                interval: 150
-                repeat: false
-                onTriggered: {
-                    compositeCanvas.grabToImage(result => {
-                        const screens = root.allScreenPaths;
-                        for (let i = 0; i < screens.length; i++)
-                            compositeCanvas.unloadImage(screens[i].path);
-                        const path = Utils.tempCapturePath();
-                        if (result && result.saveToFile(path)) {
-                            compositeLoader.resultPath = "file://" + path;
-                        }
-                        root.allScreenPaths    = [];
-                        compositeLoader.active = false;
-                        root.isMultiCapturing  = false;
-                        if (root.captureDoneCallback) {
-                            const cb                 = root.captureDoneCallback;
-                            root.captureDoneCallback = null;
-                            cb(compositeLoader.resultPath);
-                        }
-                    });
-                }
+                cropRect       = Qt.rect(0, 0, 0, 0);
             }
         }
     }
@@ -423,132 +382,79 @@ Scope {
         value: root.selectionOpen
     }
 
-    LazyLoader {
-        id: cropEngine
-
-        activeAsync: false
-        component: PanelWindow {
-
-            function doCrop(sourceUrl, x, y, w, h) {
-                cropImage.sourceClipRect = Qt.rect(x, y, w, h);
-                cropImage.source         = sourceUrl;
-            }
-
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-            WlrLayershell.layer: WlrLayer.Overlay
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            visible: true
-
-            Image {
-                id: cropImage
-
-                cache: false
-                height: sourceClipRect.height > 0 ? sourceClipRect.height : 1
-                source: ""
-                sourceClipRect: Qt.rect(0, 0, 0, 0)
-                width: sourceClipRect.width > 0 ? sourceClipRect.width : 1
-                onStatusChanged: {
-                    if (status === Image.Ready && sourceClipRect.width > 0 && sourceClipRect.height > 0)
-                        cropGrabTimer.restart();
-                }
-            }
-
-            Timer {
-                id: cropGrabTimer
-
-                interval: 50
-                repeat: false
-                onTriggered: {
-                    cropImage.grabToImage(result => {
-                        const path = Utils.screenshotPath(root.screenshotDir);
-                        if (result.saveToFile(path)) {
-                            saver.copyFile(path);
-                            root.notifySaved(path);
-                        } else {
-                            root.notify("Screenshot Failed", "Failed to save cropped image.", "critical", "dialog-error", "Screenshot");
-                        }
-                        cropEngine.active  = false;
-                        root.selectionOpen = false;
-                        root.selectionOpen = false;
-                    });
-                }
-            }
-        }
-    }
-
     Timer {
         id: multiCaptureWatchdog
 
         interval: 4000
         repeat: false
         onTriggered: {
-            if (root.isMultiCapturing) {
-                console.log("multiCapture watchdog: timed out with", root.pendingCaptureCount, "pending,", root.allScreenPaths.length, "succeeded");
-                root.isMultiCapturing = false;
-                if (root.allScreenPaths.length === 0) {
-                    root.notify("Screenshot Failed", "Capture timed out, please try again.", "critical", "dialog-error", "Screenshot");
-                    if (root.captureDoneCallback) {
-                        const cb                 = root.captureDoneCallback;
-                        root.captureDoneCallback = null;
-                        cb("");
-                    }
-                } else {
-                    root.compositeAllCaptures();
-                }
-            }
+            if (root.isMultiCapturing)
+                root.finishMultiCapture();
         }
     }
 
     Variants {
         id: multiCaptureVariants
 
-        model: root.isMultiCapturing ? Quickshell.screens : []
+        model: root.isMultiCapturing ? root.multiCaptureSlices : []
         delegate: PanelWindow {
             id: multiCaptureWindow
 
-            required property ShellScreen modelData
+            required property var modelData
 
-            property bool                 multiDone: false
-            property int                  multiGrabRetries: 0
+            property bool         multiDone: false
+            property int          multiGrabRetries: 0
 
-            function                      multiDoGrab() {
-                if (multiCaptureWindow.width <= 0 || multiCaptureWindow.height <= 0) {
+            function              multiDoGrab() {
+                if (multiCaptureWindow.width <= 0 || multiCaptureWindow.height <= 0 || multiCropViewport.width <= 0 || multiCropViewport.height <= 0) {
                     if (multiCaptureWindow.multiGrabRetries < 20) {
                         multiCaptureWindow.multiGrabRetries++;
                         multiGrabRetryTimer.restart();
                     } else {
-                        console.log("multiCapture: giving up on", modelData.name);
                         root.pendingCaptureCount = Math.max(0, root.pendingCaptureCount - 1);
                         if (root.pendingCaptureCount === 0 && root.isMultiCapturing)
-                            root.compositeAllCaptures();
+                            root.finishMultiCapture();
                     }
                     return;
                 }
-                multiScreencopyView.grabToImage(result => {
-                    const path = Utils.tempCapturePath();
-                    if (result && result.saveToFile(path)) {
-                        root.allScreenPaths.push({
-                            screen: modelData,
-                            path: "file://" + path
+
+                const scale    = root.multiCaptureScale;
+                const grabSize = Qt.size(Math.max(1, Math.round(modelData.outputWidth * scale)), Math.max(1, Math.round(modelData.outputHeight * scale)));
+
+                multiCropViewport.grabToImage(result => {
+                    if (!root.isMultiCapturing)
+                        return;
+                    const temporaryBmpPath = Utils.tempCapturePath("bmp");
+                    if (result && result.saveToFile(temporaryBmpPath)) {
+                        root.capturedSlices.push({
+                            path: temporaryBmpPath,
+                            x: Math.round(modelData.outputX * scale),
+                            y: Math.round(modelData.outputY * scale)
                         });
-                    } else {
-                        console.log("multi capture failed for screen", modelData.name);
                     }
                     root.pendingCaptureCount = Math.max(0, root.pendingCaptureCount - 1);
                     if (root.pendingCaptureCount === 0 && root.isMultiCapturing)
-                        root.compositeAllCaptures();
-                });
+                        root.finishMultiCapture();
+                }, grabSize);
             }
 
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.layer: WlrLayer.Background
+            WlrLayershell.namespace: LayerNamespaces.screenshotOverlay
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
-            implicitHeight: modelData.height
-            implicitWidth: modelData.width
-            screen: modelData
+            implicitHeight: modelData.screen.height
+            implicitWidth: modelData.screen.width
+            mask: Region {}
+            screen: modelData.screen
             visible: true
+
+            anchors {
+                bottom: true
+                left: true
+                right: true
+                top: true
+            }
 
             Timer {
                 id: multiGrabRetryTimer
@@ -558,20 +464,45 @@ Scope {
                 onTriggered: multiCaptureWindow.multiDoGrab()
             }
 
-            ScreencopyView {
-                id: multiScreencopyView
+            Item {
+                id: multiCropViewport
 
-                anchors.fill: parent
-                captureSource: modelData
-                live: false
-                paintCursor: false
-                onHasContentChanged: {
-                    if (!hasContent || multiCaptureWindow.multiDone)
-                        return;
-                    multiCaptureWindow.multiDone = true;
-                    multiCaptureWindow.multiDoGrab();
+                clip: true
+                height: multiCaptureWindow.modelData.localHeight
+                width: multiCaptureWindow.modelData.localWidth
+                x: multiCaptureWindow.modelData.localX
+                y: multiCaptureWindow.modelData.localY
+
+                ScreencopyView {
+                    id: multiScreencopyView
+
+                    captureSource: multiCaptureWindow.modelData.screen
+                    height: multiCaptureWindow.height
+                    live: false
+                    paintCursor: false
+                    width: multiCaptureWindow.width
+                    x: -multiCropViewport.x
+                    y: -multiCropViewport.y
+                    onHasContentChanged: {
+                        if (!hasContent || multiCaptureWindow.multiDone)
+                            return;
+                        multiCaptureWindow.multiDone = true;
+                        multiCaptureWindow.multiDoGrab();
+                    }
                 }
             }
+        }
+    }
+
+    FrameAnimation {
+        id: selectionDragSync
+
+        running: root.selectionDragging
+        onTriggered: {
+            if (root.selectionEndX !== root.pendingSelectionEndX)
+                root.selectionEndX = root.pendingSelectionEndX;
+            if (root.selectionEndY !== root.pendingSelectionEndY)
+                root.selectionEndY = root.pendingSelectionEndY;
         }
     }
 
@@ -580,12 +511,19 @@ Scope {
 
         model: root.selectionOpen ? Quickshell.screens : []
         delegate: PanelWindow {
+            id: selectionWindow
+
             required property ShellScreen modelData
 
+            readonly property bool        hasSelectionOnScreen: root.selectionDragging && localRight > localLeft && localBottom > localTop
+            readonly property real        localBottom: Math.min(height, Math.max(root.selectionStartY, root.selectionEndY) - offsetY)
+            readonly property real        localLeft: Math.max(0, Math.min(root.selectionStartX, root.selectionEndX) - offsetX)
+            readonly property real        localRight: Math.min(width, Math.max(root.selectionStartX, root.selectionEndX) - offsetX)
+            readonly property real        localTop: Math.max(0, Math.min(root.selectionStartY, root.selectionEndY) - offsetY)
             readonly property real        offsetX: modelData.x
             readonly property real        offsetY: modelData.y
 
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: LayerNamespaces.screenshotOverlay
             color: "transparent"
@@ -608,17 +546,12 @@ Scope {
             Rectangle {
                 border.color: Colours.m3Colors.m3OnSurface
                 border.width: 2
-                color: "transparent"
-                height: Math.abs(root.selectionEnd.y - root.selectionStart.y)
-                visible: root.selectionDragging
-                width: Math.abs(root.selectionEnd.x - root.selectionStart.x)
-                x: Math.min(root.selectionStart.x, root.selectionEnd.x) - offsetX
-                y: Math.min(root.selectionStart.y, root.selectionEnd.y) - offsetY
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.25)
-                }
+                color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.2)
+                height: selectionWindow.hasSelectionOnScreen ? selectionWindow.localBottom - selectionWindow.localTop : 0
+                visible: selectionWindow.hasSelectionOnScreen
+                width: selectionWindow.hasSelectionOnScreen ? selectionWindow.localRight - selectionWindow.localLeft : 0
+                x: selectionWindow.hasSelectionOnScreen ? selectionWindow.localLeft : 0
+                y: selectionWindow.hasSelectionOnScreen ? selectionWindow.localTop : 0
             }
 
             Item {
@@ -637,7 +570,6 @@ Scope {
                 repeat: false
                 running: root.selectionOpen
                 onTriggered: {
-                    console.log("selectionOverlay watchdog: force-closing selection overlay");
                     root.selectionOpen = false;
                 }
             }
@@ -647,25 +579,35 @@ Scope {
                 anchors.fill: parent
                 cursorShape: Qt.CrossCursor
                 onPositionChanged: e => {
-                    if (root.selectionDragging)
-                        root.selectionEnd = Qt.point(e.x + offsetX, e.y + offsetY);
+                    if (root.selectionDragging) {
+                        root.pendingSelectionEndX = Math.round(e.x + selectionWindow.offsetX);
+                        root.pendingSelectionEndY = Math.round(e.y + selectionWindow.offsetY);
+                    }
                 }
                 onPressed: e => {
                     if (e.button === Qt.RightButton) {
                         root.selectionOpen = false;
                         return;
                     }
-                    root.selectionStart    = Qt.point(e.x + offsetX, e.y + offsetY);
-                    root.selectionEnd      = root.selectionStart;
-                    root.selectionDragging = true;
+                    const startX              = Math.round(e.x + selectionWindow.offsetX);
+                    const startY              = Math.round(e.y + selectionWindow.offsetY);
+                    root.selectionStartX      = startX;
+                    root.selectionStartY      = startY;
+                    root.selectionEndX        = startX;
+                    root.selectionEndY        = startY;
+                    root.pendingSelectionEndX = startX;
+                    root.pendingSelectionEndY = startY;
+                    root.selectionDragging    = true;
                 }
                 onReleased: e => {
                     if (!root.selectionDragging)
                         return;
                     root.selectionDragging = false;
+                    root.selectionEndX     = Math.round(e.x + selectionWindow.offsetX);
+                    root.selectionEndY     = Math.round(e.y + selectionWindow.offsetY);
 
-                    const selectionWidth   = Math.abs(root.selectionEnd.x - root.selectionStart.x);
-                    const selectionHeight  = Math.abs(root.selectionEnd.y - root.selectionStart.y);
+                    const selectionWidth   = Math.abs(root.selectionEndX - root.selectionStartX);
+                    const selectionHeight  = Math.abs(root.selectionEndY - root.selectionStartY);
                     if (selectionWidth < 5 || selectionHeight < 5) {
                         root.selectionOpen = false;
                         return;
@@ -765,6 +707,7 @@ Scope {
 
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
             WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.namespace: LayerNamespaces.screenshotOverlay
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             screen: pickerScreen
@@ -937,8 +880,11 @@ Scope {
                             root.pendingAction           = root.pendingWindowAction;
                             captureLoader.targetScreen   = screen;
                             captureLoader.targetToplevel = modelData.wayland;
-                            captureLoader.targetWidth    = size[0] || 1;
-                            captureLoader.targetHeight   = size[1] || 1;
+                            captureLoader.targetX        = Math.max(0, Math.min((screen?.width ?? 1) - 1, Math.round(at[0] - (screen?.x ?? 0))));
+                            captureLoader.targetY        = Math.max(0, Math.min((screen?.height ?? 1) - 1, Math.round(at[1] - (screen?.y ?? 0))));
+                            captureLoader.targetWidth    = Math.max(1, Math.round(size[0] || 1));
+                            captureLoader.targetHeight   = Math.max(1, Math.round(size[1] || 1));
+                            captureLoader.cropRect       = Qt.rect(0, 0, 0, 0);
                             captureLoader.active         = true;
                             root.windowPickerOpen        = false;
                         }
