@@ -20,11 +20,33 @@ LazyLoader {
     component: PanelWindow {
         id: panelWindow
 
-        BackgroundEffect.blurRegion: Region {
-            item: menuSurface
+        readonly property var shadowCutouts: {
+            if (!menuHost.visible || !menuSurface.visible || menuSurface.snappedDepth <= 0)
+                return [];
+            const surfaceX  = menuHost.x + menuSurface.x;
+            const surfaceY  = menuHost.y + menuSurface.y;
+            const bodyStart = surfaceX + menuSurface.bodyInsetX;
+            const bodyEnd   = bodyStart + menuSurface.snappedLength;
+            const cutouts   = [
+                {
+                    edge: Qt.TopEdge,
+                    start: bodyStart - menuSurface.activeAttachedFillet,
+                    end: menuHost.touchesRight ? (bodyEnd + 1) : bodyEnd
+                }
+            ];
+            if (menuHost.touchesRight) {
+                cutouts.push({
+                    edge: Qt.RightEdge,
+                    start: surfaceY - 1,
+                    end: surfaceY + menuSurface.snappedDepth + menuSurface.activeFillet
+                });
+            }
+            return cutouts;
         }
+
+        BackgroundEffect.blurRegion: Configs.generals.transparent ? regionBlur : null
         HyprlandWindow.visibleMask: Region {
-            item: menuSurface
+            item: root.trayRoot.menuMapped ? menuSurface.shadowItem : null
         }
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: LayerNamespaces.drawers
@@ -32,10 +54,21 @@ LazyLoader {
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         screen: root.screen
-        Component.onCompleted: menuHost.armXAnimation()
+        Component.onCompleted: {
+            menuHost.armXAnimation();
+            root.trayRoot.screenBorder.setExternalShadowCutouts("trayMenu", shadowCutouts);
+        }
+        Component.onDestruction: root.trayRoot.screenBorder.setExternalShadowCutouts("trayMenu", [])
+        onShadowCutoutsChanged: root.trayRoot.screenBorder.setExternalShadowCutouts("trayMenu", shadowCutouts)
         onWidthChanged: menuHost.armXAnimation()
         mask: Region {
             item: root.trayRoot.menuMapped ? menuSurface : null
+        }
+
+        Region {
+            id: regionBlur
+
+            item: root.trayRoot.menuMapped && menuSurface.visible ? menuSurface.bodyItem : null
         }
 
         anchors {
@@ -56,7 +89,9 @@ LazyLoader {
             readonly property real maxY: screenHeight - menuSurface.height - root.trayRoot.shadowPadding
             readonly property real screenHeight: root.screen ? root.screen.height : panelWindow.height
             readonly property real screenWidth: root.screen ? root.screen.width - (Configs.generals.enableOuterBorder ? Configs.generals.outerBorderSize : 0) : panelWindow.width
+            readonly property bool touchesRight: (x + menuSurface.x + menuSurface.bodyInsetX + menuSurface.snappedLength) >= screenWidth - 1
 
+            property real          animatedX: Math.max(root.trayRoot.shadowPadding, Math.min(root.trayRoot.menuX - root.trayRoot.shadowPadding - menuSurface.bodyInsetX, maxX))
             property bool          animateX: false
 
             function               armXAnimation(): void {
@@ -71,9 +106,9 @@ LazyLoader {
             height: menuSurface.height + root.trayRoot.shadowPadding * 2
             visible: panelWindow.width >= screenWidth - 1 && panelWindow.height > 0
             width: menuSurface.width + root.trayRoot.shadowPadding * 2
-            x: Math.max(root.trayRoot.shadowPadding, Math.min(root.trayRoot.menuX - root.trayRoot.shadowPadding - menuSurface.bodyInsetX, maxX))
-            y: Math.min(root.trayRoot.barBottom - root.trayRoot.shadowPadding, maxY)
-            Behavior on x {
+            x: Math.round(animatedX)
+            y: Math.round(Math.min(root.trayRoot.barBottom - root.trayRoot.shadowPadding, maxY))
+            Behavior on animatedX {
                 enabled: menuHost.animateX && root.trayRoot.menuMapped
 
                 NAnim {
@@ -86,6 +121,8 @@ LazyLoader {
                 id: menuSurface
 
                 activeMenu: root.trayRoot.activeMenu
+                attachedToShadowedBorder: root.trayRoot.screenBorder.topThickness > 0
+                endAttachedToShadowedBorder: menuHost.touchesRight && root.trayRoot.screenBorder.rightThickness > 0
                 menuMapped: root.trayRoot.menuMapped
                 open: root.trayRoot.menuShowing
                 x: root.trayRoot.shadowPadding

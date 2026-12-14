@@ -11,7 +11,9 @@ import qs.Services
 Item {
     id: root
 
-    function calculateHeight() {
+    readonly property list<Item> visibleMaskItems: [root, elevation.shadowItem]
+
+    function                     calculateHeight() {
         var totalHeight = 0;
         var spacing     = 10;
         var padding     = 10;
@@ -46,6 +48,13 @@ Item {
             duration: Appearance.animations.durations.expressiveDefaultSpatial
             easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
+    }
+
+    Elevation {
+        id: elevation
+
+        level: 3
+        radius: Appearance.rounding.large
     }
 
     StyledRect {

@@ -19,29 +19,30 @@ import qs.Services
 Scope {
     id: root
 
-    required property ShellScreen monitor
-    required property real        targetX
-    required property bool        triggerHovered
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
+    required property real         targetX
+    required property bool         triggerHovered
 
-    readonly property real        barBottom: (Configs.generals.enableOuterBorder ? Configs.generals.outerBorderSize : 0) + Configs.bar.barHeight
-    readonly property real        boardHeight: root.lyricsVisible ? 268 : 180
-    readonly property real        boardWidth: 336
-    readonly property color       dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
-    readonly property color       dynOnSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
-    readonly property color       dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurfaceVariant : Colours.m3Colors.m3OnSurfaceVariant
-    readonly property color       dynOutline: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.outline : Colours.m3Colors.m3Outline
-    readonly property color       dynPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.primary : Colours.m3Colors.m3Primary
-    readonly property color       dynSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surface : Colours.m3Colors.m3Surface
-    readonly property color       dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surfaceVariant : Colours.m3Colors.m3SurfaceVariant
-    readonly property color       dynTertiary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.tertiary : Colours.m3Colors.m3Tertiary
-    readonly property bool        lyricsVisible: Lyrics.lines.length > 0
-    readonly property real        maxBoardHeight: 280
-    readonly property bool        showing: Players.active !== null && (root.triggerHovered || root.pointerInside || root.grace)
+    readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
+    readonly property real         boardHeight: root.lyricsVisible ? 268 : 180
+    readonly property real         boardWidth: 336
+    readonly property color        dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
+    readonly property color        dynOnSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
+    readonly property color        dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurfaceVariant : Colours.m3Colors.m3OnSurfaceVariant
+    readonly property color        dynOutline: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.outline : Colours.m3Colors.m3Outline
+    readonly property color        dynPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.primary : Colours.m3Colors.m3Primary
+    readonly property color        dynSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surface : Colours.m3Colors.m3Surface
+    readonly property color        dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surfaceVariant : Colours.m3Colors.m3SurfaceVariant
+    readonly property color        dynTertiary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.tertiary : Colours.m3Colors.m3Tertiary
+    readonly property bool         lyricsVisible: Lyrics.lines.length > 0
+    readonly property real         maxBoardHeight: 282
+    readonly property bool         showing: Players.active !== null && (root.triggerHovered || root.pointerInside || root.grace)
 
-    property bool                 grace: false
-    property bool                 mapped: false
-    property bool                 pointerInside: false
-    property var                  trackArtColors: TrackArt.colors
+    property bool                  grace: false
+    property bool                  mapped: false
+    property bool                  pointerInside: false
+    property var                   trackArtColors: TrackArt.colors
 
     onShowingChanged: {
         if (root.showing) {
@@ -86,8 +87,22 @@ Scope {
         component: PanelWindow {
             id: panelWindow
 
-            BackgroundEffect.blurRegion: regionContent
-            HyprlandWindow.visibleMask: regionContent
+            readonly property var shadowCutouts: {
+                if (!boardHost.visible || !board.visible || board.snappedDepth <= 0)
+                    return [];
+                const bodyStart = boardHost.x + board.bodyInsetX;
+                const bodyEnd   = bodyStart + board.snappedLength;
+                return [
+                    {
+                        edge: Qt.TopEdge,
+                        start: bodyStart - board.activeAttachedFillet,
+                        end: bodyEnd + board.activeAttachedFillet
+                    }
+                ];
+            }
+
+            BackgroundEffect.blurRegion: Configs.generals.transparent ? regionBlur : null
+            HyprlandWindow.visibleMask: regionVisible
             WlrLayershell.layer: WlrLayer.Top
             WlrLayershell.namespace: LayerNamespaces.drawers
             aboveWindows: false
@@ -97,13 +112,30 @@ Scope {
             margins.top: root.barBottom // qmllint disable
             mask: regionContent
             screen: root.monitor
-            Component.onCompleted: boardHost.armAnimations()
+            Component.onCompleted: {
+                boardHost.armAnimations();
+                root.screenBorder.setExternalShadowCutouts("mprisPreview", shadowCutouts);
+            }
+            Component.onDestruction: root.screenBorder.setExternalShadowCutouts("mprisPreview", [])
+            onShadowCutoutsChanged: root.screenBorder.setExternalShadowCutouts("mprisPreview", shadowCutouts)
             onWidthChanged: boardHost.armAnimations()
+
+            Region {
+                id: regionBlur
+
+                item: board.visible ? board.bodyItem : null
+            }
 
             Region {
                 id: regionContent
 
                 item: board.visible ? boardHost : null
+            }
+
+            Region {
+                id: regionVisible
+
+                item: board.visible ? board.shadowItem : null
             }
 
             anchors {
@@ -117,6 +149,7 @@ Scope {
 
                 readonly property real screenWidth: root.monitor ? root.monitor.width : panelWindow.width
 
+                property real          animatedX: Math.round(root.targetX - board.width / 2)
                 property bool          animateX: false
                 property bool          openReady: false
 
@@ -136,9 +169,9 @@ Scope {
                 height: board.height
                 visible: panelWindow.width >= screenWidth - 1 && panelWindow.height > 0
                 width: board.width
-                x: Math.round(root.targetX - board.width / 2)
+                x: Math.round(animatedX)
                 y: 0
-                Behavior on x {
+                Behavior on animatedX {
                     enabled: boardHost.animateX && root.mapped
 
                     NAnim {
@@ -153,6 +186,7 @@ Scope {
                     alignment: Qt.AlignHCenter
                     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
                     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    attachedToShadowedBorder: root.screenBorder.topThickness > 0
                     color: GlobalStates.drawerColors
                     cornerRadius: Appearance.rounding.normal
                     depth: root.boardHeight

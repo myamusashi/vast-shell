@@ -8,22 +8,76 @@ Item {
     required property color      color
     required property bool       isFocusedMonitor
 
+    readonly property list<Item> borderBlurItems: [topBorderArea, bottomBorderArea, leftBorderArea, rightBorderArea]
     readonly property list<Item> borderMaskItems: [topBorderArea, bottomBorderArea, leftBorderArea, rightBorderArea, topLeftCornerArea, topRightCornerArea, bottomLeftCornerArea, bottomRightCornerArea]
     readonly property real       cornerAreaSize: frame.effectiveInnerRadius
+    readonly property var        edgeShadowCutouts: {
+        const edges        = {
+            top: [],
+            bottom: [],
+            left: [],
+            right: []
+        };
+        const pushCutouts  = cutouts => {
+            if (!cutouts)
+                return;
+            for (let cutoutIndex = 0; cutoutIndex < cutouts.length; cutoutIndex++) {
+                const entry = cutouts[cutoutIndex];
+                if (entry.edge === Qt.TopEdge)
+                    edges.top.push(entry);
+                else if (entry.edge === Qt.BottomEdge)
+                    edges.bottom.push(entry);
+                else if (entry.edge === Qt.LeftEdge)
+                    edges.left.push(entry);
+                else if (entry.edge === Qt.RightEdge)
+                    edges.right.push(entry);
+            }
+        };
+        const holeChildren = holeItem.children;
+        for (let index = 0; index < holeChildren.length; index++) {
+            const child = holeChildren[index];
+            pushCutouts(child.borderShadowCutouts); // qmllint disable missing-property
+        }
+        const externalKeys = Object.keys(externalShadowCutouts);
+        for (let keyIndex = 0; keyIndex < externalKeys.length; keyIndex++)
+            pushCutouts(externalShadowCutouts[externalKeys[keyIndex]]);
+        return edges;
+    }
 
     property real                barHeight: 30
     property alias               bottomThickness: frame.bottomThickness
     default property alias       content: holeItem.data
     property real                dockHeight: 0
     property bool                enableOuterBorder: false
+    property var                 externalShadowCutouts: ({})
     property alias               innerRadius: frame.innerRadius
     property bool                isBarOpen: false
     property bool                isDockVisible: false
     property alias               leftThickness: frame.leftThickness
     property real                outerBorderSize: 0
     property alias               rightThickness: frame.rightThickness
+    property alias               shadowBlur: frame.shadowBlur
+    property alias               shadowColor: frame.shadowColor
     property alias               topThickness: frame.topThickness
     property alias               window: frame.window
+
+    function                     collectBlurMaskItems() {
+        const items        = borderBlurItems.slice();
+        const holeChildren = holeItem.children;
+        for (let index = 0; index < holeChildren.length; index++) {
+            const child = holeChildren[index];
+            if (child.blurMaskItems !== undefined) {
+                for (let maskIndex = 0; maskIndex < child.blurMaskItems.length; maskIndex++)
+                    items.push(child.blurMaskItems[maskIndex]);
+            } else if (child.maskItems !== undefined) {
+                for (let maskIndex = 0; maskIndex < child.maskItems.length; maskIndex++)
+                    items.push(child.maskItems[maskIndex]);
+            } else {
+                items.push(child);
+            }
+        }
+        return items;
+    }
 
     function                     collectMaskItems() {
         const items        = borderMaskItems.slice();
@@ -40,6 +94,36 @@ Item {
         return items;
     }
 
+    function                     collectVisibleMaskItems() {
+        const items        = borderMaskItems.concat(frame.shadowMaskItems);
+        const holeChildren = holeItem.children;
+        for (let index = 0; index < holeChildren.length; index++) {
+            const child = holeChildren[index];
+            if (child.visibleMaskItems !== undefined) {
+                for (let maskIndex = 0; maskIndex < child.visibleMaskItems.length; maskIndex++)
+                    items.push(child.visibleMaskItems[maskIndex]);
+            } else if (child.maskItems !== undefined) {
+                for (let maskIndex = 0; maskIndex < child.maskItems.length; maskIndex++)
+                    items.push(child.maskItems[maskIndex]);
+            } else {
+                items.push(child);
+            }
+        }
+        return items;
+    }
+
+    function                     setExternalShadowCutouts(key: string, cutouts: var): void {
+        const next = Object.assign({}, externalShadowCutouts);
+        if (!cutouts || cutouts.length === 0) {
+            if (next[key] === undefined)
+                return;
+            delete next[key];
+        } else {
+            next[key] = cutouts;
+        }
+        externalShadowCutouts = next;
+    }
+
     anchors.fill: parent
 
     BorderFrame {
@@ -47,32 +131,36 @@ Item {
 
         anchors.fill: parent
         barHeight: root.barHeight
-        dockHeight: root.dockHeight
+        bottomCutouts: root.edgeShadowCutouts.bottom
         color: root.color
+        dockHeight: root.dockHeight
         enableOuterBorder: root.enableOuterBorder
         isBarOpen: root.isBarOpen
         isDockVisible: root.isDockVisible
         isFocusedMonitor: root.isFocusedMonitor
+        leftCutouts: root.edgeShadowCutouts.left
         outerBorderSize: root.outerBorderSize
+        rightCutouts: root.edgeShadowCutouts.right
+        topCutouts: root.edgeShadowCutouts.top
         window: root.window
     }
 
     Item {
         id: topBorderArea
 
-        height: frame.topThickness
+        height: frame.snappedTopThickness
         visible: height > 0 && width > 0
         width: frame.holeWidth
-        x: frame.leftThickness
+        x: frame.snappedLeftThickness
     }
 
     Item {
         id: bottomBorderArea
 
-        height: frame.bottomThickness
+        height: frame.snappedBottomThickness
         visible: height > 0 && width > 0
         width: frame.holeWidth
-        x: frame.leftThickness
+        x: frame.snappedLeftThickness
         y: root.height - height
     }
 
@@ -81,7 +169,7 @@ Item {
 
         height: root.height
         visible: height > 0 && width > 0
-        width: frame.leftThickness
+        width: frame.snappedLeftThickness
     }
 
     Item {
@@ -89,7 +177,7 @@ Item {
 
         height: root.height
         visible: height > 0 && width > 0
-        width: frame.rightThickness
+        width: frame.snappedRightThickness
         x: root.width - width
     }
 
@@ -99,8 +187,8 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: frame.leftThickness
-        y: frame.topThickness
+        x: frame.snappedLeftThickness
+        y: frame.snappedTopThickness
     }
 
     Item {
@@ -109,8 +197,8 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: root.width - frame.rightThickness - root.cornerAreaSize
-        y: frame.topThickness
+        x: root.width - frame.snappedRightThickness - root.cornerAreaSize
+        y: frame.snappedTopThickness
     }
 
     Item {
@@ -119,8 +207,8 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: frame.leftThickness
-        y: root.height - frame.bottomThickness - root.cornerAreaSize
+        x: frame.snappedLeftThickness
+        y: root.height - frame.snappedBottomThickness - root.cornerAreaSize
     }
 
     Item {
@@ -129,8 +217,8 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: root.width - frame.rightThickness - root.cornerAreaSize
-        y: root.height - frame.bottomThickness - root.cornerAreaSize
+        x: root.width - frame.snappedRightThickness - root.cornerAreaSize
+        y: root.height - frame.snappedBottomThickness - root.cornerAreaSize
     }
 
     // Declared last so drawers draw above the frame
@@ -138,12 +226,12 @@ Item {
     Item {
         id: holeItem
 
-        readonly property real bottomInset: frame.bottomThickness
+        readonly property real bottomInset: frame.snappedBottomThickness
         readonly property real holeHeight: frame.holeHeight
         readonly property real holeWidth: frame.holeWidth
-        readonly property real leftInset: frame.leftThickness
-        readonly property real rightInset: frame.rightThickness
-        readonly property real topInset: frame.topThickness
+        readonly property real leftInset: frame.snappedLeftThickness
+        readonly property real rightInset: frame.snappedRightThickness
+        readonly property real topInset: frame.snappedTopThickness
 
         anchors.fill: parent
     }

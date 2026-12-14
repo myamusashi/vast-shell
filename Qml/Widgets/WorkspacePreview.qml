@@ -17,23 +17,24 @@ import qs.Services
 Scope {
     id: root
 
-    required property bool        dotHovered
-    required property real        dotX
-    required property ShellScreen monitor
+    required property bool         dotHovered
+    required property real         dotX
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
     // `toplevels` arrives already ordered with that workspace's last focused
     // window first.
-    required property var         toplevels
+    required property var          toplevels
 
-    readonly property real        barBottom: (Configs.generals.enableOuterBorder ? Configs.generals.outerBorderSize : 0) + Configs.bar.barHeight
-    readonly property real        boardHeight: root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2
-    readonly property real        boardWidth: root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2
-    readonly property real        cardPadding: Appearance.padding.small
-    readonly property real        cellGap: Appearance.margin.small
-    readonly property int         cells: 9
-    readonly property real        cellSize: 150
-    readonly property int         columns: 3
-    readonly property real        maxBoardHeight: 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2
-    readonly property list<var>   orderedToplevels: {
+    readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
+    readonly property real         boardHeight: root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2
+    readonly property real         boardWidth: root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2
+    readonly property real         cardPadding: Appearance.padding.small
+    readonly property real         cellGap: Appearance.margin.small
+    readonly property int          cells: 9
+    readonly property real         cellSize: 150
+    readonly property int          columns: 3
+    readonly property real         maxBoardHeight: 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2
+    readonly property list<var>    orderedToplevels: {
         const live = [...(root.toplevels ?? [])].slice(0, root.cells);
         if (root.latchedOrder.length === 0)
             return live;
@@ -44,24 +45,25 @@ Scope {
 
         return root.latchedOrder.map(address => byAddress[address]).filter(toplevel => toplevel !== undefined);
     }
-    readonly property bool        showing: root.shownCount > 0 && (root.dotHovered || root.pointerInside || root.grace)
-    readonly property int         shownColumns: Math.min(root.columns, root.shownCount)
-    readonly property int         shownCount: root.orderedToplevels.length
-    readonly property int         shownRows: Math.ceil(root.shownCount / root.columns)
+    readonly property real         shadowPadding: 14
+    readonly property bool         showing: root.shownCount > 0 && (root.dotHovered || root.pointerInside || root.grace)
+    readonly property int          shownColumns: Math.min(root.columns, root.shownCount)
+    readonly property int          shownCount: root.orderedToplevels.length
+    readonly property int          shownRows: Math.ceil(root.shownCount / root.columns)
 
     // Grace window between leaving the dot and the board actually closing, so
     // the pointer can travel down onto the board.
-    property bool                 grace: false
+    property bool                  grace: false
     // Cell currently under the pointer, -1 when it is off the grid
-    property int                  hoveredIndex: -1
+    property int                   hoveredIndex: -1
     // Cell order as it stood when the board opened; empty while it is closed.
-    property var                  latchedOrder: []
+    property var                   latchedOrder: []
     // Whether the window is mapped. Split from `showing` so the surface stays
     // up for the whole close animation and is only unmapped once closed.
-    property bool                 mapped: false
-    property bool                 pointerInside: false
+    property bool                  mapped: false
+    property bool                  pointerInside: false
 
-    function                      activateCell(index: int): void {
+    function                       activateCell(index: int): void {
         if (index < 0)
             return;
         root.orderedToplevels[index]?.wayland?.activate();
@@ -69,7 +71,7 @@ Scope {
 
     // Cell under a board-relative point, or -1 outside the grid.
 
-    function                      cellAt(x: real, y: real): int {
+    function                       cellAt(x: real, y: real): int {
         const column = Math.floor((x - root.cardPadding) / (root.cellSize + root.cellGap));
         const row    = Math.floor((y - root.cardPadding) / (root.cellSize + root.cellGap));
         if (column < 0 || column >= root.shownColumns || row < 0 || row >= root.shownRows)
@@ -81,7 +83,7 @@ Scope {
     // Freeze the hovered workspace's window list, so the board keeps showing it
     // after the pointer has left the dot.
 
-    function                      latch(): void {
+    function                       latch(): void {
         const latched = root.latchOrder(root.toplevels);
         if (latched.length > 0 && latched.join() !== root.latchedOrder.join())
             root.latchedOrder = latched;
@@ -90,7 +92,7 @@ Scope {
     // Snapshot the display order at open time, so it outlives the activation
     // the click is about to cause.
 
-    function                      latchOrder(list: var): var {
+    function                       latchOrder(list: var): var {
         return [...(list ?? [])].slice(0, root.cells).map(toplevel => toplevel.address);
     }
 
@@ -141,24 +143,55 @@ Scope {
         component: PanelWindow {
             id: panelWindow
 
-            BackgroundEffect.blurRegion: regionContent
-            HyprlandWindow.visibleMask: regionContent
+            readonly property var shadowCutouts: {
+                if (!boardHost.visible || !board.visible || board.snappedDepth <= 0)
+                    return [];
+                const bodyStart = boardHost.x + board.bodyInsetX;
+                const bodyEnd   = bodyStart + board.snappedLength;
+                return [
+                    {
+                        edge: Qt.TopEdge,
+                        start: bodyStart - board.activeAttachedFillet,
+                        end: bodyEnd + board.activeAttachedFillet
+                    }
+                ];
+            }
+
+            BackgroundEffect.blurRegion: Configs.generals.transparent ? regionBlur : null
+            HyprlandWindow.visibleMask: regionVisible
             WlrLayershell.layer: WlrLayer.Top
             WlrLayershell.namespace: LayerNamespaces.drawers
             aboveWindows: false
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
-            implicitHeight: root.maxBoardHeight
+            implicitHeight: root.maxBoardHeight + root.shadowPadding
             margins.top: root.barBottom // qmllint disable
             mask: regionContent
             screen: root.monitor
-            Component.onCompleted: boardHost.armAnimations()
+            Component.onCompleted: {
+                boardHost.armAnimations();
+                root.screenBorder.setExternalShadowCutouts("workspacePreview", shadowCutouts);
+            }
+            Component.onDestruction: root.screenBorder.setExternalShadowCutouts("workspacePreview", [])
+            onShadowCutoutsChanged: root.screenBorder.setExternalShadowCutouts("workspacePreview", shadowCutouts)
             onWidthChanged: boardHost.armAnimations()
+
+            Region {
+                id: regionBlur
+
+                item: board.visible ? board.bodyItem : null
+            }
 
             Region {
                 id: regionContent
 
                 item: board.visible ? boardHost : null
+            }
+
+            Region {
+                id: regionVisible
+
+                item: board.visible ? board.shadowItem : null
             }
 
             anchors {
@@ -172,6 +205,7 @@ Scope {
 
                 readonly property real screenWidth: root.monitor ? root.monitor.width : panelWindow.width
 
+                property real          animatedX: Math.round(root.dotX - board.bodyInsetX)
                 property bool          animateX: false
                 property bool          openReady: false
 
@@ -194,9 +228,9 @@ Scope {
 
                 // The bar window is anchored to the screen's top-left, so scene
                 // coordinates on the dot are screen coordinates here.
-                x: root.dotX - board.bodyInsetX
+                x: Math.round(animatedX)
                 y: 0
-                Behavior on x {
+                Behavior on animatedX {
                     enabled: boardHost.animateX && root.mapped
 
                     NAnim {
@@ -213,6 +247,7 @@ Scope {
                     alignment: Qt.AlignHCenter
                     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
                     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                    attachedToShadowedBorder: root.screenBorder.topThickness > 0
                     color: GlobalStates.drawerColors
                     cornerRadius: Appearance.rounding.normal
                     depth: root.boardHeight

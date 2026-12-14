@@ -4,13 +4,15 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
+import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
 import qs.Widgets as Wid
 
 RowLayout {
     id: root
 
-    required property ShellScreen monitor
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
 
     Wid.Clock {
         Layout.alignment: Qt.AlignVCenter
@@ -23,6 +25,7 @@ RowLayout {
     Wid.Tray {
         Layout.alignment: Qt.AlignVCenter
         monitor: root.monitor
+        screenBorder: root.screenBorder
     }
 
     Wid.KdeConnect {

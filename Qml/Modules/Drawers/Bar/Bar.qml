@@ -39,6 +39,7 @@ WrapperItem {
                     verticalCenter: parent.verticalCenter
                 }
 
+                screenBorder: root.border
                 spacing: Appearance.spacing.small
                 implicitHeight: parent.height
                 monitor: root.border.window
@@ -46,6 +47,7 @@ WrapperItem {
 
             Middle {
                 anchors.centerIn: parent
+                screenBorder: root.border
                 spacing: Appearance.spacing.small
                 implicitHeight: parent.height
                 monitor: root.border.window
@@ -58,6 +60,7 @@ WrapperItem {
                     verticalCenter: parent.verticalCenter
                 }
 
+                screenBorder: root.border
                 layoutDirection: Qt.RightToLeft
                 spacing: Appearance.spacing.small
                 implicitHeight: parent.height

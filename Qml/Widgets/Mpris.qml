@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Services.Mpris
 
 import qs.Components.Base
+import qs.Components.Base.DrawerComponents
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.Utils
@@ -13,11 +14,12 @@ import qs.Services
 StyledRect {
     id: mprisRoot
 
-    required property ShellScreen monitor
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
 
-    readonly property int         activeLineIndex: Lyrics.currentLineIndex
-    readonly property int         index: 0
-    readonly property string      liveLyric: {
+    readonly property int          activeLineIndex: Lyrics.currentLineIndex
+    readonly property int          index: 0
+    readonly property string       liveLyric: {
         if (!Players.active || !Lyrics.synced || !Lyrics.lines)
             return "";
         const idx = Lyrics.currentLineIndex;
@@ -25,12 +27,12 @@ StyledRect {
             return "";
         return (Lyrics.lines[idx]?.text ?? "").trim();
     }
-    readonly property bool        positionActive: visible && displayedLyric !== ""
-    readonly property real        positionMs: Lyrics.positionMs
+    readonly property bool         positionActive: visible && displayedLyric !== ""
+    readonly property real         positionMs: Lyrics.positionMs
 
-    property string               displayedLyric: ""
-    property real                 previewTargetX: 0
-    property bool                 triggerHovered: false
+    property string                displayedLyric: ""
+    property real                  previewTargetX: 0
+    property bool                  triggerHovered: false
 
     color: "transparent"
     implicitHeight: parent.height
@@ -78,6 +80,7 @@ StyledRect {
 
     MprisPreview {
         monitor: mprisRoot.monitor
+        screenBorder: mprisRoot.screenBorder
         targetX: mprisRoot.previewTargetX
         triggerHovered: mprisRoot.triggerHovered
     }

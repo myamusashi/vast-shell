@@ -20,6 +20,27 @@ Item {
 
     readonly property real         availableHeight: Math.max(0, parent.height - reservedHeight)
     readonly property real         baseDockLength: DockServices.contentLength(parent.width)
+    readonly property list<Item>   blurMaskItems: [dockBlurMask, panelBlurMask]
+    readonly property var          borderShadowCutouts: {
+        if (snappedTotalDepth <= 0)
+            return [];
+
+        const hasDock    = snappedDockDepth > 0 && snappedDockLength > 0;
+        const baseLength = hasDock ? snappedDockLength : snappedPanelLength;
+        const baseDepth  = hasDock ? snappedDockDepth : snappedPanelDepth;
+        if (baseLength <= 0 || baseDepth <= 0)
+            return [];
+
+        const baseFillet = Math.min(filletRadius, baseDepth * 0.5);
+        const centerX    = x + width * 0.5;
+        return [
+            {
+                edge: Qt.BottomEdge,
+                start: centerX - baseLength * 0.5 - baseFillet,
+                end: centerX + baseLength * 0.5 + baseFillet
+            }
+        ];
+    }
     readonly property real         cornerRadius: Appearance.rounding.normal
     readonly property real         filletRadius: Appearance.rounding.normal
     readonly property int          halfDuration: Math.round(totalDuration / 2)
@@ -38,17 +59,21 @@ Item {
     readonly property real         parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
     readonly property real         parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
     readonly property real         reservedHeight: isDockVisible ? Configs.dock.dockHeight : 0
+    readonly property real         shadowExtent: (shadowBlur > 0 && shadowColor.a > 0) ? shadowBlur : 0
+    readonly property real         shadowGuardPadding: 2
+    readonly property real         shadowQuadExtent: shadowExtent > 0 ? shadowExtent + shadowGuardPadding : 0
     readonly property bool         shouldOpenPanel: isFocusedMonitor && isPanelActive
-    readonly property real         snappedDockDepth: Math.round(animatedDockDepth)
-    readonly property real         snappedDockLength: Math.round(animatedDockLength)
+    readonly property real         snappedDockDepth: Math.max(0, Math.round(animatedDockDepth))
+    readonly property real         snappedDockLength: Math.max(0, Math.round(animatedDockLength))
     readonly property real         snappedMaxLength: Math.max(snappedDockLength, snappedPanelLength)
-    readonly property real         snappedPanelDepth: Math.round(animatedPanelDepth)
-    readonly property real         snappedPanelLength: Math.round(animatedPanelLength)
+    readonly property real         snappedPanelDepth: Math.max(0, Math.round(animatedPanelDepth))
+    readonly property real         snappedPanelLength: Math.max(0, Math.round(animatedPanelLength))
     readonly property real         snappedTotalDepth: snappedDockDepth + snappedPanelDepth
     readonly property real         stepFilletRadius: Appearance.rounding.normal
     readonly property real         targetPanelDepth: isLauncherPanel ? launcherDepth : wallpaperDepth
     readonly property real         targetPanelLength: isLauncherPanel ? launcherLength : wallpaperLength
     readonly property int          totalDuration: Appearance.animations.durations.expressiveDefaultSpatial
+    readonly property list<Item>   visibleMaskItems: [dockVisibleMask, panelVisibleMask]
     readonly property real         wallpaperDepth: Math.round(availableHeight * 0.3)
     readonly property real         wallpaperLength: Math.round(parent.width * 0.6)
 
@@ -58,6 +83,8 @@ Item {
     property real                  animatedPanelLength: targetPanelLength
     property string                lastPanel: "launcher"
     property var                   parentWindow: null
+    property real                  shadowBlur: 12
+    property color                 shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
 
     function                       centeredScreenX(itemWidth: real): real {
         return Math.round(parentLeftInset + (parentHoleWidth - itemWidth) / 2);
@@ -280,9 +307,26 @@ Item {
         dockDepth: root.snappedDockDepth
         dockLength: root.snappedDockLength
         filletRadius: root.filletRadius
+        hasBottomBorderShadow: root.parentBottomInset > 0 ? 1.0 : 0.0
+        height: root.height + root.shadowQuadExtent
         panelDepth: root.snappedPanelDepth
         panelLength: root.snappedPanelLength
+        shadowBlur: root.shadowExtent
+        shadowColor: root.shadowColor
         stepFilletRadius: root.stepFilletRadius
+        width: root.width + root.shadowQuadExtent * 2
+        x: -root.shadowQuadExtent
+        y: -root.shadowQuadExtent
+    }
+
+    Item {
+        id: dockBlurMask
+
+        height: root.snappedDockDepth
+        visible: root.snappedDockDepth > 0
+        width: root.snappedDockLength
+        x: Math.round((root.width - width) / 2)
+        y: root.height - height
     }
 
     Item {
@@ -296,6 +340,26 @@ Item {
     }
 
     Item {
+        id: dockVisibleMask
+
+        height: dockMask.height + root.shadowQuadExtent
+        visible: dockMask.visible
+        width: dockMask.width + root.shadowQuadExtent * 2
+        x: dockMask.x - root.shadowQuadExtent
+        y: dockMask.y - root.shadowQuadExtent
+    }
+
+    Item {
+        id: panelBlurMask
+
+        height: root.snappedPanelDepth
+        visible: root.snappedPanelDepth > 0
+        width: root.snappedPanelLength
+        x: Math.round((root.width - width) / 2)
+        y: root.height - root.snappedDockDepth - height
+    }
+
+    Item {
         id: panelMask
 
         readonly property real filletPadding: root.snappedDockDepth <= 0 ? root.filletRadius * 2 : Math.max(0, Math.min(root.stepFilletRadius * 2, root.snappedDockLength - root.snappedPanelLength))
@@ -305,6 +369,18 @@ Item {
         width: root.snappedPanelLength + filletPadding
         x: Math.round((root.width - width) / 2)
         y: root.height - root.snappedDockDepth - height
+    }
+
+    Item {
+        id: panelVisibleMask
+
+        readonly property real bottomShadowPadding: root.snappedPanelLength > root.snappedDockLength ? Math.min(root.shadowQuadExtent, root.snappedDockDepth) : 0
+
+        height: panelMask.height + root.shadowQuadExtent + bottomShadowPadding
+        visible: panelMask.visible
+        width: panelMask.width + root.shadowQuadExtent * 2
+        x: panelMask.x - root.shadowQuadExtent
+        y: panelMask.y - root.shadowQuadExtent
     }
 
     Loader {

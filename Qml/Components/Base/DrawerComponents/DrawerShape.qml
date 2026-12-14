@@ -21,9 +21,13 @@ ShaderEffect {
     property color          fillColor: color
     property real           flushToEnd: isFlushToEnd ? 1.0 : 0.0
     property real           flushToStart: isFlushToStart ? 1.0 : 0.0
+    property real           hasAttachedShadow: 0.0
+    property real           hasEndBorderShadow: 0.0
+    property real           hasStartBorderShadow: 0.0
     property vector2d       resolution: Qt.vector2d(width, height)
+    property real           shadowBlur: 0.0
+    property color          shadowColor: "transparent"
 
-    anchors.fill: parent
     blending: true
     fragmentShader: Paths.projectRoot + "/Assets/shaders/drawerShape.frag.qsb"
     visible: drawerDepth > 0 && drawerLength > 0

@@ -18,9 +18,11 @@ ShaderEffect {
     required property real  stepFilletRadius
 
     property color          fillColor: color
+    property real           hasBottomBorderShadow: 0.0
     property vector2d       resolution: Qt.vector2d(width, height)
+    property real           shadowBlur: 0.0
+    property color          shadowColor: "transparent"
 
-    anchors.fill: parent
     blending: true
     fragmentShader: Paths.projectRoot + "/Assets/shaders/bottomDrawerShape.frag.qsb"
     visible: dockDepth > 0 || panelDepth > 0

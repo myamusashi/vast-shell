@@ -7,6 +7,7 @@ import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 
 import qs.Components.Base
+import qs.Components.Base.DrawerComponents
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.Utils
@@ -14,22 +15,23 @@ import qs.Services
 
 StyledRect {
     id: root
-    required property ShellScreen monitor
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
 
-    readonly property real        barBottom: (Configs.generals.enableOuterBorder ? Configs.generals.outerBorderSize : 0) + Configs.bar.barHeight
-    readonly property real        horizontalPadding: Appearance.padding.small
-    readonly property real        shadowPadding: 12
-    readonly property real        slotSize: 20
+    readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
+    readonly property real         horizontalPadding: Appearance.padding.small
+    readonly property real         shadowPadding: 14
+    readonly property real         slotSize: 20
 
-    property var                  activeMenu: null
-    property int                  hoveredIndex: -1
-    property bool                 iconHovered: false
-    property bool                 menuHovered: false
-    property bool                 menuMapped: false
-    property bool                 menuShowing: false
-    property real                 menuX: 0
+    property var                   activeMenu: null
+    property int                   hoveredIndex: -1
+    property bool                  iconHovered: false
+    property bool                  menuHovered: false
+    property bool                  menuMapped: false
+    property bool                  menuShowing: false
+    property real                  menuX: 0
 
-    function                      closeMenu(): void {
+    function                       closeMenu(): void {
         closeT.stop();
         hideT.stop();
         if (!root.menuMapped)
@@ -38,13 +40,13 @@ StyledRect {
         hideT.restart();
     }
 
-    function                      finishClose(): void {
+    function                       finishClose(): void {
         closeT.stop();
         root.menuMapped = false;
         root.activeMenu = null;
     }
 
-    function                      onMenuEntered(): void {
+    function                       onMenuEntered(): void {
         root.menuHovered = true;
         closeT.stop();
         hideT.stop();
@@ -52,12 +54,12 @@ StyledRect {
             root.menuShowing = true;
     }
 
-    function                      onMenuExited(): void {
+    function                       onMenuExited(): void {
         root.menuHovered = false;
         root.scheduleClose();
     }
 
-    function                      openMenuFor(item: var, iconItem: Item): void {
+    function                       openMenuFor(item: var, iconItem: Item): void {
         closeT.stop();
         hideT.stop();
         if (!item || !item.hasMenu) {
@@ -72,7 +74,7 @@ StyledRect {
         root.menuShowing = true;
     }
 
-    function                      scheduleClose(): void {
+    function                       scheduleClose(): void {
         if (!root.menuShowing || root.iconHovered || root.menuHovered)
             return;
         closeT.restart();

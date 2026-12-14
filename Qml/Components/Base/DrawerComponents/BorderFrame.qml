@@ -6,6 +6,7 @@ import Quickshell.Wayland
 
 import qs.Core.Configs
 import qs.Core.Utils
+import qs.Services
 
 import "../"
 
@@ -18,24 +19,55 @@ Item {
     required property bool        isDockVisible
 
     readonly property real        borderSize: enableOuterBorder ? outerBorderSize : 0
+    readonly property vector4d    bottomCutouts0: packCutouts(bottomCutouts, 0)
+    readonly property vector4d    bottomCutouts1: packCutouts(bottomCutouts, 2)
+    readonly property real        bottomShadowStrength: shadowBlur > 0 ? Math.min(1, snappedBottomThickness / shadowBlur) : 0
+    readonly property real        cornerExtent: Math.floor(Math.min(Math.max(effectiveInnerRadius, shadowBlur > 0 ? shadowBlur + shadowGuardPadding : 0), holeWidth / 2, holeHeight / 2))
     readonly property real        effectiveInnerRadius: Math.max(0, Math.min(innerRadius, holeWidth / 2, holeHeight / 2))
-    readonly property real        holeBottom: height - bottomThickness
-    readonly property real        holeHeight: Math.max(0, height - topThickness - bottomThickness)
-    readonly property real        holeLeft: leftThickness
-    readonly property real        holeRight: width - rightThickness
-    readonly property real        holeTop: topThickness
-    readonly property real        holeWidth: Math.max(0, width - leftThickness - rightThickness)
+    readonly property real        holeBottom: height - snappedBottomThickness
+    readonly property real        holeHeight: Math.max(0, height - snappedTopThickness - snappedBottomThickness)
+    readonly property real        holeLeft: snappedLeftThickness
+    readonly property real        holeRight: width - snappedRightThickness
+    readonly property real        holeTop: snappedTopThickness
+    readonly property real        holeWidth: Math.max(0, width - snappedLeftThickness - snappedRightThickness)
+    readonly property vector4d    leftCutouts0: packCutouts(leftCutouts, 0)
+    readonly property vector4d    leftCutouts1: packCutouts(leftCutouts, 2)
+    readonly property real        leftShadowStrength: shadowBlur > 0 ? Math.min(1, snappedLeftThickness / shadowBlur) : 0
+    readonly property vector4d    rightCutouts0: packCutouts(rightCutouts, 0)
+    readonly property vector4d    rightCutouts1: packCutouts(rightCutouts, 2)
+    readonly property real        rightShadowStrength: shadowBlur > 0 ? Math.min(1, snappedRightThickness / shadowBlur) : 0
+    readonly property real        shadowGuardPadding: 2
+    readonly property list<Item>  shadowMaskItems: [topShadow, bottomShadow, leftShadow, rightShadow, topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner]
+    readonly property real        snappedBottomThickness: Math.max(0, Math.round(bottomThickness))
+    readonly property real        snappedLeftThickness: Math.max(0, Math.round(leftThickness))
+    readonly property real        snappedRightThickness: Math.max(0, Math.round(rightThickness))
+    readonly property real        snappedTopThickness: Math.max(0, Math.round(topThickness))
+    readonly property vector4d    topCutouts0: packCutouts(topCutouts, 0)
+    readonly property vector4d    topCutouts1: packCutouts(topCutouts, 2)
+    readonly property real        topShadowStrength: shadowBlur > 0 ? Math.min(1, snappedTopThickness / shadowBlur) : 0
 
     property real                 barHeight: 30
+    property var                  bottomCutouts: []
     property real                 bottomThickness: exclusiveBottom.zone
     property real                 dockHeight: 0
     property bool                 enableOuterBorder: false
     property real                 innerRadius: 24
     property bool                 isBarOpen: false
+    property var                  leftCutouts: []
     property real                 leftThickness: exclusiveLeft.zone
     property real                 outerBorderSize: 0
+    property var                  rightCutouts: []
     property real                 rightThickness: exclusiveRight.zone
+    property real                 shadowBlur: 12
+    property color                shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+    property var                  topCutouts: []
     property real                 topThickness: exclusiveTop.zone
+
+    function                      packCutouts(list: var, offset: int): vector4d {
+        const first  = list && list.length > offset ? list[offset] : null;
+        const second = list && list.length > offset + 1 ? list[offset + 1] : null;
+        return Qt.vector4d(first ? first.start : 1e6, first ? first.end : -1e6, second ? second.start : 1e6, second ? second.end : -1e6);
+    }
 
     anchors.fill: parent
     Behavior on topThickness {
@@ -109,10 +141,10 @@ Item {
 
         antialiasing: false
         color: root.color
-        height: root.topThickness
+        height: root.snappedTopThickness
         visible: height > 0 && width > 0
         width: root.holeWidth
-        x: root.leftThickness
+        x: root.snappedLeftThickness
         y: 0
     }
 
@@ -121,10 +153,10 @@ Item {
 
         antialiasing: false
         color: root.color
-        height: root.bottomThickness
+        height: root.snappedBottomThickness
         visible: height > 0 && width > 0
         width: root.holeWidth
-        x: root.leftThickness
+        x: root.snappedLeftThickness
         y: root.height - height
     }
 
@@ -135,7 +167,7 @@ Item {
         color: root.color
         height: root.height
         visible: height > 0 && width > 0
-        width: root.leftThickness
+        width: root.snappedLeftThickness
         x: 0
         y: 0
     }
@@ -147,31 +179,127 @@ Item {
         color: root.color
         height: root.height
         visible: height > 0 && width > 0
-        width: root.rightThickness
+        width: root.snappedRightThickness
         x: root.width - width
         y: 0
     }
 
+    EdgeShadow {
+        id: topShadow
+
+        cutouts0: root.topCutouts0
+        cutouts1: root.topCutouts1
+        edgeExtent: height
+        edgeMode: 0
+        height: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeHeight)
+        opacity: root.topShadowStrength
+        spanLength: width
+        spanStart: x
+        width: Math.max(0, root.holeWidth - root.cornerExtent * 2)
+        x: root.holeLeft + root.cornerExtent
+        y: root.holeTop
+    }
+
+    EdgeShadow {
+        id: bottomShadow
+
+        cutouts0: root.bottomCutouts0
+        cutouts1: root.bottomCutouts1
+        edgeExtent: height
+        edgeMode: 1
+        height: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeHeight)
+        opacity: root.bottomShadowStrength
+        spanLength: width
+        spanStart: x
+        width: Math.max(0, root.holeWidth - root.cornerExtent * 2)
+        x: root.holeLeft + root.cornerExtent
+        y: root.holeBottom - height
+    }
+
+    EdgeShadow {
+        id: leftShadow
+
+        cutouts0: root.leftCutouts0
+        cutouts1: root.leftCutouts1
+        edgeExtent: width
+        edgeMode: 2
+        height: Math.max(0, root.holeHeight - root.cornerExtent * 2)
+        opacity: root.leftShadowStrength
+        spanLength: height
+        spanStart: y
+        width: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeWidth)
+        x: root.holeLeft
+        y: root.holeTop + root.cornerExtent
+    }
+
+    EdgeShadow {
+        id: rightShadow
+
+        cutouts0: root.rightCutouts0
+        cutouts1: root.rightCutouts1
+        edgeExtent: width
+        edgeMode: 3
+        height: Math.max(0, root.holeHeight - root.cornerExtent * 2)
+        opacity: root.rightShadowStrength
+        spanLength: height
+        spanStart: y
+        width: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeWidth)
+        x: root.holeRight - width
+        y: root.holeTop + root.cornerExtent
+    }
+
     CornerFillet {
+        id: topLeftCorner
+
         cornerIndex: 0
+        cutoutsHorizontal0: root.topCutouts0
+        cutoutsHorizontal1: root.topCutouts1
+        cutoutsVertical0: root.leftCutouts0
+        cutoutsVertical1: root.leftCutouts1
+        edgeHorizontal: root.topShadowStrength
+        edgeVertical: root.leftShadowStrength
         x: root.holeLeft
         y: root.holeTop
     }
 
     CornerFillet {
+        id: topRightCorner
+
         cornerIndex: 1
+        cutoutsHorizontal0: root.topCutouts0
+        cutoutsHorizontal1: root.topCutouts1
+        cutoutsVertical0: root.rightCutouts0
+        cutoutsVertical1: root.rightCutouts1
+        edgeHorizontal: root.topShadowStrength
+        edgeVertical: root.rightShadowStrength
         x: root.holeRight - width
         y: root.holeTop
     }
 
     CornerFillet {
+        id: bottomRightCorner
+
         cornerIndex: 2
+        cutoutsHorizontal0: root.bottomCutouts0
+        cutoutsHorizontal1: root.bottomCutouts1
+        cutoutsVertical0: root.rightCutouts0
+        cutoutsVertical1: root.rightCutouts1
+        edgeHorizontal: root.bottomShadowStrength
+        edgeVertical: root.rightShadowStrength
         x: root.holeRight - width
         y: root.holeBottom - height
     }
 
     CornerFillet {
+        id: bottomLeftCorner
+
         cornerIndex: 3
+        cutoutsHorizontal0: root.bottomCutouts0
+        cutoutsHorizontal1: root.bottomCutouts1
+        cutoutsVertical0: root.leftCutouts0
+        cutoutsVertical1: root.leftCutouts1
+        edgeHorizontal: root.bottomShadowStrength
+        edgeVertical: root.leftShadowStrength
         x: root.holeLeft
         y: root.holeBottom - height
     }
@@ -180,15 +308,39 @@ Item {
         required property int cornerIndex
 
         property real         corner: cornerIndex
+        property vector4d     cutoutsHorizontal0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d     cutoutsHorizontal1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d     cutoutsVertical0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d     cutoutsVertical1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property real         edgeHorizontal: 0
+        property real         edgeVertical: 0
         property color        fillColor: root.color
+        property vector2d     origin: Qt.vector2d(x, y)
         property real         radius: root.effectiveInnerRadius
         property vector2d     resolution: Qt.vector2d(width, height)
+        property real         shadowBlur: root.shadowBlur
+        property color        shadowColor: root.shadowColor
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/cornerFillet.frag.qsb"
-        height: root.effectiveInnerRadius
-        visible: root.effectiveInnerRadius > 0 && root.color.a > 0
-        width: root.effectiveInnerRadius
+        height: root.cornerExtent
+        visible: root.cornerExtent > 0 && ((root.effectiveInnerRadius > 0 && root.color.a > 0) || (root.shadowBlur > 0 && root.shadowColor.a > 0 && (edgeHorizontal > 0 || edgeVertical > 0)))
+        width: root.cornerExtent
+    }
+    component EdgeShadow: ShaderEffect {
+        required property real edgeMode
+
+        property vector4d      cutouts0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d      cutouts1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property real          edgeExtent: 0
+        property real          shadowBlur: root.shadowBlur
+        property color         shadowColor: root.shadowColor
+        property real          spanLength: 0
+        property real          spanStart: 0
+
+        blending: true
+        fragmentShader: Paths.projectRoot + "/Assets/shaders/edgeShadow.frag.qsb"
+        visible: opacity > 0 && width > 0 && height > 0 && root.shadowBlur > 0 && shadowColor.a > 0
     }
     component Exclusion: PanelWindow { // qmllint disable
         property string name

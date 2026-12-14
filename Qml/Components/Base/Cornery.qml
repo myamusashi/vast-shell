@@ -37,9 +37,18 @@ WrapperItem {
         id: cornerEffect
 
         property real     corner: root.corner
+        property vector4d cutoutsHorizontal0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d cutoutsHorizontal1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d cutoutsVertical0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property vector4d cutoutsVertical1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
+        property real     edgeHorizontal: 0
+        property real     edgeVertical: 0
         property color    fillColor: "transparent"
+        property vector2d origin: Qt.vector2d(0, 0)
         property real     radius: root.radius
         property vector2d resolution: Qt.vector2d(width, height)
+        property real     shadowBlur: 0
+        property color    shadowColor: "transparent"
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/cornerFillet.frag.qsb"

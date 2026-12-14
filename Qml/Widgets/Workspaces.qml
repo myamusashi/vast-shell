@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Widgets
 
 import qs.Components.Base
+import qs.Components.Base.DrawerComponents
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
@@ -14,27 +15,28 @@ import qs.Services
 StyledRect {
     id: root
 
-    required property ShellScreen monitor
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
 
-    readonly property list<real>  effectsCurve: Appearance.animations.curves.expressiveEffects
-    readonly property int         effectsDuration: Appearance.animations.durations.expressiveEffects
-    readonly property string      focusedToplevelAddress: {
+    readonly property list<real>   effectsCurve: Appearance.animations.curves.expressiveEffects
+    readonly property int          effectsDuration: Appearance.animations.durations.expressiveEffects
+    readonly property string       focusedToplevelAddress: {
         if (Hypr.activeToplevel?.address)
             return Hypr.activeToplevel.address;
         if (GlobalStates.isShellKeyboardGrabActive)
             return Hypr.lastActiveToplevelAddress;
         return "";
     }
-    readonly property int         focusedWorkspace: Hypr.activeWsId
-    readonly property real        iconSize: 11
-    readonly property real        iconSpacing: 3
-    readonly property var         previewToplevels: root.toplevelsByWorkspace[root.shownWorkspace] ?? []
+    readonly property int          focusedWorkspace: Hypr.activeWsId
+    readonly property real         iconSize: 11
+    readonly property real         iconSpacing: 3
+    readonly property var          previewToplevels: root.toplevelsByWorkspace[root.shownWorkspace] ?? []
     // Caelestia credit
-    readonly property var         toplevelsByWorkspace: Hypr.toplevelsByWorkspace
-    readonly property list<real>  transitionCurve: Appearance.animations.curves.expressiveDefaultSpatial
-    readonly property int         transitionDuration: Appearance.animations.durations.expressiveDefaultSpatial
-    readonly property real        unfocusedIconOpacity: 0.45
-    readonly property var         workspaceToplevels: {
+    readonly property var          toplevelsByWorkspace: Hypr.toplevelsByWorkspace
+    readonly property list<real>   transitionCurve: Appearance.animations.curves.expressiveDefaultSpatial
+    readonly property int          transitionDuration: Appearance.animations.durations.expressiveDefaultSpatial
+    readonly property real         unfocusedIconOpacity: 0.45
+    readonly property var          workspaceToplevels: {
         const result = {};
         for (const [workspaceKey, list] of Object.entries(root.toplevelsByWorkspace)) {
             if (list && list.length > 0)
@@ -43,18 +45,18 @@ StyledRect {
         return result;
     }
 
-    property real                 containerHeight: 22
-    property real                 containerWidth: 44
+    property real                  containerHeight: 22
+    property real                  containerWidth: 44
     // Screen x of the hovered dot's left edge. The bar window is anchored to
     // the screen's top-left, so the dot's scene position is its screen position.
-    property real                 previewDotX: 0
+    property real                  previewDotX: 0
     // Live hover target, 0 when the pointer is not on a dot.
-    property int                  previewWorkspace: 0
+    property int                   previewWorkspace: 0
     // Latched to the last hovered dot so the board keeps its content and its
     // size while its surface stays up after the pointer has left the dot.
-    property int                  shownWorkspace: 0
+    property int                   shownWorkspace: 0
 
-    function                      compareToplevelAddress(first: var, second: var): int {
+    function                       compareToplevelAddress(first: var, second: var): int {
         const firstKey  = parseInt(first?.address ?? "", 16);
         const secondKey = parseInt(second?.address ?? "", 16);
         if (!isNaN(firstKey) && !isNaN(secondKey) && firstKey !== secondKey)
@@ -62,7 +64,7 @@ StyledRect {
         return String(first?.address ?? "").localeCompare(String(second?.address ?? ""));
     }
 
-    function                      iconForToplevel(toplevel: var): string {
+    function                       iconForToplevel(toplevel: var): string {
         const windowClass = toplevel?.lastIpcObject?.class;
         if (!windowClass)
             return "";
@@ -81,6 +83,7 @@ StyledRect {
         dotHovered: root.previewWorkspace > 0
         dotX: root.previewDotX
         monitor: root.monitor
+        screenBorder: root.screenBorder
         toplevels: root.previewToplevels
     }
 

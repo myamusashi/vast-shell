@@ -1,21 +1,37 @@
 import QtQuick
-import QtQuick.Effects
 
 import qs.Services
 
 // credit: https://github.com/caelestia-dots/shell/blob/main/components/effects/Elevation.qml
-RectangularShadow {
+Item {
     id: root
 
-    property real elevationDp: [0, 1, 3, 6, 8, 12][level]
-    property int  level
+    readonly property alias shadowItem: shadow
+
+    property alias          blur: shadow.blur
+    property alias          color: shadow.shadowColor
+    property real           elevationDp: [0, 1, 3, 6, 8, 12][level]
+    property int            level
+    property alias          offsetX: shadow.offsetX
+    property alias          offsetY: shadow.offsetY
+    property alias          radius: shadow.radius
+    property alias          spread: shadow.spread
 
     anchors.fill: parent
-    blur: (elevationDp * 5) ** 0.7
-    color: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
-    offset.y: elevationDp / 2
-    spread: -elevationDp * 0.3 + (elevationDp * 0.1) ** 2
+    z: -1
     Behavior on elevationDp {
         NAnim {}
+    }
+
+    BoxShadow {
+        id: shadow
+
+        blur: (root.elevationDp * 5) ** 0.7
+        boxHeight: root.height
+        boxWidth: root.width
+        offsetY: root.elevationDp / 2
+        shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+        spread: -root.elevationDp * 0.3 + (root.elevationDp * 0.1) ** 2
+        visible: shadowColor.a > 0 && boxWidth > 0 && boxHeight > 0 && (blur > 0 || spread > 0 || offsetX !== 0 || offsetY !== 0)
     }
 }

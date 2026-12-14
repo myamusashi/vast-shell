@@ -11,12 +11,13 @@ import qs.Services
 Item {
     id: root
 
-    readonly property bool onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
-    readonly property int  pillHeight: 104
-    readonly property int  pillWidth: 260
-    readonly property bool shouldShow: Brightness.available && GlobalStates.isOSDVisible("brightness")
+    readonly property bool       onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property int        pillHeight: 104
+    readonly property int        pillWidth: 260
+    readonly property bool       shouldShow: Brightness.available && GlobalStates.isOSDVisible("brightness")
+    readonly property list<Item> visibleMaskItems: [root, elevation.shadowItem]
 
-    property bool          primed: false
+    property bool                primed: false
 
     implicitHeight: pillHeight
     implicitWidth: shouldShow && onFocusedMonitor ? pillWidth : 0
@@ -47,6 +48,13 @@ Item {
         }
 
         target: Brightness
+    }
+
+    Elevation {
+        id: elevation
+
+        level: 3
+        radius: Appearance.rounding.small
     }
 
     Loader {

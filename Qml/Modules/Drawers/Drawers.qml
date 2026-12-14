@@ -59,13 +59,25 @@ Variants {
         exclusionMode: ExclusionMode.Ignore
         screen: modelData
         mask: maskInstances
-        BackgroundEffect.blurRegion: maskInstances
-        HyprlandWindow.visibleMask: maskInstances
+        BackgroundEffect.blurRegion: Configs.generals.transparent ? blurMaskInstances : null
+        HyprlandWindow.visibleMask: visibleMaskInstances
+
+        Region {
+            id: blurMaskInstances
+
+            regions: blurMaskRegions.instances
+        }
 
         Region {
             id: maskInstances
 
             regions: maskRegions.instances
+        }
+
+        Region {
+            id: visibleMaskInstances
+
+            regions: visibleMaskRegions.instances
         }
 
         anchors {
@@ -76,9 +88,33 @@ Variants {
         }
 
         Variants {
+            id: blurMaskRegions
+
+            model: screenBorder.collectBlurMaskItems()
+            delegate: Region {
+                required property Item modelData
+
+                intersection: Intersection.Combine
+                item: modelData.visible ? modelData : null
+            }
+        }
+
+        Variants {
             id: maskRegions
 
             model: screenBorder.collectMaskItems()
+            delegate: Region {
+                required property Item modelData
+
+                intersection: Intersection.Combine
+                item: modelData.visible ? modelData : null
+            }
+        }
+
+        Variants {
+            id: visibleMaskRegions
+
+            model: screenBorder.collectVisibleMaskItems()
             delegate: Region {
                 required property Item modelData
 
