@@ -212,6 +212,12 @@ in {
             };
         };
 
+        users.groups.i2c = lib.mkIf cfg.greetd.enable {};
+
+        users.users.${cfg.greetd.user} = lib.mkIf cfg.greetd.enable {
+            extraGroups = ["input" "video" "i2c"];
+        };
+
         services.greetd = lib.mkIf cfg.greetd.enable {
             enable = true;
 

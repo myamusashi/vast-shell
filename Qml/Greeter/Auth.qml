@@ -18,6 +18,7 @@ Scope {
     property bool          echoResponse: false
     property bool          isUnlock: false
     property string        lastSessionCommand: ""
+    property string        lastUsername: ""
     property bool          launching: false
     property bool          messageIsError: false
     property int           selectedSessionIndex: -1
@@ -42,6 +43,32 @@ Scope {
         if (session.desktopNames && session.desktopNames.length > 0)
             environment.push("XDG_CURRENT_DESKTOP=" + session.desktopNames);
         return environment;
+    }
+
+    function               cancelAuth() {
+        if (Greetd.state !== GreetdState.Inactive)
+            Greetd.cancelSession();
+        authFlow.clear();
+        echoResponse   = false;
+        messageIsError = false;
+        statusMessage  = "";
+    }
+
+    function               cycleSession(delta) {
+        if (sessions.count <= 1 || unlockInProgress)
+            return;
+        const base = selectedSessionIndex >= 0 ? selectedSessionIndex : 0;
+        const next = (base + delta + sessions.count) % sessions.count;
+        selectSession(next);
+    }
+
+    function               cycleUser(delta) {
+        if (users.length <= 1 || unlockInProgress)
+            return;
+        const currentIndex = users.indexOf(currentUser);
+        const base         = currentIndex >= 0 ? currentIndex : 0;
+        const next         = (base + delta + users.length) % users.length;
+        switchUser(users[next]);
     }
 
     function               launch() {
@@ -111,6 +138,15 @@ Scope {
         });
     }
 
+    function               saveLastUser(username) {
+        if (username === "" || lastUsername === username)
+            return;
+        lastUsername = username;
+        Quickshell.execDetached({
+            command: [Paths.projectRoot + "/Assets/shell/last-user.sh", username]
+        });
+    }
+
     function               selectedSession() {
         if (sessions.count === 0)
             return null;
@@ -140,18 +176,34 @@ Scope {
     }
 
     function               switchUser(username) {
-        if (currentUser === username || unlockInProgress)
+        if (currentUser === username || launching)
             return;
 
-        currentUser = username;
+        if (Greetd.state !== GreetdState.Inactive)
+            Greetd.cancelSession();
+
+        currentUser  = username;
+        echoResponse = false;
         authFlow.clear();
         messageIsError = false;
         statusMessage  = "";
+        saveLastUser(username);
     }
 
     function               tryUnlock() {
         if (currentUser === "")
             return;
+
+        if (Greetd.state === GreetdState.Authenticating) {
+            if (!authFlow.submitSecret())
+                return;
+            statusMessage  = qsTr("Authenticating…");
+            messageIsError = false;
+            Greetd.respond(currentText);
+            authFlow.clear();
+            return;
+        }
+
         if (Greetd.state !== GreetdState.Inactive)
             return;
 
@@ -170,6 +222,10 @@ Scope {
         }
     }
     onLastSessionCommandChanged: selectSession(sessionIndexForCommand(lastSessionCommand))
+    onLastUsernameChanged: {
+        if (lastUsername !== "" && users.indexOf(lastUsername) !== -1 && Greetd.state === GreetdState.Inactive && currentText === "")
+            currentUser = lastUsername;
+    }
 
     Connections {
 
@@ -205,6 +261,8 @@ Scope {
             const session = root.selectedSession();
             if (session && session.command)
                 root.saveLastSession(session.command);
+            if (root.currentUser !== "")
+                root.saveLastUser(root.currentUser);
             root.statusMessage = qsTr("Session Start");
             root.launchReady();
         }
@@ -225,7 +283,11 @@ Scope {
             onStreamFinished: {
                 const lines = text.trim().split("\n").filter(line => line.length > 0);
                 root.users  = lines;
-                if (root.currentUser === "" && lines.length > 0)
+                if (lines.length === 0)
+                    return;
+                if (root.lastUsername !== "" && lines.indexOf(root.lastUsername) !== -1)
+                    root.currentUser = root.lastUsername;
+                else if (root.currentUser === "")
                     root.currentUser = lines[0];
             }
         }
@@ -266,6 +328,20 @@ Scope {
                 const value = text.trim();
                 if (value.length > 0)
                     root.lastSessionCommand = value;
+            }
+        }
+    }
+
+    Process {
+        id: lastUserProcess
+
+        command: [Paths.projectRoot + "/Assets/shell/last-user.sh"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const value = text.trim();
+                if (value.length > 0)
+                    root.lastUsername = value;
             }
         }
     }

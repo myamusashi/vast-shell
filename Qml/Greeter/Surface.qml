@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
+import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtMultimedia
@@ -20,8 +20,29 @@ WlSessionLockSurface {
     required property GreeterColors greeterColors
     required property WlSessionLock lock
 
+    readonly property ShellScreen   activeScreen: Quickshell.screens.find(item => item.name === root.screen?.name) ?? root.screen ?? Quickshell.screens[0] ?? null
     readonly property string        assetWallpaper: Paths.projectRoot + "/Assets/images/wallpaper.png"
     readonly property url           colorSource: effectiveIsVideo ? GreeterWallpaper.colorSource(true, wallpaperPath) + `?v=${thumbnailVersion}` : effectiveWallpaper
+    readonly property int           screenHeight: activeScreen && activeScreen.height > 0 ? activeScreen.height : height
+    readonly property int           screenWidth: activeScreen && activeScreen.width > 0 ? activeScreen.width : width
+    readonly property real          uiScale: {
+        const currentScreen = activeScreen;
+        if (!currentScreen)
+            return 1.0;
+
+        const shortEdge = Math.min(currentScreen.width, currentScreen.height);
+        if (shortEdge <= 0)
+            return 1.0;
+
+        const devicePixelRatio = currentScreen.devicePixelRatio > 0 ? currentScreen.devicePixelRatio : 1.0;
+        const logicalDensity   = currentScreen.logicalPixelDensity > 0 ? currentScreen.logicalPixelDensity : (currentScreen.physicalPixelDensity > 0 ? currentScreen.physicalPixelDensity / devicePixelRatio : 0);
+
+        if (logicalDensity <= 0)
+            return Math.max(0.72, Math.min(1.15, 1.0 / devicePixelRatio));
+
+        const logicalShortEdgeMm = shortEdge / logicalDensity;
+        return Math.max(0.72, Math.min(1.15, logicalShortEdgeMm / 285.0));
+    }
     readonly property bool          useVideoWallpaper: configLoaded ? configUseVideo : false
     readonly property string        wallpaperPath: useVideoWallpaper ? (configLoaded ? configVideoPath : "/etc/vast-shell/wallpaper.mp4") : (configLoaded ? configStaticPath : "/etc/vast-shell/wallpaper.png")
 
@@ -31,24 +52,25 @@ WlSessionLockSurface {
     property string                 configVideoPath: ""
     property bool                   effectiveIsVideo: useVideoWallpaper
     property url                    effectiveWallpaper: GreeterWallpaper.effectiveWallpaper(useVideoWallpaper, wallpaperPath, wallpaperPath)
+    property bool                   islandExpanded: false
     property int                    thumbnailVersion: 0
 
     signal                          exitCompleted
 
     function                        playEntrance() {
         exitSequence.stop();
+        islandExpanded          = false;
         backgroundLayer.opacity = 0;
         backgroundLayer.scale   = 1.0;
-        statusBar.opacity       = 0;
-        clockColumn.opacity     = 0;
+        dynamicIsland.opacity   = 0;
         userCard.opacity        = 0;
         userCard.scale          = 1.0;
-        powerMenu.opacity       = 0;
         entranceSequence.restart();
     }
 
     function                        playExit() {
         entranceSequence.stop();
+        islandExpanded = false;
         exitSequence.restart();
     }
 
@@ -72,6 +94,10 @@ WlSessionLockSurface {
         root.effectiveWallpaper = GreeterWallpaper.effectiveWallpaper(root.useVideoWallpaper, root.wallpaperPath, root.wallpaperPath);
         root.effectiveIsVideo   = true;
         root.refreshVideoColorSource();
+    }
+
+    function                        scaled(value) {
+        return Math.max(1, Math.round(value * uiScale));
     }
 
     color: "#000000"
@@ -131,6 +157,7 @@ WlSessionLockSurface {
         opacity: 0
         scale: 1.0
         transformOrigin: Item.Center
+        z: 0
         Behavior on opacity {
             NAnim {
                 duration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -237,59 +264,33 @@ WlSessionLockSurface {
         }
     }
 
-    GreeterStatusBar {
-        id: statusBar
-
-        greeterColors: root.greeterColors
-        opacity: 0
-
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            top: parent.top
-            topMargin: Appearance.margin.large * 1.5
+    MouseArea {
+        anchors.fill: parent
+        z: 1
+        onClicked: {
+            if (root.islandExpanded)
+                root.islandExpanded = false;
+            userCard.focusPasswordInput();
         }
     }
 
-    Column {
-        id: clockColumn
+    GreeterDynamicIsland {
+        id: dynamicIsland
 
+        expanded: root.islandExpanded
+        greeterColors: root.greeterColors
         opacity: 0
-        spacing: Appearance.spacing.smaller
+        screenHeight: root.screenHeight
+        screenWidth: root.screenWidth
+        uiScale: root.uiScale
+        z: 4
+        onExpandedRequested: value => root.islandExpanded = value
+        onInteractionCompleted: userCard.focusPasswordInput()
 
         anchors {
             horizontalCenter: parent.horizontalCenter
             top: parent.top
-            topMargin: Appearance.margin.large * 4
-        }
-
-        StyledText {
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: root.greeterColors.overlayText
-            font.pixelSize: 72
-            font.weight: Font.Medium
-            layer.enabled: true
-            text: Qt.formatDateTime(Time.date, "HH:mm")
-            layer.effect: MultiEffect {
-                shadowBlur: 0.4
-                shadowColor: Qt.rgba(0, 0, 0, 0.55)
-                shadowEnabled: true
-                shadowVerticalOffset: 2
-            }
-        }
-
-        StyledText {
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: root.greeterColors.overlaySubtext
-            font.pixelSize: Appearance.fonts.size.large
-            font.weight: Font.Medium
-            layer.enabled: true
-            text: Qt.formatDateTime(Time.date, "dddd, d MMMM")
-            layer.effect: MultiEffect {
-                shadowBlur: 0.35
-                shadowColor: Qt.rgba(0, 0, 0, 0.5)
-                shadowEnabled: true
-                shadowVerticalOffset: 1
-            }
+            topMargin: root.scaled(Appearance.margin.large * 1.5)
         }
     }
 
@@ -299,30 +300,39 @@ WlSessionLockSurface {
         anchors.centerIn: parent
         auth: root.auth
         greeterColors: root.greeterColors
+        islandExpanded: root.islandExpanded
         opacity: 0
+        screenHeight: root.screenHeight
+        screenWidth: root.screenWidth
+        uiScale: root.uiScale
+        z: 2
+        onCollapseIslandRequested: root.islandExpanded = false
     }
 
-    GreeterPowerMenu {
-        id: powerMenu
-
-        greeterColors: root.greeterColors
-        opacity: 0
+    Item {
+        implicitHeight: capsLockPopup.implicitHeight
+        implicitWidth: capsLockPopup.implicitWidth
+        scale: root.uiScale
+        transformOrigin: Item.Bottom
+        z: 999
 
         anchors {
             bottom: parent.bottom
-            bottomMargin: Appearance.margin.large * 2
-            right: parent.right
-            rightMargin: Appearance.margin.large * 2
+            bottomMargin: root.scaled(Appearance.margin.large * 2.5)
+            horizontalCenter: parent.horizontalCenter
         }
-    }
 
-    Lock.CapsLockPopup {
-        anchors.centerIn: parent
-        z: 999
+        Lock.CapsLockPopup {
+            id: capsLockPopup
+
+            anchors.centerIn: parent
+        }
     }
 
     ParallelAnimation {
         id: entranceSequence
+
+        onFinished: userCard.focusPasswordInput()
 
         NAnim {
             duration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -336,23 +346,7 @@ WlSessionLockSurface {
             duration: Appearance.animations.durations.expressiveDefaultSpatial
             easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
             property: "opacity"
-            target: statusBar
-            to: 1
-        }
-
-        NAnim {
-            duration: Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
-            property: "opacity"
-            target: clockColumn
-            to: 1
-        }
-
-        NAnim {
-            duration: Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
-            property: "opacity"
-            target: powerMenu
+            target: dynamicIsland
             to: 1
         }
 
@@ -390,23 +384,7 @@ WlSessionLockSurface {
                 duration: Appearance.animations.durations.expressiveFastSpatial
                 easing.bezierCurve: Appearance.animations.curves.expressiveFastSpatial
                 property: "opacity"
-                target: statusBar
-                to: 0
-            }
-
-            NAnim {
-                duration: Appearance.animations.durations.expressiveFastSpatial
-                easing.bezierCurve: Appearance.animations.curves.expressiveFastSpatial
-                property: "opacity"
-                target: clockColumn
-                to: 0
-            }
-
-            NAnim {
-                duration: Appearance.animations.durations.expressiveFastSpatial
-                easing.bezierCurve: Appearance.animations.curves.expressiveFastSpatial
-                property: "opacity"
-                target: powerMenu
+                target: dynamicIsland
                 to: 0
             }
 
