@@ -10,7 +10,6 @@
     ddcutil,
     pkg-config,
     wayland,
-    wayland-protocols,
     wayland-scanner,
     fetchFromGitHub,
 }: let
@@ -54,7 +53,6 @@ in
             patchelf
             pkg-config
             wayland-scanner
-            wayland-protocols
         ];
 
         buildInputs = [

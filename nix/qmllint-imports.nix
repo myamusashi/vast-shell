@@ -12,9 +12,7 @@
         vastPlugin
         m3Shapes
         anotherRipple
-        pkgs.kdePackages.qtmultimedia
-        pkgs.qt6.qt5compat
-        pkgs.qt6.qtgraphs
+        pkgs.qt6.qtmultimedia
         pkgs.qt6.qtdeclarative
         pkgs.qt6.qtwayland
     ];

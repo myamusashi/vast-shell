@@ -6,9 +6,7 @@
     findutils,
     gnused,
     gawk,
-    weather-icons,
     libnotify,
-    iw,
     gpu-screen-recorder,
     another-ripple,
     m3Shapes,
@@ -16,10 +14,7 @@
     wl-clipboard,
     ffmpeg,
     foot,
-    python314,
-    kdePackages,
     polkit,
-    patchelf,
     hyprland,
     qt6,
     callPackage,
@@ -39,19 +34,13 @@
         gawk
         gnused
         util-linux
-        iw
         libnotify
         polkit
-        weather-icons
         wl-clipboard
         gpu-screen-recorder
         ffmpeg
         foot
         hyprland
-        kdePackages.qtmultimedia
-        qt6.qt5compat
-        qt6.qtbase
-        qt6.qtgraphs
     ];
 
     vast-shell = stdenv.mkDerivation {
@@ -61,18 +50,8 @@
 
         nativeBuildInputs = [
             makeWrapper
-            patchelf
+            qt6.qtshadertools
             qt6.qttools
-            qt6.wrapQtAppsHook
-        ];
-
-        buildInputs = [
-            qt6.qtbase
-            qt6.qtdeclarative
-            qt6.qtmultimedia
-            qt6.qtgraphs
-            qt6.qt5compat
-            kdePackages.qtmultimedia
         ];
 
         postPatch = ''
@@ -127,8 +106,6 @@
               $out/bin/vastctl \
                 "''${wrapperDirectoryArguments[@]}" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qt5compat}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qtgraphs}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix PATH : ${lib.makeBinPath (runtimeDeps ++ [app2unit])} \
@@ -143,9 +120,7 @@
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qt5compat}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qtgraphs}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${kdePackages.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
+                --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
@@ -160,9 +135,7 @@
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qt5compat}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${qt6.qtgraphs}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${kdePackages.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
+                --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \

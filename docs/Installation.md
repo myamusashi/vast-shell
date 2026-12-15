@@ -65,15 +65,15 @@ The script installs the dependencies, builds the plugins, compiles the shaders a
 <summary>Packages installed by the script</summary>
 
 ```text
-base-devel git cmake ninja clang mold extra-cmake-modules patchelf pkgconf
-qt6-base qt6-declarative qt6-wayland qt6-svg qt6-graphs qt6-multimedia
-qt6-5compat qt6-shadertools qt6-tools rust pipewire ddcutil i2c-tools go
-wayland wayland-protocols findutils grep sed gawk util-linux libnotify scdoc iw
+base-devel git cmake ninja clang mold patchelf pkgconf
+qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia
+qt6-shadertools qt6-tools pipewire ddcutil go
+wayland wayland-protocols findutils grep sed gawk util-linux libnotify
 polkit wl-clipboard ffmpeg foot hyprland xdg-desktop-portal spirv-tools
 vulkan-headers cli11 cpptrace jemalloc libdrm mesa libxcb glib2
 ```
 
-AUR (via `yay`): `ttf-weather-icons`, `app2unit`
+AUR (via `yay`): `ttf-weather-icons`, `app2unit`, `gpu-screen-recorder`
 
 </details>
 
@@ -102,20 +102,20 @@ Build these from source on every distro:
 
 ```sh
 # Build tools
-sudo dnf install git cmake ninja-build extra-cmake-modules patchelf pkgconf \
-                 gcc gcc-c++ make rust cargo wayland-devel
+sudo dnf install git cmake ninja-build patchelf pkgconf \
+                 gcc gcc-c++ make golang wayland-devel
 
 # Qt6
 sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel \
-                 qt6-qtmultimedia-devel qt6-qt5compat-devel \
+                 qt6-qtmultimedia-devel \
                  qt6-qtshadertools-devel qt6-qttools-devel
 
 # Runtime
-sudo dnf install pipewire iw libnotify polkit wl-clipboard ffmpeg foot hyprland \
+sudo dnf install pipewire libnotify polkit wl-clipboard ffmpeg foot hyprland \
                  findutils grep sed gawk util-linux
 ```
 
-`ffmpeg` needs [RPM Fusion](https://rpmfusion.org). `qt6-qtgraphs` is not packaged in Fedora, so build it from source if required.
+`ffmpeg` needs [RPM Fusion](https://rpmfusion.org).
 
 </details>
 

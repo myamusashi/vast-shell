@@ -39,11 +39,11 @@ check_distro() {
 install_system_packages() {
 	local -a missing=()
 	local -r pkg_list=(
-		base-devel git cmake ninja clang mold extra-cmake-modules patchelf pkgconf
-		qt6-base qt6-declarative qt6-wayland qt6-svg qt6-graphs qt6-multimedia qt6-5compat qt6-shadertools qt6-tools
-		pipewire ddcutil i2c-tools go wayland wayland-protocols
-		findutils grep sed gawk util-linux libnotify scdoc
-		iw polkit wl-clipboard ffmpeg foot hyprland xdg-desktop-portal
+		base-devel git cmake ninja clang mold patchelf pkgconf
+		qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia qt6-shadertools qt6-tools
+		pipewire ddcutil go wayland wayland-protocols
+		findutils grep sed gawk util-linux libnotify
+		polkit wl-clipboard ffmpeg foot hyprland xdg-desktop-portal
 		spirv-tools vulkan-headers cli11 cpptrace jemalloc libdrm mesa libxcb glib2
 	)
 
@@ -580,9 +580,9 @@ EOF
 
 cleanup_build_deps() {
 	local -r build_deps=(
-		base-devel cmake ninja clang mold extra-cmake-modules patchelf pkgconf
+		base-devel cmake ninja clang mold patchelf pkgconf
 		qt6-shadertools qt6-tools git
-		spirv-tools vulkan-headers cli11
+		spirv-tools vulkan-headers cli11 wayland-protocols
 	)
 
 	local -a to_remove=()

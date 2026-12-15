@@ -13,11 +13,9 @@ depends=(
   'qt6-declarative'
   'qt6-wayland'
   'qt6-svg'
-  'cli11'
   'cpptrace'
   'jemalloc'
   'wayland'
-  'wayland-protocols'
   'libdrm'
   'mesa' # libgbm / egl
   'libxcb'
@@ -28,11 +26,13 @@ depends=(
 )
 makedepends=(
   'cmake'
+  'cli11'
   'ninja'
   'pkgconf'
   'qt6-shadertools'
   'spirv-tools'
   'vulkan-headers'
+  'wayland-protocols'
 )
 source=(
   "$pkgname-$_rev.tar.gz::https://github.com/quickshell-mirror/quickshell/archive/$_rev.tar.gz"

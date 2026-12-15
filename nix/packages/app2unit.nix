@@ -3,11 +3,7 @@
     stdenvNoCC,
     fetchFromGitHub,
     makeWrapper,
-    gnugrep,
     findutils,
-    gnused,
-    gawk,
-    scdoc,
     libnotify,
 }:
 stdenvNoCC.mkDerivation rec {
@@ -33,10 +29,6 @@ stdenvNoCC.mkDerivation rec {
         wrapProgram $out/bin/app2unit \
           --prefix PATH : ${lib.makeBinPath [
             findutils
-            gnugrep
-            gnused
-            gawk
-            scdoc
             libnotify
         ]}
 

@@ -13,13 +13,9 @@
         qt6.qtbase
         qt6.qtdeclarative
         qt6.qtmultimedia
-        qt6.qtgraphs
-        qt6.qt5compat
-        qt6.qttranslations
         ddcutil
         pipewire.dev
         wayland
-        wayland-protocols
         mold
     ];
 
