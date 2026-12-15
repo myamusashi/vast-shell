@@ -10,7 +10,6 @@ import Vast.Utils
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Modules.Lock as Lock
 import qs.Services
 
 WlSessionLockSurface {
@@ -53,6 +52,7 @@ WlSessionLockSurface {
     property bool                   effectiveIsVideo: useVideoWallpaper
     property url                    effectiveWallpaper: GreeterWallpaper.effectiveWallpaper(useVideoWallpaper, wallpaperPath, wallpaperPath)
     property bool                   islandExpanded: false
+    property var                    pendingPowerAction: null
     property int                    thumbnailVersion: 0
 
     signal                          exitCompleted
@@ -60,6 +60,7 @@ WlSessionLockSurface {
     function                        playEntrance() {
         exitSequence.stop();
         islandExpanded          = false;
+        pendingPowerAction      = null;
         backgroundLayer.opacity = 0;
         backgroundLayer.scale   = 1.0;
         dynamicIsland.opacity   = 0;
@@ -70,7 +71,8 @@ WlSessionLockSurface {
 
     function                        playExit() {
         entranceSequence.stop();
-        islandExpanded = false;
+        islandExpanded     = false;
+        pendingPowerAction = null;
         exitSequence.restart();
     }
 
@@ -286,6 +288,16 @@ WlSessionLockSurface {
         z: 4
         onExpandedRequested: value => root.islandExpanded = value
         onInteractionCompleted: userCard.focusPasswordInput()
+        onPowerActionRequested: (title, bodyText, confirmText, iconName, destructive, commandArgs) => {
+            root.pendingPowerAction = {
+                title: title,
+                bodyText: bodyText,
+                confirmText: confirmText,
+                iconName: iconName,
+                destructive: destructive,
+                commandArgs: commandArgs
+            };
+        }
 
         anchors {
             horizontalCenter: parent.horizontalCenter
@@ -309,23 +321,31 @@ WlSessionLockSurface {
         onCollapseIslandRequested: root.islandExpanded = false
     }
 
-    Item {
-        implicitHeight: capsLockPopup.implicitHeight
-        implicitWidth: capsLockPopup.implicitWidth
-        scale: root.uiScale
-        transformOrigin: Item.Bottom
-        z: 999
-
-        anchors {
-            bottom: parent.bottom
-            bottomMargin: root.scaled(Appearance.margin.large * 2.5)
-            horizontalCenter: parent.horizontalCenter
+    GreeterConfirmDialog {
+        actionIcon: root.pendingPowerAction?.iconName ?? "power_settings_new"
+        bodyText: root.pendingPowerAction?.bodyText ?? ""
+        confirmText: root.pendingPowerAction?.confirmText ?? qsTr("Confirm")
+        destructive: root.pendingPowerAction?.destructive ?? false
+        greeterColors: root.greeterColors
+        open: root.pendingPowerAction !== null
+        screenHeight: root.screenHeight
+        screenWidth: root.screenWidth
+        title: root.pendingPowerAction?.title ?? ""
+        uiScale: root.uiScale
+        z: 500
+        onAccepted: {
+            const action            = root.pendingPowerAction;
+            root.pendingPowerAction = null;
+            if (action && action.commandArgs) {
+                Quickshell.execDetached({
+                    command: action.commandArgs
+                });
+            }
+            userCard.focusPasswordInput();
         }
-
-        Lock.CapsLockPopup {
-            id: capsLockPopup
-
-            anchors.centerIn: parent
+        onRejected: {
+            root.pendingPowerAction = null;
+            userCard.focusPasswordInput();
         }
     }
 

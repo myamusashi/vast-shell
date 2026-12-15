@@ -7,7 +7,6 @@ import Quickshell.Widgets
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
 
 Item {
@@ -25,6 +24,10 @@ Item {
     readonly property string        faceAvatarSource: auth.currentUser !== "" ? `file:///home/${auth.currentUser}/.face` : ""
     readonly property bool          hasAvatar: accountsAvatar.status === Image.Ready || faceAvatar.status === Image.Ready
     readonly property string        initials: auth.currentUser.length > 0 ? auth.currentUser.charAt(0).toUpperCase() : "?"
+    readonly property int           inputHeight: Math.max(32, Math.round(implicitWidth * 0.13))
+    readonly property int           loginButtonHeight: Math.max(34, Math.round(implicitWidth * 0.12))
+    readonly property int           sessionButtonHeight: Math.max(30, Math.round(implicitWidth * 0.105))
+    readonly property int           userButtonHeight: Math.max(28, Math.round(implicitWidth * 0.09))
 
     signal                          collapseIslandRequested
 
@@ -37,7 +40,7 @@ Item {
     }
 
     implicitHeight: contentColumn.implicitHeight + scaled(Appearance.padding.large) * 2
-    implicitWidth: Math.min(availableWidth, Math.round(Math.min(screenWidth, screenHeight) * 0.36))
+    implicitWidth: Math.min(availableWidth, Math.round(Math.min(screenWidth, screenHeight) * 0.35))
     transformOrigin: Item.Center
     Behavior on opacity {
         NAnim {
@@ -185,7 +188,7 @@ Item {
 
         StyledRect {
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(38, root.scaled(50))
+            Layout.preferredHeight: root.inputHeight
             border.color: passwordInput.isFocused ? Colours.m3Colors.m3Primary : root.greeterColors.inputBorder
             border.width: passwordInput.isFocused ? 2 : 1
             color: root.greeterColors.inputBackground
@@ -233,72 +236,21 @@ Item {
             }
         }
 
-        RowLayout {
-            Layout.alignment: Qt.AlignHCenter
-            spacing: root.scaled(Appearance.spacing.small)
-            visible: KeylockState.capsLock || KeylockState.numLock
-
-            StyledRect {
-                color: root.greeterColors.warningBackground
-                implicitHeight: capsWarningRow.implicitHeight + root.scaled(6)
-                implicitWidth: capsWarningRow.implicitWidth + root.scaled(Appearance.padding.normal) * 2
-                radius: Appearance.rounding.full
-                visible: KeylockState.capsLock
-
-                RowLayout {
-                    id: capsWarningRow
-
-                    anchors.centerIn: parent
-                    spacing: root.scaled(Appearance.spacing.smaller * 0.6)
-
-                    Icon {
-                        color: root.greeterColors.warningText
-                        font.pixelSize: root.scaled(Appearance.fonts.size.small)
-                        icon: "keyboard_capslock"
-                    }
-
-                    StyledText {
-                        color: root.greeterColors.warningText
-                        font.pixelSize: root.scaled(Appearance.fonts.size.small)
-                        font.weight: Font.Medium
-                        text: qsTr("Caps Lock is on")
-                    }
-                }
-            }
-
-            StyledRect {
-                color: Colours.m3Colors.m3SecondaryContainer
-                implicitHeight: numLockText.implicitHeight + root.scaled(6)
-                implicitWidth: numLockText.implicitWidth + root.scaled(Appearance.padding.normal) * 2
-                radius: Appearance.rounding.full
-                visible: KeylockState.numLock
-
-                StyledText {
-                    id: numLockText
-
-                    anchors.centerIn: parent
-                    color: Colours.m3Colors.m3OnSecondaryContainer
-                    font.pixelSize: root.scaled(Appearance.fonts.size.small)
-                    font.weight: Font.Medium
-                    text: qsTr("Num Lock")
-                }
-            }
-        }
-
         SplitButton {
             id: sessionField
 
             Layout.fillWidth: true
-            Layout.preferredHeight: root.scaled(40)
+            Layout.preferredHeight: root.sessionButtonHeight
             currentIndex: root.auth.selectedSessionIndex
             fillWidth: true
             icon.name: "window"
-            icon.size: root.scaled(Appearance.fonts.size.large)
+            icon.size: Math.max(14, Math.round(root.sessionButtonHeight * 0.44))
             leadingFillsWidth: true
+            menuIcon.size: Math.max(14, Math.round(root.sessionButtonHeight * 0.44))
             model: root.auth.sessions
             text: root.auth.selectedSessionIndex >= 0 ? root.auth.sessions.get(root.auth.selectedSessionIndex)?.display ?? qsTr("Session") : qsTr("Session")
             textRole: "display"
-            textSize: root.scaled(Appearance.fonts.size.normal)
+            textSize: Math.max(11, Math.round(root.sessionButtonHeight * 0.35))
             visible: !root.auth.unlockInProgress
             onMenuItemActivated: index => {
                 root.auth.selectSession(index);
@@ -310,18 +262,22 @@ Item {
             id: loginButton
 
             Layout.fillWidth: true
-            Layout.preferredHeight: root.scaled(46)
+            Layout.preferredHeight: root.loginButtonHeight
+            backgroundRadius: Math.round(root.loginButtonHeight * 0.36)
             color: Colours.m3Colors.m3Primary
             enabled: !root.auth.unlockInProgress
             icon.color: Colours.m3Colors.m3OnPrimary
             icon.name: root.auth.unlockInProgress ? "progress_activity" : "login"
-            icon.size: root.scaled(Appearance.fonts.size.large * 1.1)
-            paddingBottom: root.scaled(8)
-            paddingTop: root.scaled(8)
+            icon.size: Math.max(15, Math.round(root.loginButtonHeight * 0.42))
+            paddingBottom: Math.round(root.loginButtonHeight * 0.18)
+            paddingLeft: Math.round(root.loginButtonHeight * 0.36)
+            paddingRight: Math.round(root.loginButtonHeight * 0.48)
+            paddingTop: Math.round(root.loginButtonHeight * 0.18)
             rippleColor: Colours.m3Colors.m3OnPrimary
+            spacing: Math.round(root.loginButtonHeight * 0.18)
             text: root.auth.unlockInProgress ? qsTr("Signing in…") : qsTr("Sign in")
             textColor: Colours.m3Colors.m3OnPrimary
-            textSize: root.scaled(Appearance.fonts.size.normal)
+            textSize: Math.max(12, Math.round(root.loginButtonHeight * 0.33))
             onClicked: root.auth.tryUnlock()
         }
 
@@ -339,19 +295,20 @@ Item {
 
                     readonly property bool   isCurrent: modelData === root.auth.currentUser
 
+                    backgroundRadius: Math.round(root.userButtonHeight * 0.42)
                     color: isCurrent ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
                     icon.color: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
                     icon.name: "account_circle"
-                    icon.size: root.scaled(Appearance.fonts.size.normal)
-                    implicitHeight: root.scaled(34)
-                    paddingBottom: root.scaled(6)
-                    paddingLeft: root.scaled(12)
-                    paddingRight: root.scaled(14)
-                    paddingTop: root.scaled(6)
-                    spacing: root.scaled(6)
+                    icon.size: Math.max(13, Math.round(root.userButtonHeight * 0.45))
+                    implicitHeight: root.userButtonHeight
+                    paddingBottom: Math.round(root.userButtonHeight * 0.16)
+                    paddingLeft: Math.round(root.userButtonHeight * 0.35)
+                    paddingRight: Math.round(root.userButtonHeight * 0.42)
+                    paddingTop: Math.round(root.userButtonHeight * 0.16)
+                    spacing: Math.round(root.userButtonHeight * 0.18)
                     text: modelData
                     textColor: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
-                    textSize: root.scaled(Appearance.fonts.size.small)
+                    textSize: Math.max(11, Math.round(root.userButtonHeight * 0.36))
                     onClicked: {
                         root.auth.switchUser(modelData);
                         passwordInput.forceActiveFocus();

@@ -11,17 +11,19 @@ import qs.Services
 Item {
     id: root
 
-    readonly property real horizontalInset: Appearance.margin.larger
+    readonly property real horizontalInset: Math.max(6, Math.round(Appearance.margin.larger * menuScale))
+    readonly property int  itemRadius: Math.max(4, Math.round(Appearance.rounding.small * menuScale))
 
     property string        disabledLabel: ""
     property string        label: ""
     property string        leadingIcon: ""
+    property real          menuScale: 1.0
     property bool          selected: false
     property string        trailingText: ""
 
     signal                 triggered
 
-    implicitHeight: leadingIcon === "" ? 48 : 56
+    implicitHeight: Math.max(28, Math.round((leadingIcon === "" ? 48 : 56) * menuScale))
     implicitWidth: parent ? parent.width : 200
     opacity: enabled ? 1 : 0.38
 
@@ -29,7 +31,7 @@ Item {
         anchors.fill: parent
         anchors.rightMargin: root.horizontalInset
         color: Colours.m3Colors.m3SecondaryContainer
-        radius: Appearance.rounding.small
+        radius: root.itemRadius
         visible: root.selected
     }
 
@@ -40,13 +42,13 @@ Item {
 
         Loader {
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredHeight: 24
-            Layout.preferredWidth: 24
+            Layout.preferredHeight: Math.max(14, Math.round(24 * root.menuScale))
+            Layout.preferredWidth: Math.max(14, Math.round(24 * root.menuScale))
             active: root.leadingIcon !== ""
             visible: active
             sourceComponent: Icon {
                 color: root.selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
-                font.pixelSize: Appearance.fonts.size.large
+                font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
                 icon: root.leadingIcon
             }
         }
@@ -59,7 +61,7 @@ Item {
             elide: Text.ElideRight
             font.family: Fonts.sans
             font.letterSpacing: 0.15
-            font.pixelSize: Appearance.fonts.size.normal
+            font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.normal * root.menuScale))
             font.weight: Font.Medium
             text: root.label
             verticalAlignment: Text.AlignVCenter
@@ -67,12 +69,12 @@ Item {
 
         Icon {
             Layout.alignment: Qt.AlignVCenter
-            Layout.maximumWidth: 20
-            Layout.minimumWidth: 20
-            Layout.preferredHeight: 20
-            Layout.preferredWidth: 20
+            Layout.maximumWidth: Math.max(12, Math.round(20 * root.menuScale))
+            Layout.minimumWidth: Math.max(12, Math.round(20 * root.menuScale))
+            Layout.preferredHeight: Math.max(12, Math.round(20 * root.menuScale))
+            Layout.preferredWidth: Math.max(12, Math.round(20 * root.menuScale))
             color: Colours.m3Colors.m3OnSecondaryContainer
-            font.pixelSize: Appearance.fonts.size.large
+            font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
             icon: "check"
             visible: root.selected
         }
@@ -84,7 +86,7 @@ Item {
             sourceComponent: Text {
                 color: Colours.m3Colors.m3OnSurfaceVariant
                 font.family: Fonts.sans
-                font.pixelSize: Appearance.fonts.size.normal
+                font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.normal * root.menuScale))
                 text: root.trailingText
                 verticalAlignment: Text.AlignVCenter
             }
@@ -95,17 +97,17 @@ Item {
             active: !root.enabled && root.disabledLabel !== ""
             visible: active
             sourceComponent: StyledRect {
-                Layout.minimumWidth: badgeText.implicitWidth + 10
-                Layout.preferredHeight: 24
-                Layout.preferredWidth: badgeText.implicitWidth + 10
-                radius: Appearance.rounding.normal
+                Layout.minimumWidth: badgeText.implicitWidth + Math.max(6, Math.round(10 * root.menuScale))
+                Layout.preferredHeight: Math.max(16, Math.round(24 * root.menuScale))
+                Layout.preferredWidth: badgeText.implicitWidth + Math.max(6, Math.round(10 * root.menuScale))
+                radius: Math.max(4, Math.round(Appearance.rounding.normal * root.menuScale))
 
                 StyledText {
                     id: badgeText
 
                     anchors.centerIn: parent
                     color: Colours.m3Colors.m3Error
-                    font.pixelSize: Appearance.fonts.size.small
+                    font.pixelSize: Math.max(9, Math.round(Appearance.fonts.size.small * root.menuScale))
                     font.weight: Font.Medium
                     text: root.disabledLabel
                 }
@@ -115,7 +117,7 @@ Item {
 
     MArea {
         enabled: root.enabled
-        layerRadius: Appearance.rounding.small
+        layerRadius: root.itemRadius
         preventStealing: true
         onClicked: root.triggered()
     }

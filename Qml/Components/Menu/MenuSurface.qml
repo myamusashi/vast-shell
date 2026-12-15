@@ -12,12 +12,13 @@ Item {
     id: root
 
     readonly property real contentImplicitHeight: itemColumn.implicitHeight
-    readonly property real minWidth: 112
+    readonly property real minWidth: Math.max(64, Math.round(112 * menuScale))
 
     default property alias content: itemColumn.data
     property int           elevationLevel: 2
-    property real          maxHeight: 336
+    property real          maxHeight: Math.round(336 * menuScale)
     property real          maxWidth: 280
+    property real          menuScale: 1.0
     property bool          showScrollBar: false
 
     implicitHeight: Math.min(maxHeight, itemColumn.implicitHeight)
@@ -35,7 +36,7 @@ Item {
         anchors.fill: parent
         clip: true
         color: Colours.m3Colors.m3SurfaceContainer
-        radius: Appearance.rounding.small
+        radius: Math.max(4, Math.round(Appearance.rounding.small * root.menuScale))
 
         Flickable {
             id: itemFlickable
@@ -59,7 +60,7 @@ Item {
             Column {
                 id: itemColumn
 
-                padding: Appearance.padding.smaller
+                padding: Math.max(2, Math.round(Appearance.padding.smaller * root.menuScale))
                 width: parent.width
             }
         }

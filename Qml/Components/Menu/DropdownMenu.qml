@@ -9,8 +9,10 @@ import qs.Components.Menu
 Popup {
     id: root
 
-    readonly property int  gap: 4
+    readonly property int  defaultMaxHeight: Math.round(336 * menuScale)
+    readonly property int  gap: Math.max(2, Math.round(4 * menuScale))
     readonly property bool openingUpward: openUpward
+    readonly property int  rowHeight: Math.max(28, Math.round(48 * menuScale))
 
     property Item          anchorItem: null
     property int           currentIndex: -1
@@ -19,12 +21,13 @@ Popup {
     property var           isItemEnabled: modelData => true
     property real          maxWidth: 280
     property bool          menuBuilt: false
+    property real          menuScale: 1.0
     property int           minVisibleRows: 3
     property var           model: []
     property bool          openUpward: false
     property Item          popupParent: null
     property string        preferredDirection: "auto"
-    property real          resolvedMaxHeight: 336
+    property real          resolvedMaxHeight: defaultMaxHeight
     property bool          resolveGuard: false
     property bool          showScrollBar: false
     property var           textRole: "text"
@@ -68,7 +71,7 @@ Popup {
 
         // qmllint disable missing-property
         const win         = anchorItem.QsWindow.window;
-        const placement   = PopupPlacement.resolve(preferredDirection, availableSpaceAbove(), availableSpaceBelow(), menuSurface.contentImplicitHeight, 336, minVisibleRows, 48, gap, win.height);
+        const placement   = PopupPlacement.resolve(preferredDirection, availableSpaceAbove(), availableSpaceBelow(), menuSurface.contentImplicitHeight, defaultMaxHeight, minVisibleRows, rowHeight, gap, win.height);
         openUpward        = placement.openUpward;
         resolvedMaxHeight = placement.maxHeight;
         // qmllint enable missing-property
@@ -132,6 +135,7 @@ Popup {
         anchors.fill: parent
         maxHeight: root.resolvedMaxHeight
         maxWidth: root.maxWidth
+        menuScale: root.menuScale
         showScrollBar: root.showScrollBar
 
         Repeater {
@@ -145,6 +149,7 @@ Popup {
                 disabledLabel: root.disabledLabel(modelData) // qmllint disable use-proper-function
                 enabled: root.isItemEnabled(modelData) // qmllint disable use-proper-function
                 label: typeof modelData === "string" ? modelData : modelData[root.textRole] ?? ""
+                menuScale: root.menuScale
                 selected: root.isItemActive(modelData, index) // qmllint disable use-proper-function
                 onTriggered: {
                     root.activated(index);

@@ -13,7 +13,9 @@ import qs.Services
 Item {
     id: root
 
+    readonly property real     contentScale: effectiveHeight / segmentHeight
     readonly property real     distributedSegmentWidth: segmentCount > 0 ? (width - (segmentCount - 1) * 2) / segmentCount : width
+    readonly property int      effectiveHeight: height > 0 ? height : segmentHeight
     readonly property bool     hasMenu: ModelAdapter.countOf(model) > 0
     readonly property int      innerRadius: 8
     readonly property bool     mainHovered: mainHoverHandler.hovered
@@ -61,9 +63,9 @@ Item {
 
     implicitHeight: segmentHeight
     implicitWidth: {
-        let w = mainRow.implicitWidth + 32;
+        let w = mainRow.implicitWidth + Math.max(16, Math.round(effectiveHeight * 0.8));
         if (hasMenu)
-            w += 2 + menuRow.implicitWidth + 16;
+            w += 2 + menuRow.implicitWidth + Math.max(8, Math.round(effectiveHeight * 0.4));
         return w;
     }
     opacity: enabled ? 1 : 0.38
@@ -85,14 +87,15 @@ Item {
 
         active: false
         sourceComponent: DropdownMenu {
-            anchorItem: mainSegment
+            anchorItem: root
             closePolicy: Popup.CloseOnPressOutsideParent | Popup.CloseOnEscape
-            popupParent: root
             currentIndex: root.currentIndex
             disabledLabel: root.disabledLabel
             isItemEnabled: root.isItemEnabled
-            maxWidth: mainSegment.width
+            maxWidth: root.width
+            menuScale: root.contentScale
             model: root.model
+            popupParent: root
             showScrollBar: root.showScrollBar
             textRole: root.textRole
             onAboutToHide: root.menuOpen = false
@@ -113,7 +116,7 @@ Item {
         bottomLeftRadius: Appearance.rounding.full
         bottomRightRadius: root.mainPressed ? root.pressedInnerRadius : root.innerRadius
         color: root.containerColor
-        height: root.segmentHeight
+        height: root.effectiveHeight
         topLeftRadius: Appearance.rounding.full
         topRightRadius: root.mainPressed ? root.pressedInnerRadius : root.innerRadius
         width: {
@@ -177,11 +180,11 @@ Item {
             id: mainRow
 
             anchors.centerIn: parent
-            spacing: 8
+            spacing: Math.max(4, Math.round(root.effectiveHeight * 0.2))
 
             Icon {
                 color: root.contentColor
-                font.pixelSize: Appearance.fonts.size.large * 1.2
+                font.pixelSize: root.icon.size
                 icon: root.icon.name
                 visible: root.icon.name !== ""
             }
@@ -216,11 +219,11 @@ Item {
         bottomLeftRadius: root.innerRadius
         bottomRightRadius: Appearance.rounding.full
         color: root.containerColor
-        height: root.segmentHeight
+        height: root.effectiveHeight
         topLeftRadius: root.innerRadius
         topRightRadius: Appearance.rounding.full
         visible: root.hasMenu
-        width: menuRow.implicitWidth + 16
+        width: menuRow.implicitWidth + Math.max(8, Math.round(root.effectiveHeight * 0.4))
         x: mainSegment.width + 2
 
         // qmllint disable
@@ -230,9 +233,9 @@ Item {
                 when: root.menuOpen
 
                 PropertyChanges {
-                    bottomLeftRadius: root.segmentHeight * 0.5
+                    bottomLeftRadius: root.effectiveHeight * 0.5
                     target: menuSegment
-                    topLeftRadius: root.segmentHeight * 0.5
+                    topLeftRadius: root.effectiveHeight * 0.5
                 }
             },
             State {

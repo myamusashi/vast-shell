@@ -12,8 +12,10 @@ import qs.Services
 Item {
     id: root
 
+    required property real      contentScale
     required property ListModel dotsModel
     required property bool      hasSelection
+    required property int       horizontalMargin
     required property bool      isFocused
     required property bool      isUnlocked
     required property TextInput passwordInput
@@ -22,7 +24,11 @@ Item {
     required property Item      toggleButton
     required property bool      unlockInProgress
 
-    readonly property int       dotStep: 24
+    readonly property int       dotSize: Math.max(10, Math.round(20 * contentScale))
+    readonly property int       dotSpacing: Math.max(2, Math.round(4 * contentScale))
+    readonly property int       dotStep: dotSize + dotSpacing
+    readonly property int       rightGap: toggleButton.width + Math.max(6, Math.round(Appearance.margin.normal * contentScale)) + horizontalMargin
+    readonly property int       selectionHeight: Math.max(16, Math.round(28 * contentScale))
     readonly property var       shapeList: [MaterialShape.Clover4Leaf, MaterialShape.Arrow, MaterialShape.Pill, MaterialShape.SoftBurst, MaterialShape.Diamond, MaterialShape.ClamShell, MaterialShape.Pentagon]
 
     function                    scrollToCursor() {
@@ -32,13 +38,13 @@ Item {
 
     Item {
         clip: true
-        implicitHeight: 28
+        implicitHeight: root.selectionHeight
 
         anchors {
             left: parent.left
-            leftMargin: Appearance.margin.large - 4
+            leftMargin: Math.max(4, root.horizontalMargin - Math.round(4 * root.contentScale))
             right: parent.right
-            rightMargin: root.toggleButton.width + Appearance.margin.normal + Appearance.margin.large
+            rightMargin: root.rightGap
             verticalCenter: parent.verticalCenter
         }
 
@@ -47,7 +53,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             color: Colours.m3Colors.m3Primary
-            implicitHeight: 28
+            implicitHeight: root.selectionHeight
             implicitWidth: (root.selectionEnd - root.selectionStart) * root.dotStep + radius
             opacity: 0.0
             radius: 2
@@ -91,11 +97,11 @@ Item {
         id: dotsView
 
         clip: true
-        implicitHeight: 20
-        implicitWidth: Math.min(contentWidth, parent.width - root.toggleButton.width - 20)
+        implicitHeight: root.dotSize
+        implicitWidth: Math.min(contentWidth, parent.width - root.rightGap - root.horizontalMargin)
         model: root.dotsModel
         orientation: ListView.Horizontal
-        spacing: 4
+        spacing: root.dotSpacing
         add: Transition {
 
             ParallelAnimation {
@@ -129,8 +135,8 @@ Item {
             property color        shapeTarget: root.unlockInProgress ? Colours.m3Colors.m3OnSurfaceVariant : root.isUnlocked ? Colours.m3Colors.m3Green : Colours.m3Colors.m3Primary
 
             animationDuration: 350
-            implicitHeight: 20
-            implicitWidth: 20
+            implicitHeight: root.dotSize
+            implicitWidth: root.dotSize
             shape: MaterialShape.Circle
             Component.onCompleted: {
                 shape = root.shapeList[index % root.shapeList.length];
@@ -219,9 +225,9 @@ Item {
 
         anchors {
             left: parent.left
-            leftMargin: Appearance.margin.large
+            leftMargin: root.horizontalMargin
             right: parent.right
-            rightMargin: root.toggleButton.width + Appearance.margin.normal + Appearance.margin.large
+            rightMargin: root.rightGap
             verticalCenter: parent.verticalCenter
         }
     }
@@ -243,13 +249,13 @@ Item {
         id: caretArea
 
         clip: true
-        implicitHeight: 28
+        implicitHeight: root.selectionHeight
 
         anchors {
             left: parent.left
-            leftMargin: Appearance.margin.large
+            leftMargin: root.horizontalMargin
             right: parent.right
-            rightMargin: root.toggleButton.width + Appearance.margin.normal + Appearance.margin.large
+            rightMargin: root.rightGap
             verticalCenter: parent.verticalCenter
         }
 
@@ -258,7 +264,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             color: Colours.m3Colors.m3Primary
-            implicitHeight: 20
+            implicitHeight: root.dotSize
             implicitWidth: 2
             radius: 1
             visible: root.isFocused && !root.unlockInProgress && !root.hasSelection

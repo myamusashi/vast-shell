@@ -64,12 +64,18 @@ StyledRect {
 
     property string                 brightnessTargetId: ""
     property string                 hostname: ""
-    property string                 pendingPowerAction: ""
     property bool                   pinnedOpen: false
     property bool                   sliderDragging: false
 
     signal                          expandedRequested(bool value)
     signal                          interactionCompleted
+    signal                          powerActionRequested(string title, string bodyText, string confirmText, string iconName, bool destructive, var commandArgs)
+
+    function                        requestPowerAction(title, bodyText, confirmText, iconName, destructive, commandArgs) {
+        pinnedOpen = false;
+        expandedRequested(false);
+        powerActionRequested(title, bodyText, confirmText, iconName, destructive, commandArgs);
+    }
 
     function                        scaled(value) {
         return Math.max(1, Math.round(value * uiScale));
@@ -88,33 +94,6 @@ StyledRect {
         interactionCompleted();
     }
 
-    function                        triggerPowerAction(actionName, commandArgs) {
-        if (actionName === "suspend") {
-            pendingPowerAction = "";
-            confirmResetTimer.stop();
-            Quickshell.execDetached({
-                command: commandArgs
-            });
-            interactionCompleted();
-            return;
-        }
-
-        if (pendingPowerAction === actionName) {
-            pendingPowerAction = "";
-            confirmResetTimer.stop();
-            Quickshell.execDetached({
-                command: commandArgs
-            });
-            interactionCompleted();
-            return;
-        }
-
-        pendingPowerAction = actionName;
-        pinnedOpen         = true;
-        confirmResetTimer.restart();
-        interactionCompleted();
-    }
-
     activeFocusOnTab: false
     border.color: expanded ? Qt.alpha(Colours.m3Colors.m3Primary, 0.55) : greeterColors.pillBorder
     border.width: 1
@@ -129,11 +108,8 @@ StyledRect {
             brightnessSlider.value = activeBrightnessValue;
     }
     onExpandedChanged: {
-        if (!expanded) {
-            pendingPowerAction = "";
-            pinnedOpen         = false;
-            confirmResetTimer.stop();
-        }
+        if (!expanded)
+            pinnedOpen = false;
     }
     onSliderDraggingChanged: {
         if (!sliderDragging && !islandHover.hovered && !pinnedOpen)
@@ -185,13 +161,6 @@ StyledRect {
         }
 
         target: Brightness
-    }
-
-    Timer {
-        id: confirmResetTimer
-
-        interval: 3500
-        onTriggered: root.pendingPowerAction = ""
     }
 
     Timer {
@@ -358,21 +327,6 @@ StyledRect {
                 visible: root.batteryAvailable
                 widthBattery: root.scaled(34)
             }
-
-            // Always-visible top-right power trigger button
-            FloatingButton {
-                Layout.preferredHeight: root.scaled(28)
-                Layout.preferredWidth: root.scaled(28)
-                backgroundRadius: Appearance.rounding.full
-                color: root.pinnedOpen ? Colours.m3Colors.m3PrimaryContainer : Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.9)
-                icon.color: root.pinnedOpen ? Colours.m3Colors.m3OnPrimaryContainer : Colours.m3Colors.m3OnSurface
-                icon.name: "power_settings_new"
-                icon.size: root.scaled(16)
-                size: "small"
-                tooltipPosition: Edges.Bottom
-                tooltipText: root.pinnedOpen ? qsTr("Close power & controls") : qsTr("Power & controls")
-                onClicked: root.togglePinnedPowerPanel()
-            }
         }
     }
 
@@ -458,6 +412,7 @@ StyledRect {
                 FloatingButton {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
+                    backgroundRadius: root.scaled(12)
                     color: Colours.m3Colors.m3SurfaceContainerHighest
                     icon.color: Colours.m3Colors.m3OnSurface
                     icon.name: "bedtime"
@@ -465,87 +420,35 @@ StyledRect {
                     size: "regular"
                     tooltipPosition: Edges.Bottom
                     tooltipText: qsTr("Suspend")
-                    onClicked: root.triggerPowerAction("suspend", ["systemctl", "suspend"])
+                    onClicked: root.requestPowerAction(qsTr("Suspend"), qsTr("Do you want to suspend the system?"), qsTr("Suspend"), "bedtime", false, ["systemctl", "suspend"])
                 }
 
                 FloatingButton {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
-                    color: root.pendingPowerAction === "reboot" ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: root.pendingPowerAction === "reboot" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                    backgroundRadius: root.scaled(12)
+                    color: Colours.m3Colors.m3SurfaceContainerHighest
+                    icon.color: Colours.m3Colors.m3OnSurface
                     icon.name: "restart_alt"
                     icon.size: root.scaled(18)
                     size: "regular"
                     tooltipPosition: Edges.Bottom
-                    tooltipText: root.pendingPowerAction === "reboot" ? qsTr("Confirm reboot") : qsTr("Reboot")
-                    onClicked: root.triggerPowerAction("reboot", ["systemctl", "reboot"])
+                    tooltipText: qsTr("Reboot")
+                    onClicked: root.requestPowerAction(qsTr("Reboot"), qsTr("Do you want to reboot the system?"), qsTr("Reboot"), "restart_alt", true, ["systemctl", "reboot"])
                 }
 
                 FloatingButton {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
-                    color: root.pendingPowerAction === "poweroff" ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: root.pendingPowerAction === "poweroff" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                    backgroundRadius: root.scaled(12)
+                    color: Colours.m3Colors.m3SurfaceContainerHighest
+                    icon.color: Colours.m3Colors.m3OnSurface
                     icon.name: "power_settings_new"
                     icon.size: root.scaled(18)
                     size: "regular"
                     tooltipPosition: Edges.Bottom
-                    tooltipText: root.pendingPowerAction === "poweroff" ? qsTr("Confirm power off") : qsTr("Power off")
-                    onClicked: root.triggerPowerAction("poweroff", ["systemctl", "poweroff"])
-                }
-            }
-        }
-
-        // Power action confirmation banner
-        StyledRect {
-            Layout.fillWidth: true
-            color: root.greeterColors.errorBackground
-            implicitHeight: confirmRow.implicitHeight + root.scaled(Appearance.padding.small) * 2
-            radius: root.scaled(Appearance.rounding.small)
-            visible: root.pendingPowerAction !== ""
-
-            RowLayout {
-                id: confirmRow
-
-                spacing: root.scaled(Appearance.spacing.small)
-
-                anchors {
-                    left: parent.left
-                    leftMargin: root.scaled(Appearance.padding.normal)
-                    right: parent.right
-                    rightMargin: root.scaled(Appearance.padding.small)
-                    verticalCenter: parent.verticalCenter
-                }
-
-                Icon {
-                    color: root.greeterColors.errorText
-                    font.pixelSize: root.scaled(Appearance.fonts.size.normal)
-                    icon: "warning"
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    color: root.greeterColors.errorText
-                    font.pixelSize: root.scaled(Appearance.fonts.size.small)
-                    font.weight: Font.Medium
-                    text: root.pendingPowerAction === "reboot" ? qsTr("Click Reboot again to confirm") : qsTr("Click Power off again to confirm")
-                }
-
-                FloatingButton {
-                    Layout.preferredHeight: root.scaled(24)
-                    Layout.preferredWidth: root.scaled(24)
-                    backgroundRadius: Appearance.rounding.full
-                    color: "transparent"
-                    icon.color: root.greeterColors.errorText
-                    icon.name: "close"
-                    icon.size: root.scaled(15)
-                    size: "small"
-                    tooltipText: qsTr("Cancel")
-                    onClicked: {
-                        root.pendingPowerAction = "";
-                        confirmResetTimer.stop();
-                        root.interactionCompleted();
-                    }
+                    tooltipText: qsTr("Power off")
+                    onClicked: root.requestPowerAction(qsTr("Power off"), qsTr("Do you want to shut down the system?"), qsTr("Power off"), "power_settings_new", true, ["systemctl", "poweroff"])
                 }
             }
         }

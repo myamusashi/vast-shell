@@ -14,7 +14,8 @@ import "TextInputComponents" as TI
 Item {
     id: root
 
-    readonly property int   dotStep: 24
+    readonly property real  contentScale: height > 0 ? Math.max(0.6, Math.min(1.6, height / 44)) : 1.0
+    readonly property int   dotStep: Math.max(12, Math.round(24 * contentScale))
     readonly property bool  hasSelection: textInputField.selectionStart !== textInputField.selectionEnd
     readonly property bool  hasText: textInputField.text.length > 0
     readonly property alias isFocused: textInputField.activeFocus
@@ -27,12 +28,15 @@ Item {
     readonly property bool  unlockInProgress: root.pam ? root.pam.unlockInProgress : false
 
     property bool           autoFocus: true
+    property int            fontSize: Math.max(10, Math.round(Appearance.fonts.size.large * contentScale))
+    property int            horizontalMargin: Math.max(8, Math.round(Appearance.margin.large * contentScale))
     property bool           keyboardFocusable: true
     property var            pam: null
     property bool           passwordMode: false
     property string         placeholderText: ""
     property alias          text: textInputField.text
     property alias          toggleButtonVisible: visibilityToggleButton.visible
+    property int            toggleIconSize: Math.max(14, Math.round(Appearance.fonts.size.large * 1.5 * contentScale))
 
     signal                  accepted
     signal                  editingFinished
@@ -152,9 +156,9 @@ Item {
 
         anchors {
             left: parent.left
-            leftMargin: Appearance.margin.large
+            leftMargin: root.horizontalMargin
             right: parent.right
-            rightMargin: Appearance.margin.large
+            rightMargin: visibilityToggleButton.width + Math.max(6, Math.round(Appearance.margin.normal * root.contentScale)) + root.horizontalMargin
             verticalCenter: parent.verticalCenter
         }
     }
@@ -164,7 +168,8 @@ Item {
 
         StyledText {
             color: root.showFailure ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurfaceVariant
-            font.pixelSize: Appearance.fonts.size.large
+            elide: Text.ElideRight
+            font.pixelSize: root.fontSize
             text: root.placeholderText !== "" ? root.placeholderText : (root.pam ? (root.showFailure ? qsTr("Password invalid") : qsTr("Enter password")) : "")
         }
     }
@@ -181,8 +186,10 @@ Item {
         id: passwordModeComponent
 
         TI.PasswordInput {
+            contentScale: root.contentScale
             dotsModel: dotsListModel
             hasSelection: root.hasSelection
+            horizontalMargin: root.horizontalMargin
             isFocused: root.isFocused
             isUnlocked: root.isUnlocked
             passwordInput: textInputField
@@ -205,7 +212,10 @@ Item {
         id: visibleModeComponent
 
         TI.VisibleInput {
+            contentScale: root.contentScale
+            fontSize: root.fontSize
             hasSelection: root.hasSelection
+            horizontalMargin: root.horizontalMargin
             isFocused: root.isFocused
             passwordInput: textInputField
             selectionEnd: root.selectionEnd
@@ -218,19 +228,20 @@ Item {
     Item {
         id: visibilityToggleButton
 
-        implicitHeight: 32
-        implicitWidth: 32
+        implicitHeight: Math.max(20, Math.round(32 * root.contentScale))
+        implicitWidth: Math.max(20, Math.round(32 * root.contentScale))
         z: 1
 
         anchors {
             right: parent.right
-            rightMargin: Appearance.margin.normal
+            rightMargin: Math.max(6, Math.round(Appearance.margin.normal * root.contentScale))
             verticalCenter: parent.verticalCenter
         }
 
         Icon {
+            anchors.centerIn: parent
             color: Colours.m3Colors.m3Primary
-            font.pixelSize: Appearance.fonts.size.large * 1.5
+            font.pixelSize: root.toggleIconSize
             icon: "visibility_off"
             opacity: root.passwordMode ? 1.0 : 0.0
             scale: root.passwordMode ? 1.0 : 0.5
@@ -249,8 +260,9 @@ Item {
         }
 
         Icon {
+            anchors.centerIn: parent
             color: Colours.m3Colors.m3Secondary
-            font.pixelSize: Appearance.fonts.size.large * 1.5
+            font.pixelSize: root.toggleIconSize
             icon: "visibility"
             opacity: root.passwordMode ? 0.0 : 1.0
             scale: root.passwordMode ? 0.5 : 1.0
