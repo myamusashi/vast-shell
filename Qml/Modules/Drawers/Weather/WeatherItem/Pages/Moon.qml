@@ -47,74 +47,87 @@ Pages {
                 RowLayout {
                     id: moonRow
 
-                    spacing: Appearance.spacing.large
+                    spacing: Appearance.spacing.normal
 
                     ColumnLayout {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
+                        Layout.preferredWidth: 0
 
                         StyledText {
+                            Layout.fillWidth: true
                             color: Colours.m3Colors.m3OnSurface
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.extraLarge
                             text: Weather.moonPhaseText(Weather.moonPhase)
+                            wrapMode: Text.WordWrap
                         }
 
                         StyledRect {
+                            Layout.fillWidth: true
                             color: Colours.m3Colors.m3SurfaceContainerHigh
                             implicitHeight: illumination.implicitHeight + 15
-                            implicitWidth: illumination.implicitWidth + Appearance.margin.normal * 2
 
                             StyledText {
                                 id: illumination
 
                                 color: Colours.m3Colors.m3OnSurface
-                                font.pixelSize: Appearance.fonts.size.large
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Illumination: %1%").arg(Weather.moonIllumination)
 
                                 anchors {
                                     left: parent.left
                                     leftMargin: Appearance.margin.normal
+                                    right: parent.right
+                                    rightMargin: Appearance.margin.normal
                                     verticalCenter: parent.verticalCenter
                                 }
                             }
                         }
 
                         StyledRect {
+                            Layout.fillWidth: true
                             color: Colours.m3Colors.m3SurfaceContainerHigh
                             implicitHeight: moonRise.implicitHeight + 15
-                            implicitWidth: moonRise.implicitWidth + Appearance.margin.normal * 2
 
                             StyledText {
                                 id: moonRise
 
                                 color: Colours.m3Colors.m3OnSurface
-                                font.pixelSize: Appearance.fonts.size.large
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Moonrise: %1").arg(Weather.moonRise)
 
                                 anchors {
                                     left: parent.left
                                     leftMargin: Appearance.margin.normal
+                                    right: parent.right
+                                    rightMargin: Appearance.margin.normal
                                     verticalCenter: parent.verticalCenter
                                 }
                             }
                         }
 
                         StyledRect {
+                            Layout.fillWidth: true
                             color: Colours.m3Colors.m3SurfaceContainerHigh
                             implicitHeight: moonSet.implicitHeight + 15
-                            implicitWidth: moonSet.implicitWidth + Appearance.margin.normal * 2
 
                             StyledText {
                                 id: moonSet
 
                                 color: Colours.m3Colors.m3OnSurface
-                                font.pixelSize: Appearance.fonts.size.large
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Moonset: %1").arg(Weather.moonSet)
 
                                 anchors {
                                     left: parent.left
                                     leftMargin: Appearance.margin.normal
+                                    right: parent.right
+                                    rightMargin: Appearance.margin.normal
                                     verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -122,7 +135,9 @@ Pages {
                     }
 
                     Image {
-                        readonly property var moonPhaseMap: ({
+                        readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+                        readonly property int  imageSize: Math.max(72, Math.min(110, Math.round(moonRow.width * 0.34)))
+                        readonly property var  moonPhaseMap: ({
                                 "New Moon": "NewMoon",
                                 "Waxing Crescent": "WaxingCrescentMoon",
                                 "First Quarter": "FirstQuarterMoon",
@@ -134,16 +149,16 @@ Pages {
                             })
 
                         Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                        Layout.minimumHeight: 120
-                        Layout.minimumWidth: 120
-                        Layout.preferredHeight: 120
-                        Layout.preferredWidth: 120
+                        Layout.minimumHeight: imageSize
+                        Layout.minimumWidth: imageSize
+                        Layout.preferredHeight: imageSize
+                        Layout.preferredWidth: imageSize
                         asynchronous: true
                         cache: true
                         fillMode: Image.PreserveAspectFit
                         smooth: true
                         source: `${Paths.projectRoot}/Assets/weather_icon/${moonPhaseMap[Weather.moonPhase.trim()] ?? "FullMoon"}.svg`
-                        sourceSize: Qt.size(120, 120)
+                        sourceSize: Qt.size(Math.ceil(imageSize * dpr), Math.ceil(imageSize * dpr))
                     }
                 }
             }

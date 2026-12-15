@@ -18,8 +18,8 @@ MaterialShape {
     MaterialShape {
         anchors.centerIn: parent
         color: Colours.m3Colors.m3Primary
-        implicitHeight: 135
-        implicitWidth: 135
+        implicitHeight: Math.round(Math.min(parent.width, parent.height) * 0.9)
+        implicitWidth: Math.round(Math.min(parent.width, parent.height) * 0.9)
         opacity: 0.5
         rotation: Math.round(Weather.windDirectionDegrees / 22.5) * 22.5
         shape: MaterialShape.Arrow

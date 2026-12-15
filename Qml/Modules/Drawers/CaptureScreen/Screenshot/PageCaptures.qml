@@ -67,11 +67,14 @@ WrapperItem {
         GridView {
             id: gridView
 
+            readonly property int  columnCount: Math.max(2, Math.floor(width / 110))
+            readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+
             Layout.fillHeight: true
             Layout.fillWidth: true
             boundsBehavior: Flickable.StopAtBounds
-            cellHeight: 96 + Appearance.spacing.small
-            cellWidth: 104 + Appearance.spacing.small
+            cellHeight: Math.max(88, Math.round(cellWidth * 0.92))
+            cellWidth: Math.max(80, Math.floor(width / columnCount))
             clip: true
             focus: true
             keyNavigationEnabled: true
@@ -85,9 +88,9 @@ WrapperItem {
                 required property var modelData
 
                 color: gridView.currentIndex === index ? Qt.alpha(Colours.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
-                height: 96
+                height: Math.max(40, gridView.cellHeight - Appearance.spacing.small)
                 radius: Appearance.rounding.small
-                width: 104
+                width: Math.max(40, gridView.cellWidth - Appearance.spacing.small)
 
                 Image {
                     id: thumbnail
@@ -97,10 +100,10 @@ WrapperItem {
                     cache: true
                     clip: true
                     fillMode: Image.PreserveAspectCrop
-                    height: 80
+                    height: Math.max(32, parent.height - Appearance.margin.larger)
                     source: delegateRoot.modelData.path ? "file://" + delegateRoot.modelData.path : ""
-                    sourceSize: Qt.size(160, 160)
-                    width: 88
+                    sourceSize: Qt.size(Math.ceil(Math.max(width, 88) * gridView.dpr), Math.ceil(Math.max(height, 80) * gridView.dpr))
+                    width: Math.max(32, parent.width - Appearance.margin.larger)
                 }
 
                 Icon {

@@ -138,13 +138,15 @@ StyledRect {
                             Image {
                                 id: thumbImage
 
+                                readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+
                                 anchors.centerIn: parent
                                 asynchronous: true
                                 cache: true
                                 fillMode: Image.PreserveAspectCrop
                                 height: 40
                                 source: thumbLoader.thumbPath
-                                sourceSize: Qt.size(40, 40)
+                                sourceSize: Qt.size(Math.ceil(40 * dpr), Math.ceil(40 * dpr))
                                 width: 40
                             }
 
@@ -182,7 +184,9 @@ StyledRect {
                         }
 
                         StyledText {
+                            Layout.fillWidth: true
                             color: Colours.m3Colors.m3OnSurfaceVariant
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.small
                             text: {
                                 const ts = delegateRoot.modelData.created;

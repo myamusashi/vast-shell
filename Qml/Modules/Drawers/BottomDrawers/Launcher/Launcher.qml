@@ -230,10 +230,12 @@ Item {
                     StyledText {
                         Layout.fillWidth: true
                         color: Colours.m3Colors.m3OnSurfaceVariant
+                        elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.large
                         horizontalAlignment: Text.AlignHCenter
                         text: LauncherServices.emptyText
                         visible: listView.count === 0
+                        wrapMode: Text.WordWrap
                     }
                 }
             }

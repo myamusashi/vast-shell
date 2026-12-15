@@ -26,8 +26,8 @@ void main() {
     // Distance from rounded box boundary in pixels
     float dist = roundedBoxSDF(p, halfBoxSize, cornerRadius);
 
-    // Guarantee >= 0.5px transition for crisp anti-aliasing when blur == 0
-    float softness = max(blur, 0.5);
+    // Guarantee >= 0.5px DPR-safe transition for crisp anti-aliasing when blur == 0
+    float softness = max(blur, max(fwidth(dist) * 0.75, 0.5));
 
     // Normalized transition across [-softness, +softness]
     // Hits exact 0.0 at the quad edge (no clipping seam) and 0.5 at the box edge

@@ -44,6 +44,7 @@ StyledRect {
         StyledText {
             id: audioDescriptionText
 
+            Layout.fillWidth: true
             color: root.isSelected ? Colours.m3Colors.m3Primary : audioDeviceMouseArea.containsMouse ? Colours.m3Colors.m3OnSurface : Colours.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.normal
@@ -63,19 +64,14 @@ StyledRect {
             type: Icon.Material
             visible: root.isSelected
         }
-
-        Item {
-            Layout.fillWidth: true
-        }
     }
 
     MArea {
         id: audioDeviceMouseArea
 
+        anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        implicitHeight: parent.height
-        implicitWidth: audioDescriptionText.contentWidth
         onClicked: root.select(root.audioName)
     }
 }

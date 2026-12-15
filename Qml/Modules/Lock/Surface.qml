@@ -346,7 +346,7 @@ WlSessionLockSurface {
                 anchors {
                     horizontalCenter: parent.horizontalCenter
                     top: parent.top
-                    topMargin: Appearance.margin.large * 1.5
+                    topMargin: Math.round(Appearance.margin.large * 1.5)
                 }
             }
 
@@ -355,7 +355,7 @@ WlSessionLockSurface {
 
                 color: root.maskColor
                 font.bold: true
-                font.pixelSize: Appearance.fonts.size.extraLarge * 10
+                font.pixelSize: Math.round(Math.min(Appearance.fonts.size.extraLarge * 10, Math.max(96, root.height * 0.28)))
                 horizontalAlignment: Text.AlignHCenter
                 opacity: root.inputBuffer.length > 0 || root.showErrorMessage ? 1.0 : 0.35
                 text: root.maskedBuffer.length > 0 ? root.maskedBuffer : (root.showErrorMessage ? "" : "·")

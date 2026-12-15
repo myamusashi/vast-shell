@@ -16,25 +16,33 @@ layout(std140, binding = 0) uniform buf {
     vec4  shadowColor;
 };
 
-bool inCutout(float coord, vec4 c0, vec4 c1) {
-    return (coord >= c0.x && coord <= c0.y)
-        || (coord >= c0.z && coord <= c0.w)
-        || (coord >= c1.x && coord <= c1.y)
-        || (coord >= c1.z && coord <= c1.w);
+float cutoutMask(float coord, vec4 c0, vec4 c1, float aa) {
+    float m = 0.0;
+    if (c0.y > c0.x)
+        m = max(m, smoothstep(c0.x - aa, c0.x + aa, coord) * (1.0 - smoothstep(c0.y - aa, c0.y + aa, coord)));
+    if (c0.w > c0.z)
+        m = max(m, smoothstep(c0.z - aa, c0.z + aa, coord) * (1.0 - smoothstep(c0.w - aa, c0.w + aa, coord)));
+    if (c1.y > c1.x)
+        m = max(m, smoothstep(c1.x - aa, c1.x + aa, coord) * (1.0 - smoothstep(c1.y - aa, c1.y + aa, coord)));
+    if (c1.w > c1.z)
+        m = max(m, smoothstep(c1.z - aa, c1.z + aa, coord) * (1.0 - smoothstep(c1.w - aa, c1.w + aa, coord)));
+    return m;
 }
 
 void main() {
+    int   mode  = int(edgeMode + 0.5);
+    float along = (mode <= 1)
+        ? (spanStart + qt_TexCoord0.x * spanLength)
+        : (spanStart + qt_TexCoord0.y * spanLength);
+    float aa    = max(fwidth(along) * 0.5, 0.25);
+
     if (shadowColor.a <= 0.0 || shadowBlur <= 0.0 || edgeExtent <= 0.0) {
         fragColor = vec4(0.0);
         return;
     }
 
-    int   mode  = int(edgeMode + 0.5);
-    float along = (mode <= 1)
-        ? (spanStart + qt_TexCoord0.x * spanLength)
-        : (spanStart + qt_TexCoord0.y * spanLength);
-
-    if (inCutout(along, cutouts0, cutouts1)) {
+    float cutoutFactor = 1.0 - cutoutMask(along, cutouts0, cutouts1, aa);
+    if (cutoutFactor <= 0.0) {
         fragColor = vec4(0.0);
         return;
     }
@@ -50,7 +58,7 @@ void main() {
     }
 
     float t     = clamp((dist + shadowBlur) / (2.0 * shadowBlur), 0.0, 1.0);
-    float alpha = 1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0));
+    float alpha = (1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0))) * cutoutFactor;
 
     fragColor = shadowColor * (alpha * qt_Opacity);
 }

@@ -42,7 +42,7 @@ StyledRect {
     clip: true
     color: Colours.m3Colors.m3SurfaceContainer
     implicitHeight: 22
-    implicitWidth: windowNameMetrics.advanceWidth(root.displayedText) + Appearance.padding.small * 2
+    implicitWidth: Math.min(180, Math.ceil(windowNameMetrics.advanceWidth(root.displayedText)) + Appearance.padding.small * 2)
     radius: 6
     Behavior on implicitWidth {
         SpringAnimation {
@@ -171,12 +171,14 @@ StyledRect {
 
         anchors.horizontalCenter: parent.horizontalCenter
         color: Colours.m3Colors.m3OnSurface
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
         font.weight: Font.Medium
         height: parent.height
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         visible: false
+        width: Math.max(0, parent.width - Appearance.padding.small * 2)
     }
 
     StyledText {
@@ -184,12 +186,14 @@ StyledRect {
 
         anchors.horizontalCenter: parent.horizontalCenter
         color: Colours.m3Colors.m3OnSurface
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
         font.weight: Font.Medium
         height: parent.height
         horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
         text: root.displayedText
+        verticalAlignment: Text.AlignVCenter
+        width: Math.max(0, parent.width - Appearance.padding.small * 2)
         y: 0
     }
 

@@ -87,8 +87,8 @@ MaterialShape {
                 height: 18
                 radius: Appearance.rounding.normal
                 width: 18
-                x: parent.width / 2 + Math.cos(angle * Math.PI / 180) * canvas.indicatorDistance - width / 2
-                y: parent.height / 2 + Math.sin(angle * Math.PI / 180) * canvas.indicatorDistance - height / 2
+                x: Math.round(parent.width / 2 + Math.cos(angle * Math.PI / 180) * canvas.indicatorDistance - width / 2)
+                y: Math.round(parent.height / 2 + Math.sin(angle * Math.PI / 180) * canvas.indicatorDistance - height / 2)
             }
         }
     }

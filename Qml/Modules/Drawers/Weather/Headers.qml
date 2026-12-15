@@ -84,7 +84,8 @@ ColumnLayout {
 
         ColumnLayout {
             Layout.fillHeight: true
-            Layout.preferredWidth: 240
+            Layout.fillWidth: true
+            Layout.preferredWidth: 0
             spacing: Appearance.spacing.normal
 
             RowLayout {
@@ -93,14 +94,14 @@ ColumnLayout {
 
                 StyledText {
                     color: Colours.m3Colors.m3Primary
-                    font.pixelSize: Appearance.fonts.size.extraLarge * 1.5
+                    font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.5)
                     font.weight: Font.DemiBold
                     text: Weather.temperature + "°"
                 }
 
                 Icon {
                     color: Colours.m3Colors.m3Primary
-                    font.pixelSize: Appearance.fonts.size.extraLarge * 1.5
+                    font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.5)
                     icon: Weather.weatherIcon
                     type: Icon.Weather
                 }
@@ -154,21 +155,28 @@ ColumnLayout {
 
         ColumnLayout {
             Layout.fillHeight: true
-            Layout.preferredWidth: 240
+            Layout.fillWidth: true
+            Layout.preferredWidth: 0
             spacing: Appearance.spacing.small
 
             StyledText {
                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.medium
                 font.weight: Font.DemiBold
+                horizontalAlignment: Text.AlignRight
                 text: Weather.weatherCondition
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
+                horizontalAlignment: Text.AlignRight
                 text: qsTr("Feels like %1°").arg(Weather.feelsLike)
             }
 
@@ -178,7 +186,12 @@ ColumnLayout {
 
             RowLayout {
                 Layout.alignment: Qt.AlignBottom | Qt.AlignRight
+                Layout.fillWidth: true
                 spacing: Appearance.spacing.small
+
+                Item {
+                    Layout.fillWidth: true
+                }
 
                 Icon {
                     color: Colours.m3Colors.m3OnSurface
@@ -188,7 +201,9 @@ ColumnLayout {
                 }
 
                 StyledText {
+                    Layout.maximumWidth: Math.max(40, parent.width - 28)
                     color: Colours.m3Colors.m3OnSurface
+                    elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: FormatTimeUtils.formatTimestampRelative(parseInt(Weather.lastUpdateWeather))

@@ -52,7 +52,7 @@ WrapperItem {
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/cornerFillet.frag.qsb"
-        implicitHeight: root.radius
-        implicitWidth: root.radius
+        implicitHeight: Math.ceil(root.radius)
+        implicitWidth: Math.ceil(root.radius)
     }
 }

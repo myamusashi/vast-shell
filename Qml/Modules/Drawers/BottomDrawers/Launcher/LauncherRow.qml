@@ -28,7 +28,7 @@ Item {
     signal                   rowClicked(int rowIndex)
     signal                   rowHovered(int rowIndex)
 
-    implicitHeight: 50
+    implicitHeight: Math.max(50, Math.ceil(rowContent.implicitHeight) + Appearance.padding.small * 2)
     implicitWidth: 300
 
     MArea {
@@ -39,6 +39,8 @@ Item {
     }
 
     RowLayout {
+        id: rowContent
+
         anchors.fill: parent
         spacing: Appearance.spacing.normal
 

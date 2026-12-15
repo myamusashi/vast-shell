@@ -18,13 +18,17 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         color: Colours.m3Colors.m3OnBackground
-        font.pixelSize: Appearance.fonts.size.extraLarge * 1.5
+        elide: Text.ElideRight
+        font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.5)
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: 24
         text: Qt.formatDateTime(Time.date, "h:mm:ss ap")
     }
 
     StyledText {
         Layout.fillWidth: true
         color: Colours.m3Colors.m3Primary
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.large
         font.weight: 700
         text: Qt.formatDate(CelestialProgress.now, "dddd")
@@ -33,6 +37,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         color: Qt.alpha(Colours.m3Colors.m3OnSurfaceVariant, 0.6)
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.medium
         text: Qt.formatDate(CelestialProgress.now, "d MMMM yyyy")
     }

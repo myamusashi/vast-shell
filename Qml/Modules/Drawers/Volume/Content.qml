@@ -27,13 +27,19 @@ Item {
         }
     }
 
-    Row {
-        id: perAppContainer
+    Flickable {
+        id: perAppFlick
 
+        readonly property real availablePerAppWidth: Math.max(0, root.width - mainVolumeControl.width - 25)
+
+        boundsBehavior: Flickable.StopAtBounds
         clip: true
+        contentHeight: perAppContainer.height
+        contentWidth: perAppContainer.width
+        flickableDirection: Flickable.HorizontalFlick
         height: mainVolumeControl.height
-        spacing: root.controller.itemSpacing
-        width: root.controller.openPerAppVolume ? root.perAppWidth : 0
+        interactive: contentWidth > width
+        width: root.controller.openPerAppVolume ? Math.min(root.perAppWidth, availablePerAppWidth) : 0
         Behavior on width {
             NAnim {
                 duration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -47,19 +53,27 @@ Item {
             verticalCenter: parent.verticalCenter
         }
 
-        Repeater {
-            id: repeater
+        Row {
+            id: perAppContainer
 
-            model: root.linkTracker.linkGroups
-            delegate: VerticalVolumeControl {
-                required property PwLinkGroup modelData
+            height: mainVolumeControl.height
+            spacing: root.controller.itemSpacing
+            width: root.perAppWidth
 
-                audioNode: modelData.source
-                height: perAppContainer.height
-                itemSize: root.controller.itemSize
-                showAppIcon: true
-                sliderHeight: root.controller.sliderHeight
-                width: root.controller.itemSize
+            Repeater {
+                id: repeater
+
+                model: root.linkTracker.linkGroups
+                delegate: VerticalVolumeControl {
+                    required property PwLinkGroup modelData
+
+                    audioNode: modelData.source
+                    height: perAppContainer.height
+                    itemSize: root.controller.itemSize
+                    showAppIcon: true
+                    sliderHeight: root.controller.sliderHeight
+                    width: root.controller.itemSize
+                }
             }
         }
     }

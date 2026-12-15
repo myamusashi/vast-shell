@@ -16,6 +16,8 @@ Item {
 
     required property ShellScreen screen
 
+    readonly property int         effectiveIconSlot: Math.max(24, Math.min(Configs.dock.iconSlot, Math.floor(height - Appearance.spacing.small * 2)))
+
     property var                  parentWindow: null
 
     anchors {
@@ -32,7 +34,7 @@ Item {
 
             readonly property bool isDragging: draggingIndex >= 0
             readonly property real slotStep: slotWidth + Appearance.spacing.small
-            readonly property real slotWidth: Configs.dock.iconSlot + Appearance.spacing.small * 2
+            readonly property real slotWidth: root.effectiveIconSlot + Appearance.spacing.small * 2
 
             property string        draggedEntryId: ""
             property real          draggedX: 0
@@ -44,6 +46,7 @@ Item {
             Layout.fillWidth: false
             Layout.minimumWidth: 0
             Layout.preferredWidth: implicitWidth
+            clip: !isDragging
             implicitHeight: slotWidth
             implicitWidth: DockServices.pinnedContentWidth
 
@@ -72,7 +75,7 @@ Item {
                     draggable: true
                     entry: modelData
                     entryId: modelData.id
-                    iconSlot: Configs.dock.iconSlot
+                    iconSlot: root.effectiveIconSlot
                     isPinned: true
                     toplevel: null
                     x: isDragged ? pinnedTrack.draggedX : visualIndex * pinnedTrack.slotStep
@@ -116,7 +119,7 @@ Item {
                         if (pinnedTrack.isDragging)
                             return;
                         const point = mapToItem(null, 0, 0);
-                        dockPreview.showForIcon(entryId, point.x, point.y, width, height);
+                        dockPreview.showForIcon(entryId, Math.round(point.x), Math.round(point.y), Math.round(width), Math.round(height));
                     }
                     onHoverExited: dockPreview.iconExited(entryId)
                 }
@@ -152,7 +155,7 @@ Item {
                     entryId: toplevelEntry?.id ?? ""
                     entry: toplevelEntry
                     toplevel: modelData
-                    iconSlot: Configs.dock.iconSlot
+                    iconSlot: root.effectiveIconSlot
                     onActivated: DockServices.focusToplevel(modelData)
                     onContextMenuRequested: (anchorX, anchorY) => {
                         dockPreview.closePopup();
@@ -160,7 +163,7 @@ Item {
                     }
                     onHoverEntered: {
                         const point = mapToItem(null, 0, 0);
-                        dockPreview.showForIcon(entryId, point.x, point.y, width, height);
+                        dockPreview.showForIcon(entryId, Math.round(point.x), Math.round(point.y), Math.round(width), Math.round(height));
                     }
                     onHoverExited: dockPreview.iconExited(entryId)
                 }
@@ -180,8 +183,8 @@ Item {
             Layout.fillWidth: false
             Layout.minimumWidth: implicitWidth
             Layout.preferredWidth: implicitWidth
-            implicitHeight: Configs.dock.iconSlot + Appearance.spacing.small * 2
-            implicitWidth: Configs.dock.iconSlot + Appearance.spacing.small * 2
+            implicitHeight: root.effectiveIconSlot + Appearance.spacing.small * 2
+            implicitWidth: root.effectiveIconSlot + Appearance.spacing.small * 2
 
             Icon {
                 id: launcherIcon

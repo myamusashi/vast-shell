@@ -260,30 +260,41 @@ Item {
         visible: gridEntryList.count === 0
     }
 
-    Row {
-        id: pageIndicatorRow
+    Item {
+        id: pageIndicatorContainer
 
         anchors.bottom: horizontalScrollBar.top
         anchors.bottomMargin: Appearance.margin.small
-        anchors.horizontalCenter: parent.horizontalCenter
-        spacing: 6
+        anchors.left: parent.left
+        anchors.leftMargin: Appearance.margin.normal
+        anchors.right: parent.right
+        anchors.rightMargin: Appearance.margin.normal
+        clip: true
+        height: 6
         visible: gridEntryList.totalPages > 1
 
-        Repeater {
-            model: gridEntryList.totalPages
-            delegate: Rectangle {
-                required property int index
+        Row {
+            id: pageIndicatorRow
 
-                color: gridEntryList.currentPage === index ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OutlineVariant
-                implicitHeight: 6
-                implicitWidth: gridEntryList.currentPage === index ? 16 : 6
-                opacity: gridEntryList.currentPage === index ? 1.0 : 0.5
-                radius: 3
-                Behavior on implicitWidth {
-                    NAnim {}
-                }
-                Behavior on opacity {
-                    NAnim {}
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 6
+
+            Repeater {
+                model: gridEntryList.totalPages
+                delegate: Rectangle {
+                    required property int index
+
+                    color: gridEntryList.currentPage === index ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OutlineVariant
+                    implicitHeight: 6
+                    implicitWidth: gridEntryList.currentPage === index ? 16 : 6
+                    opacity: gridEntryList.currentPage === index ? 1.0 : 0.5
+                    radius: 3
+                    Behavior on implicitWidth {
+                        NAnim {}
+                    }
+                    Behavior on opacity {
+                        NAnim {}
+                    }
                 }
             }
         }

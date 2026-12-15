@@ -25,10 +25,10 @@ Drawer {
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: Appearance.rounding.normal
-    depth: parent.width * 0.3
+    depth: Math.round(Math.max(Math.min(400, parentHoleWidth), Math.min(580, parentHoleWidth * 0.32)))
     edge: Qt.LeftEdge
     filletRadius: 40
-    length: parent.height * 0.8
+    length: Math.round(Math.min(Math.max(0, parentHoleHeight - filletRadius * 2), Math.max(460, Math.min(880, parentHoleHeight * 0.85))))
     open: onFocusedMonitor && GlobalStates.isQuickSettingsOpen
 
     Loader {
@@ -126,7 +126,7 @@ Drawer {
         enabled: isCurrentPage
         opacity: isCurrentPage ? 1 : 0
         visible: opacity > 0
-        x: isCurrentPage ? 0 : currentIndex > pageIndex ? -parent.width * 0.05 : parent.width * 0.05
+        x: isCurrentPage ? 0 : Math.round(currentIndex > pageIndex ? -parent.width * 0.05 : parent.width * 0.05)
         z: isCurrentPage ? 1 : 0
         Behavior on opacity {
             NAnim {

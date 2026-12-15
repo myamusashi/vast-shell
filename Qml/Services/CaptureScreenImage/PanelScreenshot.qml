@@ -418,8 +418,12 @@ Scope {
                     return;
                 }
 
-                const scale    = root.multiCaptureScale;
-                const grabSize = Qt.size(Math.max(1, Math.round(modelData.outputWidth * scale)), Math.max(1, Math.round(modelData.outputHeight * scale)));
+                const scale       = root.multiCaptureScale;
+                const sliceX      = Math.round(modelData.outputX * scale);
+                const sliceY      = Math.round(modelData.outputY * scale);
+                const sliceRight  = Math.round((modelData.outputX + modelData.outputWidth) * scale);
+                const sliceBottom = Math.round((modelData.outputY + modelData.outputHeight) * scale);
+                const grabSize    = Qt.size(Math.max(1, sliceRight - sliceX), Math.max(1, sliceBottom - sliceY));
 
                 multiCropViewport.grabToImage(result => {
                     if (!root.isMultiCapturing)
@@ -428,8 +432,8 @@ Scope {
                     if (result && result.saveToFile(temporaryBmpPath)) {
                         root.capturedSlices.push({
                             path: temporaryBmpPath,
-                            x: Math.round(modelData.outputX * scale),
-                            y: Math.round(modelData.outputY * scale)
+                            x: sliceX,
+                            y: sliceY
                         });
                     }
                     root.pendingCaptureCount = Math.max(0, root.pendingCaptureCount - 1);
@@ -880,10 +884,14 @@ Scope {
                             root.pendingAction           = root.pendingWindowAction;
                             captureLoader.targetScreen   = screen;
                             captureLoader.targetToplevel = modelData.wayland;
-                            captureLoader.targetX        = Math.max(0, Math.min((screen?.width ?? 1) - 1, Math.round(at[0] - (screen?.x ?? 0))));
-                            captureLoader.targetY        = Math.max(0, Math.min((screen?.height ?? 1) - 1, Math.round(at[1] - (screen?.y ?? 0))));
-                            captureLoader.targetWidth    = Math.max(1, Math.round(size[0] || 1));
-                            captureLoader.targetHeight   = Math.max(1, Math.round(size[1] || 1));
+                            const targetX                = Math.max(0, Math.min((screen?.width ?? 1) - 1, Math.round(at[0] - (screen?.x ?? 0))));
+                            const targetY                = Math.max(0, Math.min((screen?.height ?? 1) - 1, Math.round(at[1] - (screen?.y ?? 0))));
+                            const maxW                   = Math.max(1, (screen?.width ?? 1) - targetX);
+                            const maxH                   = Math.max(1, (screen?.height ?? 1) - targetY);
+                            captureLoader.targetX        = targetX;
+                            captureLoader.targetY        = targetY;
+                            captureLoader.targetWidth    = Math.max(1, Math.min(maxW, Math.round(size[0] || 1)));
+                            captureLoader.targetHeight   = Math.max(1, Math.min(maxH, Math.round(size[1] || 1)));
                             captureLoader.cropRect       = Qt.rect(0, 0, 0, 0);
                             captureLoader.active         = true;
                             root.windowPickerOpen        = false;

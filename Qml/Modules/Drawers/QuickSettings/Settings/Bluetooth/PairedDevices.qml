@@ -8,7 +8,7 @@ import qs.Core.Configs
 import qs.Services
 
 ColumnLayout {
-    spacing: Appearance.spacing.small * 0.5
+    spacing: Math.round(Appearance.spacing.small * 0.5)
     visible: BluetoothServices.adapterEnabled
     clip: true
 

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Components.Button
@@ -8,7 +9,7 @@ import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
 
-Row {
+RowLayout {
     id: root
 
     property alias icon: iconItem.icon
@@ -16,12 +17,14 @@ Row {
 
     signal         clicked
 
+    Layout.fillWidth: true
     spacing: Appearance.spacing.normal
-    width: parent.width
+    width: parent ? parent.width : 0
 
     Icon {
         id: iconItem
 
+        Layout.alignment: Qt.AlignVCenter
         color: Colours.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.extraLarge
         icon: ""
@@ -31,23 +34,22 @@ Row {
     StyledText {
         id: titleItem
 
+        Layout.alignment: Qt.AlignVCenter
+        Layout.fillWidth: true
         color: Colours.m3Colors.m3OnSurface
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.extraLarge
         text: ""
-    }
-
-    Item {
-        height: 1
-        width: parent.width - iconItem.width - titleItem.width - closeButton.width - root.spacing * 3
     }
 
     FloatingButton {
         id: closeButton
 
+        Layout.alignment: Qt.AlignVCenter
         color: "transparent"
         icon.color: Colours.m3Colors.m3Red
         icon.name: "close"
-        icon.size: Appearance.fonts.size.large * 1.5
+        icon.size: Math.round(Appearance.fonts.size.large * 1.5)
         size: "regular"
         tooltipText: qsTr("Close")
         onClicked: root.clicked()

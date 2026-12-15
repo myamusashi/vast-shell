@@ -73,15 +73,15 @@ Pages {
                 width: parent.width
 
                 Row {
-                    height: 40
                     width: parent.width
 
                     Column {
                         spacing: 0
-                        width: parent.width / 2
+                        width: Math.floor(parent.width / 2)
 
                         StyledText {
                             color: Colours.m3Colors.m3Primary
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.large
                             horizontalAlignment: Text.AlignHCenter
                             text: qsTr("Sunrise")
@@ -90,8 +90,11 @@ Pages {
 
                         StyledText {
                             color: Colours.m3Colors.m3Primary
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.extraLarge
+                            fontSizeMode: Text.HorizontalFit
                             horizontalAlignment: Text.AlignHCenter
+                            minimumPixelSize: 16
                             text: Weather.sunRise
                             width: parent.width
                         }
@@ -99,10 +102,11 @@ Pages {
 
                     Column {
                         spacing: 0
-                        width: parent.width / 2
+                        width: Math.floor(parent.width / 2)
 
                         StyledText {
                             color: Colours.m3Colors.m3Primary
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.large
                             horizontalAlignment: Text.AlignHCenter
                             text: qsTr("Sunset")
@@ -111,8 +115,11 @@ Pages {
 
                         StyledText {
                             color: Colours.m3Colors.m3Primary
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.extraLarge
+                            fontSizeMode: Text.HorizontalFit
                             horizontalAlignment: Text.AlignHCenter
+                            minimumPixelSize: 16
                             text: Weather.sunSet
                             width: parent.width
                         }

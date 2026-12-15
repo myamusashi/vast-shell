@@ -57,8 +57,8 @@ WrapperRectangle {
 
         anchors {
             fill: parent
-            leftMargin: 20
-            rightMargin: 20
+            leftMargin: Appearance.margin.small
+            rightMargin: Appearance.margin.small
         }
 
         asynchronous: true

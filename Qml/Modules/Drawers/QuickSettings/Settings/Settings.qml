@@ -43,18 +43,25 @@ Item {
         }
 
         RowLayout {
-            Layout.alignment: Qt.AlignLeft
+            Layout.fillWidth: true
             spacing: Appearance.spacing.normal
 
             StyledText {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 0
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 text: root.isConnected ? `${SystemUsage.formatUsageMiB(SystemUsage.totalWiredDownloadUsage)} used today (${SystemUsage.wiredInterface})` : "Not connected"
             }
 
             StyledText {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 0
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
+                horizontalAlignment: Text.AlignRight
                 text: Networking.wifiEnabled ? `${SystemUsage.formatUsageMiB(SystemUsage.totalWirelessDownloadUsage)} used today (${root.wifiConnectedName})` : "Not connected"
             }
         }

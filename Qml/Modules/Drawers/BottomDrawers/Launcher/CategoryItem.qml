@@ -24,7 +24,7 @@ StyledRect {
     signal                   categoryClicked(string categoryId)
 
     color: root.selected ? Colours.m3Colors.m3SecondaryContainer : "transparent"
-    implicitHeight: 40
+    implicitHeight: Math.max(40, Math.ceil(contentRow.implicitHeight) + Appearance.padding.small * 2)
     implicitWidth: 160
     radius: Appearance.rounding.large
     Behavior on color {
@@ -32,6 +32,8 @@ StyledRect {
     }
 
     RowLayout {
+        id: contentRow
+
         spacing: Appearance.spacing.normal
 
         anchors {

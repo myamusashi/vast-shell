@@ -19,11 +19,15 @@ Drawer {
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: Appearance.rounding.normal
-    depth: 60 + (Volume.openPerAppVolume && loader.item ? loader.item.perAppWidth + Volume.itemSpacing : 0) // qmllint disable
+    depth: {
+        const rawDepth = 60 + (Volume.openPerAppVolume && loader.item ? loader.item.perAppWidth + Volume.itemSpacing : 0); // qmllint disable
+        const maxDepth = Math.max(60, Math.floor(parentHoleWidth - edgeOffset - 24));
+        return Math.min(Math.round(rawDepth), maxDepth);
+    }
     edge: Qt.RightEdge
     edgeOffset: session.visible ? session.width : 0
     filletRadius: 40
-    length: 280
+    length: Math.min(280, Math.max(180, Math.floor(parentHoleHeight - filletRadius * 2)))
     open: shown
 
     Loader {

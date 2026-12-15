@@ -131,6 +131,7 @@ Column {
 
     StyledText {
         color: Colours.m3Colors.m3OnSurfaceVariant
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
         maximumLineCount: root.isShowMoreBody ? 0 : 1
         text: root.modelData.body || ""

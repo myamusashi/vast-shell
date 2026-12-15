@@ -25,8 +25,8 @@ Scope {
     required property bool         triggerHovered
 
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
-    readonly property real         boardHeight: root.lyricsVisible ? 268 : 180
-    readonly property real         boardWidth: 336
+    readonly property real         boardHeight: Math.min(root.maxBoardHeight - 14, root.lyricsVisible ? 268 : 180)
+    readonly property real         boardWidth: Math.min(336, Math.max(240, Math.floor((root.monitor ? root.monitor.width : 1280) - 96)))
     readonly property color        dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
     readonly property color        dynOnSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
     readonly property color        dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurfaceVariant : Colours.m3Colors.m3OnSurfaceVariant
@@ -36,7 +36,11 @@ Scope {
     readonly property color        dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surfaceVariant : Colours.m3Colors.m3SurfaceVariant
     readonly property color        dynTertiary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.tertiary : Colours.m3Colors.m3Tertiary
     readonly property bool         lyricsVisible: Lyrics.lines.length > 0
-    readonly property real         maxBoardHeight: 282
+    readonly property real         maxBoardHeight: {
+        const screenHeight = root.monitor ? root.monitor.height : 720;
+        const maxAvailable = Math.max(180, Math.floor(screenHeight - root.barBottom - GlobalStates.reservedBottomSpace - 24));
+        return Math.min(282, maxAvailable);
+    }
     readonly property bool         showing: Players.active !== null && (root.triggerHovered || root.pointerInside || root.grace)
 
     property bool                  grace: false
@@ -95,8 +99,8 @@ Scope {
                 return [
                     {
                         edge: Qt.TopEdge,
-                        start: bodyStart - board.activeAttachedFillet,
-                        end: bodyEnd + board.activeAttachedFillet
+                        start: Math.floor(bodyStart - board.activeAttachedFillet),
+                        end: Math.ceil(bodyEnd + board.activeAttachedFillet)
                     }
                 ];
             }
@@ -149,7 +153,7 @@ Scope {
 
                 readonly property real screenWidth: root.monitor ? root.monitor.width : panelWindow.width
 
-                property real          animatedX: Math.round(root.targetX - board.width / 2)
+                property real          animatedX: Math.round(Math.max(0, Math.min(root.targetX - board.width / 2, Math.max(0, screenWidth - board.width))))
                 property bool          animateX: false
                 property bool          openReady: false
 

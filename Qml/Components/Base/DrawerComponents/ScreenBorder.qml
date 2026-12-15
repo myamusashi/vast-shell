@@ -10,7 +10,7 @@ Item {
 
     readonly property list<Item> borderBlurItems: [topBorderArea, bottomBorderArea, leftBorderArea, rightBorderArea]
     readonly property list<Item> borderMaskItems: [topBorderArea, bottomBorderArea, leftBorderArea, rightBorderArea, topLeftCornerArea, topRightCornerArea, bottomLeftCornerArea, bottomRightCornerArea]
-    readonly property real       cornerAreaSize: frame.effectiveInnerRadius
+    readonly property real       cornerAreaSize: Math.floor(frame.effectiveInnerRadius)
     readonly property var        edgeShadowCutouts: {
         const edges        = {
             top: [],
@@ -197,7 +197,7 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: root.width - frame.snappedRightThickness - root.cornerAreaSize
+        x: Math.round(root.width - frame.snappedRightThickness - root.cornerAreaSize)
         y: frame.snappedTopThickness
     }
 
@@ -208,7 +208,7 @@ Item {
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
         x: frame.snappedLeftThickness
-        y: root.height - frame.snappedBottomThickness - root.cornerAreaSize
+        y: Math.round(root.height - frame.snappedBottomThickness - root.cornerAreaSize)
     }
 
     Item {
@@ -217,8 +217,8 @@ Item {
         height: root.cornerAreaSize
         visible: root.cornerAreaSize > 0
         width: root.cornerAreaSize
-        x: root.width - frame.snappedRightThickness - root.cornerAreaSize
-        y: root.height - frame.snappedBottomThickness - root.cornerAreaSize
+        x: Math.round(root.width - frame.snappedRightThickness - root.cornerAreaSize)
+        y: Math.round(root.height - frame.snappedBottomThickness - root.cornerAreaSize)
     }
 
     // Declared last so drawers draw above the frame

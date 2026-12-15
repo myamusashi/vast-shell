@@ -32,12 +32,15 @@ Scope {
         component: PanelWindow {
             id: panelWindow
 
+            readonly property int screenHeight: screen ? screen.height : 720
+            readonly property int screenWidth: screen ? screen.width : 1280
+
             WlrLayershell.layer: Hypr.focusedWsHasFullscreen ? WlrLayer.Background : WlrLayer.Overlay
             anchors.bottom: true
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
-            implicitHeight: 720
-            implicitWidth: 320
+            implicitHeight: Math.max(160, Math.min(720, Math.floor(screenHeight - Configs.bar.barHeight - Configs.generals.outerBorderSize - Appearance.margin.large * 2)))
+            implicitWidth: Math.min(320, Math.max(220, Math.floor(screenWidth - Appearance.margin.large * 2)))
             margins.bottom: Appearance.margin.large // qmllint disable
             mask: Region {}
             screen: FocusedMonitor.hasPrimaryMonitor ? FocusedMonitor.targetScreen : null
@@ -51,7 +54,7 @@ Scope {
             ListView {
                 id: toastListView
 
-                height: Math.min(parent.height, contentHeight)
+                height: Math.ceil(Math.min(parent.height, contentHeight))
 
                 anchors {
                     bottom: parent.bottom

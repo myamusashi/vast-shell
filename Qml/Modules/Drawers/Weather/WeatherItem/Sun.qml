@@ -22,7 +22,7 @@ MaterialShape {
 
     ClippingWrapperRectangle {
         anchors.fill: parent
-        bottomLeftRadius: Appearance.rounding.large * 1.23
+        bottomLeftRadius: Math.round(Appearance.rounding.large * 1.23)
         bottomRightRadius: bottomLeftRadius
         color: "transparent"
 

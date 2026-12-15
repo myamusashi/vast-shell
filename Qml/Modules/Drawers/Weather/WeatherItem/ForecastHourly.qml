@@ -11,16 +11,13 @@ import qs.Services
 import qs.Components.Base
 
 StyledRect {
-    anchors.leftMargin: 10
-    anchors.rightMargin: 10
     color: Colours.m3Colors.m3SurfaceContainer
     implicitHeight: content.height
-    implicitWidth: parent.width
 
     ColumnLayout {
         id: content
 
-        implicitWidth: parent.width
+        width: parent.width
         spacing: 0
         visible: Weather.hourlyForecast && Weather.hourlyForecast.length > 0
 

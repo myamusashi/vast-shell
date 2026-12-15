@@ -15,7 +15,7 @@ WrapperItem {
     property bool                  open: false
 
     clip: true
-    height: border.topThickness
+    height: Math.round(border.topThickness)
     leftMargin: Appearance.margin.small
     rightMargin: Appearance.margin.small
 
@@ -30,41 +30,72 @@ WrapperItem {
         asynchronous: false
         height: root.barHeight
         sourceComponent: Item {
+            id: barContent
+
             anchors.fill: parent
 
-            Left {
+            Item {
+                id: leftClip
 
                 anchors {
                     left: parent.left
                     verticalCenter: parent.verticalCenter
                 }
 
-                screenBorder: root.border
-                spacing: Appearance.spacing.small
-                implicitHeight: parent.height
-                monitor: root.border.window
+                clip: true
+                height: parent.height
+                width: Math.max(0, middleSection.x - Appearance.spacing.small)
+
+                Left {
+
+                    anchors {
+                        left: parent.left
+                        verticalCenter: parent.verticalCenter
+                    }
+
+                    implicitHeight: parent.height
+                    monitor: root.border.window
+                    screenBorder: root.border
+                    spacing: Appearance.spacing.small
+                }
             }
 
             Middle {
-                anchors.centerIn: parent
-                screenBorder: root.border
-                spacing: Appearance.spacing.small
+                id: middleSection
+
+                anchors.verticalCenter: parent.verticalCenter
                 implicitHeight: parent.height
                 monitor: root.border.window
+                screenBorder: root.border
+                spacing: Appearance.spacing.small
+                x: Math.round((parent.width - width) / 2)
             }
 
-            Right {
+            Item {
+                id: rightClip
 
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
                 }
 
-                screenBorder: root.border
-                layoutDirection: Qt.RightToLeft
-                spacing: Appearance.spacing.small
-                implicitHeight: parent.height
-                monitor: root.border.window
+                clip: true
+                height: parent.height
+                width: Math.max(0, parent.width - (middleSection.x + middleSection.width) - Appearance.spacing.small)
+
+                Right {
+
+                    anchors {
+                        right: parent.right
+                        verticalCenter: parent.verticalCenter
+                    }
+
+                    implicitHeight: parent.height
+                    layoutDirection: Qt.RightToLeft
+                    monitor: root.border.window
+                    screenBorder: root.border
+                    spacing: Appearance.spacing.small
+                }
             }
         }
     }

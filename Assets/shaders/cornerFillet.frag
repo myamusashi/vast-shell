@@ -21,11 +21,17 @@ layout(std140, binding = 0) uniform buf {
     vec4  shadowColor;
 };
 
-bool inCutout(float coord, vec4 c0, vec4 c1) {
-    return (coord >= c0.x && coord <= c0.y)
-        || (coord >= c0.z && coord <= c0.w)
-        || (coord >= c1.x && coord <= c1.y)
-        || (coord >= c1.z && coord <= c1.w);
+float cutoutMask(float coord, vec4 c0, vec4 c1, float aa) {
+    float m = 0.0;
+    if (c0.y > c0.x)
+        m = max(m, smoothstep(c0.x - aa, c0.x + aa, coord) * (1.0 - smoothstep(c0.y - aa, c0.y + aa, coord)));
+    if (c0.w > c0.z)
+        m = max(m, smoothstep(c0.z - aa, c0.z + aa, coord) * (1.0 - smoothstep(c0.w - aa, c0.w + aa, coord)));
+    if (c1.y > c1.x)
+        m = max(m, smoothstep(c1.x - aa, c1.x + aa, coord) * (1.0 - smoothstep(c1.y - aa, c1.y + aa, coord)));
+    if (c1.w > c1.z)
+        m = max(m, smoothstep(c1.z - aa, c1.z + aa, coord) * (1.0 - smoothstep(c1.w - aa, c1.w + aa, coord)));
+    return m;
 }
 
 float shadowFalloff(float dist, float blur) {
@@ -40,14 +46,16 @@ void main() {
     if (c == 1 || c == 2) p.x = resolution.x - p.x;
     if (c == 2 || c == 3) p.y = resolution.y - p.y;
 
-    float cov = 0.0;
-    if (radius > 0.0 && fillColor.a > 0.0 && p.x < radius && p.y < radius) {
-        float d = length(p - vec2(radius)) - radius;
-        cov     = smoothstep(-0.75, 0.75, d);
-    }
+    float dBox   = max(p.x - radius, p.y - radius);
+    float dHole  = radius - length(p - vec2(radius));
+    float d      = max(dBox, dHole);
+    float aa     = max(fwidth(d) * 0.75, 0.25);
+    float cov    = (radius > 0.0 && fillColor.a > 0.0) ? smoothstep(aa, -aa, d) : 0.0;
 
-    float effectiveHorizontal = inCutout(worldPos.x, cutoutsHorizontal0, cutoutsHorizontal1) ? 0.0 : edgeHorizontal;
-    float effectiveVertical   = inCutout(worldPos.y, cutoutsVertical0, cutoutsVertical1) ? 0.0 : edgeVertical;
+    float aaH    = max(fwidth(worldPos.x) * 0.5, 0.25);
+    float aaV    = max(fwidth(worldPos.y) * 0.5, 0.25);
+    float effectiveHorizontal = edgeHorizontal * (1.0 - cutoutMask(worldPos.x, cutoutsHorizontal0, cutoutsHorizontal1, aaH));
+    float effectiveVertical   = edgeVertical * (1.0 - cutoutMask(worldPos.y, cutoutsVertical0, cutoutsVertical1, aaV));
 
     float shadowAlpha = 0.0;
     if (shadowBlur > 0.0 && shadowColor.a > 0.0 && (effectiveHorizontal > 0.0 || effectiveVertical > 0.0)) {

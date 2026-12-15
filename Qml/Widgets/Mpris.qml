@@ -94,6 +94,8 @@ StyledRect {
     Item {
         id: lyricsBox
 
+        readonly property int maxLyricsWidth: Math.min(260, Math.max(80, Math.floor((mprisRoot.monitor ? mprisRoot.monitor.width : 1280) * 0.18)))
+
         anchors {
             right: rowButton.left
             rightMargin: Appearance.spacing.small
@@ -103,7 +105,7 @@ StyledRect {
         clip: true
         height: 20
         visible: mprisRoot.displayedLyric !== ""
-        width: mprisRoot.displayedLyric !== "" ? lyricsMetrics.advanceWidth(mprisRoot.displayedLyric) + Appearance.padding.small : 0
+        width: mprisRoot.displayedLyric !== "" ? Math.min(maxLyricsWidth, Math.ceil(lyricsMetrics.advanceWidth(mprisRoot.displayedLyric)) + Appearance.padding.small) : 0
         Behavior on width {
             NAnim {
                 duration: Appearance.animations.durations.small

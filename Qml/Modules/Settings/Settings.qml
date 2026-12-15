@@ -29,7 +29,7 @@ LazyLoader {
     }
     component: FloatingWindow {
         color: GlobalStates.drawerColors
-        minimumSize: Qt.size(1100, 600)
+        minimumSize: Qt.size(860, 520)
         title: "settings window"
         onClosed: GlobalStates.isSettingsOpen = false
 

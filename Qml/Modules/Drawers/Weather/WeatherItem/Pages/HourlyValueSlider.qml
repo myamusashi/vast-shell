@@ -30,19 +30,21 @@ Slider {
         Rectangle {
             color: root.trackColorInactive
             implicitHeight: root.availableHeight
-            implicitWidth: root.trackWidth / 2
-            radius: root.trackWidth / 2
-            x: root.leftPadding + (root.availableWidth - width) / 2
+            implicitWidth: Math.round(root.trackWidth / 2)
+            radius: Math.round(root.trackWidth / 2)
+            x: Math.round(root.leftPadding + (root.availableWidth - width) / 2)
             y: root.topPadding
         }
 
         Rectangle {
+            readonly property real minActiveHeight: handleShape.height + Appearance.margin.small * 2
+
             anchors.bottom: parent.bottom
             color: root.trackColor
-            implicitHeight: root.availableHeight * root.position + Appearance.spacing.small + handleShape.height
-            implicitWidth: root.trackWidth * 1.2
-            radius: root.trackWidth / 2
-            x: root.leftPadding + (root.availableWidth - width) / 2
+            implicitHeight: Math.round(Math.min(root.availableHeight, minActiveHeight + Math.max(0, root.availableHeight - minActiveHeight) * root.position))
+            implicitWidth: Math.round(root.trackWidth * 1.2)
+            radius: Math.round(root.trackWidth / 2)
+            x: Math.round(root.leftPadding + (root.availableWidth - width) / 2)
 
             MaterialShape {
                 id: handleShape

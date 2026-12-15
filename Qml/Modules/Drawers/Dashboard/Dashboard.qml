@@ -24,10 +24,10 @@ Drawer {
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: Appearance.rounding.normal
-    depth: 500
+    depth: Math.round(Math.min(500, Math.max(Math.min(360, Math.max(0, parentHoleHeight - filletRadius - 12)), parentHoleHeight - filletRadius - 12)))
     edge: Qt.TopEdge
     filletRadius: 40
-    length: parent.width * 0.4
+    length: Math.round(Math.max(Math.min(620, Math.max(0, parentHoleWidth - filletRadius)), Math.min(820, parentHoleWidth * 0.45)))
     open: onFocusedMonitor && GlobalStates.isDashboardOpen
     onOpenChanged: {
         if (!open) {
@@ -89,6 +89,7 @@ Drawer {
 
                     Layout.fillHeight: false
                     Layout.fillWidth: true
+                    compact: container.depth < 450
                 }
 
                 Events {

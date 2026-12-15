@@ -11,12 +11,16 @@ import qs.Services
 Item {
     id: root
 
+    readonly property real       parentHoleHeight: parent?.holeHeight ?? (parent ? parent.height : 0) // qmllint disable missing-property
+    readonly property real       parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
+    readonly property real       parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
+    readonly property real       parentTopInset: parent?.topInset ?? 0 // qmllint disable missing-property
     readonly property list<Item> visibleMaskItems: [root, elevation.shadowItem]
 
     function                     calculateHeight() {
         var totalHeight = 0;
-        var spacing     = 10;
-        var padding     = 10;
+        var spacing     = Appearance.spacing.normal;
+        var padding     = 15;
 
         if (GlobalStates.isOSDVisible("capslock"))
             totalHeight += 50;
@@ -32,17 +36,14 @@ Item {
         if (activeCount > 1)
             totalHeight += (activeCount - 1) * spacing;
 
-        return totalHeight > 0 ? totalHeight + (padding * 2) : 0;
-    }
-
-    anchors {
-        horizontalCenter: parent.horizontalCenter
-        verticalCenter: parent.verticalCenter
+        return totalHeight > 0 ? Math.ceil(totalHeight + (padding * 2)) : 0;
     }
 
     implicitHeight: calculateHeight()
-    implicitWidth: parent.width * 0.15
+    implicitWidth: Math.round(Math.min(320, Math.max(220, parentHoleWidth * 0.16)))
     visible: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) && implicitHeight > 0 // qmllint disable
+    x: Math.round(parentLeftInset + (parentHoleWidth - width) / 2)
+    y: Math.round(parentTopInset + (parentHoleHeight - height) / 2)
     Behavior on implicitHeight {
         NAnim {
             duration: Appearance.animations.durations.expressiveDefaultSpatial

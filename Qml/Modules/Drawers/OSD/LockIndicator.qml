@@ -37,14 +37,18 @@ Item {
 
             StyledText {
                 color: Colours.m3Colors.m3OnBackground
-                font.pixelSize: Appearance.fonts.size.large * 1.5
+                elide: Text.ElideRight
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                 font.weight: Font.Medium
                 text: root.label
+                width: Math.min(implicitWidth, Math.max(0, root.width - lockIcon.width - Appearance.spacing.normal - 8))
             }
 
             Icon {
+                id: lockIcon
+
                 color: root.indicator ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3Tertiary
-                font.pixelSize: Appearance.fonts.size.large * 1.5
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                 icon: root.icon
             }
         }

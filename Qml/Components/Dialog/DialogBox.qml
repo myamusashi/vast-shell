@@ -36,6 +36,7 @@ LazyLoader {
 
         WlrLayershell.keyboardFocus: root.needKeyboardFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         WlrLayershell.layer: WlrLayer.Overlay
+        exclusionMode: ExclusionMode.Ignore
         screen: FocusedMonitor.hasPrimaryMonitor ? FocusedMonitor.targetScreen : null
         BackgroundEffect.blurRegion: Region {
             item: dialogCard
@@ -72,20 +73,25 @@ LazyLoader {
         StyledRect {
             id: dialogCard
 
-            anchors.centerIn: parent
+            readonly property int maxCardHeight: Math.max(120, Math.floor(panel.height - 32))
+            readonly property int maxCardWidth: Math.max(240, Math.floor(panel.width - 32))
+
             border.color: Colours.m3Colors.m3Outline
             border.width: 2
+            clip: true
             color: Colours.overlayColor(Colours.m3Colors.m3SurfaceTint, Colours.m3Colors.m3SurfaceContainerHigh, Configs.generals.alpha)
-            implicitHeight: column.height + root.cardPaddingHeight
-            implicitWidth: column.width + root.cardPaddingWidth
+            implicitHeight: Math.min(maxCardHeight, Math.ceil(column.height + root.cardPaddingHeight))
+            implicitWidth: Math.min(maxCardWidth, Math.ceil(column.width + root.cardPaddingWidth))
             radius: Appearance.rounding.large
+            x: Math.round((parent.width - width) / 2)
+            y: Math.round((parent.height - height) / 2)
 
             Column {
                 id: column
 
                 anchors.centerIn: parent
                 spacing: root.contentSpacing
-                width: Math.min(root.contentMaxWidth, Math.max(root.contentMinWidth, rowButtons.implicitWidth))
+                width: Math.min(root.contentMaxWidth, Math.max(160, dialogCard.maxCardWidth - root.cardPaddingWidth), Math.max(Math.min(root.contentMinWidth, Math.max(160, dialogCard.maxCardWidth - root.cardPaddingWidth)), rowButtons.implicitWidth))
                 Keys.onBacktabPressed: tabNav.previous()
                 Keys.onTabPressed: tabNav.next()
 

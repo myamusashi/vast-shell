@@ -219,10 +219,12 @@ Scope {
             StyledRect {
                 id: container
 
+                readonly property real effectiveMaxWidth: root.maxWidth
+
                 anchors.fill: parent
                 color: Colours.m3Colors.m3InverseSurface
-                implicitHeight: Math.max(24, label.implicitHeight + 8)
-                implicitWidth: Math.min(root.maxWidth, Math.max(40, label.implicitWidth + 16))
+                implicitHeight: Math.ceil(Math.max(24, label.implicitHeight + 8))
+                implicitWidth: Math.ceil(Math.min(effectiveMaxWidth, Math.max(40, label.implicitWidth + 16)))
                 opacity: root.shown && tooltipWindow.appeared ? 1 : 0
                 radius: 4
                 visible: opacity > 0
@@ -245,7 +247,7 @@ Scope {
                     font.pixelSize: Appearance.fonts.size.small
                     maximumLineCount: 1
                     text: root.latchedText.length > 0 ? root.latchedText : root.text
-                    width: Math.min(implicitWidth, root.maxWidth - 16)
+                    width: Math.min(Math.ceil(implicitWidth), Math.max(0, container.effectiveMaxWidth - 16))
                 }
             }
         }

@@ -55,6 +55,7 @@ WrapperRectangle {
             StyledText {
                 Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.large
                 text: Qt.formatDate(root.selectedDate, "d, MMMM yyyy")
                 visible: !root.addingTodo

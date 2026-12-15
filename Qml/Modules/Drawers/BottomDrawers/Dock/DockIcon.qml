@@ -108,10 +108,10 @@ Item {
         border.color: root.hasFocusedToplevel ? "transparent" : Colours.m3Colors.m3OutlineVariant
         border.width: root.hasFocusedToplevel ? 0 : 1
         color: root.hasFocusedToplevel ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3SurfaceContainerHighest
-        height: 14
+        height: Math.max(14, Math.ceil(countBadgeText.implicitHeight) + 2)
         radius: Appearance.rounding.full
         visible: root.showsNumberBadge
-        width: Math.max(16, countBadgeText.implicitWidth + 8)
+        width: Math.max(16, Math.ceil(countBadgeText.implicitWidth) + 8)
 
         StyledText {
             id: countBadgeText
@@ -197,7 +197,7 @@ Item {
         enabled: root.entry !== null && !root.dragging
         onClicked: mouse => {
             const point = root.mapToItem(null, mouse.x, 0);
-            root.contextMenuRequested(point.x, point.y);
+            root.contextMenuRequested(Math.round(point.x), Math.round(point.y));
         }
     }
 

@@ -84,7 +84,7 @@ Item {
 
             border {
                 color: Colours.m3Colors.m3OutlineVariant
-                width: 1.5
+                width: 1
             }
 
             ClippingWrapperRectangle {

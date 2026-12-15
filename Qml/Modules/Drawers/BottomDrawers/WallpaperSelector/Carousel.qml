@@ -24,10 +24,10 @@ Item {
         return firstCenter + (secondCenter - firstCenter) * fraction;
     }
     readonly property real fraction: position - baseIndex
-    readonly property real largeWidth: unitWidth * 1.2
+    readonly property real largeWidth: Math.round(unitWidth * 1.2)
     readonly property int  lastVisibleIndex: Math.min(count - 1, baseIndex + windowRadius)
-    readonly property real smallWidth: unitWidth * 0.72
-    readonly property real unitWidth: width / (Configs.wallpaper.visibleWallpaper + 1)
+    readonly property real smallWidth: Math.round(unitWidth * 0.72)
+    readonly property real unitWidth: Math.round(width / (Configs.wallpaper.visibleWallpaper + 1))
     readonly property int  windowCount: count > 0 ? Math.max(0, lastVisibleIndex - firstVisibleIndex + 1) : 0
     readonly property int  windowRadius: Math.ceil((Configs.wallpaper.visibleWallpaper + 1) / 1.4) + 2
 
@@ -111,8 +111,8 @@ Item {
             thumbnailAvailability: root.thumbnailAvailability
             viewportWidth: root.width
             visible: x + width > -root.unitWidth && x < root.width + root.unitWidth
-            width: root.widthOf(itemIndex)
-            x: root.width / 2 + root.leftEdgeOf(itemIndex) - root.focusX
+            width: Math.round(root.widthOf(itemIndex))
+            x: Math.round(root.width / 2 + root.leftEdgeOf(itemIndex) - root.focusX)
             onActivateRequested: path => root.applyWallpaper(path)
             onSelectRequested: idx => {
                 root.currentIndex = idx;

@@ -12,8 +12,11 @@ Item {
     id: root
 
     readonly property bool       onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property real       parentBottomInset: parent?.bottomInset ?? 0 // qmllint disable missing-property
+    readonly property real       parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
+    readonly property real       parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
     readonly property int        pillHeight: 104
-    readonly property int        pillWidth: 260
+    readonly property int        pillWidth: Math.min(260, Math.max(180, Math.floor(parentHoleWidth - Appearance.margin.large * 2)))
     readonly property bool       shouldShow: Brightness.available && GlobalStates.isOSDVisible("brightness")
     readonly property list<Item> visibleMaskItems: [root, elevation.shadowItem]
 
@@ -22,17 +25,13 @@ Item {
     implicitHeight: pillHeight
     implicitWidth: shouldShow && onFocusedMonitor ? pillWidth : 0
     visible: implicitWidth > 0
+    x: Math.round(parentLeftInset + (parentHoleWidth - width) / 2)
+    y: Math.round((parent ? parent.height : 0) - parentBottomInset - GlobalStates.reservedBottomSpace - Appearance.spacing.large - height)
     Behavior on implicitWidth {
         NAnim {
             duration: Appearance.animations.durations.expressiveDefaultSpatial
             easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
-    }
-
-    anchors {
-        bottom: parent.bottom
-        bottomMargin: 50
-        horizontalCenter: parent.horizontalCenter
     }
 
     Connections {
@@ -124,7 +123,7 @@ Item {
 
                             anchors.centerIn: parent
                             color: Colours.m3Colors.m3Primary
-                            font.pixelSize: Appearance.fonts.size.extraLarge * 1.4
+                            font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.4)
                             icon: "brightness_5"
 
                             // Lower brightness -> darker icon
@@ -141,7 +140,7 @@ Item {
                     StyledText {
                         anchors.centerIn: parent
                         color: Colours.m3Colors.m3OnSurface
-                        font.pixelSize: Appearance.fonts.size.extraLarge * 0.8
+                        font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 0.8)
                         font.weight: Font.DemiBold
                         opacity: pill.showLevel ? 1 : 0
                         scale: pill.showLevel ? 1 : 0.5

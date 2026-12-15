@@ -281,6 +281,8 @@ ColumnLayout {
             id: entryGrid
 
             Layout.fillHeight: true
+            Layout.fillWidth: !Configs.clipboard.enablePreview || root.width < (root.uiState.listWidth + root.uiState.previewWidth + Appearance.spacing.small * 2 + 1)
+            Layout.minimumWidth: Math.min(200, root.uiState.listWidth)
             Layout.preferredWidth: root.uiState.listWidth
             searchText: searchBar.searchField.text
             uiState: root.uiState
@@ -291,6 +293,7 @@ ColumnLayout {
 
             Layout.fillHeight: true
             Layout.fillWidth: true
+            Layout.minimumWidth: 160
             active: Configs.clipboard.enablePreview
             visible: active
             sourceComponent: RowLayout {
@@ -305,6 +308,7 @@ ColumnLayout {
 
                 Preview {
                     Layout.fillHeight: true
+                    Layout.fillWidth: true
                     Layout.preferredWidth: root.uiState.previewWidth
                     entryId: root.currentId
                     onCopyRequested: id => {

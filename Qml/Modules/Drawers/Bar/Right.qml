@@ -34,8 +34,8 @@ RowLayout {
 
     Wid.Battery {
         Layout.alignment: Qt.AlignVCenter
-        heightBattery: 16
-        widthBattery: 32
+        heightBattery: Math.max(12, Math.min(18, Math.round(root.height * 0.54)))
+        widthBattery: Math.round(heightBattery * 2)
     }
 
     Wid.Sound {

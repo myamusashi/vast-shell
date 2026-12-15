@@ -46,7 +46,7 @@ Variants {
         readonly property real            monitorHeight: {
             const monitor = panelWindow.currentHyprMonitor;
             if (monitor && monitor.width > 0 && monitor.height > 0)
-                return (panelWindow.monitorSwapsDimensions ? monitor.width : monitor.height) / panelWindow.monitorScale;
+                return Math.round((panelWindow.monitorSwapsDimensions ? monitor.width : monitor.height) / panelWindow.monitorScale);
             return panelWindow.modelData.height;
         }
         readonly property real            monitorScale: {
@@ -66,7 +66,7 @@ Variants {
         readonly property real            monitorWidth: {
             const monitor = panelWindow.currentHyprMonitor;
             if (monitor && monitor.width > 0 && monitor.height > 0)
-                return (panelWindow.monitorSwapsDimensions ? monitor.height : monitor.width) / panelWindow.monitorScale;
+                return Math.round((panelWindow.monitorSwapsDimensions ? monitor.height : monitor.width) / panelWindow.monitorScale);
             return panelWindow.modelData.width;
         }
         readonly property var             monitorWorkspaces: OverviewServices.monitorWorkspaces(panelWindow.modelData.name, panelWindow.monitorActiveWorkspaceAddress)
@@ -340,7 +340,7 @@ Variants {
                     onWindowCloseRequested: toplevel => toplevel?.wayland?.close()
                     onWindowDragEnded: (sceneX, sceneY) => panelWindow.finishToplevelDrag(sceneX, sceneY)
                     onWindowDragMoved: (sceneX, sceneY) => panelWindow.updateToplevelDragTarget(sceneX, sceneY)
-                    onWindowDragStarted: (toplevel, sceneX, sceneY, cardWidth, cardHeight) => panelWindow.beginToplevelDrag(toplevel, sceneX, sceneY, Math.min(260, cardWidth * 0.65), Math.min(165, cardHeight * 0.65))
+                    onWindowDragStarted: (toplevel, sceneX, sceneY, cardWidth, cardHeight) => panelWindow.beginToplevelDrag(toplevel, sceneX, sceneY, Math.round(Math.min(260, cardWidth * 0.65)), Math.round(Math.min(165, cardHeight * 0.65)))
                     onWindowHoverEntered: (windowAddress, cardIndex) => {
                         panelWindow.hoveredWindowAddress = windowAddress;
                         panelWindow.focusedWindowIndex   = cardIndex;
@@ -377,9 +377,9 @@ Variants {
                     anchors {
                         bottom: parent.bottom
                         bottomMargin: Appearance.margin.large * 2
-                        horizontalCenter: parent.horizontalCenter
                     }
 
+                    x: Math.round((parent.width - width) / 2)
                     activeFocusZone: panelWindow.activeFocusZone
                     allowHover: panelWindow.isTargetMonitor && panelWindow.inputMode === "mouse" && panelWindow.draggedToplevel === null
                     allowTileDrag: panelWindow.isTargetMonitor && panelWindow.lockedToplevel === null

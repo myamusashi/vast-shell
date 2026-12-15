@@ -211,9 +211,12 @@ Item {
 
             ColumnLayout {
                 Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                Layout.preferredWidth: 0
                 spacing: Appearance.spacing.small
 
                 RowLayout {
+                    Layout.fillWidth: true
                     spacing: Appearance.spacing.small
 
                     StyledRect {
@@ -240,8 +243,8 @@ Item {
                     StyledText {
                         id: imageFileNameText
 
-                        Layout.fillWidth: false
-                        Layout.maximumWidth: 220
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         color: Colours.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
@@ -256,18 +259,28 @@ Item {
                     }
 
                     StyledRect {
+                        Layout.maximumWidth: 110
                         color: Qt.alpha(Colours.m3Colors.m3SecondaryContainer, 0.8)
                         implicitHeight: 18
-                        implicitWidth: srcLabel.implicitWidth + Appearance.padding.normal
+                        implicitWidth: Math.min(110, Math.ceil(srcLabel.implicitWidth) + Appearance.padding.normal)
                         radius: Appearance.rounding.small
                         visible: entryDetails.sourceApp.length > 0
 
                         StyledText {
                             id: srcLabel
 
-                            anchors.centerIn: parent
+                            anchors {
+                                left: parent.left
+                                leftMargin: Appearance.padding.small
+                                right: parent.right
+                                rightMargin: Appearance.padding.small
+                                verticalCenter: parent.verticalCenter
+                            }
+
                             color: Colours.m3Colors.m3OnSecondaryContainer
+                            elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.small
+                            horizontalAlignment: Text.AlignHCenter
                             text: entryDetails.sourceApp
                         }
                     }
@@ -416,7 +429,7 @@ Item {
                     textFormat: Text.PlainText
                     topPadding: Appearance.padding.small
                     verticalAlignment: Text.AlignTop
-                    width: textScroll.width
+                    width: textScroll.availableWidth
                     wrapMode: Text.Wrap
                 }
             }
@@ -459,6 +472,9 @@ Item {
                     Image {
                         id: previewImage
 
+                        readonly property int  decodeExtent: Math.min(2048, Math.ceil(Math.max(300, Math.max(imageScroll.width, imageScroll.height)) * dpr * Math.max(1.0, imageZoom.scale)))
+                        readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+
                         anchors.centerIn: parent
                         asynchronous: true
                         cache: false
@@ -467,7 +483,7 @@ Item {
                         opacity: status === Image.Ready ? 1.0 : 0.0
                         smooth: true
                         source: entryDetails.previewPath.length > 0 ? ("file://" + entryDetails.previewPath) : ""
-                        sourceSize: Qt.size(300, 300)
+                        sourceSize: Qt.size(decodeExtent, decodeExtent)
                         width: imageScroll.width * imageZoom.scale
                         Behavior on opacity {
                             NAnim {}

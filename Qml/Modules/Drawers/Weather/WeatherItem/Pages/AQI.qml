@@ -72,8 +72,10 @@ Pages {
                     spacing: Appearance.spacing.normal
 
                     StyledText {
+                        Layout.fillWidth: true
                         color: Colours.m3Colors.m3OnBackground
-                        font.pixelSize: Appearance.fonts.size.large * 1.5
+                        elide: Text.ElideRight
+                        font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                         text: qsTr("Current conditions")
                     }
 
@@ -143,16 +145,16 @@ Pages {
                             border.color: Colours.m3Colors.m3OnSurface
                             border.width: 2
                             color: Colours.m3Colors.m3Surface
-                            implicitHeight: 15
-                            implicitWidth: 15
-                            radius: implicitWidth / 2
+                            implicitHeight: 14
+                            implicitWidth: 14
+                            radius: 7
                             x: {
                                 const scale    = pageContent.currentScale;
                                 const position = AqiScale.fraction(scale.value, scale.bounds, scale.max);
 
-                                return Math.min(Math.max(0, position * parent.width - width / 2), parent.width - width);
+                                return Math.round(Math.min(Math.max(0, position * parent.width - width / 2), parent.width - width));
                             }
-                            y: parent.height / 2 - height / 2
+                            y: Math.round(parent.height / 2 - height / 2)
                             Behavior on x {
                                 NAnim {}
                             }
@@ -205,9 +207,10 @@ Pages {
                 ConnectedButtonGroup {
                     id: tabGroup
 
-                    anchors.horizontalCenter: parent.horizontalCenter
                     currentIndex: pageContent.selectedTab
+                    fillWidth: true
                     model: [qsTr("United States AQI"), qsTr("European AQI")]
+                    width: parent.width
                     onClicked: index => pageContent.selectedTab = index
                 }
             }

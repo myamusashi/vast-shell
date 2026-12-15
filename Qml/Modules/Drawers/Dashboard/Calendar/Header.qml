@@ -30,6 +30,7 @@ RowLayout {
 
         Layout.fillWidth: true
         color: Colours.m3Colors.m3OnBackground
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.large
         font.weight: 600
         horizontalAlignment: Text.AlignHCenter

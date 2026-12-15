@@ -60,15 +60,17 @@ MaterialShape {
     }
 
     component Cookie: Item {
+        readonly property int shapeSize: parent ? Math.round(Math.min(parent.width, parent.height) * 0.9) : 135
+
         anchors.centerIn: parent
-        implicitHeight: 135
-        implicitWidth: 135
+        implicitHeight: shapeSize
+        implicitWidth: shapeSize
 
         MaterialShape {
             anchors.centerIn: parent
             color: Colours.m3Colors.m3Primary
-            implicitHeight: 135
-            implicitWidth: 135
+            implicitHeight: parent.shapeSize
+            implicitWidth: parent.shapeSize
             opacity: 0.5
             shape: MaterialShape.Cookie12Sided
             z: 3
@@ -77,8 +79,8 @@ MaterialShape {
         MaterialShape {
             anchors.centerIn: parent
             color: Colours.m3Colors.m3Primary
-            implicitHeight: 135
-            implicitWidth: 135
+            implicitHeight: parent.shapeSize
+            implicitWidth: parent.shapeSize
             opacity: 0.3
             rotation: 7
             shape: MaterialShape.Cookie12Sided
@@ -88,8 +90,8 @@ MaterialShape {
         MaterialShape {
             anchors.centerIn: parent
             color: Colours.m3Colors.m3Primary
-            implicitHeight: 135
-            implicitWidth: 135
+            implicitHeight: parent.shapeSize
+            implicitWidth: parent.shapeSize
             opacity: 0.2
             rotation: 10
             shape: MaterialShape.Cookie12Sided

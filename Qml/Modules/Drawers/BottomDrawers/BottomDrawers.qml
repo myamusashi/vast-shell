@@ -18,8 +18,8 @@ Item {
 
     required property ScreenBorder border
 
-    readonly property real         availableHeight: Math.max(0, parent.height - reservedHeight)
-    readonly property real         baseDockLength: DockServices.contentLength(parent.width)
+    readonly property real         availableHeight: Math.max(0, parentHoleHeight - reservedHeight)
+    readonly property real         baseDockLength: Math.round(DockServices.contentLength(maxContentWidth))
     readonly property list<Item>   blurMaskItems: [dockBlurMask, panelBlurMask]
     readonly property var          borderShadowCutouts: {
         if (snappedTotalDepth <= 0)
@@ -36,8 +36,8 @@ Item {
         return [
             {
                 edge: Qt.BottomEdge,
-                start: centerX - baseLength * 0.5 - baseFillet,
-                end: centerX + baseLength * 0.5 + baseFillet
+                start: Math.floor(centerX - baseLength * 0.5 - baseFillet),
+                end: Math.ceil(centerX + baseLength * 0.5 + baseFillet)
             }
         ];
     }
@@ -52,16 +52,18 @@ Item {
     readonly property bool         isPanelActive: GlobalStates.activeDrawer !== ""
     readonly property bool         isTransitioning: openMergedTransition.running || openDirectTransition.running || closeMergedTransition.running || closeDirectTransition.running || switchTransition.running
     readonly property bool         isWallpaperActive: GlobalStates.activeDrawer === "wallpaperSwitcher"
-    readonly property real         launcherDepth: Math.round(availableHeight * 0.5)
-    readonly property real         launcherLength: Math.round(parent.width * 0.45)
+    readonly property real         launcherDepth: Math.round(Math.min(availableHeight, Math.max(Math.min(availableHeight, 360), Math.min(580, availableHeight * 0.55))))
+    readonly property real         launcherLength: clampEven(parentHoleWidth * 0.48, 560, Math.min(920, maxContentWidth))
     readonly property list<Item>   maskItems: [dockMask, panelMask]
+    readonly property real         maxContentWidth: Math.max(0, Math.floor(parentHoleWidth - filletRadius * 2))
     readonly property real         parentBottomInset: parent?.bottomInset ?? 0 // qmllint disable missing-property
+    readonly property real         parentHoleHeight: parent?.holeHeight ?? (parent ? parent.height : 0) // qmllint disable missing-property
     readonly property real         parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
     readonly property real         parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
-    readonly property real         reservedHeight: isDockVisible ? Configs.dock.dockHeight : 0
+    readonly property real         reservedHeight: isDockVisible ? Math.min(Configs.dock.dockHeight, Math.max(0, Math.floor(parentHoleHeight * 0.25))) : 0
     readonly property real         shadowExtent: (shadowBlur > 0 && shadowColor.a > 0) ? shadowBlur : 0
     readonly property real         shadowGuardPadding: 2
-    readonly property real         shadowQuadExtent: shadowExtent > 0 ? shadowExtent + shadowGuardPadding : 0
+    readonly property real         shadowQuadExtent: shadowExtent > 0 ? Math.ceil(shadowExtent) + shadowGuardPadding : 0
     readonly property bool         shouldOpenPanel: isFocusedMonitor && isPanelActive
     readonly property real         snappedDockDepth: Math.max(0, Math.round(animatedDockDepth))
     readonly property real         snappedDockLength: Math.max(0, Math.round(animatedDockLength))
@@ -74,10 +76,10 @@ Item {
     readonly property real         targetPanelLength: isLauncherPanel ? launcherLength : wallpaperLength
     readonly property int          totalDuration: Appearance.animations.durations.expressiveDefaultSpatial
     readonly property list<Item>   visibleMaskItems: [dockVisibleMask, panelVisibleMask]
-    readonly property real         wallpaperDepth: Math.round(availableHeight * 0.3)
-    readonly property real         wallpaperLength: Math.round(parent.width * 0.6)
+    readonly property real         wallpaperDepth: Math.round(Math.min(availableHeight, Math.max(Math.min(availableHeight, 300), Math.min(440, availableHeight * 0.38))))
+    readonly property real         wallpaperLength: clampEven(parentHoleWidth * 0.65, 680, Math.min(1200, maxContentWidth))
 
-    property real                  animatedDockDepth: isDockVisible ? Configs.dock.dockHeight : 0
+    property real                  animatedDockDepth: reservedHeight
     property real                  animatedDockLength: baseDockLength
     property real                  animatedPanelDepth: 0
     property real                  animatedPanelLength: targetPanelLength
@@ -88,6 +90,11 @@ Item {
 
     function                       centeredScreenX(itemWidth: real): real {
         return Math.round(parentLeftInset + (parentHoleWidth - itemWidth) / 2);
+    }
+
+    function                       clampEven(val: real, minVal: real, maxVal: real): int {
+        const clamped = Math.round(Math.max(Math.min(minVal, maxVal), Math.min(maxVal, val)));
+        return clamped > 1 ? (clamped & ~1) : Math.max(0, clamped);
     }
 
     function                       consumeLauncherDeepLink(): void {

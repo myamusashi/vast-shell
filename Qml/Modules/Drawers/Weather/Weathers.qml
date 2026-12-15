@@ -25,7 +25,7 @@ Drawer {
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: 0
-    depth: parent.width * 0.25
+    depth: Math.round(Math.max(Math.min(380, parentHoleWidth), Math.min(520, parentHoleWidth * 0.28)))
     edge: Qt.RightEdge
     filletRadius: 0
     length: root.parentHoleHeight
@@ -152,6 +152,10 @@ Drawer {
                     }
 
                     GridLayout {
+                        id: metricsGrid
+
+                        readonly property int cardSize: Math.max(136, Math.min(180, Math.floor((width - columnSpacing) / 2)))
+
                         Layout.alignment: Qt.AlignCenter
                         Layout.fillWidth: true
                         columnSpacing: Appearance.spacing.large
@@ -159,6 +163,7 @@ Drawer {
                         rowSpacing: Appearance.spacing.large
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: humidityPages
                             content: WeatherItems.Humidity {
                                 anchors.fill: parent
@@ -166,6 +171,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: sunPages
                             content: WeatherItems.Sun {
                                 anchors.fill: parent
@@ -173,6 +179,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: pressurePages
                             content: WeatherItems.Pressure {
                                 anchors.fill: parent
@@ -180,6 +187,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: visibilityPages
                             content: WeatherItems.Visibility {
                                 anchors.fill: parent
@@ -187,6 +195,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: windPages
                             content: WeatherItems.Wind {
                                 anchors.fill: parent
@@ -194,6 +203,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: uvIndexPages
                             content: WeatherItems.UVIndex {
                                 anchors.fill: parent
@@ -201,6 +211,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: aqiPages
                             content: WeatherItems.AQI {
                                 anchors.fill: parent
@@ -208,6 +219,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: precipitationPages
                             content: WeatherItems.Precipitation {
                                 anchors.fill: parent
@@ -215,6 +227,7 @@ Drawer {
                         }
 
                         Card {
+                            cardSize: metricsGrid.cardSize
                             zoomPage: moonPages
                             content: WeatherItems.Moon {
                                 anchors.fill: parent
@@ -222,8 +235,9 @@ Drawer {
                         }
 
                         WeatherItems.Cloudiness {
-                            implicitHeight: 150
-                            implicitWidth: 150
+                            Layout.alignment: Qt.AlignCenter
+                            implicitHeight: metricsGrid.cardSize
+                            implicitWidth: metricsGrid.cardSize
                         }
                     }
 
@@ -287,10 +301,12 @@ Drawer {
 
         required property var  zoomPage
 
+        property int           cardSize: 150
         default property alias content: cardContent.data
 
-        implicitHeight: 150
-        implicitWidth: 150
+        Layout.alignment: Qt.AlignCenter
+        implicitHeight: cardSize
+        implicitWidth: cardSize
 
         Item {
             id: cardContent

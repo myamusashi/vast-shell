@@ -30,15 +30,15 @@ LazyLoader {
             const cutouts   = [
                 {
                     edge: Qt.TopEdge,
-                    start: bodyStart - menuSurface.activeAttachedFillet,
-                    end: menuHost.touchesRight ? (bodyEnd + 1) : bodyEnd
+                    start: Math.floor(bodyStart - menuSurface.activeAttachedFillet),
+                    end: Math.ceil(menuHost.touchesRight ? (bodyEnd + 1) : bodyEnd)
                 }
             ];
             if (menuHost.touchesRight) {
                 cutouts.push({
                     edge: Qt.RightEdge,
-                    start: surfaceY - 1,
-                    end: surfaceY + menuSurface.snappedDepth + menuSurface.activeFillet
+                    start: Math.floor(surfaceY - 1),
+                    end: Math.ceil(surfaceY + menuSurface.snappedDepth + menuSurface.activeFillet)
                 });
             }
             return cutouts;
@@ -79,7 +79,7 @@ LazyLoader {
         }
 
         margins { // qmllint disable
-            right: Configs.generals.enableOuterBorder ? Configs.generals.outerBorderSize : 0
+            right: Configs.generals.enableOuterBorder ? Math.round(Configs.generals.outerBorderSize) : 0
         }
 
         Item {
@@ -123,6 +123,7 @@ LazyLoader {
                 activeMenu: root.trayRoot.activeMenu
                 attachedToShadowedBorder: root.trayRoot.screenBorder.topThickness > 0
                 endAttachedToShadowedBorder: menuHost.touchesRight && root.trayRoot.screenBorder.rightThickness > 0
+                maxHeight: Math.min(500, Math.max(180, Math.floor(menuHost.screenHeight - root.trayRoot.barBottom - root.trayRoot.shadowPadding * 2 - 16)))
                 menuMapped: root.trayRoot.menuMapped
                 open: root.trayRoot.menuShowing
                 x: root.trayRoot.shadowPadding

@@ -24,9 +24,11 @@ Item {
     readonly property bool isToday: cellData.today
     readonly property bool showHoliday: holidayEntries.length > 0
 
+    property int           gridOffsetX: 0
+
     height: cellHeight
     width: cellWidth
-    x: gridColumn * cellWidth
+    x: gridOffsetX + gridColumn * cellWidth
     y: gridRow * cellHeight
 
     Column {
@@ -42,7 +44,7 @@ Item {
                 const baseColor = (root.dayOfWeek === 0 || root.dayOfWeek === 6) ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurface;
                 return root.isCurrentMonth ? baseColor : Qt.alpha(baseColor, 0.2);
             }
-            font.pixelSize: Appearance.fonts.size.small * 1.3
+            font.pixelSize: Math.round(Appearance.fonts.size.small * 1.3)
             font.weight: root.dayFontWeight
             horizontalAlignment: Text.AlignHCenter
             text: root.cellData.dayNumber
@@ -68,16 +70,16 @@ Item {
                                 return Colours.m3Colors.m3Secondary;
                             return Colours.m3Colors.m3Tertiary;
                         }
-                        implicitHeight: 5
-                        implicitWidth: 5
-                        radius: 2.5
+                        implicitHeight: 6
+                        implicitWidth: 6
+                        radius: 3
                     }
                 }
 
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     color: Colours.m3Colors.m3OnSurfaceVariant
-                    font.pixelSize: Appearance.fonts.size.small * 0.65
+                    font.pixelSize: Math.max(8, Math.round(Appearance.fonts.size.small * 0.65))
                     text: root.holidayEntries.length > 3 ? "+" + (root.holidayEntries.length - 3) : ""
                     visible: root.holidayEntries.length > 3
                 }

@@ -12,12 +12,12 @@ import "Wifi" as WF
 ZoomPopup {
     id: root
 
-    clipContent: false
+    clipContent: true
     contentMargin: Appearance.margin.normal
     enableScroll: false
     content: ColumnLayout {
         spacing: Appearance.spacing.small
-        width: root.width
+        width: Math.max(0, root.width - root.contentMargin * 2)
 
         WF.Header {}
 
@@ -26,6 +26,7 @@ ZoomPopup {
         }
 
         WF.NetworkList {
+            maxListHeight: Math.max(120, Math.min(320, Math.floor((root.hostItem ? root.hostItem.height : 480) * 0.85) - 180))
             pskDialog: wifiPskDialog
         }
     }

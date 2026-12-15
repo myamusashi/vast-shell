@@ -256,15 +256,26 @@ StyledRect {
                     readonly property var  value: optionDelegate.modelData.value ?? optionDelegate.modelData
 
                     Layout.fillWidth: true
+                    Layout.preferredWidth: 0
                     Layout.preferredHeight: 40
                     color: optionDelegate.active ? Qt.alpha(Colours.m3Colors.m3Primary, 0.2) : (pillMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
                     radius: Appearance.rounding.small
 
                     StyledText {
-                        anchors.centerIn: parent
+
+                        anchors {
+                            left: parent.left
+                            leftMargin: Appearance.margin.small
+                            right: parent.right
+                            rightMargin: Appearance.margin.small
+                            verticalCenter: parent.verticalCenter
+                        }
+
                         color: optionDelegate.active ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                        elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: optionDelegate.active ? Font.DemiBold : Font.Normal
+                        horizontalAlignment: Text.AlignHCenter
                         text: optionDelegate.modelData.text ?? optionDelegate.modelData
                     }
 

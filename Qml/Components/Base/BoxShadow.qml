@@ -7,10 +7,10 @@ ShaderEffect {
 
     // CSS box-shadow style API
     readonly property real cornerRadius: Math.min(radius > 0 ? Math.max(0, radius + spread) : 0, Math.min(halfBoxSize.width, halfBoxSize.height))
+    readonly property int  guardPadding: 2
     readonly property size halfBoxSize: Qt.size(Math.max(0, boxWidth * 0.5 + spread), Math.max(0, boxHeight * 0.5 + spread))
-    readonly property real halfExtentX: Math.max(0, boxWidth * 0.5 + spread) + Math.max(blur, 1)
-    readonly property real halfExtentY: Math.max(0, boxHeight * 0.5 + spread) + Math.max(blur, 1)
     readonly property size itemSize: Qt.size(width, height)
+    readonly property int  pad: Math.ceil(Math.max(0, spread) + Math.max(blur, 1)) + guardPadding
 
     property real          blur: 16
     property real          boxHeight: parent ? parent.height : 100
@@ -21,10 +21,10 @@ ShaderEffect {
     property color         shadowColor: Qt.rgba(0, 0, 0, 0.35)
     property real          spread: 0
 
-    x: (boxWidth - width) * 0.5 + offsetX
-    y: (boxHeight - height) * 0.5 + offsetY
-    width: halfExtentX * 2
-    height: halfExtentY * 2
+    x: Math.round(offsetX) - pad
+    y: Math.round(offsetY) - pad
+    width: Math.ceil(boxWidth) + pad * 2
+    height: Math.ceil(boxHeight) + pad * 2
     z: -1
     blending: true
     fragmentShader: `${Paths.projectRoot}/Assets/shaders/boxshadow.frag.qsb`

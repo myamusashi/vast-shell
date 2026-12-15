@@ -24,64 +24,64 @@ Item {
 
         cutouts.push({
             edge: edge,
-            start: touchesStartBorder ? (bodyStart - 1) : (bodyStart - metrics.activeAttachedFilletRadius),
-            end: touchesEndBorder ? (bodyEnd + 1) : (bodyEnd + metrics.activeAttachedFilletRadius)
+            start: Math.floor(touchesStartBorder ? (bodyStart - 1) : (bodyStart - metrics.activeAttachedFilletRadius)),
+            end: Math.ceil(touchesEndBorder ? (bodyEnd + 1) : (bodyEnd + metrics.activeAttachedFilletRadius))
         });
 
         if (touchesStartBorder) {
-            const startSpan = metrics.snappedDepth + (isFlushToStart ? metrics.activeFilletRadius : 0);
+            const startSpan = Math.ceil(metrics.snappedDepth + (isFlushToStart ? metrics.activeFilletRadius : 0));
             if (edge === Qt.TopEdge) {
                 cutouts.push({
                     edge: Qt.LeftEdge,
-                    start: y - 1,
-                    end: y + startSpan
+                    start: Math.floor(y - 1),
+                    end: Math.ceil(y + startSpan)
                 });
             } else if (edge === Qt.BottomEdge) {
                 cutouts.push({
                     edge: Qt.LeftEdge,
-                    start: y + height - startSpan,
-                    end: y + height + 1
+                    start: Math.floor(y + height - startSpan),
+                    end: Math.ceil(y + height + 1)
                 });
             } else if (edge === Qt.LeftEdge) {
                 cutouts.push({
                     edge: Qt.TopEdge,
-                    start: x - 1,
-                    end: x + startSpan
+                    start: Math.floor(x - 1),
+                    end: Math.ceil(x + startSpan)
                 });
             } else {
                 cutouts.push({
                     edge: Qt.TopEdge,
-                    start: x + width - startSpan,
-                    end: x + width + 1
+                    start: Math.floor(x + width - startSpan),
+                    end: Math.ceil(x + width + 1)
                 });
             }
         }
 
         if (touchesEndBorder) {
-            const endSpan = metrics.snappedDepth + (isFlushToEnd ? metrics.activeFilletRadius : 0);
+            const endSpan = Math.ceil(metrics.snappedDepth + (isFlushToEnd ? metrics.activeFilletRadius : 0));
             if (edge === Qt.TopEdge) {
                 cutouts.push({
                     edge: Qt.RightEdge,
-                    start: y - 1,
-                    end: y + endSpan
+                    start: Math.floor(y - 1),
+                    end: Math.ceil(y + endSpan)
                 });
             } else if (edge === Qt.BottomEdge) {
                 cutouts.push({
                     edge: Qt.RightEdge,
-                    start: y + height - endSpan,
-                    end: y + height + 1
+                    start: Math.floor(y + height - endSpan),
+                    end: Math.ceil(y + height + 1)
                 });
             } else if (edge === Qt.LeftEdge) {
                 cutouts.push({
                     edge: Qt.BottomEdge,
-                    start: x - 1,
-                    end: x + endSpan
+                    start: Math.floor(x - 1),
+                    end: Math.ceil(x + endSpan)
                 });
             } else {
                 cutouts.push({
                     edge: Qt.BottomEdge,
-                    start: x + width - endSpan,
-                    end: x + width + 1
+                    start: Math.floor(x + width - endSpan),
+                    end: Math.ceil(x + width + 1)
                 });
             }
         }
@@ -118,6 +118,7 @@ Item {
     property bool                attachedToShadowedBorder: false
     property real                borderOverlap: 1
     property real                bottomMargin: 0
+    property bool                clampToHole: true
     property bool                clipContent: true
     default property alias       content: contentItem.data
     property real                cornerRadius: 30
@@ -135,8 +136,8 @@ Item {
     height: isHorizontalEdge ? metrics.acrossEdgeExtent : metrics.alongEdgeExtent
     visible: metrics.snappedDepth > 0
     width: isHorizontalEdge ? metrics.alongEdgeExtent : metrics.acrossEdgeExtent
-    x: Math.round(isHorizontalEdge ? parentLeftInset + (isFlushToStart ? 0 : isFlushToEnd ? parentHoleWidth - width : (parentHoleWidth - width) / 2) : (edge === Qt.LeftEdge ? parentLeftInset + edgeOffset : parent.width - parentRightInset - width - edgeOffset)) + xOffset
-    y: Math.round(isHorizontalEdge ? (edge === Qt.TopEdge ? parentTopInset + edgeOffset : parent.height - parentBottomInset - height - edgeOffset) : parentTopInset + (isFlushToStart ? 0 : isFlushToEnd ? parentHoleHeight - height - bottomMargin : (parentHoleHeight - height) / 2)) + yOffset
+    x: Math.round((isHorizontalEdge ? parentLeftInset + (isFlushToStart ? 0 : isFlushToEnd ? parentHoleWidth - width : (parentHoleWidth - width) / 2) : (edge === Qt.LeftEdge ? parentLeftInset + edgeOffset : parent.width - parentRightInset - width - edgeOffset)) + xOffset)
+    y: Math.round((isHorizontalEdge ? (edge === Qt.TopEdge ? parentTopInset + edgeOffset : parent.height - parentBottomInset - height - edgeOffset) : parentTopInset + (isFlushToStart ? 0 : isFlushToEnd ? parentHoleHeight - height - bottomMargin : (parentHoleHeight - height) / 2)) + yOffset)
     Behavior on animatedDepth {
         enabled: root.animateDepth
 
@@ -151,23 +152,29 @@ Item {
         id: metrics
 
         readonly property real acrossEdgeExtent: snappedDepth + freeSidePadding
-        readonly property real activeAttachedFilletRadius: Math.min(root.attachedFilletRadius, snappedDepth / 2)
+        readonly property real activeAttachedFilletRadius: Math.min(snappedAttachedFilletRadius, snappedDepth / 2)
         readonly property real activeCornerRadius: Math.min(root.cornerRadius, snappedLength / 2, snappedDepth / 2)
-        readonly property real activeFilletRadius: Math.min(root.filletRadius, snappedDepth / 2)
+        readonly property real activeFilletRadius: Math.min(snappedFilletRadius, snappedDepth / 2)
         readonly property real alongEdgeExtent: snappedLength + startPadding + endPadding
-        readonly property real endPadding: root.isFlushToEnd ? 0 : root.filletRadius
-        readonly property real freeSidePadding: (root.isFlushToStart || root.isFlushToEnd) ? root.filletRadius : 0
+        readonly property real endPadding: root.isFlushToEnd ? 0 : snappedFilletRadius
+        readonly property real freeSidePadding: (root.isFlushToStart || root.isFlushToEnd) ? snappedFilletRadius : 0
+        readonly property real maxHoleDepth: Math.max(0, Math.floor((root.isHorizontalEdge ? root.parentHoleHeight : root.parentHoleWidth) - freeSidePadding - Math.max(0, root.edgeOffset)))
+        readonly property real maxHoleLength: Math.max(0, Math.floor((root.isHorizontalEdge ? root.parentHoleWidth : root.parentHoleHeight) - startPadding - endPadding - (root.isHorizontalEdge ? 0 : Math.max(0, root.bottomMargin))))
+        readonly property real rawDepth: Math.max(0, Math.round(root.animatedDepth))
+        readonly property real rawLength: Math.max(0, Math.round(root.length))
         readonly property real shadowEndPadding: root.touchesEndBorder ? 0 : shadowQuadExtent
         readonly property real shadowExtent: (root.shadowBlur > 0 && root.shadowColor.a > 0) ? root.shadowBlur : 0
         readonly property real shadowFreeSidePadding: shadowQuadExtent
         readonly property real shadowGuardPadding: 2
-        readonly property real shadowQuadExtent: shadowExtent > 0 ? shadowExtent + shadowGuardPadding : 0
+        readonly property real shadowQuadExtent: shadowExtent > 0 ? Math.ceil(shadowExtent) + shadowGuardPadding : 0
         readonly property real shadowStartPadding: root.touchesStartBorder ? 0 : shadowQuadExtent
-        readonly property real snappedDepth: Math.max(0, Math.round(root.animatedDepth))
-        readonly property real snappedLength: Math.max(0, Math.round(root.length))
+        readonly property real snappedAttachedFilletRadius: Math.max(0, Math.round(root.attachedFilletRadius))
+        readonly property real snappedDepth: (root.inScreenBorder && root.clampToHole) ? Math.min(rawDepth, maxHoleDepth) : rawDepth
+        readonly property real snappedFilletRadius: Math.max(0, Math.round(root.filletRadius))
+        readonly property real snappedLength: (root.inScreenBorder && root.clampToHole) ? Math.min(rawLength, maxHoleLength) : rawLength
 
         // bounds include the fillet tips so Region { item: drawer } covers everything painted
-        readonly property real startPadding: root.isFlushToStart ? 0 : root.filletRadius
+        readonly property real startPadding: root.isFlushToStart ? 0 : snappedFilletRadius
     }
 
     DrawerShape {

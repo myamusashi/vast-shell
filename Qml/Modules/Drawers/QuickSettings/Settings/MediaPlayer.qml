@@ -14,6 +14,7 @@ ColumnLayout {
     id: root
 
     readonly property color accentColor: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.primary ? trackArtColors.primary : Colours.m3Colors.m3Primary
+    readonly property real  dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
     readonly property bool  lyricsVisible: Players.active !== null && Configs.mediaPlayer.showLyrics && Lyrics.lines.length > 0
 
     property var            trackArtColors: TrackArt.colors
@@ -28,11 +29,13 @@ ColumnLayout {
     }
 
     Item {
+        id: playerCard
+
         Layout.fillWidth: true
         Layout.maximumHeight: 150
-        Layout.minimumHeight: 150
-        Layout.preferredHeight: 150
-        implicitHeight: 150
+        Layout.minimumHeight: 126
+        Layout.preferredHeight: root.height > 0 && root.height < 210 && root.lyricsVisible ? 130 : 150
+        implicitHeight: Layout.preferredHeight
 
         ClippingRectangle {
             anchors.fill: parent
@@ -48,7 +51,7 @@ ColumnLayout {
                 cache: false
                 fillMode: Image.PreserveAspectCrop
                 source: TrackArt.cachedPath.startsWith("/") ? "file://" + TrackArt.cachedPath : TrackArt.cachedPath
-                sourceSize: Qt.size(400, 200)
+                sourceSize: Qt.size(Math.ceil(Math.max(playerCard.width, 400) * root.dpr), Math.ceil(Math.max(playerCard.height, 150) * root.dpr))
 
                 Rectangle {
                     anchors.fill: parent

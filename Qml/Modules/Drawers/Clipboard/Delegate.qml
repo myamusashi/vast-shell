@@ -47,7 +47,7 @@ ItemDelegate {
     signal                   pinToggled(var id, bool pinned)
     signal                   removeRequested(var id)
 
-    height: 64
+    height: Math.max(64, Math.ceil(Appearance.fonts.size.normal * 2 + Appearance.fonts.size.small + 22))
     highlighted: isSelected
     hoverEnabled: true
     width: ListView.view?.width ?? parent?.width ?? 320

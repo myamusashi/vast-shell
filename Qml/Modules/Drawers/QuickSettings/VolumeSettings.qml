@@ -21,13 +21,13 @@ ScrollView {
     clip: true
     contentWidth: availableWidth
 
-    RowLayout {
-        Layout.margins: 15
-        anchors.fill: parent
-        spacing: 20
+    ColumnLayout {
+        spacing: Appearance.spacing.small
+        width: root.availableWidth
 
         ColumnLayout {
             Layout.alignment: Qt.AlignTop
+            Layout.fillWidth: true
             Layout.margins: 10
 
             PwNodeLinkTracker {
@@ -45,6 +45,7 @@ ScrollView {
 
                     readonly property bool   isCurrentSink: Pipewire.defaultAudioSink?.id === modelData.id
 
+                    Layout.fillWidth: true
                     spacing: Appearance.spacing.small
 
                     StyledRect {
@@ -58,7 +59,9 @@ ScrollView {
                     }
 
                     StyledText {
+                        Layout.fillWidth: true
                         color: volumeEntryDelegate.isCurrentSink ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                        elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: volumeEntryDelegate.isCurrentSink ? Font.Medium : Font.Normal
                         text: volumeEntryDelegate.modelData.description ?? ""
@@ -107,8 +110,8 @@ ScrollView {
 
                     IconImage {
                         Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredHeight: 60
-                        Layout.preferredWidth: 60
+                        Layout.preferredHeight: 44
+                        Layout.preferredWidth: 44
                         source: IconUtils.guessIconPath(groups.modelData.source)
                     }
 

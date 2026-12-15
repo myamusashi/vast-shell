@@ -26,14 +26,18 @@ Scope {
     required property var          toplevels
 
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
-    readonly property real         boardHeight: root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2
-    readonly property real         boardWidth: root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2
+    readonly property real         boardHeight: Math.min(root.maxBoardHeight, Math.ceil(root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2))
+    readonly property real         boardWidth: Math.min(Math.max(160, Math.floor((root.monitor ? root.monitor.width : 1280) - 96)), Math.ceil(root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2))
     readonly property real         cardPadding: Appearance.padding.small
     readonly property real         cellGap: Appearance.margin.small
     readonly property int          cells: 9
-    readonly property real         cellSize: 150
+    readonly property real         cellSize: {
+        const screenHeight = root.monitor ? root.monitor.height : 720;
+        const maxGridH     = Math.max(160, Math.floor(screenHeight - root.barBottom - GlobalStates.reservedBottomSpace - root.shadowPadding - 24) - root.cardPadding * 2 - 2 * root.cellGap);
+        return Math.max(96, Math.min(150, Math.floor(maxGridH / 3)));
+    }
     readonly property int          columns: 3
-    readonly property real         maxBoardHeight: 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2
+    readonly property real         maxBoardHeight: Math.ceil(3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2)
     readonly property list<var>    orderedToplevels: {
         const live = [...(root.toplevels ?? [])].slice(0, root.cells);
         if (root.latchedOrder.length === 0)
@@ -151,8 +155,8 @@ Scope {
                 return [
                     {
                         edge: Qt.TopEdge,
-                        start: bodyStart - board.activeAttachedFillet,
-                        end: bodyEnd + board.activeAttachedFillet
+                        start: Math.floor(bodyStart - board.activeAttachedFillet),
+                        end: Math.ceil(bodyEnd + board.activeAttachedFillet)
                     }
                 ];
             }
@@ -205,7 +209,7 @@ Scope {
 
                 readonly property real screenWidth: root.monitor ? root.monitor.width : panelWindow.width
 
-                property real          animatedX: Math.round(root.dotX - board.bodyInsetX)
+                property real          animatedX: Math.round(Math.max(0, Math.min(root.dotX - board.bodyInsetX, Math.max(0, screenWidth - board.width))))
                 property bool          animateX: false
                 property bool          openReady: false
 
@@ -374,24 +378,33 @@ Scope {
                 return Quickshell.iconPath(entry.icon, true);
             }
 
-            anchors.centerIn: parent
+            anchors {
+                left: parent.left
+                leftMargin: Appearance.margin.small
+                right: parent.right
+                rightMargin: Appearance.margin.small
+                verticalCenter: parent.verticalCenter
+            }
+
             spacing: 2
 
             IconImage {
                 Layout.alignment: Qt.AlignCenter
                 asynchronous: false
                 backer.cache: true
-                implicitSize: Appearance.fonts.size.large * 1.5
+                implicitSize: Math.round(Appearance.fonts.size.large * 1.5)
                 source: parent.iconForToplevel(cell?.toplevelData)
                 visible: source !== ""
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignCenter
-                Layout.preferredWidth: cell.width
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 horizontalAlignment: Text.AlignHCenter
+                maximumLineCount: 2
                 text: cell?.toplevelData?.title ?? ""
                 verticalAlignment: Text.AlignVCenter
                 wrapMode: Text.Wrap

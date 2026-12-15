@@ -56,8 +56,9 @@ GridLayout {
             }
 
             Layout.fillWidth: true
-            implicitWidth: buttonContent.implicitWidth + Appearance.spacing.large
-            Layout.preferredHeight: buttonContent.implicitHeight + Appearance.spacing.large
+            Layout.minimumWidth: 0
+            Layout.preferredWidth: 0
+            Layout.preferredHeight: Math.ceil(buttonContent.implicitHeight) + Appearance.spacing.large
             bottomLeftRadius: cornerRadius(isLastRow && isFirstColumn)
             bottomRightRadius: cornerRadius(isLastRow && isLastColumn)
             color: {

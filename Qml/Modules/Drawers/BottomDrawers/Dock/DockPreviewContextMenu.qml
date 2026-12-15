@@ -47,14 +47,16 @@ LazyLoader {
     component: PanelWindow {
         id: popupWindow
 
-        readonly property real cardX: Math.max(0, Math.min(root.anchorX, (root.screen ? root.screen.width : root.anchorX) - root.cardWidth))
-        readonly property real cardY: {
-            const screenHeight = root.screen ? root.screen.height : root.anchorY;
+        readonly property int cardWidth: Math.min(root.cardWidth, Math.max(140, Math.floor(popupWindow.width - 16)))
+        readonly property int cardX: Math.round(Math.max(0, Math.min(root.anchorX, Math.max(0, popupWindow.width - cardWidth))))
+        readonly property int cardY: {
+            const screenHeight = popupWindow.height > 0 ? popupWindow.height : (root.screen ? root.screen.height : root.anchorY);
             const maxY         = Math.max(0, screenHeight - menuCard.implicitHeight);
             const preferredY   = root.anchorY + menuCard.implicitHeight <= screenHeight ? root.anchorY : (root.anchorY - menuCard.implicitHeight);
 
-            return Math.max(0, Math.min(preferredY, maxY));
+            return Math.round(Math.max(0, Math.min(preferredY, maxY)));
         }
+        readonly property int maxCardHeight: Math.max(80, Math.floor(popupWindow.height - 16))
 
         WlrLayershell.layer: WlrLayer.Overlay
         aboveWindows: true
@@ -62,10 +64,10 @@ LazyLoader {
         exclusionMode: ExclusionMode.Ignore
         screen: root.screen
         BackgroundEffect.blurRegion: Region {
-            item: popupWindow.contentItem
+            item: menuCard
         }
         HyprlandWindow.visibleMask: Region {
-            item: popupWindow.contentItem
+            item: menuCard
         }
         mask: Region {
             item: inputLayer
@@ -108,8 +110,8 @@ LazyLoader {
             id: menuCard
 
             color: GlobalStates.drawerColors
-            implicitHeight: menuSurface.implicitHeight
-            implicitWidth: root.cardWidth
+            implicitHeight: Math.min(popupWindow.maxCardHeight, Math.ceil(menuSurface.implicitHeight))
+            implicitWidth: popupWindow.cardWidth
             radius: Appearance.rounding.small
             x: popupWindow.cardX
             y: popupWindow.cardY
@@ -118,8 +120,8 @@ LazyLoader {
                 id: menuSurface
 
                 anchors.fill: parent
-                implicitWidth: root.cardWidth
-                showScrollBar: false
+                implicitWidth: popupWindow.cardWidth
+                showScrollBar: menuSurface.implicitHeight > popupWindow.maxCardHeight
 
                 MenuItem {
                     label: qsTr("Focus")

@@ -189,9 +189,9 @@ Scope {
             }
 
             color: Colours.m3Colors.m3Surface
-            implicitHeight: 560
+            implicitHeight: 520
             implicitWidth: 800
-            minimumSize: Qt.size(600, 420)
+            minimumSize: Qt.size(560, 400)
             title: root.title
             Component.onCompleted: {
                 var home = StandardPaths.standardLocations(StandardPaths.HomeLocation)[0];

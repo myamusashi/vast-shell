@@ -12,6 +12,7 @@ Item {
 
     readonly property var  cells: buildCells()
     readonly property int  columnCount: 7
+    readonly property int  gridOffsetX: Math.floor((width - cellWidth * columnCount) / 2)
     readonly property int  hoveredColumn: hoveredIndex >= 0 ? hoveredIndex % columnCount : -1
     readonly property bool hoveredInCurrentMonth: hoveredIndex >= 0 && (cells[hoveredIndex]?.month === month)
     readonly property int  hoveredRow: hoveredIndex >= 0 ? Math.floor(hoveredIndex / columnCount) : -1
@@ -25,7 +26,7 @@ Item {
     }
 
     property int           cellHeight: 34
-    property real          cellWidth: width / 7
+    property int           cellWidth: Math.floor(width / 7)
     property Component     delegate: null
     property int           firstDayOfWeek: Qt.locale().firstDayOfWeek
     property int           hoveredIndex: -1
@@ -74,7 +75,7 @@ Item {
             hoveredIndex = -1;
             return;
         }
-        const columnIndex = Math.min(columnCount - 1, Math.max(0, Math.floor(pointX / cellWidth)));
+        const columnIndex = Math.min(columnCount - 1, Math.max(0, Math.floor((pointX - gridOffsetX) / cellWidth)));
         const rowIndex    = Math.min(rowCount - 1, Math.max(0, Math.floor(pointY / cellHeight)));
         const nextIndex   = rowIndex * columnCount + columnIndex;
         if (hoveredIndex !== nextIndex)
@@ -92,7 +93,7 @@ Item {
         radius: Appearance.rounding.small
         visible: root.hoveredInCurrentMonth
         width: root.cellWidth
-        x: root.hoveredColumn * root.cellWidth
+        x: root.gridOffsetX + root.hoveredColumn * root.cellWidth
         y: root.hoveredRow * root.cellHeight
 
         StyledRect {
@@ -135,13 +136,13 @@ Item {
         id: todayRing
 
         border.color: Colours.m3Colors.m3Primary
-        border.width: 1.5
+        border.width: 2
         color: "transparent"
         height: root.cellHeight - 2
         radius: Appearance.rounding.small - 1
         visible: root.todayIndex >= 0 && root.hoveredIndex !== root.todayIndex
         width: root.cellWidth - 2
-        x: (root.todayIndex % root.columnCount) * root.cellWidth + 1
+        x: root.gridOffsetX + (root.todayIndex % root.columnCount) * root.cellWidth + 1
         y: Math.floor(root.todayIndex / root.columnCount) * root.cellHeight + 1
     }
 

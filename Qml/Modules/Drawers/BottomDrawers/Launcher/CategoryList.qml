@@ -12,7 +12,7 @@ ListView {
     signal categorySelected(string categoryId)
 
     clip: true
-    implicitWidth: 180
+    implicitWidth: parent ? Math.round(Math.max(130, Math.min(180, parent.width * 0.28))) : 180
     spacing: Appearance.spacing.small
     add: Transition {
 

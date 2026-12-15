@@ -17,16 +17,17 @@ ZoomPopup {
     readonly property WiredDevice wiredDevice: Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
     readonly property var         wiredNetwork: wiredDevice?.network ?? null // qmllint disable
 
+    clipContent: true
     contentMargin: Appearance.margin.normal
     enableScroll: false
     content: ColumnLayout {
         spacing: Appearance.spacing.small
-        width: root.width
+        width: Math.max(0, root.width - root.contentMargin * 2)
 
         StyledText {
             Layout.alignment: Qt.AlignCenter
             color: Colours.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large * 1.5
+            font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
             font.weight: Font.DemiBold
             text: qsTr("Ethernet")
         }
@@ -84,7 +85,7 @@ ZoomPopup {
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: Appearance.spacing.small * 0.5
+            Layout.topMargin: Math.round(Appearance.spacing.small * 0.5)
             visible: root.wiredDevice && (root.wiredDevice.hasLink || root.wiredDevice.connected)
 
             ExtendedFloatingButton {
@@ -115,7 +116,9 @@ ZoomPopup {
         Layout.fillWidth: true
 
         StyledText {
+            Layout.maximumWidth: Math.round(infoRow.width * 0.55)
             color: Colours.m3Colors.m3OnSurfaceVariant
+            elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.normal
             text: infoRow.label
         }

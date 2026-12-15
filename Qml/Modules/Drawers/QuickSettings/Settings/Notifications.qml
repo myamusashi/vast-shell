@@ -36,7 +36,7 @@ StyledRect {
             anchors.verticalCenter: parent.verticalCenter
             color: Colours.m3Colors.m3SurfaceContainer
             implicitHeight: 30
-            implicitWidth: clearMetrics.advanceWidth(textClear.text) + 100
+            implicitWidth: Math.ceil(clearMetrics.advanceWidth(textClear.text)) + 32
 
             FontMetrics {
                 id: clearMetrics

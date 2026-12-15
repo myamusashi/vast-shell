@@ -30,8 +30,10 @@ LazyLoader {
             var item = overlayLoader.item ?? baseLoader.item;
             if (!item)
                 return;
-            var newWidth           = Math.max(1, Math.ceil(item.implicitWidth));
-            var newHeight          = Math.max(1, Math.ceil(item.implicitHeight));
+            var maxWidth           = targetWindow.width > 32 ? Math.floor(targetWindow.width - 32) : 9999;
+            var maxHeight          = targetWindow.height > 48 ? Math.floor(targetWindow.height - 48) : 9999;
+            var newWidth           = Math.max(1, Math.min(maxWidth, Math.ceil(item.implicitWidth)));
+            var newHeight          = Math.max(1, Math.min(maxHeight, Math.ceil(item.implicitHeight)));
             islandBox.sizeAnimated = islandBox.measured;
             if (islandBox.measuredWidth !== newWidth)
                 islandBox.measuredWidth = newWidth;
@@ -70,6 +72,7 @@ LazyLoader {
         }
         BackgroundEffect.blurRegion: Region {
             item: islandBox
+            radius: islandBox.radius
         }
         mask: Region {
             item: targetWindow.islandVisible ? islandBox : null

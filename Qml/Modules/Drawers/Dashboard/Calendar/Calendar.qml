@@ -12,6 +12,7 @@ import qs.Widgets
 ColumnLayout {
     id: root
 
+    property bool compact: false
     property date currentDate: new Date()
     property int  currentMonth: currentDate.getMonth()
     property int  currentYear: currentDate.getFullYear()
@@ -115,7 +116,7 @@ ColumnLayout {
                     StyledText {
                         anchors.centerIn: parent
                         color: (dayOfWeekItem.dayOfWeek === 0 || dayOfWeekItem.dayOfWeek === 6) ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurface
-                        font.pixelSize: Appearance.fonts.size.small * 1.2
+                        font.pixelSize: Math.round(Appearance.fonts.size.small * 1.2)
                         font.weight: 600
                         horizontalAlignment: Text.AlignHCenter
                         text: Qt.locale().dayName(dayOfWeekItem.dayOfWeek, Locale.ShortFormat)
@@ -133,7 +134,7 @@ ColumnLayout {
                     id: monthGrid
 
                     anchors.fill: parent
-                    cellHeight: 34
+                    cellHeight: root.compact ? 28 : 34
                     month: root.currentMonth
                     year: root.currentYear
                     delegate: DayCell {
@@ -143,6 +144,7 @@ ColumnLayout {
                         cellHeight: monthGrid.cellHeight
                         cellWidth: monthGrid.cellWidth
                         currentMonth: root.currentMonth
+                        gridOffsetX: monthGrid.gridOffsetX
                     }
                     onDateClicked: clickedDate => root.selectedDate = clickedDate
                 }
@@ -158,7 +160,7 @@ ColumnLayout {
                 currentYear: root.currentYear
                 background: StyledRect {
                     color: GlobalStates.drawerColors
-                    radius: Appearance.rounding.medium // qmllint disable
+                    radius: Appearance.rounding.small
                 }
                 onMonthPicked: pickedMonth => {
                     root.currentMonth        = pickedMonth;

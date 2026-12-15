@@ -47,7 +47,8 @@ WrapperItem {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 columns: 2
-                rows: 2
+                columnSpacing: Appearance.spacing.small
+                rowSpacing: Appearance.spacing.small
 
                 Repeater {
                     model: ScreenCapture.screenshotOptions
@@ -71,7 +72,7 @@ WrapperItem {
 
             StyledRect {
                 Layout.fillWidth: true
-                Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
+                Layout.preferredHeight: Math.max(32, Appearance.margin.normal + Appearance.fonts.size.larger)
                 color: historyRowMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
                 radius: Appearance.rounding.small
 
@@ -128,8 +129,8 @@ WrapperItem {
         signal                   triggered
 
         Layout.fillWidth: true
-        Layout.preferredHeight: row.implicitHeight
-        Layout.margins: Appearance.margin.normal
+        Layout.preferredWidth: 0
+        Layout.preferredHeight: Math.max(36, Math.ceil(row.implicitHeight) + Appearance.padding.normal * 2)
         color: rowMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
         radius: Appearance.rounding.small
 
@@ -140,8 +141,8 @@ WrapperItem {
 
             anchors {
                 fill: parent
-                leftMargin: captureRow.Layout.leftMargin
-                rightMargin: captureRow.Layout.rightMargin
+                leftMargin: Appearance.margin.smaller
+                rightMargin: Appearance.margin.smaller
             }
 
             Icon {

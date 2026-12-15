@@ -82,9 +82,8 @@ StyledRect {
             ColumnLayout {
                 id: columnLayout
 
-                implicitHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-                implicitWidth: parent.width
                 spacing: Appearance.padding.small
+                width: flickable.width
 
                 StyledText {
                     color: Colours.m3Colors.m3OnSurfaceVariant

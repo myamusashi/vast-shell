@@ -9,7 +9,7 @@ import qs.Core.Configs
 import qs.Services
 
 ColumnLayout {
-    spacing: Appearance.spacing.small * 0.5
+    spacing: Math.round(Appearance.spacing.small * 0.5)
     visible: BluetoothServices.adapterEnabled
     clip: true
 
@@ -61,17 +61,25 @@ ColumnLayout {
 
     StyledText {
         Layout.alignment: Qt.AlignHCenter
+        Layout.fillWidth: true
         color: Colours.m3Colors.m3OnSurfaceVariant
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.normal
+        horizontalAlignment: Text.AlignHCenter
         text: qsTr("Searching for devices…")
         visible: availableRepeater.count === 0 && BluetoothServices.isDiscovering
+        wrapMode: Text.WordWrap
     }
 
     StyledText {
         Layout.alignment: Qt.AlignHCenter
+        Layout.fillWidth: true
         color: Colours.m3Colors.m3OnSurfaceVariant
+        elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.normal
+        horizontalAlignment: Text.AlignHCenter
         text: qsTr("No new devices — turn on scanning")
         visible: availableRepeater.count === 0 && !BluetoothServices.isDiscovering && BluetoothServices.hasPaired
+        wrapMode: Text.WordWrap
     }
 }

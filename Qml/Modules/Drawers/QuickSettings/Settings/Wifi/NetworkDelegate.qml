@@ -55,14 +55,14 @@ ClippingWrapperRectangle {
             Icon {
                 anchors.fill: parent
                 color: root.network.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large * 1.5
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                 icon: "signal_wifi_0_bar"
             }
 
             Icon {
                 anchors.fill: parent
                 color: root.network.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large * 1.5
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                 icon: WifiUtils.iconFor(root.network?.signalStrength ?? 0, root.network ? !root.network.known : false)
             }
 
@@ -74,7 +74,7 @@ ClippingWrapperRectangle {
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: Appearance.spacing.small * 0.5
+            spacing: Math.round(Appearance.spacing.small * 0.5)
 
             StyledText {
                 id: ssidText

@@ -16,14 +16,28 @@ import qs.Services
 Scope {
     id: root
 
-    readonly property real      boardHeight: root.shownCount === 0 ? 0 : root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2
-    readonly property real      boardWidth: root.shownCount === 0 ? 0 : root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2
+    readonly property real      boardHeight: root.shownCount === 0 ? 0 : Math.min(root.maxBoardHeight, Math.ceil(root.shownRows * root.cellSize + Math.max(0, root.shownRows - 1) * root.cellGap + root.cardPadding * 2))
+    readonly property real      boardWidth: root.shownCount === 0 ? 0 : Math.min(root.maxBoardWidth, Math.ceil(root.shownColumns * root.cellSize + Math.max(0, root.shownColumns - 1) * root.cellGap + root.cardPadding * 2 + (root.needsScrollBar ? 12 : 0)))
     readonly property real      cardPadding: Appearance.padding.small
     readonly property real      cellGap: Appearance.margin.small
     readonly property real      cellSize: 150
     readonly property int       columns: 3
     readonly property var       hoveredToplevels: DockServices.scopedToplevelsForEntry(root.hoveredEntryId)
-    readonly property real      maxBoardHeight: 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2
+    readonly property real      maxBoardHeight: {
+        const naturalHeight = 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2;
+        const targetScreen  = root.parentWindow ? root.parentWindow.screen : null;
+        const screenHeight  = targetScreen ? targetScreen.height : (root.parentWindow ? root.parentWindow.height : 0);
+        if (screenHeight <= 0)
+            return Math.ceil(naturalHeight);
+        const topSafeMargin = Configs.bar.barHeight + Configs.generals.outerBorderSize + 16;
+        return Math.max(160, Math.min(Math.ceil(naturalHeight), Math.floor(screenHeight - root.popupBottomMargin - topSafeMargin)));
+    }
+    readonly property real      maxBoardWidth: {
+        const targetScreen = root.parentWindow ? root.parentWindow.screen : null;
+        const screenWidth  = targetScreen ? targetScreen.width : (root.parentWindow ? root.parentWindow.width : 0);
+        return screenWidth > 0 ? Math.max(160, Math.floor(screenWidth - 16)) : 9999;
+    }
+    readonly property bool      needsScrollBar: root.shownCount > 0 && (Math.ceil(root.shownCount / root.columns) * root.cellSize + Math.max(0, Math.ceil(root.shownCount / root.columns) - 1) * root.cellGap + root.cardPadding * 2) > root.maxBoardHeight
     readonly property list<var> orderedToplevels: {
         const live = [...(root.hoveredToplevels ?? [])];
         if (root.latchedOrder.length === 0)
@@ -96,7 +110,7 @@ Scope {
 
         closeTimer.stop();
         root.grace = false;
-        previewContextMenu.openAt(windowX, screenY, toplevel);
+        previewContextMenu.openAt(Math.round(windowX), Math.round(screenY), toplevel);
     }
 
     function                    showForIcon(entryId: string, iconLeft: real, iconTop: real, iconWidth: real, iconHeight: real): void {
@@ -276,7 +290,7 @@ Scope {
         ScreencopyView {
             anchors.centerIn: parent
             captureSource: root.showing ? cell.waylandHandle : null
-            constraintSize: Qt.size(cell.width - Appearance.margin.small * 2, cell.height - Appearance.margin.small * 2)
+            constraintSize: Qt.size(Math.floor(cell.width - Appearance.margin.small * 2), Math.floor(cell.height - Appearance.margin.small * 2))
             height: implicitHeight
             live: false
             opacity: 0.5
@@ -291,24 +305,33 @@ Scope {
                 return entry?.icon ? Quickshell.iconPath(entry.icon, "image-missing") : "";
             }
 
-            anchors.centerIn: parent
+            anchors {
+                left: parent.left
+                leftMargin: Appearance.margin.small
+                right: parent.right
+                rightMargin: Appearance.margin.small
+                verticalCenter: parent.verticalCenter
+            }
+
             spacing: 2
 
             IconImage {
                 Layout.alignment: Qt.AlignCenter
                 asynchronous: false
                 backer.cache: true
-                implicitSize: Appearance.fonts.size.large * 1.5
+                implicitSize: Math.round(Appearance.fonts.size.large * 1.5)
                 source: parent.iconForToplevel(cell?.toplevelData)
                 visible: source !== ""
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignCenter
-                Layout.preferredWidth: cell.width
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 horizontalAlignment: Text.AlignHCenter
+                maximumLineCount: 2
                 text: cell?.toplevelData?.title ?? ""
                 verticalAlignment: Text.AlignVCenter
                 wrapMode: Text.Wrap
@@ -322,7 +345,7 @@ Scope {
             onClicked: mouse => {
                 if (mouse.button === Qt.RightButton) {
                     const point = cell.mapToItem(null, mouse.x, mouse.y);
-                    cell.contextMenuRequested(cell.toplevel, point.x, point.y);
+                    cell.contextMenuRequested(cell.toplevel, Math.round(point.x), Math.round(point.y));
                     return;
                 }
                 root.activatePreview(cell.index);

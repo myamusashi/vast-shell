@@ -112,15 +112,25 @@ StyledRect {
                                 required property var modelData
 
                                 Layout.fillWidth: true
-                                Layout.margins: Appearance.margin.normal
-                                Layout.preferredHeight: 45
+                                Layout.preferredWidth: 0
+                                Layout.margins: Appearance.margin.small
+                                Layout.preferredHeight: Math.max(45, Math.ceil(tileColumn.implicitHeight) + Appearance.padding.normal)
                                 border.color: index === root.sourceMode ? Qt.alpha(Colours.m3Colors.m3Primary, 0.4) : "transparent"
                                 border.width: 1
                                 color: index === root.sourceMode ? Qt.alpha(Colours.m3Colors.m3Primary, 0.2) : (sourceButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
                                 radius: Appearance.rounding.small
 
                                 ColumnLayout {
-                                    anchors.centerIn: parent
+                                    id: tileColumn
+
+                                    anchors {
+                                        left: parent.left
+                                        leftMargin: Appearance.margin.small
+                                        right: parent.right
+                                        rightMargin: Appearance.margin.small
+                                        verticalCenter: parent.verticalCenter
+                                    }
+
                                     spacing: Appearance.padding.small
 
                                     Icon {
@@ -133,9 +143,12 @@ StyledRect {
 
                                     StyledText {
                                         Layout.alignment: Qt.AlignHCenter
+                                        Layout.fillWidth: true
                                         color: mainDelegate.index === root.sourceMode ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                                        elide: Text.ElideRight
                                         font.pixelSize: Appearance.fonts.size.normal
                                         font.weight: mainDelegate.index === root.sourceMode ? Font.DemiBold : Font.Normal
+                                        horizontalAlignment: Text.AlignHCenter
                                         text: mainDelegate.modelData.name
                                     }
                                 }
@@ -308,7 +321,7 @@ StyledRect {
             StyledRect {
                 Layout.bottomMargin: Appearance.margin.large
                 Layout.fillWidth: true
-                Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.larger
+                Layout.preferredHeight: Math.max(32, Appearance.spacing.normal + Appearance.spacing.large)
                 color: "transparent"
                 radius: Appearance.rounding.small
 
@@ -325,7 +338,7 @@ StyledRect {
                         border.color: Colours.m3Colors.m3Primary
                         border.width: 2
                         color: pauseButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.3) : Qt.alpha(Colours.m3Colors.m3Primary, 0.2)
-                        implicitWidth: pauseButtonRow.implicitWidth + Appearance.margin.large + 15
+                        implicitWidth: Math.ceil(pauseButtonRow.implicitWidth) + Appearance.margin.large + 15
                         radius: Appearance.rounding.full
                         visible: CaptureScreenVideo.isRecording
 
@@ -366,11 +379,13 @@ StyledRect {
                         border.width: 2
                         // qmlformat off
                         color: CaptureScreenVideo.isRecording ? (recordButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Error, 0.3) : Qt.alpha(Colours.m3Colors.m3Error, 0.2)) : (recordButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Red, 0.3) : Qt.alpha(Colours.m3Colors.m3Red, 0.2))
-                        implicitWidth: buttonLabel.implicitWidth + Appearance.margin.large + 15
+                        implicitWidth: Math.ceil(recordButtonRow.implicitWidth) + Appearance.margin.large + 15
                         // qmlformat on
                         radius: Appearance.rounding.full
 
                         RowLayout {
+                            id: recordButtonRow
+
                             anchors.centerIn: parent
                             spacing: Appearance.padding.small
 

@@ -83,6 +83,7 @@ Item {
             StyledText {
                 id: playerArtistText
 
+                Layout.fillWidth: true
                 color: Qt.alpha(root.onSurfaceColor, 0.8)
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
@@ -94,10 +95,6 @@ Item {
                     enabled: playerArtistText.truncated
                     text: playerArtistText.text
                 }
-            }
-
-            Item {
-                Layout.fillWidth: true
             }
 
             StyledText {
@@ -125,14 +122,20 @@ Item {
             onMoved: Players.active ? Players.active.position = value * Players.active.length : {}
         }
 
-        Item {
+        RowLayout {
             Layout.fillWidth: true
             implicitHeight: controlsRow.implicitHeight
+            spacing: Appearance.spacing.small
+
+            Item {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 0
+            }
 
             RowLayout {
                 id: controlsRow
 
-                anchors.centerIn: parent
+                Layout.alignment: Qt.AlignVCenter
                 spacing: Appearance.spacing.small
 
                 FloatingButton {
@@ -186,7 +189,7 @@ Item {
                     color: "transparent"
                     icon.color: root.onSurfaceColor
                     icon.name: Players.active?.playbackState === MprisPlaybackState.Playing ? "pause_circle" : "play_circle"
-                    icon.size: Appearance.fonts.size.extraLarge * 1.2
+                    icon.size: Math.round(Appearance.fonts.size.extraLarge * 1.2)
                     implicitHeight: 36
                     implicitWidth: 36
                     tooltipText: Players.active?.playbackState === MprisPlaybackState.Playing ? qsTr("Pause") : qsTr("Play")
@@ -236,15 +239,15 @@ Item {
             ComboBox {
                 id: playerComboBox
 
+                Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.max(44, Math.min(130, root.width - controlsRow.implicitWidth - Appearance.spacing.small * 3))
+                Layout.preferredWidth: 0
+
                 Tooltip {
                     anchorItem: playerComboBox
                     enabled: !playerComboBox.popup.visible
                     text: qsTr("Switch player (%1)").arg(root.playerName(Players.active))
-                }
-
-                anchors {
-                    right: parent.right
-                    verticalCenter: parent.verticalCenter
                 }
 
                 currentIndex: Players.index
@@ -252,26 +255,28 @@ Item {
                 textRole: "desktopMenu"
                 background: null
                 indicator: null
-                contentItem: Row {
-
-                    anchors {
-                        right: parent.right
-                        verticalCenter: parent.verticalCenter
-                    }
-
+                contentItem: RowLayout {
                     spacing: Appearance.spacing.small
 
+                    Item {
+                        Layout.fillWidth: true
+                    }
+
                     IconImage {
+                        Layout.alignment: Qt.AlignVCenter
                         implicitSize: 20
                         source: IconUtils.iconForPlayer(Players.active)
                     }
 
                     StyledText {
+                        Layout.alignment: Qt.AlignVCenter
+                        Layout.maximumWidth: Math.max(0, playerComboBox.width - 20 - Appearance.spacing.small)
                         color: root.onSurfaceColor
                         elide: Text.ElideRight
-                        font.pixelSize: Appearance.fonts.size.large
+                        font.pixelSize: Appearance.fonts.size.normal
                         maximumLineCount: 1
                         text: root.playerName(Players.active)
+                        visible: playerComboBox.width >= 60
                     }
                 }
                 delegate: ItemDelegate {

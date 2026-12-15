@@ -19,21 +19,24 @@ MaterialShape {
 
         anchors {
             fill: parent
-            margins: 20
+            margins: Appearance.margin.normal
         }
 
         RowLayout {
             Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+            Layout.fillWidth: true
 
             Icon {
                 color: Colours.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large * 1.5
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.35)
                 icon: "rainy"
                 type: Icon.Material
             }
 
             StyledText {
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.DemiBold
                 text: qsTr("Precipitation")

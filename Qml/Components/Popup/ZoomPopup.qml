@@ -46,8 +46,8 @@ WrapperRectangle {
 
     color: Colours.m3Colors.m3SurfaceContainer
     enabled: root.isVisible
-    implicitHeight: Math.min((header.visible ? header.implicitHeight + bodyColumn.spacing : 0) + (root.enableScroll ? scrollLoader.implicitHeight : staticLoader.implicitHeight) + root.contentMargin * 2, (hostItem ? hostItem.height : 0) * 0.8)
-    implicitWidth: (hostItem ? hostItem.width : 0) * 0.8
+    implicitHeight: Math.round(Math.min((header.visible ? header.implicitHeight + bodyColumn.spacing : 0) + (root.enableScroll ? scrollLoader.implicitHeight : staticLoader.implicitHeight) + root.contentMargin * 2, (hostItem ? hostItem.height : 0) * 0.85))
+    implicitWidth: hostItem ? Math.round(Math.min(Math.max(0, hostItem.width - 16), Math.max(Math.min(280, Math.max(0, hostItem.width - 16)), hostItem.width * 0.85))) : 0
     margin: root.contentMargin
     opacity: isVisible ? 1.0 : 0.0
     radius: Appearance.rounding.small

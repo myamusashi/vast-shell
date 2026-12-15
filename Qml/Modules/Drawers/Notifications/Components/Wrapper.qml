@@ -52,8 +52,8 @@ Item {
 
     clip: true
     implicitHeight: innerRow.implicitHeight + 14
-    implicitWidth: parent.width
-    x: parent.width
+    implicitWidth: parent ? parent.width : 0
+    x: parent ? parent.width : 0
     Behavior on implicitHeight {
         NAnim {
             duration: Appearance.animations.durations.emphasized

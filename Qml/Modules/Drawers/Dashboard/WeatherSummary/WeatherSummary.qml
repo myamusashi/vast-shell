@@ -20,14 +20,16 @@ ColumnLayout {
 
         Icon {
             color: Colours.m3Colors.m3Primary
-            font.pixelSize: Appearance.fonts.size.extraLarge * 1.2
+            font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.2)
             icon: Weather.weatherIcon
             type: Icon.Weather
         }
 
         ColumnLayout {
+            Layout.fillWidth: true
 
             RowLayout {
+                Layout.fillWidth: true
 
                 StyledText {
                     color: Colours.m3Colors.m3OnSurface
@@ -37,14 +39,18 @@ ColumnLayout {
                 }
 
                 StyledText {
+                    Layout.fillWidth: true
                     color: Colours.m3Colors.m3Secondary
+                    elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.large
                     text: `${Weather.temperatureMax}° / ${Weather.temperatureMin}°`
                 }
             }
 
             StyledText {
+                Layout.fillWidth: true
                 color: Colours.m3Colors.m3OnSurface
+                elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.large
                 text: Weather.weatherCondition
             }
@@ -59,7 +65,7 @@ ColumnLayout {
         readonly property bool isSunsetDone: currentMinutes >= CelestialProgress.minutesOf(Weather.sunSet)
         readonly property bool showSunset: isSunriseDone && !isSunsetDone
 
-        columns: 3
+        columns: width > 0 && width < 240 ? 2 : 3
         interactive: false
         model: [
             {
@@ -105,17 +111,17 @@ ColumnLayout {
         ListView {
             id: hourlyListView
 
-            readonly property real cardHeight: 100
-            readonly property real topSpaceRatio: 0.2
+            readonly property real cardHeight: Math.max(100, Math.min(height - 8, 124))
+            readonly property real topSpaceRatio: 0.5
 
             anchors.fill: parent
             boundsBehavior: Flickable.StopAtBounds
             cacheBuffer: 140
             clip: true
-            leftMargin: Math.max(0, (width - contentWidth) / 2)
+            leftMargin: Math.round(Math.max(0, (width - contentWidth) / 2))
             orientation: ListView.Horizontal
             spacing: 8
-            topMargin: Math.max(0, (height - cardHeight) * topSpaceRatio)
+            topMargin: Math.round(Math.max(0, (height - cardHeight) * topSpaceRatio))
             delegate: StyledRect {
                 id: forecastCard
 
@@ -135,12 +141,12 @@ ColumnLayout {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    spacing: Appearance.spacing.large
+                    spacing: Appearance.spacing.small
 
                     Item {
                         Layout.alignment: Qt.AlignHCenter
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 34
+                        Layout.preferredWidth: 34
 
                         Loader {
                             active: forecastCard.isCurrentHour
@@ -172,7 +178,7 @@ ColumnLayout {
                     Icon {
                         Layout.alignment: Qt.AlignHCenter
                         color: Colours.m3Colors.m3Primary
-                        font.pixelSize: Appearance.fonts.size.large * 1.5
+                        font.pixelSize: Math.round(Appearance.fonts.size.large * 1.35)
                         icon: forecastCard.modelData.weatherIcon
                         type: Icon.Weather
                     }

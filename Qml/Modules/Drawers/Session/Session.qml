@@ -85,7 +85,7 @@ Drawer {
     depth: 80
     edge: Qt.RightEdge
     filletRadius: 40
-    length: parent.height * 0.5
+    length: Math.round(Math.min(Math.max(0, parentHoleHeight - filletRadius * 2), Math.max(Math.min(418, Math.max(0, parentHoleHeight - filletRadius * 2)), Math.min(540, parentHoleHeight * 0.55))))
     open: shown
     onShownChanged: {
         if (shown)
@@ -137,6 +137,8 @@ Drawer {
                         property bool         isHighlighted: mouseArea.containsMouse || (contentColumn.activeFocus && rectDelegate.index === root.currentIndex)
 
                         Layout.alignment: Qt.AlignHCenter
+                        Layout.fillHeight: true
+                        Layout.maximumHeight: 76
                         Layout.preferredHeight: 70
                         Layout.preferredWidth: 60
                         color: isHighlighted ? Qt.alpha(Colours.m3Colors.m3Secondary, 0.2) : "transparent"
@@ -163,7 +165,7 @@ Drawer {
 
                             anchors.centerIn: parent
                             color: Colours.m3Colors.m3Primary
-                            font.pixelSize: Appearance.fonts.size.large * 3
+                            font.pixelSize: Math.min(Math.round(Appearance.fonts.size.large * 3), Math.max(24, Math.round(rectDelegate.height * 0.68)))
                             icon: rectDelegate.modelData.icon
                             scale: mouseArea.pressed ? 0.95 : 1.0
                             Behavior on scale {

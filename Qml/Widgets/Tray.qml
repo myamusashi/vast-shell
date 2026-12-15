@@ -68,7 +68,7 @@ StyledRect {
             return;
         }
         root.iconHovered = true;
-        root.menuX       = iconItem.mapToGlobal(0, 0).x - root.monitor.x;
+        root.menuX       = Math.round(iconItem.mapToItem(null, 0, 0).x);
         root.activeMenu  = item.menu;
         root.menuMapped  = true;
         root.menuShowing = true;

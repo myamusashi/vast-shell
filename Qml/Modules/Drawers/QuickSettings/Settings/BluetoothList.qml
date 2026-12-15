@@ -12,12 +12,12 @@ import "Bluetooth" as BT
 ZoomPopup {
     id: root
 
-    clipContent: false
+    clipContent: true
     contentMargin: Appearance.margin.normal
     enableScroll: false
     content: ColumnLayout {
         spacing: Appearance.spacing.small
-        width: root.width
+        width: Math.max(0, root.width - root.contentMargin * 2)
 
         BT.Header {}
 
@@ -28,8 +28,10 @@ ZoomPopup {
         ScrollView {
             id: deviceScroll
 
+            readonly property int maxListHeight: Math.max(120, Math.min(320, Math.floor((root.hostItem ? root.hostItem.height : 480) * 0.85) - 180))
+
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(deviceColumn.implicitHeight, 320)
+            Layout.preferredHeight: Math.min(deviceColumn.implicitHeight, maxListHeight)
             ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
             ScrollBar.vertical.policy: ScrollBar.AsNeeded
             clip: true

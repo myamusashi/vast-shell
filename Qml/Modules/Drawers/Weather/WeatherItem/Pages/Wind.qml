@@ -53,8 +53,10 @@ Pages {
                     id: content
 
                     StyledText {
+                        Layout.fillWidth: true
                         color: Colours.m3Colors.m3OnBackground
-                        font.pixelSize: Appearance.fonts.size.large * 1.5
+                        elide: Text.ElideRight
+                        font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
                         text: qsTr("Today's average")
                     }
 
@@ -77,11 +79,14 @@ Pages {
                     }
 
                     Flickable {
+                        id: sliderFlick
+
                         Layout.alignment: Qt.AlignBottom
                         Layout.fillWidth: true
                         Layout.preferredHeight: sliderRow.implicitHeight
-                        Layout.topMargin: 50
+                        Layout.topMargin: 24
                         boundsBehavior: Flickable.StopAtBounds
+                        clip: true
                         contentHeight: sliderRow.height
                         contentWidth: sliderRow.width
                         flickableDirection: Flickable.HorizontalFlick
@@ -89,8 +94,8 @@ Pages {
                         RowLayout {
                             id: sliderRow
 
-                            anchors.centerIn: parent
                             spacing: Appearance.spacing.large
+                            x: Math.max(0, Math.round((sliderFlick.width - width) / 2))
 
                             Repeater {
                                 model: ScriptModel {

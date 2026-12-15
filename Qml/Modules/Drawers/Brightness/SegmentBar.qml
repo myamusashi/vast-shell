@@ -10,8 +10,8 @@ Rectangle {
     readonly property real ratio: Brightness.value / (Brightness.maxValue || 1)
 
     property int           segmentCount: 20
-    property real          segmentMargins: 0.5
-    property real          segmentSpacing: 0.5
+    property int           segmentMargins: 1
+    property int           segmentSpacing: 1
 
     signal                 interactEnded
     signal                 interactStarted
@@ -24,7 +24,7 @@ Rectangle {
 
     color: "black"
     implicitHeight: 15
-    implicitWidth: 220
+    implicitWidth: segmentCount * 10 + Math.max(0, segmentCount - 1) * segmentSpacing + segmentMargins * 2
 
     MouseArea {
         id: interactionArea
@@ -50,9 +50,14 @@ Rectangle {
         anchors.fill: parent
 
         Row {
-            anchors.fill: parent
-            anchors.margins: root.segmentMargins
+            id: segmentRow
+
+            readonly property int cellWidth: Math.max(1, Math.floor((pill.width - root.segmentMargins * 2 - Math.max(0, root.segmentCount - 1) * root.segmentSpacing) / root.segmentCount))
+
+            anchors.verticalCenter: parent.verticalCenter
+            height: Math.max(1, parent.height - root.segmentMargins * 2)
             spacing: root.segmentSpacing
+            x: Math.round((pill.width - width) / 2)
 
             Repeater {
                 model: root.segmentCount
@@ -61,8 +66,8 @@ Rectangle {
 
                     required property int index
 
-                    height: parent.height
-                    width: (pill.width - root.segmentMargins * 2 - (root.segmentCount - 1) * root.segmentSpacing) / root.segmentCount
+                    height: segmentRow.height
+                    width: segmentRow.cellWidth
 
                     Rectangle {
                         id: segment
@@ -70,13 +75,9 @@ Rectangle {
                         readonly property bool isLit: segmentCell.index < litSegments
                         readonly property int  litSegments: Math.round(root.ratio * root.segmentCount)
 
-                        anchors.centerIn: parent
-                        border.color: "black"
-                        border.width: 0.5
+                        anchors.fill: parent
                         color: isLit ? "white" : "transparent"
-                        height: segmentCell.height
                         radius: 0
-                        width: segmentCell.width
                     }
                 }
             }

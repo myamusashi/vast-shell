@@ -94,7 +94,8 @@ void main() {
     float dEnd   = sdFillet(vec2(drawerLength - along, across), flushToEnd);
     float d      = min(dBody, min(dStart, dEnd));
 
-    float cov    = smoothstep(0.75, -0.75, d);
+    float aa     = max(fwidth(d) * 0.75, 0.25);
+    float cov    = smoothstep(aa, -aa, d);
     vec4  fill   = fillColor * cov;
     vec4  shadow = vec4(0.0);
 

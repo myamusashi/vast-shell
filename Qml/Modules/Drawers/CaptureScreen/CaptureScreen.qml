@@ -19,6 +19,7 @@ import "Video"
 Drawer {
     id: root
 
+    readonly property real   bottomClearance: GlobalStates.reservedBottomSpace + root.dockSpacing
     readonly property real   dockSpacing: Appearance.spacing.normal
     readonly property bool   shown: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
     readonly property string title: mode === 0 ? qsTr("Screen Recorder") : qsTr("Screenshot")
@@ -37,17 +38,16 @@ Drawer {
         });
     }
 
-    alignment: Qt.AlignRight
     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: Appearance.rounding.normal
-    depth: parent.height * 0.35
-    yOffset: (parent.height - height) / 2 - GlobalStates.reservedBottomSpace - root.dockSpacing
+    depth: Math.round(Math.max(Math.min(300, parentHoleWidth), Math.min(380, parentHoleWidth * 0.24)))
     edge: Qt.RightEdge
     filletRadius: 40
-    length: 380
+    length: Math.round(Math.min(380, Math.max(0, Math.floor(parentHoleHeight - filletRadius * 2 - root.bottomClearance))))
     open: shown && GlobalStates.isRecordingPanelOpen
+    yOffset: Math.max(-(parentHoleHeight - height) / 2, (parentHoleHeight - height) / 2 - root.bottomClearance)
     onOpenChanged: {
         if (open)
             ScreenCaptureHistory.reloadFiles();
@@ -64,7 +64,7 @@ Drawer {
 
             Item {
                 Layout.fillWidth: true
-                Layout.preferredHeight: Appearance.spacing.small + Appearance.fonts.size.larger
+                Layout.preferredHeight: Math.max(28, Appearance.spacing.small + Appearance.fonts.size.larger)
 
                 RowLayout {
                     anchors.fill: parent

@@ -105,6 +105,7 @@ ColumnLayout {
         readonly property bool isConnected: (root.wiredDevice?.state ?? ConnectionState.Disconnected) === ConnectionState.Connected
 
         Layout.fillWidth: true
+        Layout.preferredWidth: 0
         color: Colours.m3Colors.m3SurfaceContainer
         implicitHeight: 70
         radius: Appearance.rounding.normal
@@ -131,7 +132,7 @@ ColumnLayout {
                 Icon {
                     anchors.centerIn: parent
                     color: ethernetCard.isConnected ? Colours.m3Colors.m3OnPrimary : Qt.alpha(Colours.m3Colors.m3OnSurface, 0.38)
-                    font.pixelSize: Appearance.fonts.size.extraLarge * 0.8
+                    font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 0.8)
                     icon: "settings_ethernet"
                     type: Icon.Material
                 }
@@ -143,16 +144,21 @@ ColumnLayout {
 
                 RowLayout {
                     spacing: Appearance.spacing.small
+                    width: parent.width
 
                     StyledText {
+                        Layout.fillWidth: SystemUsage.statusVPNInterface === ""
                         color: Colours.m3Colors.m3OnSurface
+                        elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.large
                         font.weight: Font.Medium
                         text: qsTr("Ethernet")
                     }
 
                     StyledText {
+                        Layout.fillWidth: true
                         color: Colours.m3Colors.m3OnSurface
+                        elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.small
                         text: `(${SystemUsage.statusVPNInterface})`
                         visible: SystemUsage.statusVPNInterface !== ""
@@ -161,8 +167,10 @@ ColumnLayout {
 
                 StyledText {
                     color: Colours.m3Colors.m3OnSurfaceVariant
+                    elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.normal
                     text: ethernetCard.isConnected ? qsTr("Connected") : qsTr("Not Connected")
+                    width: parent.width
                 }
             }
         }
@@ -173,6 +181,7 @@ ColumnLayout {
         readonly property bool isConnected: Networking.wifiEnabled && (root.connectedWifiNetwork?.connected ?? false)
 
         Layout.fillWidth: true
+        Layout.preferredWidth: 0
         color: Colours.m3Colors.m3SurfaceContainer
         implicitHeight: 70
         radius: Appearance.rounding.normal
@@ -211,8 +220,10 @@ ColumnLayout {
 
                 StyledText {
                     color: Colours.m3Colors.m3OnSurfaceVariant
+                    elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.large
                     text: qsTr("Internet")
+                    width: parent.width
                 }
 
                 StyledText {

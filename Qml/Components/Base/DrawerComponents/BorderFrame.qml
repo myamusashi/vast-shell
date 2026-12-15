@@ -22,8 +22,8 @@ Item {
     readonly property vector4d    bottomCutouts0: packCutouts(bottomCutouts, 0)
     readonly property vector4d    bottomCutouts1: packCutouts(bottomCutouts, 2)
     readonly property real        bottomShadowStrength: shadowBlur > 0 ? Math.min(1, snappedBottomThickness / shadowBlur) : 0
-    readonly property real        cornerExtent: Math.floor(Math.min(Math.max(effectiveInnerRadius, shadowBlur > 0 ? shadowBlur + shadowGuardPadding : 0), holeWidth / 2, holeHeight / 2))
-    readonly property real        effectiveInnerRadius: Math.max(0, Math.min(innerRadius, holeWidth / 2, holeHeight / 2))
+    readonly property real        cornerExtent: Math.floor(Math.min(Math.max(effectiveInnerRadius, shadowBlur > 0 ? Math.ceil(shadowBlur) + shadowGuardPadding : 0), holeWidth / 2, holeHeight / 2))
+    readonly property real        effectiveInnerRadius: Math.floor(Math.max(0, Math.min(innerRadius, holeWidth / 2, holeHeight / 2)))
     readonly property real        holeBottom: height - snappedBottomThickness
     readonly property real        holeHeight: Math.max(0, height - snappedTopThickness - snappedBottomThickness)
     readonly property real        holeLeft: snappedLeftThickness
@@ -85,7 +85,7 @@ Item {
             property alias zone: exclusiveLeft.exclusiveZone
 
             anchors.left: true
-            exclusiveZone: root.borderSize
+            exclusiveZone: Math.round(root.borderSize)
             name: "left"
         }
 
@@ -95,13 +95,7 @@ Item {
             property alias zone: exclusiveTop.exclusiveZone
 
             anchors.top: true
-            exclusiveZone: {
-                if (!root.isBarOpen)
-                    return root.outerBorderSize;
-                if (root.isFocusedMonitor)
-                    return root.outerBorderSize + root.barHeight;
-                return root.borderSize;
-            }
+            exclusiveZone: Math.round(!root.isBarOpen ? root.outerBorderSize : (root.isFocusedMonitor ? root.outerBorderSize + root.barHeight : root.borderSize))
             name: "top"
         }
 
@@ -111,7 +105,7 @@ Item {
             property alias zone: exclusiveRight.exclusiveZone
 
             anchors.right: true
-            exclusiveZone: root.borderSize
+            exclusiveZone: Math.round(root.borderSize)
             name: "right"
         }
 
@@ -121,7 +115,7 @@ Item {
             property alias zone: exclusiveBottom.exclusiveZone
 
             anchors.bottom: true
-            exclusiveZone: root.borderSize
+            exclusiveZone: Math.round(root.borderSize)
             name: "bottom"
         }
 
@@ -131,7 +125,7 @@ Item {
             property alias zone: exclusiveDock.exclusiveZone
 
             anchors.bottom: true
-            exclusiveZone: root.isDockVisible ? root.dockHeight : 0
+            exclusiveZone: root.isDockVisible ? Math.round(root.dockHeight) : 0
             name: "dock"
         }
     }
@@ -191,7 +185,7 @@ Item {
         cutouts1: root.topCutouts1
         edgeExtent: height
         edgeMode: 0
-        height: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeHeight)
+        height: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeHeight))
         opacity: root.topShadowStrength
         spanLength: width
         spanStart: x
@@ -207,7 +201,7 @@ Item {
         cutouts1: root.bottomCutouts1
         edgeExtent: height
         edgeMode: 1
-        height: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeHeight)
+        height: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeHeight))
         opacity: root.bottomShadowStrength
         spanLength: width
         spanStart: x
@@ -227,7 +221,7 @@ Item {
         opacity: root.leftShadowStrength
         spanLength: height
         spanStart: y
-        width: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeWidth)
+        width: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeWidth))
         x: root.holeLeft
         y: root.holeTop + root.cornerExtent
     }
@@ -243,7 +237,7 @@ Item {
         opacity: root.rightShadowStrength
         spanLength: height
         spanStart: y
-        width: Math.min(root.shadowBlur + root.shadowGuardPadding, root.holeWidth)
+        width: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeWidth))
         x: root.holeRight - width
         y: root.holeTop + root.cornerExtent
     }

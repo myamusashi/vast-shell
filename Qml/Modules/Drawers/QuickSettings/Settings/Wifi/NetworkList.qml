@@ -17,13 +17,15 @@ ListView {
 
     readonly property WifiDevice wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi) ?? null
 
+    property int                 maxListHeight: 320
+
     function                     syncScanner(): void {
         if (wifiDevice)
             wifiDevice.scannerEnabled = GlobalStates.isWifiScannerOpen;
     }
 
     Layout.fillWidth: true
-    Layout.preferredHeight: Math.min(contentHeight, 320)
+    Layout.preferredHeight: Math.min(contentHeight, maxListHeight)
     boundsBehavior: Flickable.StopAtBounds
     cacheBuffer: 160
     clip: true

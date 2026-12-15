@@ -11,11 +11,8 @@ import qs.Services
 import qs.Components.Base
 
 StyledRect {
-    anchors.leftMargin: 10
-    anchors.rightMargin: 10
     color: Colours.m3Colors.m3SurfaceContainer
     implicitHeight: content.height
-    implicitWidth: parent.width
 
     ColumnLayout {
         id: content
@@ -23,7 +20,7 @@ StyledRect {
         readonly property var    dayNames: [qsTr("Sun"), qsTr("Mon"), qsTr("Tue"), qsTr("Wed"), qsTr("Thu"), qsTr("Fri"), qsTr("Sat")]
         readonly property string todayDateString: new Date().toDateString()
 
-        implicitWidth: parent.width
+        width: parent.width
         spacing: Appearance.spacing.small
         visible: Weather.dailyForecast && Weather.dailyForecast.length > 0
 

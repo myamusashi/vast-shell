@@ -22,12 +22,15 @@ Item {
 
     signal                keyPressed(var event)
 
-    implicitHeight: 48
+    implicitHeight: Math.max(48, Math.ceil(barRow.implicitHeight) + Appearance.margin.smaller * 2 + 1)
 
     ColumnLayout {
         anchors.fill: parent
+        spacing: 0
 
         RowLayout {
+            id: barRow
+
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.leftMargin: Appearance.margin.large
@@ -48,6 +51,7 @@ Item {
                 id: searchField
 
                 Layout.fillWidth: true
+                compact: true
                 placeholderText: qsTr("Search clipboard…")
                 onAccepted: {
                     if (Configs.clipboard.enableVimKeybinds && !searchField.activeFocus) {
@@ -163,6 +167,7 @@ Item {
 
         Rectangle {
             Layout.alignment: Qt.AlignBottom | Qt.AlignHCenter
+            Layout.fillWidth: true
             Layout.preferredHeight: 1
             color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.6)
         }

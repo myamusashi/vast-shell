@@ -11,7 +11,7 @@ import qs.Services
 Item {
     id: root
 
-    readonly property real distributedSegmentWidth: model.length > 0 ? (width - (model.length - 1) * 2) / model.length : 0
+    readonly property real distributedSegmentWidth: model.length > 0 ? Math.floor((width - (model.length - 1) * 2) / model.length) : 0
     readonly property real segmentWidth: {
         let maxWidth = 0;
         for (let i = 0; i < reportedSegmentWidths.length; ++i)
@@ -166,10 +166,11 @@ Item {
 
             anchors.centerIn: parent
             spacing: 8
+            width: Math.min(implicitWidth, Math.max(0, parent.width - 16))
 
             Icon {
                 color: segment.contentColor
-                font.pixelSize: Appearance.fonts.size.large * 1.2
+                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.2)
                 icon: segment.segmentIconName
                 visible: segment.segmentIconName !== ""
                 Behavior on color {
@@ -178,9 +179,12 @@ Item {
             }
 
             StyledText {
+                Layout.fillWidth: true
                 color: segment.contentColor
+                elide: Text.ElideRight
                 font.pixelSize: root.textSize
                 font.weight: segment.isSelected ? Font.DemiBold : Font.Medium
+                horizontalAlignment: Text.AlignHCenter
                 text: segment.label
                 Behavior on color {
                     CAnim {}

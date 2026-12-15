@@ -109,14 +109,14 @@ MaterialShape {
                 border.color: Colours.m3Colors.m3OnSurface
                 border.width: 2
                 color: Colours.m3Colors.m3Surface
-                implicitHeight: 15
-                implicitWidth: 15
-                radius: implicitWidth / 2
+                implicitHeight: 14
+                implicitWidth: 14
+                radius: 7
                 x: {
                     const position = AqiScale.fraction(canvas.aqi, AqiScale.usaBounds, 500);
-                    return Math.min(Math.max(0, position * parent.width - width / 2), parent.width - width);
+                    return Math.round(Math.min(Math.max(0, position * parent.width - width / 2), parent.width - width));
                 }
-                y: parent.height / 2 - height / 2
+                y: Math.round(parent.height / 2 - height / 2)
                 Behavior on x {
                     NAnim {}
                 }
@@ -125,9 +125,12 @@ MaterialShape {
 
         StyledText {
             Layout.alignment: Qt.AlignRight
+            Layout.fillWidth: true
             color: Colours.m3Colors.m3OnSurface
+            elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.Medium
+            horizontalAlignment: Text.AlignRight
             text: AqiScale.categoryFor(canvas.aqi).label
         }
     }

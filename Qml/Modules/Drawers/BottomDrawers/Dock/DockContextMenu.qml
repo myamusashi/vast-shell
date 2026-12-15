@@ -39,12 +39,14 @@ LazyLoader {
     component: PanelWindow {
         id: popupWindow
 
-        readonly property real cardX: Math.max(0, Math.min(root.anchorX, (root.screen ? root.screen.width : root.anchorX) - root.cardWidth))
-        readonly property real cardY: {
-            const maxY = (root.screen ? root.screen.height : root.anchorY) - menuCard.implicitHeight;
+        readonly property int cardWidth: Math.min(root.cardWidth, Math.max(140, Math.floor(popupWindow.width - 16)))
+        readonly property int cardX: Math.round(Math.max(0, Math.min(root.anchorX, Math.max(0, popupWindow.width - cardWidth))))
+        readonly property int cardY: {
+            const maxY = Math.max(0, popupWindow.height - menuCard.implicitHeight);
 
-            return Math.max(0, Math.min(root.anchorY - menuCard.implicitHeight - Appearance.spacing.small, maxY));
+            return Math.round(Math.max(0, Math.min(root.anchorY - menuCard.implicitHeight - Appearance.spacing.small, maxY)));
         }
+        readonly property int maxCardHeight: Math.max(80, Math.floor(popupWindow.height - 16))
 
         anchors {
             bottom: true
@@ -88,15 +90,15 @@ LazyLoader {
             x: popupWindow.cardX
             y: popupWindow.cardY
             color: GlobalStates.drawerColors
-            implicitHeight: menuSurface.implicitHeight
-            implicitWidth: root.cardWidth
+            implicitHeight: Math.min(popupWindow.maxCardHeight, Math.ceil(menuSurface.implicitHeight))
+            implicitWidth: popupWindow.cardWidth
             radius: Appearance.rounding.small
 
             MenuSurface {
                 id: menuSurface
                 anchors.fill: parent
-                implicitWidth: root.cardWidth
-                showScrollBar: false
+                implicitWidth: popupWindow.cardWidth
+                showScrollBar: menuSurface.implicitHeight > popupWindow.maxCardHeight
 
                 MenuItem {
                     label: qsTr("Open")
