@@ -25,7 +25,7 @@ Scope {
     required property bool         triggerHovered
 
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
-    readonly property real         boardHeight: Math.min(root.maxBoardHeight - 14, root.lyricsVisible ? 268 : 180)
+    readonly property real         boardHeight: Math.min(root.maxBoardHeight - root.shadowPadding, root.lyricsVisible ? 268 : 180)
     readonly property real         boardWidth: Math.min(336, Math.max(240, Math.floor((root.monitor ? root.monitor.width : 1280) - 96)))
     readonly property color        dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
     readonly property color        dynOnSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
@@ -38,9 +38,10 @@ Scope {
     readonly property bool         lyricsVisible: Lyrics.lines.length > 0
     readonly property real         maxBoardHeight: {
         const screenHeight = root.monitor ? root.monitor.height : 720;
-        const maxAvailable = Math.max(180, Math.floor(screenHeight - root.barBottom - GlobalStates.reservedBottomSpace - 24));
-        return Math.min(282, maxAvailable);
+        const maxAvailable = Math.max(180 + root.shadowPadding, Math.floor(screenHeight - root.barBottom - GlobalStates.reservedBottomSpace - 24));
+        return Math.min(268 + root.shadowPadding, maxAvailable);
     }
+    readonly property real         shadowPadding: root.screenBorder.shadowPadding
     readonly property bool         showing: Players.active !== null && (root.triggerHovered || root.pointerInside || root.grace)
 
     property bool                  grace: false

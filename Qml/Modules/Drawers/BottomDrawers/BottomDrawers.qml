@@ -85,8 +85,9 @@ Item {
     property real                  animatedPanelLength: targetPanelLength
     property string                lastPanel: "launcher"
     property var                   parentWindow: null
-    property real                  shadowBlur: 12
-    property color                 shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+    property real                  shadowBlur: border.shadowBlur
+    property color                 shadowColor: border.shadowColor
+    property real                  shadowSolidity: border.shadowSolidity
 
     function                       centeredScreenX(itemWidth: real): real {
         return Math.round(parentLeftInset + (parentHoleWidth - itemWidth) / 2);
@@ -320,6 +321,7 @@ Item {
         panelLength: root.snappedPanelLength
         shadowBlur: root.shadowExtent
         shadowColor: root.shadowColor
+        shadowSolidity: root.shadowSolidity
         stepFilletRadius: root.stepFilletRadius
         width: root.width + root.shadowQuadExtent * 2
         x: -root.shadowQuadExtent

@@ -43,6 +43,7 @@ Item {
             pushCutouts(externalShadowCutouts[externalKeys[keyIndex]]);
         return edges;
     }
+    readonly property real       shadowPadding: frame.shadowQuadExtent
 
     property real                barHeight: 30
     property alias               bottomThickness: frame.bottomThickness
@@ -58,6 +59,7 @@ Item {
     property alias               rightThickness: frame.rightThickness
     property alias               shadowBlur: frame.shadowBlur
     property alias               shadowColor: frame.shadowColor
+    property alias               shadowSolidity: frame.shadowSolidity
     property alias               topThickness: frame.topThickness
     property alias               window: frame.window
 

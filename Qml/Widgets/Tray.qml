@@ -20,7 +20,7 @@ StyledRect {
 
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
     readonly property real         horizontalPadding: Appearance.padding.small
-    readonly property real         shadowPadding: 14
+    readonly property real         shadowPadding: root.screenBorder.shadowPadding
     readonly property real         slotSize: 20
 
     property var                   activeMenu: null

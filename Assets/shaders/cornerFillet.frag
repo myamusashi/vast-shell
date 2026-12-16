@@ -9,6 +9,7 @@ layout(std140, binding = 0) uniform buf {
     float corner;
     float radius;
     float shadowBlur;
+    float shadowSolidity;
     float edgeHorizontal;
     float edgeVertical;
     vec2  origin;
@@ -34,8 +35,10 @@ float cutoutMask(float coord, vec4 c0, vec4 c1, float aa) {
     return m;
 }
 
-float shadowFalloff(float dist, float blur) {
-    float t = clamp((dist + blur) / (2.0 * blur), 0.0, 1.0);
+float shadowFalloff(float dist, float blur, float solidity) {
+    float s         = clamp(solidity, 0.0, 1.0);
+    float edgeStart = mix(-blur, blur - min(blur, 1.0), s);
+    float t         = clamp((dist - edgeStart) / max(blur - edgeStart, 1e-4), 0.0, 1.0);
     return 1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0));
 }
 
@@ -64,15 +67,15 @@ void main() {
                 ? (radius - length(vec2(radius) - p))
                 : min(p.x, p.y);
             float cornerWeight = min(effectiveHorizontal, effectiveVertical);
-            shadowAlpha        = shadowFalloff(max(0.0, dIn), shadowBlur) * cornerWeight;
+            shadowAlpha        = shadowFalloff(max(0.0, dIn), shadowBlur, shadowSolidity) * cornerWeight;
             if (effectiveHorizontal > cornerWeight)
-                shadowAlpha = max(shadowAlpha, shadowFalloff(max(0.0, p.y), shadowBlur) * effectiveHorizontal);
+                shadowAlpha = max(shadowAlpha, shadowFalloff(max(0.0, p.y), shadowBlur, shadowSolidity) * effectiveHorizontal);
             if (effectiveVertical > cornerWeight)
-                shadowAlpha = max(shadowAlpha, shadowFalloff(max(0.0, p.x), shadowBlur) * effectiveVertical);
+                shadowAlpha = max(shadowAlpha, shadowFalloff(max(0.0, p.x), shadowBlur, shadowSolidity) * effectiveVertical);
         } else if (effectiveHorizontal > 0.0) {
-            shadowAlpha = shadowFalloff(max(0.0, p.y), shadowBlur) * effectiveHorizontal;
+            shadowAlpha = shadowFalloff(max(0.0, p.y), shadowBlur, shadowSolidity) * effectiveHorizontal;
         } else {
-            shadowAlpha = shadowFalloff(max(0.0, p.x), shadowBlur) * effectiveVertical;
+            shadowAlpha = shadowFalloff(max(0.0, p.x), shadowBlur, shadowSolidity) * effectiveVertical;
         }
     }
 

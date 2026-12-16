@@ -18,6 +18,7 @@ layout(std140, binding = 0) uniform buf {
     float startPadding;
     float freeSidePadding;
     float shadowBlur;
+    float shadowSolidity;
     float hasAttachedShadow;
     float hasStartBorderShadow;
     float hasEndBorderShadow;
@@ -26,8 +27,10 @@ layout(std140, binding = 0) uniform buf {
     vec4  shadowColor;
 };
 
-float shadowFalloff(float dist, float blur) {
-    float t = clamp((dist + blur) / (2.0 * blur), 0.0, 1.0);
+float shadowFalloff(float dist, float blur, float solidity) {
+    float s         = clamp(solidity, 0.0, 1.0);
+    float edgeStart = mix(-blur, blur - min(blur, 1.0), s);
+    float t         = clamp((dist - edgeStart) / max(blur - edgeStart, 1e-4), 0.0, 1.0);
     return 1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0));
 }
 
@@ -101,7 +104,7 @@ void main() {
 
     if (shadowBlur > 0.0 && shadowColor.a > 0.0 && cov < 1.0) {
         float depthFade   = (hasAttachedShadow > 0.5) ? 1.0 : clamp(drawerDepth / max(shadowBlur, 1.0), 0.0, 1.0);
-        float targetAlpha = shadowColor.a * shadowFalloff(max(0.0, d), shadowBlur) * depthFade;
+        float targetAlpha = shadowColor.a * shadowFalloff(max(0.0, d), shadowBlur, shadowSolidity) * depthFade;
 
         bool outsideAttachedCutout = (flushToStart < 0.5 && along < -attachedFilletRadius)
             || (flushToEnd < 0.5 && along > drawerLength + attachedFilletRadius);
@@ -114,7 +117,7 @@ void main() {
         if (hasEndBorderShadow > 0.5 && across < -filletRadius)
             bgDist = min(bgDist, max(0.0, drawerLength - along));
 
-        float bgAlpha  = (bgDist < shadowBlur) ? (shadowColor.a * shadowFalloff(bgDist, shadowBlur)) : 0.0;
+        float bgAlpha  = (bgDist < shadowBlur) ? (shadowColor.a * shadowFalloff(bgDist, shadowBlur, shadowSolidity)) : 0.0;
         float effAlpha = (targetAlpha > bgAlpha && bgAlpha < 0.999)
             ? (targetAlpha - bgAlpha) / (1.0 - bgAlpha)
             : 0.0;

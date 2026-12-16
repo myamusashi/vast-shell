@@ -132,6 +132,12 @@
 		"followFocusMonitor": true,
 		"osdTimer": 1500,
 		"outerBorderSize": 10,
+		"screenBorderShadow": {
+			"blur": 12,
+			"enabled": true,
+			"opacity": 0.7,
+			"solidity": 0.0
+		},
 		"showHolidays": true,
 		"transparent": false
 	},

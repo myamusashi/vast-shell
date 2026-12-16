@@ -49,7 +49,7 @@ Scope {
 
         return root.latchedOrder.map(address => byAddress[address]).filter(toplevel => toplevel !== undefined);
     }
-    readonly property real         shadowPadding: 14
+    readonly property real         shadowPadding: root.screenBorder.shadowPadding
     readonly property bool         showing: root.shownCount > 0 && (root.dotHovered || root.pointerInside || root.grace)
     readonly property int          shownColumns: Math.min(root.columns, root.shownCount)
     readonly property int          shownCount: root.orderedToplevels.length

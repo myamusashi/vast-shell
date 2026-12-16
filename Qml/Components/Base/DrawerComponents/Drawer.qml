@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 
+import qs.Core.Configs
 import qs.Services
 
 Item {
@@ -128,8 +129,9 @@ Item {
     property real                filletRadius: 40
     property real                length: 400
     property bool                open: false
-    property real                shadowBlur: 12
-    property color               shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+    property real                shadowBlur: Configs.generals.screenBorderShadow.enabled ? Math.max(0, Configs.generals.screenBorderShadow.blur) : 0
+    property color               shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, Configs.generals.screenBorderShadow.enabled ? Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.opacity)) : 0)
+    property real                shadowSolidity: Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.solidity))
     property real                xOffset: 0
     property real                yOffset: 0
 
@@ -207,6 +209,7 @@ Item {
         isFlushToStart: root.isFlushToStart
         shadowBlur: metrics.shadowExtent
         shadowColor: root.shadowColor
+        shadowSolidity: root.shadowSolidity
         startPadding: metrics.startPadding + metrics.shadowStartPadding
         width: root.isHorizontalEdge ? root.width + metrics.shadowStartPadding + metrics.shadowEndPadding : root.width + metrics.shadowFreeSidePadding
         x: root.isHorizontalEdge ? -metrics.shadowStartPadding : (root.edge === Qt.LeftEdge ? 0 : -metrics.shadowFreeSidePadding)

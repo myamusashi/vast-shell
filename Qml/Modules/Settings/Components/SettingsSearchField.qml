@@ -22,6 +22,12 @@ Item {
         {
             page: 0,
             pageLabel: "General",
+            card: "Screen Border Shadow",
+            terms: ["Screen Border Shadow", "Enable Shadow", "Shadow Blur", "Shadow Opacity", "Shadow Solidity"]
+        },
+        {
+            page: 0,
+            pageLabel: "General",
             card: "Default Applications",
             terms: ["Terminal", "File Explorer", "Image Viewer", "Video Viewer"]
         },

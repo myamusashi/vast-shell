@@ -116,6 +116,10 @@ Placeholder syntax is described in [Usage](Usage.md#color-templates).
 | `transparent` | `false` | Enable transparency. |
 | `enableOuterBorder` | `false` | Draw a border around the shell layout. |
 | `outerBorderSize` | `10` | Border thickness in px. |
+| `screenBorderShadow.enabled` | `true` | Draw inner shadows along the screen border and attached drawers. |
+| `screenBorderShadow.blur` | `12` | Blur radius of the screen border and drawer shadow in px. |
+| `screenBorderShadow.opacity` | `0.7` | Opacity of the screen border and drawer shadow (`0.0`–`1.0`). |
+| `screenBorderShadow.solidity` | `0.0` | How solid the shadow falloff stays before fading out (`0.0` = soft, `1.0` = solid). |
 | `coverBlurRadius` | `16` | Blur radius for media cover art. |
 | `chargingGlowSpread` | `10` | Glow spread while charging. |
 | `followFocusMonitor` | `true` | Show the bar and drawers on the focused monitor. |

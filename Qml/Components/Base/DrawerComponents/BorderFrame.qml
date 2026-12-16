@@ -21,8 +21,8 @@ Item {
     readonly property real        borderSize: enableOuterBorder ? outerBorderSize : 0
     readonly property vector4d    bottomCutouts0: packCutouts(bottomCutouts, 0)
     readonly property vector4d    bottomCutouts1: packCutouts(bottomCutouts, 2)
-    readonly property real        bottomShadowStrength: shadowBlur > 0 ? Math.min(1, snappedBottomThickness / shadowBlur) : 0
-    readonly property real        cornerExtent: Math.floor(Math.min(Math.max(effectiveInnerRadius, shadowBlur > 0 ? Math.ceil(shadowBlur) + shadowGuardPadding : 0), holeWidth / 2, holeHeight / 2))
+    readonly property real        bottomShadowStrength: shadowExtent > 0 ? Math.min(1, snappedBottomThickness / shadowExtent) : 0
+    readonly property real        cornerExtent: Math.floor(Math.min(Math.max(effectiveInnerRadius, shadowQuadExtent), holeWidth / 2, holeHeight / 2))
     readonly property real        effectiveInnerRadius: Math.floor(Math.max(0, Math.min(innerRadius, holeWidth / 2, holeHeight / 2)))
     readonly property real        holeBottom: height - snappedBottomThickness
     readonly property real        holeHeight: Math.max(0, height - snappedTopThickness - snappedBottomThickness)
@@ -32,19 +32,21 @@ Item {
     readonly property real        holeWidth: Math.max(0, width - snappedLeftThickness - snappedRightThickness)
     readonly property vector4d    leftCutouts0: packCutouts(leftCutouts, 0)
     readonly property vector4d    leftCutouts1: packCutouts(leftCutouts, 2)
-    readonly property real        leftShadowStrength: shadowBlur > 0 ? Math.min(1, snappedLeftThickness / shadowBlur) : 0
+    readonly property real        leftShadowStrength: shadowExtent > 0 ? Math.min(1, snappedLeftThickness / shadowExtent) : 0
     readonly property vector4d    rightCutouts0: packCutouts(rightCutouts, 0)
     readonly property vector4d    rightCutouts1: packCutouts(rightCutouts, 2)
-    readonly property real        rightShadowStrength: shadowBlur > 0 ? Math.min(1, snappedRightThickness / shadowBlur) : 0
+    readonly property real        rightShadowStrength: shadowExtent > 0 ? Math.min(1, snappedRightThickness / shadowExtent) : 0
+    readonly property real        shadowExtent: (shadowBlur > 0 && shadowColor.a > 0) ? shadowBlur : 0
     readonly property real        shadowGuardPadding: 2
     readonly property list<Item>  shadowMaskItems: [topShadow, bottomShadow, leftShadow, rightShadow, topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner]
+    readonly property real        shadowQuadExtent: shadowExtent > 0 ? Math.ceil(shadowExtent) + shadowGuardPadding : 0
     readonly property real        snappedBottomThickness: Math.max(0, Math.round(bottomThickness))
     readonly property real        snappedLeftThickness: Math.max(0, Math.round(leftThickness))
     readonly property real        snappedRightThickness: Math.max(0, Math.round(rightThickness))
     readonly property real        snappedTopThickness: Math.max(0, Math.round(topThickness))
     readonly property vector4d    topCutouts0: packCutouts(topCutouts, 0)
     readonly property vector4d    topCutouts1: packCutouts(topCutouts, 2)
-    readonly property real        topShadowStrength: shadowBlur > 0 ? Math.min(1, snappedTopThickness / shadowBlur) : 0
+    readonly property real        topShadowStrength: shadowExtent > 0 ? Math.min(1, snappedTopThickness / shadowExtent) : 0
 
     property real                 barHeight: 30
     property var                  bottomCutouts: []
@@ -58,8 +60,9 @@ Item {
     property real                 outerBorderSize: 0
     property var                  rightCutouts: []
     property real                 rightThickness: exclusiveRight.zone
-    property real                 shadowBlur: 12
-    property color                shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+    property real                 shadowBlur: Configs.generals.screenBorderShadow.enabled ? Math.max(0, Configs.generals.screenBorderShadow.blur) : 0
+    property color                shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, Configs.generals.screenBorderShadow.enabled ? Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.opacity)) : 0)
+    property real                 shadowSolidity: Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.solidity))
     property var                  topCutouts: []
     property real                 topThickness: exclusiveTop.zone
 
@@ -185,7 +188,7 @@ Item {
         cutouts1: root.topCutouts1
         edgeExtent: height
         edgeMode: 0
-        height: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeHeight))
+        height: Math.floor(Math.min(root.shadowQuadExtent, root.holeHeight))
         opacity: root.topShadowStrength
         spanLength: width
         spanStart: x
@@ -201,7 +204,7 @@ Item {
         cutouts1: root.bottomCutouts1
         edgeExtent: height
         edgeMode: 1
-        height: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeHeight))
+        height: Math.floor(Math.min(root.shadowQuadExtent, root.holeHeight))
         opacity: root.bottomShadowStrength
         spanLength: width
         spanStart: x
@@ -221,7 +224,7 @@ Item {
         opacity: root.leftShadowStrength
         spanLength: height
         spanStart: y
-        width: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeWidth))
+        width: Math.floor(Math.min(root.shadowQuadExtent, root.holeWidth))
         x: root.holeLeft
         y: root.holeTop + root.cornerExtent
     }
@@ -237,7 +240,7 @@ Item {
         opacity: root.rightShadowStrength
         spanLength: height
         spanStart: y
-        width: Math.floor(Math.min(Math.ceil(root.shadowBlur) + root.shadowGuardPadding, root.holeWidth))
+        width: Math.floor(Math.min(root.shadowQuadExtent, root.holeWidth))
         x: root.holeRight - width
         y: root.holeTop + root.cornerExtent
     }
@@ -312,13 +315,14 @@ Item {
         property vector2d     origin: Qt.vector2d(x, y)
         property real         radius: root.effectiveInnerRadius
         property vector2d     resolution: Qt.vector2d(width, height)
-        property real         shadowBlur: root.shadowBlur
+        property real         shadowBlur: root.shadowExtent
         property color        shadowColor: root.shadowColor
+        property real         shadowSolidity: root.shadowSolidity
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/cornerFillet.frag.qsb"
         height: root.cornerExtent
-        visible: root.cornerExtent > 0 && ((root.effectiveInnerRadius > 0 && root.color.a > 0) || (root.shadowBlur > 0 && root.shadowColor.a > 0 && (edgeHorizontal > 0 || edgeVertical > 0)))
+        visible: root.cornerExtent > 0 && ((root.effectiveInnerRadius > 0 && root.color.a > 0) || (root.shadowExtent > 0 && (edgeHorizontal > 0 || edgeVertical > 0)))
         width: root.cornerExtent
     }
     component EdgeShadow: ShaderEffect {
@@ -327,14 +331,15 @@ Item {
         property vector4d      cutouts0: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
         property vector4d      cutouts1: Qt.vector4d(1e6, -1e6, 1e6, -1e6)
         property real          edgeExtent: 0
-        property real          shadowBlur: root.shadowBlur
+        property real          shadowBlur: root.shadowExtent
         property color         shadowColor: root.shadowColor
+        property real          shadowSolidity: root.shadowSolidity
         property real          spanLength: 0
         property real          spanStart: 0
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/edgeShadow.frag.qsb"
-        visible: opacity > 0 && width > 0 && height > 0 && root.shadowBlur > 0 && shadowColor.a > 0
+        visible: opacity > 0 && width > 0 && height > 0 && root.shadowExtent > 0
     }
     component Exclusion: PanelWindow { // qmllint disable
         property string name

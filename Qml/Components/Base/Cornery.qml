@@ -49,6 +49,7 @@ WrapperItem {
         property vector2d resolution: Qt.vector2d(width, height)
         property real     shadowBlur: 0
         property color    shadowColor: "transparent"
+        property real     shadowSolidity: 0
 
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/cornerFillet.frag.qsb"

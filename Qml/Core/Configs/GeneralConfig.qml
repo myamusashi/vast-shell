@@ -2,17 +2,18 @@ import QtQuick
 import Quickshell.Io
 
 JsonObject {
-    property real    alpha: 1.0
-    property Apps    apps: Apps {}
-    property Battery battery: Battery {}
-    property int     chargingGlowSpread: 10
-    property int     coverBlurRadius: 16
-    property bool    enableOuterBorder: false
-    property bool    followFocusMonitor: true
-    property int     osdTimer: 1500
-    property int     outerBorderSize: 10
-    property bool    showHolidays: true
-    property bool    transparent: false
+    property real               alpha: 1.0
+    property Apps               apps: Apps {}
+    property Battery            battery: Battery {}
+    property int                chargingGlowSpread: 10
+    property int                coverBlurRadius: 16
+    property bool               enableOuterBorder: false
+    property bool               followFocusMonitor: true
+    property int                osdTimer: 1500
+    property int                outerBorderSize: 10
+    property ScreenBorderShadow screenBorderShadow: ScreenBorderShadow {}
+    property bool               showHolidays: true
+    property bool               transparent: false
 
     component Apps: JsonObject {
         property string fileExplorer: "pcmanfm-qt"
@@ -42,5 +43,11 @@ JsonObject {
                 icon: "battery-000"
             },
         ]
+    }
+    component ScreenBorderShadow: JsonObject {
+        property int  blur: 12
+        property bool enabled: true
+        property real opacity: 0.7
+        property real solidity: 0.0
     }
 }

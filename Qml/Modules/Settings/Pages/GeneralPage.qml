@@ -173,6 +173,90 @@ SettingsPageBase {
     }
 
     SettingsCard {
+        title: qsTr("Screen Border Shadow")
+
+        SettingRow {
+            description: qsTr("Draw soft inner shadows along the screen border and attached drawers.")
+            label: qsTr("Enable Shadow:")
+
+            StyledSwitch {
+                checked: Configs.generals.screenBorderShadow.enabled
+                onCheckedChanged: Configs.generals.screenBorderShadow.enabled = checked
+            }
+        }
+
+        GridLayout {
+            Layout.fillWidth: true
+            columns: 2
+
+            SettingRow {
+                description: qsTr("Blur radius of the screen border and drawer shadow in pixels.")
+                label: qsTr("Shadow Blur:")
+
+                StyledSlide {
+                    Layout.preferredWidth: 200
+                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectOpacity: enabled ? 1.0 : 0.12
+                    enabled: Configs.generals.screenBorderShadow.enabled
+                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectOpacity: enabled ? 1.0 : 0.38
+                    from: 0
+                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleOpacity: enabled ? 1.0 : 0.38
+                    stepSize: 1
+                    to: 32
+                    value: Configs.generals.screenBorderShadow.blur
+                    onMoved: Configs.generals.screenBorderShadow.blur = Math.round(value)
+                }
+            }
+
+            SettingRow {
+                description: qsTr("Opacity of the screen border and drawer shadow.")
+                label: qsTr("Shadow Opacity:")
+
+                StyledSlide {
+                    Layout.preferredWidth: 200
+                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectOpacity: enabled ? 1.0 : 0.12
+                    enabled: Configs.generals.screenBorderShadow.enabled
+                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectOpacity: enabled ? 1.0 : 0.38
+                    from: 0.0
+                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleOpacity: enabled ? 1.0 : 0.38
+                    popupDecimals: 2
+                    stepSize: 0.05
+                    to: 1.0
+                    value: Configs.generals.screenBorderShadow.opacity
+                    onMoved: Configs.generals.screenBorderShadow.opacity = Math.round(value * 100) / 100
+                }
+            }
+
+            SettingRow {
+                description: qsTr("Controls how solid the shadow falloff stays before fading out (0 = soft, 1 = solid).")
+                label: qsTr("Shadow Solidity:")
+
+                StyledSlide {
+                    Layout.preferredWidth: 200
+                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectOpacity: enabled ? 1.0 : 0.12
+                    enabled: Configs.generals.screenBorderShadow.enabled
+                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectOpacity: enabled ? 1.0 : 0.38
+                    from: 0.0
+                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleOpacity: enabled ? 1.0 : 0.38
+                    popupDecimals: 2
+                    stepSize: 0.05
+                    to: 1.0
+                    value: Configs.generals.screenBorderShadow.solidity
+                    onMoved: Configs.generals.screenBorderShadow.solidity = Math.round(value * 100) / 100
+                }
+            }
+        }
+    }
+
+    SettingsCard {
         title: qsTr("Default Applications")
 
         GridLayout {

@@ -11,6 +11,7 @@ layout(std140, binding = 0) uniform buf {
     float spanLength;
     float edgeExtent;
     float shadowBlur;
+    float shadowSolidity;
     vec4  cutouts0;
     vec4  cutouts1;
     vec4  shadowColor;
@@ -57,8 +58,10 @@ void main() {
         return;
     }
 
-    float t     = clamp((dist + shadowBlur) / (2.0 * shadowBlur), 0.0, 1.0);
-    float alpha = (1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0))) * cutoutFactor;
+    float s         = clamp(shadowSolidity, 0.0, 1.0);
+    float edgeStart = mix(-shadowBlur, shadowBlur - min(shadowBlur, 1.0), s);
+    float t         = clamp((dist - edgeStart) / max(shadowBlur - edgeStart, 1e-4), 0.0, 1.0);
+    float alpha     = (1.0 - (t * t * t * (t * (t * 6.0 - 15.0) + 10.0))) * cutoutFactor;
 
     fragColor = shadowColor * (alpha * qt_Opacity);
 }
