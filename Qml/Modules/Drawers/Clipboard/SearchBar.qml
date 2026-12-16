@@ -18,11 +18,11 @@ Item {
     required property var entryList
     required property var uiState
 
-    property alias        searchField: searchField
+    property alias        searchField: searchFieldInput
 
     signal                keyPressed(var event)
 
-    implicitHeight: Math.max(48, Math.ceil(barRow.implicitHeight) + Appearance.margin.smaller * 2 + 1)
+    implicitHeight: Math.max(48, Math.ceil(Math.max(searchFieldInput.implicitHeight, filterIndicator.implicitHeight)) + Appearance.margin.smaller * 2 + 1)
 
     ColumnLayout {
         anchors.fill: parent
@@ -42,19 +42,23 @@ Item {
             Icon {
                 id: searchIcon
 
-                color: searchField.activeFocus ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                Layout.alignment: Qt.AlignVCenter
+                color: searchFieldInput.activeFocus ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.larger
                 icon: "search"
             }
 
             MaterialTextField {
-                id: searchField
+                id: searchFieldInput
 
+                Layout.alignment: Qt.AlignVCenter
                 Layout.fillWidth: true
+                Layout.minimumWidth: 80
+                Layout.preferredWidth: 0
                 compact: true
                 placeholderText: qsTr("Search clipboard…")
                 onAccepted: {
-                    if (Configs.clipboard.enableVimKeybinds && !searchField.activeFocus) {
+                    if (Configs.clipboard.enableVimKeybinds && !searchFieldInput.activeFocus) {
                         return;
                     }
                     if (root.currentId >= 0) {
@@ -66,8 +70,8 @@ Item {
                 Keys.onPressed: event => root.keyPressed(event)
             }
 
-            ColumnLayout {
-                Layout.alignment: Qt.AlignRight
+            RowLayout {
+                Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                 spacing: Appearance.spacing.small
 
                 StyledRect {
@@ -103,10 +107,10 @@ Item {
                     }
                     readonly property bool   isFiltered: ClipboardManager.model.typeFilter !== ClipboardModel.All
 
-                    Layout.alignment: Qt.AlignCenter
+                    Layout.alignment: Qt.AlignVCenter
                     color: isFiltered ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHigh
                     implicitHeight: 26
-                    implicitWidth: filterIndicatorRow.implicitWidth + Appearance.padding.normal * 2
+                    implicitWidth: Math.ceil(filterIndicatorRow.implicitWidth) + Appearance.padding.normal * 2
                     radius: Appearance.rounding.small
 
                     RowLayout {
@@ -147,15 +151,15 @@ Item {
                 }
 
                 StyledText {
-                    Layout.alignment: Qt.AlignCenter
+                    Layout.alignment: Qt.AlignVCenter
                     color: Colours.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.small
                     text: (root.entryList.currentPage + 1) + " / " + root.entryList.totalPages
-                    visible: root.entryList.totalPages > 0 && searchField.text.length === 0 && !root.uiState.visualActive
+                    visible: root.entryList.totalPages > 0 && searchFieldInput.text.length === 0 && !root.uiState.visualActive
                 }
 
                 StyledText {
-                    Layout.alignment: Qt.AlignCenter
+                    Layout.alignment: Qt.AlignVCenter
                     color: Colours.m3Colors.m3Primary
                     font.bold: true
                     font.pixelSize: Appearance.fonts.size.small
@@ -177,12 +181,12 @@ Item {
         id: searchDebounce
 
         interval: 150
-        value: searchField.text
+        value: searchFieldInput.text
         onDebouncedValueChanged: {
-            if (searchField.text.length === 0)
+            if (searchFieldInput.text.length === 0)
                 ClipboardManager.model.setFilter("");
             else
-                ClipboardManager.model.setFilter(searchField.text);
+                ClipboardManager.model.setFilter(searchFieldInput.text);
         }
     }
 }

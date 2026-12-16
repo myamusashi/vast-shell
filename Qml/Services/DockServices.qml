@@ -20,6 +20,7 @@ Singleton {
             return entryId === "" || !pinnedSet.has(entryId);
         });
     }
+    readonly property int    effectiveIconSlot: Math.max(24, Math.min(Configs.dock.iconSlot, Math.max(24, Configs.dock.dockHeight - Appearance.spacing.small * 2)))
     readonly property var    entriesById: {
         const acc    = {};
         const values = DesktopEntries.applications.values ?? DesktopEntries.applications;
@@ -34,7 +35,7 @@ Singleton {
             return Hypr.lastActiveToplevelAddress;
         return "";
     }
-    readonly property real   pinnedContentWidth: pinnedEntries.length === 0 ? 0 : pinnedEntries.length * (Configs.dock.iconSlot + Appearance.spacing.small * 2) + (pinnedEntries.length - 1) * Appearance.spacing.small
+    readonly property real   pinnedContentWidth: pinnedEntries.length === 0 ? 0 : pinnedEntries.length * (effectiveIconSlot + Appearance.spacing.small * 2) + (pinnedEntries.length - 1) * Appearance.spacing.small
     readonly property var    pinnedEntries: {
         const ids = Configs.dock.pinnedApps ?? [];
         const out = [];
@@ -73,7 +74,7 @@ Singleton {
         }
         return acc;
     }
-    readonly property real   workspaceContentWidth: activeToplevels.length === 0 ? 0 : activeToplevels.length * (Configs.dock.iconSlot + Appearance.spacing.small * 2) + (activeToplevels.length - 1) * Appearance.spacing.small
+    readonly property real   workspaceContentWidth: activeToplevels.length === 0 ? 0 : activeToplevels.length * (effectiveIconSlot + Appearance.spacing.small * 2) + (activeToplevels.length - 1) * Appearance.spacing.small
 
     function                 activatePinned(entry: var): void {
         for (const toplevel of scopedToplevels) {
@@ -106,8 +107,8 @@ Singleton {
 
     function                 contentLength(availableWidth: real): real {
         const spacing      = Appearance.spacing.small;
-        const toggleWidth  = Configs.dock.iconSlot + spacing * 2;
-        const contentWidth = pinnedContentWidth + workspaceContentWidth + toggleWidth + spacing * 4 + 2;
+        const toggleWidth  = effectiveIconSlot + spacing * 2;
+        const contentWidth = pinnedContentWidth + workspaceContentWidth + toggleWidth + Appearance.margin.small * 2 + 2;
         return Math.min(availableWidth, contentWidth);
     }
 

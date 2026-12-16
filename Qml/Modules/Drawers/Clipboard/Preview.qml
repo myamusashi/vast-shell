@@ -472,7 +472,7 @@ Item {
                     Image {
                         id: previewImage
 
-                        readonly property int  decodeExtent: Math.min(2048, Math.ceil(Math.max(300, Math.max(imageScroll.width, imageScroll.height)) * dpr * Math.max(1.0, imageZoom.scale)))
+                        readonly property int  decodeExtent: Math.min(2048, Math.ceil(600 * dpr))
                         readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
 
                         anchors.centerIn: parent

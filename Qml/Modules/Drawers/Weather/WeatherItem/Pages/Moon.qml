@@ -158,7 +158,7 @@ Pages {
                         fillMode: Image.PreserveAspectFit
                         smooth: true
                         source: `${Paths.projectRoot}/Assets/weather_icon/${moonPhaseMap[Weather.moonPhase.trim()] ?? "FullMoon"}.svg`
-                        sourceSize: Qt.size(Math.ceil(imageSize * dpr), Math.ceil(imageSize * dpr))
+                        sourceSize: Qt.size(Math.ceil(120 * dpr), Math.ceil(120 * dpr))
                     }
                 }
             }

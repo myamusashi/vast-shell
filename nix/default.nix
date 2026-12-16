@@ -123,6 +123,7 @@
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
                 --suffix PATH : /run/current-system/sw/bin \
 
@@ -138,6 +139,7 @@
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
                 --suffix PATH : /run/current-system/sw/bin \
 

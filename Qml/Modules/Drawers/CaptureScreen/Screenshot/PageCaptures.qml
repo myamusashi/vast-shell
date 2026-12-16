@@ -102,7 +102,7 @@ WrapperItem {
                     fillMode: Image.PreserveAspectCrop
                     height: Math.max(32, parent.height - Appearance.margin.larger)
                     source: delegateRoot.modelData.path ? "file://" + delegateRoot.modelData.path : ""
-                    sourceSize: Qt.size(Math.ceil(Math.max(width, 88) * gridView.dpr), Math.ceil(Math.max(height, 80) * gridView.dpr))
+                    sourceSize: Qt.size(Math.ceil(140 * gridView.dpr), Math.ceil(128 * gridView.dpr))
                     width: Math.max(32, parent.width - Appearance.margin.larger)
                 }
 

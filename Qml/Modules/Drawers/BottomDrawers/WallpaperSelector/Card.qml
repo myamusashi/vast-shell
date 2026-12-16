@@ -30,6 +30,10 @@ Item {
     signal                 selectRequested(int index)
 
     z: closeness
+    Component.onCompleted: {
+        if (isCurrent && root.isVideo)
+            controller.ensureThumbnail(modelData);
+    }
     onIsCurrentChanged: {
         if (isCurrent && root.isVideo)
             controller.ensureThumbnail(modelData);
@@ -60,7 +64,7 @@ Item {
             cache: true
             fillMode: Image.PreserveAspectCrop
             source: root.visible && !root.isVideo ? "file://" + root.modelData : ""
-            sourceSize: Qt.size(Math.ceil(Math.max(root.width, 240) * root.dpr), Math.ceil(Math.max(root.height, 160) * root.dpr))
+            sourceSize: Qt.size(Math.ceil(360 * root.dpr), Math.ceil(240 * root.dpr))
             visible: !root.isVideo
         }
 
@@ -72,8 +76,8 @@ Item {
             cache: true
             fillMode: Image.PreserveAspectCrop
             source: root.visible && root.thumbnailAvailability[root.modelData] ? "file://" + MediaKind.videoThumbnailPathFor(root.modelData) + "?v=" + root.controller.thumbnailVersion : ""
-            sourceSize: Qt.size(Math.ceil(Math.max(root.width, 320) * root.dpr), Math.ceil(Math.max(root.height, 200) * root.dpr))
-            visible: root.isVideo && status === Image.Ready && !videoPreview.active
+            sourceSize: Qt.size(Math.ceil(360 * root.dpr), Math.ceil(240 * root.dpr))
+            visible: root.isVideo && status === Image.Ready && !videoPreview.videoReady
             onStatusChanged: {
                 if (status === Image.Error && root.isVideo && root.thumbnailAvailability[root.modelData])
                     root.controller.markThumbnail(root.modelData, false);
@@ -83,12 +87,18 @@ Item {
         Loader {
             id: videoPreview
 
+            readonly property bool videoReady: active && (item?.videoReady ?? false) // qmllint disable missing-property
+
             active: root.isCurrent && root.isVideo && root.visible
             anchors.fill: parent
             asynchronous: false
             sourceComponent: Component {
 
                 Item {
+                    id: videoPreviewItem
+
+                    readonly property bool videoReady: cardVideoPlayer.hasVideo && cardVideoPlayer.playbackState === MediaPlayer.PlayingState
+
                     anchors.fill: parent
 
                     MediaPlayer {
@@ -104,6 +114,8 @@ Item {
                         onMediaStatusChanged: {
                             if (mediaStatus === MediaPlayer.LoadedMedia)
                                 play();
+                            else if (mediaStatus === MediaPlayer.InvalidMedia)
+                                videoPreview.active = false;
                         }
                     }
 
@@ -113,6 +125,7 @@ Item {
                         anchors.fill: parent
                         endOfStreamPolicy: VideoOutput.KeepLastFrame
                         fillMode: VideoOutput.PreserveAspectCrop
+                        visible: videoPreviewItem.videoReady
                     }
                 }
             }

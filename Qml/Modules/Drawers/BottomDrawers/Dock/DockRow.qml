@@ -16,13 +16,14 @@ Item {
 
     required property ShellScreen screen
 
-    readonly property int         effectiveIconSlot: Math.max(24, Math.min(Configs.dock.iconSlot, Math.floor(height - Appearance.spacing.small * 2)))
+    readonly property int         effectiveIconSlot: DockServices.effectiveIconSlot
 
     property var                  parentWindow: null
 
     anchors {
         fill: parent
-        margins: Appearance.margin.small
+        leftMargin: Appearance.margin.small
+        rightMargin: Appearance.margin.small
     }
 
     RowLayout {

@@ -33,7 +33,7 @@ Item {
     Flickable {
         id: verticalFlick
 
-        anchors.bottom: pageIndicatorRow.top
+        anchors.bottom: pageIndicatorContainer.top
         anchors.bottomMargin: Appearance.margin.small
         anchors.left: parent.left
         anchors.right: parent.right

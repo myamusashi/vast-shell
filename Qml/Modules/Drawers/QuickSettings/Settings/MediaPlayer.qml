@@ -51,7 +51,7 @@ ColumnLayout {
                 cache: false
                 fillMode: Image.PreserveAspectCrop
                 source: TrackArt.cachedPath.startsWith("/") ? "file://" + TrackArt.cachedPath : TrackArt.cachedPath
-                sourceSize: Qt.size(Math.ceil(Math.max(playerCard.width, 400) * root.dpr), Math.ceil(Math.max(playerCard.height, 150) * root.dpr))
+                sourceSize: Qt.size(Math.ceil(560 * root.dpr), Math.ceil(160 * root.dpr))
 
                 Rectangle {
                     anchors.fill: parent

@@ -26,7 +26,6 @@ MaterialTextField {
             controller.setWallpaper(selectedPath, selectedPath);
     }
 
-    compact: true
     label: qsTr("Search wallpapers")
     Component.onCompleted: text = WallpaperFileModels.searchQuery
     Keys.onEscapePressed: GlobalStates.closePanel("wallpaperSwitcher")
