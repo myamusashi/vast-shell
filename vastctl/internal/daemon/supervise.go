@@ -7,12 +7,17 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 )
 
 // BootTimeout bounds how long the supervisor waits for quickshell IPC readiness.
 const BootTimeout = 60 * time.Second
+
+// defaultQtLoggingRules silences noisy QtWayland text-input v3 focus warnings
+// while letting callers override them via their own QT_LOGGING_RULES entries.
+const defaultQtLoggingRules = "qt.qpa.wayland.textinput.warning=false"
 
 // Config describes one supervised shell.
 type Config struct {
@@ -46,6 +51,7 @@ func Supervise(cfg Config) error {
 	_ = ClearState()
 
 	cmd := exec.Command(cfg.Bin, cfg.Args...)
+	cmd.Env = withDefaultLoggingRules(os.Environ())
 	cmd.Stdout = firstWriter(cfg.Stdout, cfg.LogFile)
 	cmd.Stderr = firstWriter(cfg.Stderr, cfg.LogFile)
 
@@ -120,6 +126,34 @@ func firstWriter(primary, fallback io.Writer) io.Writer {
 		return primary
 	}
 	return fallback
+}
+
+// withDefaultLoggingRules prepends defaultQtLoggingRules to QT_LOGGING_RULES
+// so Qt evaluates user-supplied rules later (higher precedence).
+func withDefaultLoggingRules(environ []string) []string {
+	const prefix = "QT_LOGGING_RULES="
+	out := make([]string, 0, len(environ)+1)
+	found := false
+	for _, entry := range environ {
+		val, ok := strings.CutPrefix(entry, prefix)
+		if !ok {
+			out = append(out, entry)
+			continue
+		}
+		found = true
+		switch {
+		case val == "":
+			out = append(out, prefix+defaultQtLoggingRules)
+		case val == defaultQtLoggingRules || strings.HasPrefix(val, defaultQtLoggingRules+";"):
+			out = append(out, entry)
+		default:
+			out = append(out, prefix+defaultQtLoggingRules+";"+val)
+		}
+	}
+	if !found {
+		out = append(out, prefix+defaultQtLoggingRules)
+	}
+	return out
 }
 
 func exitStatus(cmd *exec.Cmd) error {

@@ -119,6 +119,7 @@
                 --set QT_MEDIA_BACKEND ffmpeg \
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \
+                --prefix QT_LOGGING_RULES ";" "qt.qpa.wayland.textinput.warning=false" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
@@ -135,6 +136,7 @@
                 --set QT_MEDIA_BACKEND ffmpeg \
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \
+                --prefix QT_LOGGING_RULES ";" "qt.qpa.wayland.textinput.warning=false" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \

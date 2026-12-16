@@ -8,6 +8,8 @@ ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 QUICKSHELL_BIN="${VAST_QUICKSHELL_BIN:-quickshell}"
 GREETER_QML="${VAST_GREETER_QML:-${ROOT}/Qml/greeter.qml}"
 
+export QT_LOGGING_RULES="qt.qpa.wayland.textinput.warning=false${QT_LOGGING_RULES:+;${QT_LOGGING_RULES}}"
+
 "${QUICKSHELL_BIN}" -p "${GREETER_QML}"
 qs_status=$?
 
