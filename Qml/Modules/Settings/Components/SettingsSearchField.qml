@@ -3,677 +3,229 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Vast.Search
+import Vast.Translation
 
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
+import qs.Services.Hyprland
 
 Item {
     id: root
 
-    readonly property var    entries: [
-        {
-            page: 0,
-            pageLabel: "General",
-            card: "Window & Focus",
-            terms: ["Follow Focus Monitor", "Transparent Mode", "Transparency Alpha", "Album Cover Blur", "Charging Indicator Spread", "Outer Border", "Holidays Calendar"]
-        },
-        {
-            page: 0,
-            pageLabel: "General",
-            card: "Screen Border Shadow",
-            terms: ["Screen Border Shadow", "Enable Shadow", "Shadow Blur", "Shadow Opacity", "Shadow Solidity"]
-        },
-        {
-            page: 0,
-            pageLabel: "General",
-            card: "Default Applications",
-            terms: ["Terminal", "File Explorer", "Image Viewer", "Video Viewer"]
-        },
-        {
-            page: 0,
-            pageLabel: "General",
-            card: "Battery",
-            terms: ["Battery", "Critical Battery Level"]
-        },
-        {
-            page: 1,
-            pageLabel: "Language",
-            card: "Locale Preference",
-            terms: ["Current Language"]
-        },
-        {
-            page: 2,
-            pageLabel: "Appearance",
-            card: "Color System",
-            terms: ["Dark Mode", "Static Colors Path", "Material Colors", "Material Scheme"]
-        },
-        {
-            page: 2,
-            pageLabel: "Appearance",
-            card: "Typography System",
-            terms: ["Sans Serif Font", "Monospace Font", "Nerd Font", "Material Icon Font", "Font Size Scale"]
-        },
-        {
-            page: 2,
-            pageLabel: "Appearance",
-            card: "Icons",
-            terms: ["Icon Set", "Icon Font", "Material Symbols", "Refresh Icons"]
-        },
-        {
-            page: 2,
-            pageLabel: "Appearance",
-            card: "Shapes & Layout",
-            terms: ["Corner Roundness", "Element Spacing", "Padding", "Margin"]
-        },
-        {
-            page: 2,
-            pageLabel: "Appearance",
-            card: "Motion & Animation",
-            terms: ["Animation Durations Scale"]
-        },
-        {
-            page: 3,
-            pageLabel: "Wallpaper",
-            card: "Wallpaper Picker",
-            terms: ["Select A Wallpaper Image File", "Pick Wallpaper File", "Search Wallpapers", "Browse Wallpaper", "Static Wallpaper", "Video Wallpaper"]
-        },
-        {
-            page: 3,
-            pageLabel: "Wallpaper",
-            card: "Image Sourcing",
-            terms: ["Enable Wallpaper", "Live Preview", "Directory Path", "Loaded Wallpaper Count"]
-        },
-        {
-            page: 3,
-            pageLabel: "Wallpaper",
-            card: "Transitions & Performance",
-            terms: ["Transition Animation Mode", "Low Performance Priority", "Transition Duration"]
-        },
-        {
-            page: 4,
-            pageLabel: "Top Bar",
-            card: "Layout & Behavior",
-            terms: ["Always Open Bar", "Bar Height"]
-        },
-        {
-            page: 4,
-            pageLabel: "Top Bar",
-            card: "Workspace Display",
-            terms: ["Workspace Indicator Style", "Number of Visible Workspaces"]
-        },
-        {
-            page: 5,
-            pageLabel: "Media Player",
-            card: "Player Preferences",
-            terms: ["Lyrics", "Dynamic Colors From Cover Art", "Auto-switch Active Player", "Slider Type"]
-        },
-        {
-            page: 6,
-            pageLabel: "Weather",
-            card: "Geographic Data",
-            terms: ["Latitude", "Longitude"]
-        },
-        {
-            page: 6,
-            pageLabel: "Weather",
-            card: "Astronomy API",
-            terms: ["WeatherAPI Key"]
-        },
-        {
-            page: 6,
-            pageLabel: "Weather",
-            card: "Sync & Overview",
-            terms: ["Quick Summary Widget", "Weather Reload Time"]
-        },
-        {
-            page: 7,
-            pageLabel: "Notification",
-            card: "Notification Limits",
-            terms: ["Maximum Notifications", "Maximum Notification Age"]
-        },
-        {
-            page: 8,
-            pageLabel: "Clipboard",
-            card: "General Settings",
-            terms: ["Enable Clipboard", "Image Previews", "Vim Keybinds", "Keep Clipboard Open After Copy", "Clipboard Width", "Clipboard Height", "List Entries", "Max Entries"]
-        },
-        {
-            page: 8,
-            pageLabel: "Clipboard",
-            card: "Preview Dimensions",
-            terms: ["Preview Width"]
-        },
-        {
-            page: 9,
-            pageLabel: "Capture Video",
-            card: "Recording",
-            terms: ["Screen Recorder", "Frame Rate", "Bitrate", "Video Codec", "Audio Codec", "Power Mode", "Show Cursor", "Replay Buffer"]
-        },
-        {
-            page: 10,
-            pageLabel: "Volume",
-            card: "Playback",
-            terms: ["Per App Volume", "System Sounds", "Application Volume", "Media Title"]
-        },
-        {
-            page: 10,
-            pageLabel: "Volume",
-            card: "Output Devices",
-            terms: ["Speaker", "Headphone", "Default Output", "Device Volume"]
-        },
-        {
-            page: 10,
-            pageLabel: "Volume",
-            card: "Input Devices",
-            terms: ["Microphone", "Default Input", "Mic Volume"]
-        },
-        {
-            page: 10,
-            pageLabel: "Volume",
-            card: "Configuration",
-            terms: ["Level Meters", "Show Audio Level Meters", "Audio Profile", "Card Profile", "Off", "Pro Audio"]
-        },
-        {
-            page: 11,
-            pageLabel: "Privacy Nodes",
-            card: "Privacy nodes",
-            terms: ["Enable Privacy Indicator", "Privacy Indicator In Dynamic Island", "Show Icon For Privacy Indicator", "Pipewire Privacy"]
-        },
-        {
-            page: 11,
-            pageLabel: "Privacy Nodes",
-            card: "Privacy nodes block title",
-            terms: ["Block Title", "Add Title Blocked", "Remove Title Blocked", "Block Privacy List"]
-        },
-        {
-            page: 14,
-            pageLabel: "Overview",
-            card: "Behavior & Appearance",
-            terms: ["Enable Workspace Overview", "Close on New Workspace", "Follow Active Workspace", "Show Empty Workspaces", "Live Window Previews", "Background Dimming Alpha", "Workspace Overview"]
-        },
-        {
-            page: 15,
-            pageLabel: "Network & Internet",
-            card: "Hotspot",
-            terms: ["Hotspot Sharing", "User Hotspot", "Hotspot Password", "Hotspot Interface", "Bandwidth"]
-        },
-        {
-            page: 15,
-            pageLabel: "Network & Internet",
-            card: "Wired",
-            terms: ["Ethernet", "Wired", "Link Speed", "Autoconnect", "Edit Connection", "IPv4", "IPv6", "DNS"]
-        },
-        {
-            page: 15,
-            pageLabel: "Network & Internet",
-            card: "Wi-Fi",
-            terms: ["Enable Wi-Fi", "Edit Connection", "IPv4", "IPv6", "DNS", "Forget Network"]
-        },
-        {
-            page: 13,
-            pageLabel: "Templates",
-            card: "Templates",
-            terms: ["Template", "Add Template", "Render Now", "Output", "Post hook"]
-        },
-        {
-            page: 16,
-            pageLabel: "Bluetooth",
-            card: "Adapter",
-            terms: ["Bluetooth", "Enable Bluetooth", "Discoverable", "Pairable", "Scanning", "Adapter"]
-        },
-        {
-            page: 16,
-            pageLabel: "Bluetooth",
-            card: "Paired devices",
-            terms: ["Paired", "Connected", "Forget", "Blocked"]
-        },
-        {
-            page: 16,
-            pageLabel: "Bluetooth",
-            card: "Available devices",
-            terms: ["Available", "Pair", "Discover"]
-        },
-        {
-            page: 17,
-            pageLabel: "KDE Connect",
-            card: "Device Discovery",
-            terms: ["Enable Polling", "Poll Interval"]
-        },
-        {
-            page: 17,
-            pageLabel: "KDE Connect",
-            card: "Local Device",
-            terms: ["Device ID"]
-        },
-        {
-            page: 17,
-            pageLabel: "KDE Connect",
-            card: "Paired Devices",
-            terms: ["Paired Devices", "Transfer", "Share File"]
-        },
-        {
-            page: 17,
-            pageLabel: "KDE Connect",
-            card: "Available Devices",
-            terms: ["Available Devices", "Pair"]
-        },
-        {
-            page: 18,
-            pageLabel: "Greeter",
-            card: "Greeter Wallpaper",
-            terms: ["Wallpaper Type", "Upload Wallpaper", "Preview"]
-        },
-        {
-            page: 19,
-            pageLabel: "Idle",
-            card: "Idle Management",
-            terms: ["Enable Idle Detection"]
-        },
-        {
-            page: 19,
-            pageLabel: "Idle",
-            card: "Timeouts",
-            terms: ["Timeout Seconds", "Command On Timeout", "Command On Resume", "Add Timeout"]
-        },
-        {
-            page: 20,
-            pageLabel: "Lockscreen",
-            card: "Preview",
-            terms: ["Lockscreen Preview", "Source"]
-        },
-        {
-            page: 20,
-            pageLabel: "Lockscreen",
-            card: "Background & Blur",
-            terms: ["Blur Radius", "Blur Passes", "Play Video Wallpaper"]
-        },
-        {
-            page: 12,
-            pageLabel: "Dock",
-            card: "Layout & Behavior",
-            terms: ["Enable Dock", "Dock Height", "Icon Size", "Pinned Applications"]
-        },
-        {
-            page: 21,
-            pageLabel: "About",
-            card: "System Information",
-            terms: ["About", "Version", "Operating System", "Kernel", "Architecture", "Processor", "Displays", "Maintainer", "Latest Update"]
-        },
-        {
-            page: 21,
-            pageLabel: "About",
-            card: "RAM & Storage",
-            terms: ["RAM", "Memory", "Storage", "Disk"]
-        },
-        {
-            page: 21,
-            pageLabel: "About",
-            card: "Battery",
-            terms: ["Battery", "Charge"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "CPU & Thermals",
-            terms: ["CPU", "Load", "CPU Temp", "GPU Temp", "Frequency", "MHz", "Cores", "Processor"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Memory (RAM)",
-            terms: ["RAM", "Memory", "Used", "Free", "GiB"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Storage & Filesystems",
-            terms: ["Storage", "Disk", "Root", "Boot", "Free", "Internal Storage", "Filesystem", "Mount"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Battery",
-            terms: ["Battery", "Charge", "Temperature", "Health", "Voltage", "Technology", "Capacity"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Network",
-            terms: ["Network", "Ethernet", "Wi-Fi", "Download", "Upload", "Link Speed", "Signal Strength", "Data Usage"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Display & Graphics",
-            terms: ["Display", "GPU", "Vulkan", "OpenGL", "VA-API", "Renderer", "Vendor", "Monitor", "Refresh Rate"]
-        },
-        {
-            page: 22,
-            pageLabel: "System Monitor",
-            card: "Installed Applications",
-            terms: ["Apps", "Installed Applications", "GUI", "CLI", "Terminal"]
-        },
-        {
-            page: 23,
-            pageLabel: "Hyprland Monitors",
-            card: "Monitor Layout",
-            terms: ["Monitor Position", "Drag Monitors", "Monitor Arrangement", "Display Layout"]
-        },
-        {
-            page: 23,
-            pageLabel: "Hyprland Monitors",
-            card: "Monitors",
-            terms: ["Resolution", "Refresh Rate", "Scale", "Transform", "Bit Depth", "Color Preset", "SDR Brightness", "SDR Saturation", "ICC Profile", "Primary Monitor", "Disable Monitor"]
-        },
-        {
-            page: 24,
-            pageLabel: "Hyprland General",
-            card: "Windows",
-            terms: ["Tearing", "Border Size", "Gaps In", "Gaps Out", "Layout", "Resize On Border", "Resize Corner"]
-        },
-        {
-            page: 24,
-            pageLabel: "Hyprland General",
-            card: "Snapping",
-            terms: ["Snap", "Monitor Gap", "Window Gap", "Respect Gaps", "Border Overlap"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Decoration",
-            terms: ["Opacity", "Rounding", "Dim Inactive", "Dim Strength", "Screen Shader"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur",
-            terms: ["Blur Size", "Blur Passes", "Noise", "Contrast", "Brightness", "Vibrancy", "Xray", "Blur Variant"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Acrylic",
-            terms: ["Acrylic", "Aberration", "Bulb", "Clarity", "Refraction", "Tint"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Aurora",
-            terms: ["Aurora", "Color1", "Color2", "Intensity", "Speed"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Drops",
-            terms: ["Drops", "Speed"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Fluid Jar",
-            terms: ["Fluid Jar", "Distortion", "Fill Amount", "Mass", "Precision", "Speed", "Turbulence"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Glass",
-            terms: ["Glass", "Refraction", "Roughness", "Size"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Haze",
-            terms: ["Haze", "Intensity", "Iridescence"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Heat Shimmer",
-            terms: ["Heat Shimmer", "Speed"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Ripple",
-            terms: ["Ripple", "Duration", "Radius", "Strength", "Width"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Blur Water",
-            terms: ["Water", "Damping", "Duration", "Radius", "Speed", "Strength"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Shadow",
-            terms: ["Shadow Range", "Shadow Scale", "Shadow Sharp", "Render Power"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Glow",
-            terms: ["Glow", "Glow Color", "Glow Range", "Render Power"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Motion Blur",
-            terms: ["Motion Blur", "Samples"]
-        },
-        {
-            page: 25,
-            pageLabel: "Hyprland Decoration",
-            card: "Wobble",
-            terms: ["Wobble Windows", "Stiffness", "Damping", "Mass", "Intensity"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Input",
-            terms: ["Keyboard Layout", "Repeat Delay", "Repeat Rate", "Follow Mouse", "Sensitivity", "Scroll Factor", "Natural Scroll", "Numlock"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Touchpad",
-            terms: ["Tap To Click", "Disable While Typing", "Drag Lock", "Clickfinger Behavior", "Middle Button Emulation"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Touch Devices",
-            terms: ["Touch Device", "Touch Output", "Touch Transform"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Virtual Keyboard",
-            terms: ["Virtual Keyboard", "Release Pressed On Close", "Share States"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Tablet",
-            terms: ["Tablet Output", "Relative Input", "Active Area"]
-        },
-        {
-            page: 26,
-            pageLabel: "Hyprland Input",
-            card: "Tablet Tools",
-            terms: ["Tablet Tool", "Eraser Button", "Pressure Range"]
-        },
-        {
-            page: 27,
-            pageLabel: "Hyprland Group",
-            card: "Group",
-            terms: ["Auto Group", "Drag Into Group", "Insert After Current", "Merge Groups"]
-        },
-        {
-            page: 27,
-            pageLabel: "Hyprland Group",
-            card: "Group Bar",
-            terms: ["Group Bar Height", "Font Size", "Render Titles", "Stacked", "Text Color"]
-        },
-        {
-            page: 28,
-            pageLabel: "Hyprland Misc",
-            card: "Misc",
-            terms: ["Font Family", "VRR", "Swallow", "Focus On Activate", "Splash", "Force Default Wallpaper", "Middle Click Paste", "Disable Autoreload"]
-        },
-        {
-            page: 28,
-            pageLabel: "Hyprland Misc",
-            card: "Splash",
-            terms: ["Splash Color", "Col Splash"]
-        },
-        {
-            page: 29,
-            pageLabel: "Hyprland Binds",
-            card: "Binds",
-            terms: ["Workspace Cycles", "Scroll Event Delay", "Drag Threshold", "Workspace Back And Forth", "Pass Mouse When Bound"]
-        },
-        {
-            page: 30,
-            pageLabel: "Hyprland Render",
-            card: "Render",
-            terms: ["Direct Scanout", "Color Management", "CM Auto HDR", "Use FP16", "Async Commit"]
-        },
-        {
-            page: 31,
-            pageLabel: "Hyprland Cursor",
-            card: "Cursor",
-            terms: ["Cursor Size", "Zoom Factor", "Inactive Timeout", "Hardware Cursors", "Hide On Touch", "Use CPU Buffer"]
-        },
-        {
-            page: 32,
-            pageLabel: "Hyprland Debug",
-            card: "Debug",
-            terms: ["Damage Tracking", "Disable Logs", "Overlay", "VFR", "Error Limit", "Stdout Logs"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Layers",
-            terms: ["Layers Hog Keyboard Focus", "Allow New Top Layers Over Existing Fullscreen"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Layout",
-            terms: ["Single Window Aspect Ratio", "Aspect Ratio Tolerance"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Xwayland",
-            terms: ["Xwayland", "Force Zero Scaling", "Nearest Neighbor", "Create Abstract Socket"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "OpenGL",
-            terms: ["Nvidia Anti Flicker", "OpenGL"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Ecosystem",
-            terms: ["Enforce Permissions", "Donation Nag", "Update News"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Quirks",
-            terms: ["Prefer HDR", "Skip Non KMS Dmabuf Formats", "Quirks"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Input Capture",
-            terms: ["Input Capture", "Capture Modifiers", "Enforce Barriers"]
-        },
-        {
-            page: 33,
-            pageLabel: "Hyprland Advanced",
-            card: "Experimental",
-            terms: ["Experimental", "WP CM 1 2"]
-        },
-        {
-            page: 34,
-            pageLabel: "Window Rules",
-            card: "Rules",
-            terms: ["Window Rules", "Float Windows", "Opacity Rules", "Border Color", "Rounding", "Match Class", "Match Title", "Pin Windows", "Fullscreen Rule", "Suppress Events"]
-        },
-        {
-            page: 35,
-            pageLabel: "Layer Rules",
-            card: "Rules",
-            terms: ["Layer Rules", "Layer Blur", "Blur Bar", "Namespace", "Ignore Alpha", "Dim Around", "Blur Popups", "Above Lock", "No Screen Share"]
-        },
-        {
-            page: 36,
-            pageLabel: "Hyprland Environment",
-            card: "Environment Variables",
-            terms: ["Environment Variables", "Env", "GTK", "Qt", "XDG", "Cursor", "Hyprcursor", "XCursor", "NVIDIA", "Aquamarine", "AQ_DRM_DEVICES", "GDK_BACKEND", "QT_QPA_PLATFORM", "SDL_VIDEODRIVER", "DBus", "Systemd", "Wayland"]
-        },
-    ]
+    required property var    pageDescriptors
+
     readonly property string query: searchField.text.trim()
 
-    property var             results: []
     property int             selectedIndex: -1
 
-    signal                   activated(int page, string card)
+    signal                   activated(int page, string cardKey, string cardTitle, string optionKey, string optionLabel)
 
-    function                 activate(entry) {
-        activated(entry.page, entry.card);
+    function                 activateIndex(row: int): void {
+        const entry = searchModel.entryAt(row);
+        if (!entry || entry.pageIndex === undefined || entry.pageIndex < 0)
+            return;
+
+        activated(entry.pageIndex, entry.cardKey ?? "", entry.cardTitle ?? "", entry.optionKey ?? "", entry.optionLabel ?? "");
         clear();
     }
 
-    function                 clear() {
-        searchField.text = "";
-        results          = [];
-        selectedIndex    = -1;
+    function                 buildDynamicEntries(): var {
+        const dynamic      = [];
+        const byCategory   = {};
+        let windowRulePage = null;
+        let layerRulePage  = null;
+        let envPage        = null;
+
+        for (const desc of root.pageDescriptors ?? []) {
+            if (desc.hyprlandCategory)
+                byCategory[desc.hyprlandCategory] = desc;
+            else if (desc.qmlFile === "Pages/Hyprland/WindowRulesPage.qml")
+                windowRulePage = desc;
+            else if (desc.qmlFile === "Pages/Hyprland/LayerRulesPage.qml")
+                layerRulePage = desc;
+            else if (desc.qmlFile === "Pages/Hyprland/EnvironmentPage.qml")
+                envPage = desc;
+        }
+
+        for (const option of HyprlandGeneralSchema.options ?? []) {
+            const page = byCategory[option.category];
+            if (!page)
+                continue;
+
+            const extraTerms = [];
+            const choices    = HyprlandGeneralSchema.choicesFor(option.path);
+            if (choices) {
+                for (const choice of choices)
+                    extraTerms.push(String(choice.label ?? ""));
+            }
+            if (option.values) {
+                for (const val of option.values) {
+                    if (val !== "")
+                        extraTerms.push(String(val));
+                }
+            }
+
+            dynamic.push({
+                pageIndex: page.pageIndex,
+                pageLabel: page.pageLabel,
+                sourcePageLabel: page.sourcePageLabel,
+                groupLabel: page.groupLabel,
+                sourceGroupLabel: page.sourceGroupLabel,
+                pageIcon: page.pageIcon,
+                cardKey: option.card,
+                cardTitle: option.card,
+                optionKey: option.path,
+                optionLabel: HyprlandGeneralSchema.optionLabel(option.path),
+                description: HyprlandGeneralSchema.descriptionFor(option.path),
+                technicalKey: option.path,
+                extraTerms: extraTerms
+            });
+        }
+
+        if (windowRulePage) {
+            for (const effect of WindowRuleSchema.effects ?? []) {
+                dynamic.push({
+                    pageIndex: windowRulePage.pageIndex,
+                    pageLabel: windowRulePage.pageLabel,
+                    sourcePageLabel: windowRulePage.sourcePageLabel,
+                    groupLabel: windowRulePage.groupLabel,
+                    sourceGroupLabel: windowRulePage.sourceGroupLabel,
+                    pageIcon: windowRulePage.pageIcon,
+                    cardKey: "Rules",
+                    cardTitle: qsTr("Rules"),
+                    optionKey: effect.key,
+                    optionLabel: WindowRuleSchema.labelFromKey(effect.key),
+                    description: effect.description ?? "",
+                    technicalKey: effect.key,
+                    extraTerms: effect.hint ? [effect.hint] : []
+                });
+            }
+            for (const prop of WindowRuleSchema.matchProps ?? []) {
+                dynamic.push({
+                    pageIndex: windowRulePage.pageIndex,
+                    pageLabel: windowRulePage.pageLabel,
+                    sourcePageLabel: windowRulePage.sourcePageLabel,
+                    groupLabel: windowRulePage.groupLabel,
+                    sourceGroupLabel: windowRulePage.sourceGroupLabel,
+                    pageIcon: windowRulePage.pageIcon,
+                    cardKey: "Rules",
+                    cardTitle: qsTr("Rules"),
+                    optionKey: prop.key,
+                    optionLabel: WindowRuleSchema.labelFromKey(prop.key),
+                    description: prop.description ?? "",
+                    technicalKey: prop.key,
+                    extraTerms: []
+                });
+            }
+        }
+
+        if (layerRulePage) {
+            for (const effect of LayerRuleSchema.effects ?? []) {
+                dynamic.push({
+                    pageIndex: layerRulePage.pageIndex,
+                    pageLabel: layerRulePage.pageLabel,
+                    sourcePageLabel: layerRulePage.sourcePageLabel,
+                    groupLabel: layerRulePage.groupLabel,
+                    sourceGroupLabel: layerRulePage.sourceGroupLabel,
+                    pageIcon: layerRulePage.pageIcon,
+                    cardKey: "Rules",
+                    cardTitle: qsTr("Rules"),
+                    optionKey: effect.key,
+                    optionLabel: LayerRuleSchema.labelFromKey(effect.key),
+                    description: effect.description ?? "",
+                    technicalKey: effect.key,
+                    extraTerms: []
+                });
+            }
+            for (const prop of LayerRuleSchema.matchProps ?? []) {
+                dynamic.push({
+                    pageIndex: layerRulePage.pageIndex,
+                    pageLabel: layerRulePage.pageLabel,
+                    sourcePageLabel: layerRulePage.sourcePageLabel,
+                    groupLabel: layerRulePage.groupLabel,
+                    sourceGroupLabel: layerRulePage.sourceGroupLabel,
+                    pageIcon: layerRulePage.pageIcon,
+                    cardKey: "Rules",
+                    cardTitle: qsTr("Rules"),
+                    optionKey: prop.key,
+                    optionLabel: LayerRuleSchema.labelFromKey(prop.key),
+                    description: prop.description ?? "",
+                    technicalKey: prop.key,
+                    extraTerms: []
+                });
+            }
+        }
+
+        if (envPage) {
+            for (const preset of HyprlandEnvSchema.presets ?? []) {
+                dynamic.push({
+                    pageIndex: envPage.pageIndex,
+                    pageLabel: envPage.pageLabel,
+                    sourcePageLabel: envPage.sourcePageLabel,
+                    groupLabel: envPage.groupLabel,
+                    sourceGroupLabel: envPage.sourceGroupLabel,
+                    pageIcon: envPage.pageIcon,
+                    cardKey: "Environment Variables",
+                    cardTitle: qsTr("Environment Variables"),
+                    optionKey: preset.key,
+                    optionLabel: preset.key,
+                    description: preset.description ?? "",
+                    technicalKey: preset.key,
+                    extraTerms: [HyprlandEnvSchema.categoryLabel(String(preset.category ?? ""))]
+                });
+            }
+        }
+
+        return dynamic;
     }
 
-    function                 runSearch() {
-        if (query.length === 0) {
-            results       = [];
-            selectedIndex = -1;
-            return;
-        }
+    function                 clear(): void {
+        searchField.text = "";
+        searchModel.clear();
+        selectedIndex = -1;
+    }
 
-        // fzy scores grow with needle length, so the floor is per query character.
-        const minScore = query.length * SearchEngine.appThreshold;
-        const scored   = [];
+    function                 focusSearch(): void {
+        searchField.forceActiveFocus();
+        searchField.selectAll();
+    }
 
-        for (const entry of entries) {
-            let best = SearchEngine.score(query, entry.card);
-            for (const text of entry.terms) {
-                const s = SearchEngine.score(query, text);
-                if (s > best)
-                    best = s;
-            }
-            if (best >= minScore)
-                scored.push([best, entry]);
-        }
-
-        scored.sort((a, b) => b[0] - a[0]);
-        results       = scored.slice(0, 8).map(item => item[1]);
-        selectedIndex = results.length > 0 ? 0 : -1;
+    function                 reindex(): void {
+        searchModel.indexSettings(`${Paths.rootDir}/Modules/Settings`, root.pageDescriptors ?? [], root.buildDynamicEntries());
     }
 
     implicitHeight: searchField.implicitHeight
     z: 2
+    Component.onCompleted: root.reindex()
+
+    SettingsSearchModel {
+        id: searchModel
+
+        maxResults: 10
+        onCountChanged: root.selectedIndex = count > 0 ? 0 : -1
+    }
+
+    Connections {
+
+        function onLanguageChanged(): void {
+            // Defer past engine->retranslate() so qsTr() bindings on pageDescriptors and schemas update first.
+            Qt.callLater(() => root.reindex());
+        }
+
+        target: TranslationManager
+    }
 
     DebouncedValue {
         id: searchDebounce
 
-        interval: 200
-        value: searchField.text.trim()
-        onDebouncedValueChanged: root.runSearch()
+        interval: 40
+        value: root.query
+        onDebouncedValueChanged: {
+            searchModel.query  = debouncedValue;
+            root.selectedIndex = searchModel.count > 0 ? 0 : -1;
+        }
     }
 
     RowLayout {
@@ -694,20 +246,20 @@ Item {
             Layout.fillWidth: true
             placeholderText: qsTr("Search settings…")
             onAccepted: {
-                if (root.selectedIndex >= 0 && root.selectedIndex < root.results.length)
-                    root.activate(root.results[root.selectedIndex]);
+                if (root.selectedIndex >= 0 && root.selectedIndex < searchModel.count)
+                    root.activateIndex(root.selectedIndex);
             }
             Keys.onPressed: event => {
                 switch (event.key) {
                 case Qt.Key_Escape:
-                    if (root.query.length > 0 || root.results.length > 0) {
+                    if (root.query.length > 0 || searchModel.count > 0) {
                         event.accepted = true;
                         root.clear();
                     }
                     break;
                 case Qt.Key_Down:
                     event.accepted = true;
-                    if (root.selectedIndex < root.results.length - 1)
+                    if (root.selectedIndex < searchModel.count - 1)
                         root.selectedIndex++;
                     break;
                 case Qt.Key_Up:
@@ -730,7 +282,7 @@ Item {
         color: Colours.m3Colors.m3SurfaceContainerHigh
         implicitHeight: resultsColumn.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
-        visible: root.results.length > 0
+        visible: root.query.length > 0 && (searchModel.count > 0 || !searchModel.indexing)
         width: parent.width
 
         ColumnLayout {
@@ -740,17 +292,53 @@ Item {
             anchors.margins: Appearance.margin.normal
             spacing: Appearance.spacing.smaller
 
+            StyledText {
+                Layout.fillWidth: true
+                Layout.margins: Appearance.margin.normal
+                color: Colours.m3Colors.m3OnSurfaceVariant
+                font.pixelSize: Appearance.fonts.size.normal
+                horizontalAlignment: Text.AlignHCenter
+                text: qsTr("No matching settings")
+                visible: searchModel.count === 0 && !searchModel.indexing
+            }
+
             Repeater {
-                model: root.results.length
+                model: searchModel
                 delegate: Rectangle {
                     id: resultDelegate
 
-                    required property int index
+                    required property string cardKey
+                    required property string cardTitle
+                    required property string description
+                    required property int    index
+                    required property string matchedReason
+                    required property string optionKey
+                    required property string optionLabel
+                    required property string pageIcon
+                    required property int    pageIndex
+                    required property string pageLabel
+                    required property string technicalKey
 
-                    readonly property var resultData: root.results[index]
+                    readonly property string breadcrumbText: {
+                        if (optionLabel !== "" && cardTitle !== "" && cardTitle !== pageLabel)
+                            return `${pageLabel} › ${cardTitle}`;
+                        return pageLabel;
+                    }
+                    readonly property string primaryTitle: optionLabel !== "" ? optionLabel : cardTitle
+                    readonly property string snippetText: {
+                        if (matchedReason === "key" && technicalKey !== "" && technicalKey !== primaryTitle)
+                            return technicalKey;
+                        if (matchedReason === "description" && description !== "")
+                            return description;
+                        return "";
+                    }
 
                     Layout.fillWidth: true
-                    color: resultDelegate.index === root.selectedIndex ? Colours.m3Colors.m3SurfaceContainerHighest : "transparent"
+                    color: {
+                        if (resultDelegate.index === root.selectedIndex)
+                            return Colours.m3Colors.m3SurfaceContainerHighest;
+                        return "transparent";
+                    }
                     implicitHeight: resultRow.implicitHeight + (Appearance.margin.normal * 2)
                     radius: Appearance.rounding.small
 
@@ -758,32 +346,56 @@ Item {
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
                         hoverEnabled: true
-                        onClicked: root.activate(resultDelegate.resultData)
+                        onClicked: root.activateIndex(resultDelegate.index)
                         onEntered: root.selectedIndex = resultDelegate.index
                     }
 
-                    Column {
+                    RowLayout {
                         id: resultRow
 
                         anchors.fill: parent
                         anchors.margins: Appearance.margin.normal
-                        spacing: 2
+                        spacing: Appearance.spacing.normal
 
-                        HighlightText {
-                            width: parent.width
-                            elide: Text.ElideRight
-                            font.pixelSize: Appearance.fonts.size.normal
-                            font.weight: Font.Medium
-                            fullText: resultDelegate.resultData?.card ?? ""
-                            searchText: root.query
+                        Icon {
+                            Layout.alignment: Qt.AlignVCenter
+                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.large
+                            icon: resultDelegate.pageIcon !== "" ? resultDelegate.pageIcon : "tune"
                         }
 
-                        StyledText {
-                            width: parent.width
-                            color: Colours.m3Colors.m3OnSurfaceVariant
-                            elide: Text.ElideRight
-                            font.pixelSize: Appearance.fonts.size.small
-                            text: resultDelegate.resultData?.pageLabel ?? ""
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                color: Colours.m3Colors.m3OnSurface
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.normal
+                                font.weight: Font.Medium
+                                text: searchModel.highlight(resultDelegate.primaryTitle, Colours.m3Colors.m3Primary.toString())
+                                textFormat: Text.RichText
+                            }
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                color: Colours.m3Colors.m3OnSurfaceVariant
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.small
+                                text: searchModel.highlight(resultDelegate.breadcrumbText, Colours.m3Colors.m3Primary.toString())
+                                textFormat: Text.RichText
+                            }
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                color: Qt.alpha(Colours.m3Colors.m3OnSurfaceVariant, 0.78)
+                                elide: Text.ElideRight
+                                font.pixelSize: Appearance.fonts.size.small
+                                text: searchModel.highlight(resultDelegate.snippetText, Colours.m3Colors.m3Primary.toString())
+                                textFormat: Text.RichText
+                                visible: resultDelegate.snippetText !== ""
+                            }
                         }
                     }
                 }

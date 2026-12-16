@@ -20,6 +20,7 @@ SettingsCard {
 
     signal editRequested(var targetNetwork)
 
+    searchKeywords: ["Ethernet", "IPv4", "IPv6", "DNS", "Static IP"]
     title: qsTr("Wired")
 
     StyledText {

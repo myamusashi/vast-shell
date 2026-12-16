@@ -32,6 +32,12 @@ Item {
         return cardRevealer.reveal(cardTitle);
     }
 
+    function               revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): bool {
+        if (root.isEditing)
+            root.editingNetwork = null;
+        return cardRevealer.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
+    }
+
     Layout.fillHeight: true
     Layout.fillWidth: true
 
@@ -212,6 +218,7 @@ Item {
                 }
 
                 SettingsCard {
+                    searchKeywords: ["IPv4", "IPv6", "DNS", "Static IP"]
                     title: qsTr("Wi-Fi")
 
                     SettingRow {

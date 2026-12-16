@@ -11,6 +11,8 @@ Rectangle {
     id: root
 
     default property alias content: contentLayout.data
+    property string        searchKey: ""
+    property list<string>  searchKeywords: []
     property bool          showTitle: true
     property alias         title: titleText.text
 

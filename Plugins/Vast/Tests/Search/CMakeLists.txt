@@ -26,7 +26,24 @@ target_link_libraries(tst_search PRIVATE
     vast-search
 )
 
-foreach(target IN ITEMS tst_fuzzy tst_search)
+add_executable(tst_settings_search
+    tst_settings_search.cpp
+)
+
+target_compile_definitions(tst_settings_search PRIVATE
+    VAST_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
+)
+
+target_link_libraries(tst_settings_search PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Test
+    vast-core
+    vast-search
+)
+
+foreach(target IN ITEMS tst_fuzzy tst_search tst_settings_search)
     vast_pch(${target})
     add_test(NAME ${target} COMMAND ${target} ${VAST_TEST_ARGS})
 endforeach()

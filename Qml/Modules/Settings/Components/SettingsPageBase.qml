@@ -29,6 +29,10 @@ Item {
         cardRevealer.revealItem(view, index);
     }
 
+    function               revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): bool {
+        return cardRevealer.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
+    }
+
     function               scrollToBottom(): void {
         cardRevealer.scrollToBottom();
     }

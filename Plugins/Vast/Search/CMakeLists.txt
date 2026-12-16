@@ -10,6 +10,12 @@ vast_module(vast-search
         LaunchHistoryStore.cpp
         SearchEngine.hpp
         SearchEngine.cpp
+        SettingsQmlScanner.hpp
+        SettingsQmlScanner.cpp
+        SettingsSearchIndex.hpp
+        SettingsSearchIndex.cpp
+        SettingsSearchModel.hpp
+        SettingsSearchModel.cpp
     LIBRARIES
         Qt::Gui
         vast-jobs

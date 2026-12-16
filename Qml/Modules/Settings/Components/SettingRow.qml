@@ -7,47 +7,103 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
 
-RowLayout {
+Item {
     id: root
 
     default property alias content: controlContainer.data
     property alias         description: description.text
     property alias         label: label.text
+    property string        searchKey: ""
+    property list<string>  searchKeywords: []
+    property alias         spacing: rowLayout.spacing
+
+    function               flash(): void {
+        flashLoader.active = false;
+        flashLoader.active = true;
+    }
 
     Layout.fillWidth: true
-    spacing: Appearance.spacing.normal
+    implicitHeight: rowLayout.implicitHeight
+    implicitWidth: rowLayout.implicitWidth
 
-    ColumnLayout {
-        Layout.alignment: Qt.AlignVCenter
-        Layout.fillWidth: true
-        spacing: 2
+    Loader {
+        id: flashLoader
 
-        StyledText {
-            id: label
+        active: false
+        anchors.fill: parent
+        anchors.margins: -Appearance.margin.small
+        sourceComponent: Rectangle {
+            id: flashHighlight
 
-            Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large
-            horizontalAlignment: Text.AlignLeft
-            wrapMode: Text.Wrap
-        }
+            border.color: Colours.m3Colors.m3Primary
+            border.width: 1
+            color: Qt.alpha(Colours.m3Colors.m3Primary, 0.14)
+            opacity: 0
+            radius: Appearance.rounding.normal
 
-        StyledText {
-            id: description
+            SequentialAnimation {
+                running: true
+                onStopped: flashLoader.active = false
 
-            Layout.fillWidth: true
-            color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.5)
-            font.pixelSize: Appearance.fonts.size.small
-            horizontalAlignment: Text.AlignLeft
-            visible: text !== ""
-            wrapMode: Text.Wrap
+                NumberAnimation {
+                    duration: 150
+                    property: "opacity"
+                    target: flashHighlight
+                    to: 1
+                }
+
+                PauseAnimation {
+                    duration: 900
+                }
+
+                NumberAnimation {
+                    duration: 450
+                    property: "opacity"
+                    target: flashHighlight
+                    to: 0
+                }
+            }
         }
     }
 
     RowLayout {
-        id: controlContainer
+        id: rowLayout
 
-        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-        spacing: Appearance.spacing.small
+        anchors.fill: parent
+        spacing: Appearance.spacing.normal
+
+        ColumnLayout {
+            Layout.alignment: Qt.AlignVCenter
+            Layout.fillWidth: true
+            spacing: 2
+
+            StyledText {
+                id: label
+
+                Layout.fillWidth: true
+                color: Colours.m3Colors.m3OnSurface
+                font.pixelSize: Appearance.fonts.size.large
+                horizontalAlignment: Text.AlignLeft
+                wrapMode: Text.Wrap
+            }
+
+            StyledText {
+                id: description
+
+                Layout.fillWidth: true
+                color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.5)
+                font.pixelSize: Appearance.fonts.size.small
+                horizontalAlignment: Text.AlignLeft
+                visible: text !== ""
+                wrapMode: Text.Wrap
+            }
+        }
+
+        RowLayout {
+            id: controlContainer
+
+            Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+            spacing: Appearance.spacing.small
+        }
     }
 }

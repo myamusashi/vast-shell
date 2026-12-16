@@ -28,10 +28,303 @@ LazyLoader {
             GlobalStates.requestGc();
     }
     component: FloatingWindow {
+        id: settingsWindow
+
+        readonly property var navigationSections: [
+            {
+                label: qsTr("General"),
+                sourceLabel: "General",
+                items: [
+                    {
+                        icon: "settings",
+                        label: qsTr("General"),
+                        sourceLabel: "General",
+                        qmlFile: "Pages/GeneralPage.qml"
+                    },
+                    {
+                        icon: "language",
+                        label: qsTr("Language"),
+                        sourceLabel: "Language",
+                        qmlFile: "Pages/LanguagePage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("Appearance"),
+                sourceLabel: "Appearance",
+                items: [
+                    {
+                        icon: "palette",
+                        label: qsTr("Appearance"),
+                        sourceLabel: "Appearance",
+                        qmlFile: "Pages/AppearancePage.qml"
+                    },
+                    {
+                        icon: "wall_art",
+                        label: qsTr("Wallpaper"),
+                        sourceLabel: "Wallpaper",
+                        qmlFile: "Pages/WallpaperPage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("Modules"),
+                sourceLabel: "Modules",
+                items: [
+                    {
+                        icon: "table_rows",
+                        label: qsTr("Top Bar"),
+                        sourceLabel: "Top Bar",
+                        qmlFile: "Pages/BarPage.qml"
+                    },
+                    {
+                        icon: "genres",
+                        label: qsTr("Media Player"),
+                        sourceLabel: "Media Player",
+                        qmlFile: "Pages/MediaPlayerPage.qml"
+                    },
+                    {
+                        icon: "cloud",
+                        label: qsTr("Weather"),
+                        sourceLabel: "Weather",
+                        qmlFile: "Pages/WeatherPage.qml"
+                    },
+                    {
+                        icon: "notifications",
+                        label: qsTr("Notification"),
+                        sourceLabel: "Notification",
+                        qmlFile: "Pages/NotificationPage.qml"
+                    },
+                    {
+                        icon: "assignment",
+                        label: qsTr("Clipboard"),
+                        sourceLabel: "Clipboard",
+                        qmlFile: "Pages/ClipboardPage.qml"
+                    },
+                    {
+                        icon: "screen_record",
+                        label: qsTr("Capture Video"),
+                        sourceLabel: "Capture Video",
+                        qmlFile: "Pages/CaptureScreenVideoPage.qml"
+                    },
+                    {
+                        icon: "volume_up",
+                        label: qsTr("Audio"),
+                        sourceLabel: "Audio",
+                        qmlFile: "Pages/VolumePage.qml"
+                    },
+                    {
+                        icon: "privacy",
+                        label: qsTr("Privacy Nodes"),
+                        sourceLabel: "Privacy Nodes",
+                        qmlFile: "Pages/PrivacyNodesPage.qml"
+                    },
+                    {
+                        icon: "dock_to_bottom",
+                        label: qsTr("Dock"),
+                        sourceLabel: "Dock",
+                        qmlFile: "Pages/DockPage.qml"
+                    },
+                    {
+                        icon: "description",
+                        label: qsTr("Templates"),
+                        sourceLabel: "Templates",
+                        qmlFile: "Pages/TemplatesPage.qml"
+                    },
+                    {
+                        icon: "grid_view",
+                        label: qsTr("Overview"),
+                        sourceLabel: "Overview",
+                        qmlFile: "Pages/OverviewPage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("Connectivity"),
+                sourceLabel: "Connectivity",
+                items: [
+                    {
+                        icon: "wifi",
+                        label: qsTr("Network & Internet"),
+                        sourceLabel: "Network & Internet",
+                        qmlFile: "Pages/InternetPage.qml"
+                    },
+                    {
+                        icon: "bluetooth",
+                        label: qsTr("Bluetooth"),
+                        sourceLabel: "Bluetooth",
+                        qmlFile: "Pages/BluetoothPage.qml"
+                    },
+                    {
+                        icon: "smartphone",
+                        label: qsTr("KDE Connect"),
+                        sourceLabel: "KDE Connect",
+                        qmlFile: "Pages/KDEConnectPage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("Session"),
+                sourceLabel: "Session",
+                items: [
+                    {
+                        icon: "lock_person",
+                        label: qsTr("Greeter"),
+                        sourceLabel: "Greeter",
+                        qmlFile: "Pages/GreeterPage.qml"
+                    },
+                    {
+                        icon: "hourglass",
+                        label: qsTr("Idle"),
+                        sourceLabel: "Idle",
+                        qmlFile: "Pages/IdlePage.qml"
+                    },
+                    {
+                        icon: "lock",
+                        label: qsTr("Lockscreen"),
+                        sourceLabel: "Lockscreen",
+                        qmlFile: "Pages/LockscreenPage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("System"),
+                sourceLabel: "System",
+                items: [
+                    {
+                        icon: "info",
+                        label: qsTr("About"),
+                        sourceLabel: "About",
+                        qmlFile: "Pages/AboutPage.qml"
+                    },
+                    {
+                        icon: "speed",
+                        label: qsTr("System Monitor"),
+                        sourceLabel: "System Monitor",
+                        qmlFile: "Pages/PerformancePage.qml"
+                    }
+                ]
+            },
+            {
+                label: qsTr("Hyprland Configurations"),
+                sourceLabel: "Hyprland Configurations",
+                items: [
+                    {
+                        icon: "monitor",
+                        label: qsTr("Monitors"),
+                        sourceLabel: "Monitors",
+                        qmlFile: "Pages/Hyprland/MonitorsPage.qml"
+                    },
+                    {
+                        icon: "tune",
+                        label: qsTr("General"),
+                        sourceLabel: "General",
+                        hyprlandCategory: "general"
+                    },
+                    {
+                        icon: "format_color_fill",
+                        label: qsTr("Decoration"),
+                        sourceLabel: "Decoration",
+                        hyprlandCategory: "decoration"
+                    },
+                    {
+                        icon: "sliders",
+                        label: qsTr("Input"),
+                        sourceLabel: "Input",
+                        hyprlandCategory: "input"
+                    },
+                    {
+                        icon: "view_column",
+                        label: qsTr("Group"),
+                        sourceLabel: "Group",
+                        hyprlandCategory: "group"
+                    },
+                    {
+                        icon: "category",
+                        label: qsTr("Misc"),
+                        sourceLabel: "Misc",
+                        hyprlandCategory: "misc"
+                    },
+                    {
+                        icon: "settings",
+                        label: qsTr("Binds"),
+                        sourceLabel: "Binds",
+                        hyprlandCategory: "binds"
+                    },
+                    {
+                        icon: "shutter_speed",
+                        label: qsTr("Render"),
+                        sourceLabel: "Render",
+                        hyprlandCategory: "render"
+                    },
+                    {
+                        icon: "select",
+                        label: qsTr("Cursor"),
+                        sourceLabel: "Cursor",
+                        hyprlandCategory: "cursor"
+                    },
+                    {
+                        icon: "code",
+                        label: qsTr("Debug"),
+                        sourceLabel: "Debug",
+                        hyprlandCategory: "debug"
+                    },
+                    {
+                        icon: "data_object",
+                        label: qsTr("Advanced"),
+                        sourceLabel: "Advanced",
+                        hyprlandCategory: "advanced"
+                    },
+                    {
+                        icon: "rule",
+                        label: qsTr("Window Rules"),
+                        sourceLabel: "Window Rules",
+                        qmlFile: "Pages/Hyprland/WindowRulesPage.qml"
+                    },
+                    {
+                        icon: "layers",
+                        label: qsTr("Layer Rules"),
+                        sourceLabel: "Layer Rules",
+                        qmlFile: "Pages/Hyprland/LayerRulesPage.qml"
+                    },
+                    {
+                        icon: "terminal",
+                        label: qsTr("Environment"),
+                        sourceLabel: "Environment",
+                        qmlFile: "Pages/Hyprland/EnvironmentPage.qml"
+                    }
+                ]
+            }
+        ]
+        readonly property var pageDescriptors: {
+            const list = [];
+            let idx    = 0;
+            for (const section of navigationSections) {
+                for (const item of section.items) {
+                    list.push({
+                        pageIndex: idx++,
+                        pageLabel: item.label,
+                        sourcePageLabel: item.sourceLabel,
+                        groupLabel: section.label,
+                        sourceGroupLabel: section.sourceLabel,
+                        pageIcon: item.icon,
+                        qmlFile: item.qmlFile ?? "",
+                        hyprlandCategory: item.hyprlandCategory ?? ""
+                    });
+                }
+            }
+            return list;
+        }
+
         color: GlobalStates.drawerColors
         minimumSize: Qt.size(860, 520)
         title: "settings window"
         onClosed: GlobalStates.isSettingsOpen = false
+
+        Shortcut {
+            sequences: ["Ctrl+K", "Ctrl+F"]
+            onActivated: settingsSearchField.focusSearch()
+        }
 
         Rectangle {
             anchors.fill: parent
@@ -64,191 +357,7 @@ LazyLoader {
                         currentIndex: settingsLoader.currentPage
                         scrollPosition: settingsLoader.railScrollPosition
                         onScrollPositionChanged: settingsLoader.railScrollPosition = scrollPosition
-                        model: [
-                            {
-                                label: qsTr("General"),
-                                items: [
-                                    {
-                                        icon: "settings",
-                                        label: qsTr("General")
-                                    },
-                                    {
-                                        icon: "language",
-                                        label: qsTr("Language")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("Appearance"),
-                                items: [
-                                    {
-                                        icon: "palette",
-                                        label: qsTr("Appearance")
-                                    },
-                                    {
-                                        icon: "wall_art",
-                                        label: qsTr("Wallpaper")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("Modules"),
-                                items: [
-                                    {
-                                        icon: "table_rows",
-                                        label: qsTr("Top Bar")
-                                    },
-                                    {
-                                        icon: "genres",
-                                        label: qsTr("Media Player")
-                                    },
-                                    {
-                                        icon: "cloud",
-                                        label: qsTr("Weather")
-                                    },
-                                    {
-                                        icon: "notifications",
-                                        label: qsTr("Notification")
-                                    },
-                                    {
-                                        icon: "assignment",
-                                        label: qsTr("Clipboard")
-                                    },
-                                    {
-                                        icon: "screen_record",
-                                        label: qsTr("Capture Video")
-                                    },
-                                    {
-                                        icon: "volume_up",
-                                        label: qsTr("Audio")
-                                    },
-                                    {
-                                        icon: "privacy",
-                                        label: qsTr("Privacy Nodes")
-                                    },
-                                    {
-                                        icon: "dock_to_bottom",
-                                        label: qsTr("Dock")
-                                    },
-                                    {
-                                        icon: "description",
-                                        label: qsTr("Templates")
-                                    },
-                                    {
-                                        icon: "grid_view",
-                                        label: qsTr("Overview")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("Connectivity"),
-                                items: [
-                                    {
-                                        icon: "wifi",
-                                        label: qsTr("Network & Internet")
-                                    },
-                                    {
-                                        icon: "bluetooth",
-                                        label: qsTr("Bluetooth")
-                                    },
-                                    {
-                                        icon: "smartphone",
-                                        label: qsTr("KDE Connect")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("Session"),
-                                items: [
-                                    {
-                                        icon: "lock_person",
-                                        label: qsTr("Greeter")
-                                    },
-                                    {
-                                        icon: "hourglass",
-                                        label: qsTr("Idle")
-                                    },
-                                    {
-                                        icon: "lock",
-                                        label: qsTr("Lockscreen")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("System"),
-                                items: [
-                                    {
-                                        icon: "info",
-                                        label: qsTr("About")
-                                    },
-                                    {
-                                        icon: "speed",
-                                        label: qsTr("System Monitor")
-                                    }
-                                ]
-                            },
-                            {
-                                label: qsTr("Hyprland Configurations"),
-                                items: [
-                                    {
-                                        icon: "monitor",
-                                        label: qsTr("Monitors")
-                                    },
-                                    {
-                                        icon: "tune",
-                                        label: qsTr("General")
-                                    },
-                                    {
-                                        icon: "format_color_fill",
-                                        label: qsTr("Decoration")
-                                    },
-                                    {
-                                        icon: "sliders",
-                                        label: qsTr("Input")
-                                    },
-                                    {
-                                        icon: "view_column",
-                                        label: qsTr("Group")
-                                    },
-                                    {
-                                        icon: "category",
-                                        label: qsTr("Misc")
-                                    },
-                                    {
-                                        icon: "settings",
-                                        label: qsTr("Binds")
-                                    },
-                                    {
-                                        icon: "shutter_speed",
-                                        label: qsTr("Render")
-                                    },
-                                    {
-                                        icon: "select",
-                                        label: qsTr("Cursor")
-                                    },
-                                    {
-                                        icon: "code",
-                                        label: qsTr("Debug")
-                                    },
-                                    {
-                                        icon: "data_object",
-                                        label: qsTr("Advanced")
-                                    },
-                                    {
-                                        icon: "rule",
-                                        label: qsTr("Window Rules")
-                                    },
-                                    {
-                                        icon: "layers",
-                                        label: qsTr("Layer Rules")
-                                    },
-                                    {
-                                        icon: "terminal",
-                                        label: qsTr("Environment")
-                                    }
-                                ]
-                            }
-                        ]
+                        model: settingsWindow.navigationSections
                         onActivated: function (index) {
                             settingsLoader.currentPage = index;
                         }
@@ -282,15 +391,21 @@ LazyLoader {
                         readonly property var    hyprlandCategories: ["general", "decoration", "input", "group", "misc", "binds", "render", "cursor", "debug", "advanced"]
                         readonly property int    hyprlandCategoryOffset: settingsLoader.currentPage - 24
 
-                        function                 revealCard(cardTitle: string) {
+                        function                 revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): void {
                             const kids = pagesColumn.children;
 
                             for (let i = 0; i < kids.length; i++) {
-                                if (!(kids[i] instanceof Loader) || !kids[i].visible || !kids[i].item || !kids[i].item.revealCard)
+                                if (!(kids[i] instanceof Loader) || !kids[i].visible || !kids[i].item)
                                     continue;
 
-                                kids[i].item.revealCard(cardTitle);
-                                return;
+                                if (typeof kids[i].item.revealTarget === "function") {
+                                    kids[i].item.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
+                                    return;
+                                }
+                                if (typeof kids[i].item.revealCard === "function") {
+                                    kids[i].item.revealCard(cardTitle);
+                                    return;
+                                }
                             }
                         }
 
@@ -301,12 +416,14 @@ LazyLoader {
 
                             Layout.alignment: Qt.AlignVCenter
                             Layout.fillWidth: true
+                            pageDescriptors: settingsWindow.pageDescriptors
                             z: 2
-                            onActivated: (page, card) => {
+                            onActivated: (page, cardKey, cardTitle, optionKey, optionLabel) => {
                                 settingsLoader.currentPage = page;
+                                // Wait a frame for PageLoader / HyprlandOptionsPage to activate the target page before scrolling.
                                 Qt.callLater(() => {
                                     navRail.ensureCurrentItemVisible();
-                                    pagesColumn.revealCard(card);
+                                    pagesColumn.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
                                 });
                             }
                         }

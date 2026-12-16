@@ -72,6 +72,7 @@
         "tst_quantizer_parity",
         "tst_fuzzy",
         "tst_search",
+        "tst_settings_search",
         "tst_clipboarddatabase",
         "tst_clipboardmodel",
         "tst_clipboardhelpers",

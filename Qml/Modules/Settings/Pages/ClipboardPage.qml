@@ -101,7 +101,7 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("The maximum of entries to saving clipboard (default: 300)")
-            label: qsTr("Height:")
+            label: qsTr("Max Entries:")
 
             MaterialTextField {
                 Layout.preferredWidth: 120

@@ -15,6 +15,10 @@ SettingsPageBase {
     property int currentTab: 0
 
     function     revealCard(cardTitle: string): bool {
+        return revealTarget(cardTitle, "", cardTitle, "");
+    }
+
+    function     revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): bool {
         const tabByCard = {
             "Playback": 0,
             "Output Devices": 1,
@@ -22,11 +26,13 @@ SettingsPageBase {
             "Configuration": 3,
             "Level Meters": 3
         };
-        if (tabByCard[cardTitle] !== undefined && root.currentTab !== tabByCard[cardTitle])
-            root.currentTab = tabByCard[cardTitle];
+        const lookupKey = cardKey !== "" ? cardKey : cardTitle;
+        if (tabByCard[lookupKey] !== undefined && root.currentTab !== tabByCard[lookupKey])
+            root.currentTab = tabByCard[lookupKey];
 
-        const targetCard = cardTitle === "Configuration" ? "Level Meters" : cardTitle;
-        return root.revealer.reveal(targetCard);
+        const targetKey   = lookupKey === "Configuration" ? "Level Meters" : lookupKey;
+        const targetTitle = cardTitle === "Configuration" ? qsTr("Level Meters") : cardTitle;
+        return root.revealer.revealTarget(targetTitle, optionLabel, targetKey, optionKey);
     }
 
     pageTitle: qsTr("Volume")
