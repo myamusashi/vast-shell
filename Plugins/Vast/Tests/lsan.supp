@@ -1,0 +1,7 @@
+# LeakSanitizer suppressions for Plugins/Vast C++ unit tests.
+#
+# Rules:
+# - NEVER suppress symbols from Plugins/Vast or libvast-*.
+# - Only add documented suppressions for verified one-time allocations in
+#   external system/Qt libraries (e.g., fontconfig, libdbus, libpipewire,
+#   libddcutil, glib) that cannot be freed before process exit.

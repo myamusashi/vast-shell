@@ -412,6 +412,7 @@ struct AudioProfilesWatcher::PwState {
 
 AudioProfilesWatcher* AudioProfilesWatcher::create(QQmlEngine* /*unused*/, QJSEngine* /*unused*/) {
     static AudioProfilesWatcher sInstance;
+    QJSEngine::setObjectOwnership(&sInstance, QJSEngine::CppOwnership);
     return &sInstance;
 }
 

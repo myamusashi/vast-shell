@@ -26,6 +26,26 @@ jobs:
         devshell: "true"
     - uses: ./.github/actions/test-cpp
 
+  cpp-sanitizers:
+    name: ctest (ASan + UBSan + LSan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: cpp-sanitizers-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+    - uses: ./.github/actions/setup-nix
+      with:
+        devshell: "true"
+    - uses: ./.github/actions/test-cpp-sanitizers
+
   go-test:
     name: go test
     runs-on: ubuntu-latest

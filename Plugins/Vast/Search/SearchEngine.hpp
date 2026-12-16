@@ -39,9 +39,13 @@ namespace vast {
         Q_PROPERTY(QAbstractListModel* fileResults READ fileResults CONSTANT)
 
       public:
-        static SearchEngine* create(QQmlEngine* /*unused*/, QJSEngine* /*unused*/) {
-            auto* inst = new SearchEngine();
-            QQmlEngine::setObjectOwnership(inst, QQmlEngine::CppOwnership);
+        static SearchEngine* create(QQmlEngine* engine, QJSEngine* /*unused*/) {
+            // Parent to the QQmlEngine when invoked by QML so engine teardown
+            // frees the singleton without leaking; C++ test callers passing
+            // nullptr own the returned instance directly.
+            auto* inst = new SearchEngine(engine);
+            if (engine)
+                QJSEngine::setObjectOwnership(inst, QJSEngine::CppOwnership);
             return inst;
         }
 

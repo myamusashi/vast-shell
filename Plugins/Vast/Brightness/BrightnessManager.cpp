@@ -8,11 +8,13 @@
 #include <filesystem>
 #include <memory>
 #include <qcontainerfwd.h>
+#include <qcoreapplication.h>
 #include <qdebug.h>
 
 #include <fstream>
 #include <qlist.h>
 #include <qobject.h>
+#include <qpointer.h>
 #include <qlogging.h>
 #include <qstring.h>
 #include <qtmetamacros.h>
@@ -201,17 +203,25 @@ namespace vast {
     }
 
     void BrightnessManager::initialize() {
-        vast::JobExecutor::instance().post([this] {
+        const QPointer<BrightnessManager> self(this);
+        vast::JobExecutor::instance().post([self] {
             WorkerMap discovered = scanDisplays();
 
-            QMetaObject::invokeMethod(
-                this,
-                [this, discovered = std::move(discovered)]() mutable {
-                    if (discovered.empty()) {
-                        Q_EMIT initializationFailed(QStringLiteral("no controllable displays found (no DDC/CI monitors and no sysfs backlight device)"));
-                    }
+            auto*     app = QCoreApplication::instance();
+            if (!app)
+                return;
 
-                    publishDisplays(std::move(discovered));
+            QMetaObject::invokeMethod(
+                app,
+                [self, discovered = std::move(discovered)]() mutable {
+                    auto* mgr = self.data();
+                    if (!mgr)
+                        return;
+
+                    if (discovered.empty())
+                        Q_EMIT mgr->initializationFailed(QStringLiteral("no controllable displays found (no DDC/CI monitors and no sysfs backlight device)"));
+
+                    mgr->publishDisplays(std::move(discovered));
                 },
                 Qt::QueuedConnection);
         });
@@ -304,39 +314,47 @@ namespace vast {
         if (!worker->beginWrite())
             return;
 
-        const DdcTarget             target = worker->meta().ddc;
-        const DisplayType           type   = worker->meta().type;
-        const std::filesystem::path path   = worker->meta().backlightPath;
-
-        vast::JobExecutor::instance().post([this, id, worker, target, type, path]() {
-            const int  percent = clampPercent(worker->takePending());
-            const auto result  = [&]() -> std::expected<void, BrightnessError> {
-                switch (type) {
-                    case DisplayType::Ddc: return writeDdcBrightness(target, percent);
-                    case DisplayType::Backlight: return writeBacklightBrightness(path, percent);
+        const QPointer<BrightnessManager> self(this);
+        vast::JobExecutor::instance().post([self, id, worker]() {
+            const auto& meta    = worker->meta();
+            const int   percent = clampPercent(worker->takePending());
+            const auto  result  = [&]() -> std::expected<void, BrightnessError> {
+                switch (meta.type) {
+                    case DisplayType::Ddc: return writeDdcBrightness(meta.ddc, percent);
+                    case DisplayType::Backlight: return writeBacklightBrightness(meta.backlightPath, percent);
                 }
                 std::unreachable();
             }();
 
+            auto* app = QCoreApplication::instance();
+            if (!app) {
+                worker->endWrite();
+                return;
+            }
+
             QMetaObject::invokeMethod(
-                this,
-                [this, id, worker, percent, result] {
+                app,
+                [self, id, worker, percent, result] {
                     worker->endWrite();
 
-                    const auto it = mWorkers.find(id);
-                    if (it == mWorkers.end())
+                    auto* mgr = self.data();
+                    if (!mgr)
+                        return;
+
+                    const auto it = mgr->mWorkers.find(id);
+                    if (it == mgr->mWorkers.end())
                         return;
 
                     if (result) {
                         worker->setCurrentBrightness(percent);
                         it->second->setCurrentBrightness(percent);
-                        Q_EMIT brightnessChanged(id, percent);
+                        Q_EMIT mgr->brightnessChanged(id, percent);
                     } else {
                         qWarning() << "[BrightnessManager] set failed for" << id << "—" << result.error().message;
                     }
 
                     if (it->second == worker && worker->hasPending())
-                        dispatchWrite(id, worker);
+                        mgr->dispatchWrite(id, worker);
                 },
                 Qt::QueuedConnection);
         });

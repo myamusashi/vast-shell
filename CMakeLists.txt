@@ -56,6 +56,10 @@ set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
 find_package(Qt6 6.3 REQUIRED COMPONENTS Core DBus Gui Qml Quick Network Sql)
 
 option(VAST_BUILD_TESTS "Build the C++ unit tests" OFF)
+option(VAST_ENABLE_SANITIZERS "Enable AddressSanitizer, UndefinedBehaviorSanitizer, and LeakSanitizer" OFF)
+if(VAST_ENABLE_SANITIZERS)
+    set(VAST_NO_PCH ON)
+endif()
 if(VAST_BUILD_TESTS)
     enable_testing()
 endif()
@@ -77,9 +81,29 @@ endif()
 # pipewire's pkg-config target defines _REENTRANT and -fno-strict-aliasing /
 # -fno-strict-overflow for Vast.Audio only; a per-target flag difference
 # invalidates PCH reuse (-Winvalid-pch), so match them project-wide (same
-# workaround quickshell applies).
+# workaround quickshell applies). Under VAST_ENABLE_SANITIZERS, PCH is disabled
+# and we explicitly restore -fstrict-overflow so UBSan detects signed integer
+# overflow despite Nix hardening or global flags.
 add_compile_definitions(_REENTRANT)
-add_compile_options(-fno-strict-aliasing -fno-strict-overflow)
+add_compile_options(-fno-strict-aliasing)
+
+if(VAST_ENABLE_SANITIZERS)
+    # ASan bundles LeakSanitizer on Linux (enabled at runtime via
+    # ASAN_OPTIONS=detect_leaks=1). -O1 avoids NixOS _FORTIFY_SOURCE warnings
+    # at -O0 while keeping ASan fast and stack traces accurate.
+    add_compile_options(
+        -fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -fno-sanitize-recover=all
+        -O1
+        -g
+        -fstrict-overflow
+        -fno-wrapv
+    )
+    add_link_options(-fsanitize=address,undefined)
+else()
+    add_compile_options(-fno-strict-overflow)
+endif()
 
 set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml")
 

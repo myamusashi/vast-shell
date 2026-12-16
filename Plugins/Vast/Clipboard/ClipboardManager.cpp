@@ -9,6 +9,7 @@
 #include <memory>
 #include <ClipboardEntry.hpp>
 #include <qcontainerfwd.h>
+#include <qcoreapplication.h>
 #include <qobject.h>
 #include <qlogging.h>
 #include <qnamespace.h>
@@ -427,20 +428,28 @@ namespace vast {
             }
 
             if (result->isImage() && !ClipboardPreviewCache::exists(result->id) && !result->data.isEmpty()) {
-                auto entry = std::move(*result);
-                vast::JobExecutor::instance().post([this, entry = std::move(entry)]() mutable {
+                auto                             entry = std::move(*result);
+                const QPointer<ClipboardManager> self(this);
+                vast::JobExecutor::instance().post([self, entry = std::move(entry)]() mutable {
                     ClipboardPreviewCache::write(entry.id, entry.data);
 
+                    auto* app = QCoreApplication::instance();
+                    if (!app)
+                        return;
+
                     QMetaObject::invokeMethod(
-                        this,
-                        [this, entry = std::move(entry)]() mutable {
-                            if (!mDatabase || entry.id != mPendingEntryId) {
-                                Q_EMIT fullEntryFailed(entry.id);
+                        app,
+                        [self, entry = std::move(entry)]() mutable {
+                            auto* mgr = self.data();
+                            if (!mgr)
+                                return;
+                            if (!mgr->mDatabase || entry.id != mgr->mPendingEntryId) {
+                                Q_EMIT mgr->fullEntryFailed(entry.id);
                                 return;
                             }
                             QVariantMap map;
-                            appendFullEntry(map, std::move(entry));
-                            Q_EMIT fullEntryReady(std::move(map));
+                            mgr->appendFullEntry(map, std::move(entry));
+                            Q_EMIT mgr->fullEntryReady(std::move(map));
                         },
                         Qt::QueuedConnection);
                 });

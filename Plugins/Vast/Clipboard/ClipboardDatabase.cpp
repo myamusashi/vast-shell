@@ -34,8 +34,12 @@ namespace vast {
         mDb->setDatabaseName(dbPath);
         mDb->setConnectOptions(QStringLiteral("QSQLITE_BUSY_TIMEOUT=100"));
 
-        if (!mDb->open())
-            return std::unexpected(lastError());
+        if (!mDb->open()) {
+            const QString err = lastError();
+            mDb.reset();
+            QSqlDatabase::removeDatabase(mConnectionName);
+            return std::unexpected(err);
+        }
 
         QSqlQuery                            pragma{*mDb};
         constexpr std::array<const char*, 4> pragmas{{"PRAGMA journal_mode=WAL", "PRAGMA foreign_keys=ON", "PRAGMA synchronous=NORMAL", "PRAGMA threads=0"}};
@@ -43,8 +47,12 @@ namespace vast {
         for (const auto* sql : pragmas)
             pragma.exec(QString::fromUtf8(sql));
 
-        if (auto result = createSchema(); !result)
+        if (auto result = createSchema(); !result) {
+            mDb->close();
+            mDb.reset();
+            QSqlDatabase::removeDatabase(mConnectionName);
             return std::unexpected(result.error());
+        }
 
         mOpen = true;
         return {};
@@ -55,8 +63,8 @@ namespace vast {
             return;
 
         mDb->close();
-        QSqlDatabase::removeDatabase(mConnectionName);
         mDb.reset();
+        QSqlDatabase::removeDatabase(mConnectionName);
         mOpen = false;
     }
 

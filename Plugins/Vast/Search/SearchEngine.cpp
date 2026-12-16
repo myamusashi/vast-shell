@@ -6,11 +6,13 @@
 
 #include <qassert.h>
 #include <qcontainerfwd.h>
+#include <qcoreapplication.h>
 #include <qlist.h>
 #include <qlogging.h>
 #include <qnamespace.h>
 #include <qobject.h>
 #include <qobjectdefs.h>
+#include <qpointer.h>
 #include <qregularexpression.h>
 #include <qset.h>
 #include <qstring.h>
@@ -167,7 +169,8 @@ namespace vast {
 
         Q_EMIT fileSearchStarted();
 
-        vast::JobExecutor::instance().post([this, generation, thresholdPerChar, files, query]() {
+        const QPointer<SearchEngine> self(this);
+        vast::JobExecutor::instance().post([self, generation, thresholdPerChar, files, query]() {
             static const QRegularExpression kWhitespace(QStringLiteral(R"(\s+)"));
 
             const QString                   normQuery  = FuzzyMatcher::normalizeText(query).trimmed();
@@ -181,12 +184,17 @@ namespace vast {
                 queryChars += word.charCount;
 
             if (queryChars == 0) {
+                auto* app = QCoreApplication::instance();
+                if (!app)
+                    return;
+
                 QMetaObject::invokeMethod(
-                    this,
-                    [this, generation]() {
-                        if (mFileSearchGeneration.loadRelaxed() != generation)
+                    app,
+                    [self, generation]() {
+                        auto* engine = self.data();
+                        if (!engine || engine->mFileSearchGeneration.loadRelaxed() != generation)
                             return;
-                        mFileResults->clear();
+                        engine->mFileResults->clear();
                     },
                     Qt::QueuedConnection);
                 return;
@@ -239,17 +247,22 @@ namespace vast {
             for (const Hit& h : std::as_const(hits))
                 out.append(h.variant);
 
+            auto* app = QCoreApplication::instance();
+            if (!app)
+                return;
+
             QMetaObject::invokeMethod(
-                this,
-                [this, generation, out = std::move(out)]() {
-                    if (mFileSearchGeneration.loadRelaxed() != generation)
+                app,
+                [self, generation, out = std::move(out)]() {
+                    auto* engine = self.data();
+                    if (!engine || engine->mFileSearchGeneration.loadRelaxed() != generation)
                         return;
                     // setEntries takes const QVariantList& and unpacks each
                     // QVariant into a QMap<QString,QVariant> via toMap(),
                     // a different container type, so there's nothing left
                     // to move here. The capture above is the real saving:
                     // `out` is moved into the lambda instead of copied.
-                    mFileResults->setEntries(out);
+                    engine->mFileResults->setEntries(out);
                 },
                 Qt::QueuedConnection);
         });

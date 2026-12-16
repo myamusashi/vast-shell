@@ -349,6 +349,7 @@ struct AudioDevicesWatcher::PwState {
 
 AudioDevicesWatcher* AudioDevicesWatcher::create(QQmlEngine* /*unused*/, QJSEngine* /*unused*/) {
     static AudioDevicesWatcher sInstance;
+    QJSEngine::setObjectOwnership(&sInstance, QJSEngine::CppOwnership);
     return &sInstance;
 }
 

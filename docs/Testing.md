@@ -54,6 +54,22 @@ ctest --test-dir build/test -R clipboardmodel -V
 | `tst_utilsfile` | `Read` / `Write`: round trips and failure paths |
 | `tst_paletteanimator` | `PaletteAnimator`: duration, deterministic interpolation |
 | `tst_bluetoothagent` | `BluetoothAgentManager` over a private bus: handshake, prompts, re-registration |
+| `tst_sanitizer` | Sanitizer runtime self-check (`tst_sanitizer_probe`) plus ASan/UBSan/LSan stress & regression checks across `Plugins/Vast` |
+
+## Sanitizers (ASan / UBSan / LSan)
+
+Run the full C++ test suite with AddressSanitizer, UndefinedBehaviorSanitizer, and LeakSanitizer enabled via the `sanitize` preset:
+
+```sh
+cmake --preset sanitize
+cmake --build --preset sanitize
+ctest --preset sanitize --no-tests=error
+```
+
+The `sanitize` preset sets `VAST_ENABLE_SANITIZERS=ON`, disables PCH (`VAST_NO_PCH=ON`), compiles at `-O1 -g -fno-omit-frame-pointer` with `-fsanitize=address,undefined`, `-fno-sanitize-recover=all`, and `-fstrict-overflow` (so signed integer overflow is checked despite NixOS hardening), and enables LeakSanitizer via `ASAN_OPTIONS=detect_leaks=1`.
+
+- `tst_sanitizer` launches `tst_sanitizer_probe` to verify ASan (heap buffer overflow), UBSan (signed integer overflow), and LSan (memory leak) actively trigger non-zero exits before running plugin memory/UB/lifecycle stress cases.
+- `Plugins/Vast/Tests/lsan.supp` holds suppressions strictly for verified one-time allocations in external/system libraries (never `Plugins/Vast` or `libvast-*`).
 
 ## Color fixtures
 
@@ -84,9 +100,10 @@ A quantizer golden is only valid for the exact image bytes it was made from, so 
 
 ## CI
 
-`ci-test.yml` runs two parallel jobs:
+`ci-test.yml` runs three parallel jobs:
 
 - `cpp-test` builds the plugins and runs `ctest`.
+- `cpp-sanitizers` builds and runs the full C++ test suite with ASan, UBSan, and LSan (`sanitize` preset).
 - `go-test` runs `gofmt`, `go vet`, build and tests for `vastctl`.
 
 Submodules must be checked out with `--recursive`. To reproduce the C++ job locally:

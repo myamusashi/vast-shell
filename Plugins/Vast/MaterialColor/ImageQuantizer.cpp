@@ -28,7 +28,7 @@ using material_color_utilities::RankedSuggestions;
 namespace {
 
     std::pair<int, int> calculateOptimalSize(int width, int height, int bitmapSize) {
-        const double imageArea  = width * height;
+        const double imageArea  = static_cast<double>(width) * static_cast<double>(height);
         const double bitmapArea = static_cast<double>(bitmapSize) * bitmapSize;
         const double scale      = imageArea > bitmapArea ? std::sqrt(bitmapArea / imageArea) : 1.0;
         int          newWidth   = static_cast<int>(std::round(width * scale));
@@ -212,6 +212,12 @@ Argb quantizeImage(const QString& imagePath, int bitmapSize) {
     // RGBA -> RGBa -> RGBA around the resample), so keep the alpha band and
     // follow the same round trip; RGB-only input skips it entirely.
     const bool hasAlpha = image.hasAlphaChannel();
+    if (hasAlpha) {
+        if (image.format() != QImage::Format_ARGB32)
+            image = image.convertToFormat(QImage::Format_ARGB32);
+    } else if (image.format() != QImage::Format_RGB32) {
+        image = image.convertToFormat(QImage::Format_RGB32);
+    }
 
     const auto [newWidth, newHeight] = calculateOptimalSize(image.width(), image.height(), bitmapSize);
     if (newWidth < image.width() || newHeight < image.height()) {

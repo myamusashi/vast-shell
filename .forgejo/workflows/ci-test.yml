@@ -21,6 +21,21 @@ jobs:
     - uses: https://github.com/nicknovitski/nix-develop@v1
     - uses: ./.github/actions/test-cpp
 
+  cpp-sanitizers:
+    name: ctest (ASan + UBSan + LSan)
+    runs-on: nixos
+    timeout-minutes: 30
+    concurrency:
+      group: cpp-sanitizers-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+    - uses: https://github.com/nicknovitski/nix-develop@v1
+    - uses: ./.github/actions/test-cpp-sanitizers
+
   go-test:
     name: go test
     runs-on: nixos

@@ -1,7 +1,7 @@
 #   tst_jobexecutor   JobExecutor: off-thread execution, one worker, ordering
 #
 # Toolchain and deps come from the flake devShell (shell.nix) in CI. vast-jobs is
-# a plain static library, so no Qml module is involved and Qt6::Core is enough.
+# a plain shared library, so no Qml module is involved and Qt6::Core is enough.
 #
 # QSemaphore is default-constructed on purpose: its constructor argument is the
 # initial count, not a target, so `QSemaphore sem(10)` starts already satisfied

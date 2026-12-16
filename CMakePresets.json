@@ -47,6 +47,19 @@
         "VAST_BUILD_TESTS": "ON",
         "CMAKE_BUILD_TYPE": "Debug"
       }
+    },
+    {
+      "name": "sanitize",
+      "displayName": "Sanitizers (ASan + UBSan + LSan)",
+      "inherits": "test",
+      "binaryDir": "${sourceDir}/build/sanitize",
+      "cacheVariables": {
+        "VAST_ENABLE_SANITIZERS": "ON",
+        "VAST_NO_PCH": "ON",
+        "VAST_BUILD_TESTS": "ON",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXE_LINKER_FLAGS": "-fuse-ld=mold"
+      }
     }
   ],
   "buildPresets": [
@@ -100,8 +113,78 @@
         "tst_bluetoothagent",
         "tst_kdeconnectshare",
         "tst_kdeconnectreceive",
-        "tst_filechooser"
+        "tst_filechooser",
+        "tst_sanitizer"
       ]
+    },
+    {
+      "name": "sanitize",
+      "configurePreset": "sanitize",
+      "targets": [
+        "tst_palette",
+        "tst_colormaterial",
+        "tst_spec_parity",
+        "tst_quantizer_parity",
+        "tst_fuzzy",
+        "tst_search",
+        "tst_settings_search",
+        "tst_clipboarddatabase",
+        "tst_clipboardmodel",
+        "tst_clipboardhelpers",
+        "tst_clipboardmanager",
+        "tst_audioprofiles",
+        "tst_audiocards",
+        "tst_audiodevices",
+        "tst_brightnessstore",
+        "tst_brightnessdisplay",
+        "tst_brightnessmanager",
+        "tst_imagecacheindex",
+        "tst_imagecache",
+        "tst_lrcparser",
+        "tst_lyricscache",
+        "tst_lyricsscheduler",
+        "tst_lyricsselector",
+        "tst_lyricstimeline",
+        "tst_keylock",
+        "tst_colorutils",
+        "tst_utilsfile",
+        "tst_paletteanimator",
+        "tst_translation",
+        "tst_jobexecutor",
+        "tst_systemusage",
+        "tst_bluetoothagent",
+        "tst_kdeconnectshare",
+        "tst_kdeconnectreceive",
+        "tst_filechooser",
+        "tst_sanitizer",
+        "tst_sanitizer_probe"
+      ]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test",
+      "configurePreset": "test",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen"
+      }
+    },
+    {
+      "name": "sanitize",
+      "configurePreset": "sanitize",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "PIPEWIRE_RUNTIME_DIR": "/nonexistent",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=0:strict_string_checks=1:detect_stack_use_after_return=1:check_initialization_order=1:strict_init_order=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "LSAN_OPTIONS": "suppressions=${sourceDir}/Plugins/Vast/Tests/lsan.supp:print_suppressions=0"
+      }
     }
   ]
 }

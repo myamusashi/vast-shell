@@ -4,6 +4,7 @@
 
 #include <qlogging.h>
 #include <qobject.h>
+#include <qpointer.h>
 #include <qqmlintegration.h>
 #include <qset.h>
 #include <qsize.h>
@@ -31,7 +32,7 @@ class ImageCache : public QObject {
   public:
     static ImageCache* create(QQmlEngine* /*engine*/, QJSEngine* /*unused*/);
     static ImageCache* instance();
-    ~ImageCache() override                      = default;
+    ~ImageCache() override;
     ImageCache(const ImageCache&)               = delete;
     ImageCache& operator=(const ImageCache&)    = delete;
     ImageCache(ImageCache&&)                    = delete;
@@ -63,7 +64,7 @@ class ImageCache : public QObject {
 
     [[nodiscard]] static QString artCacheDir();
 
-    QQmlEngine*                  mEngine = nullptr;
+    QPointer<QQmlEngine>         mEngine;
 
     // Main-thread-only state: mutated in QML-invoked entry points and in
     // completions queued back onto the creating thread; decode jobs on the

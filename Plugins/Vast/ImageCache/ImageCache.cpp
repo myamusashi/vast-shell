@@ -32,6 +32,11 @@ ImageCache::ImageCache(QObject* parent) : QObject(parent) {
         mDone.insert(path);
 }
 
+ImageCache::~ImageCache() {
+    if (sInstance == this)
+        sInstance = nullptr;
+}
+
 ImageCache* ImageCache::create(QQmlEngine* engine, QJSEngine* /*unused*/) {
     if (!sInstance) {
         // Intentionally parentless: QML singleton ownership manages this
