@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import Vast.Search
 import Vast.Translation
@@ -16,8 +17,16 @@ Item {
 
     required property var    pageDescriptors
 
+    readonly property real   availablePopupHeight: {
+        if (maxPopupHeight > 0)
+            return maxPopupHeight;
+        if (parent && parent.height > 0)
+            return Math.max(100, parent.height - y - height - Appearance.spacing.small);
+        return 400;
+    }
     readonly property string query: searchField.text.trim()
 
+    property real            maxPopupHeight: 0
     property int             selectedIndex: -1
 
     signal                   activated(int page, string cardKey, string cardTitle, string optionKey, string optionLabel)
@@ -184,7 +193,24 @@ Item {
     function                 clear(): void {
         searchField.text = "";
         searchModel.clear();
-        selectedIndex = -1;
+        selectedIndex             = -1;
+        resultsFlickable.contentY = 0;
+    }
+
+    function                 ensureSelectedVisible(): void {
+        if (root.selectedIndex < 0 || root.selectedIndex >= resultRepeater.count)
+            return;
+        const item = resultRepeater.itemAt(root.selectedIndex);
+        if (!item || resultsFlickable.height <= 0)
+            return;
+
+        const itemTop    = item.y;
+        const itemBottom = item.y + item.height;
+        const maxY       = Math.max(0, resultsFlickable.contentHeight - resultsFlickable.height);
+        if (itemTop < resultsFlickable.contentY)
+            resultsFlickable.contentY = Math.max(0, itemTop);
+        else if (itemBottom > resultsFlickable.contentY + resultsFlickable.height)
+            resultsFlickable.contentY = Math.min(maxY, itemBottom - resultsFlickable.height);
     }
 
     function                 focusSearch(): void {
@@ -223,8 +249,9 @@ Item {
         interval: 40
         value: root.query
         onDebouncedValueChanged: {
-            searchModel.query  = debouncedValue;
-            root.selectedIndex = searchModel.count > 0 ? 0 : -1;
+            searchModel.query         = debouncedValue;
+            root.selectedIndex        = searchModel.count > 0 ? 0 : -1;
+            resultsFlickable.contentY = 0;
         }
     }
 
@@ -259,13 +286,17 @@ Item {
                     break;
                 case Qt.Key_Down:
                     event.accepted = true;
-                    if (root.selectedIndex < searchModel.count - 1)
+                    if (root.selectedIndex < searchModel.count - 1) {
                         root.selectedIndex++;
+                        root.ensureSelectedVisible();
+                    }
                     break;
                 case Qt.Key_Up:
                     event.accepted = true;
-                    if (root.selectedIndex > 0)
+                    if (root.selectedIndex > 0) {
                         root.selectedIndex--;
+                        root.ensureSelectedVisible();
+                    }
                     break;
                 }
             }
@@ -275,126 +306,145 @@ Item {
     Rectangle {
         id: resultsPopup
 
+        readonly property real desiredHeight: resultsColumn.implicitHeight + (Appearance.margin.normal * 2)
+
         anchors.top: parent.bottom
         anchors.topMargin: Appearance.spacing.small
         border.color: Colours.m3Colors.m3OutlineVariant
         border.width: 1
+        clip: true
         color: Colours.m3Colors.m3SurfaceContainerHigh
-        implicitHeight: resultsColumn.implicitHeight + (Appearance.margin.normal * 2)
+        height: Math.min(desiredHeight, root.availablePopupHeight)
         radius: Appearance.rounding.normal
         visible: root.query.length > 0 && (searchModel.count > 0 || !searchModel.indexing)
         width: parent.width
 
-        ColumnLayout {
-            id: resultsColumn
+        Flickable {
+            id: resultsFlickable
 
             anchors.fill: parent
             anchors.margins: Appearance.margin.normal
-            spacing: Appearance.spacing.smaller
-
-            StyledText {
-                Layout.fillWidth: true
-                Layout.margins: Appearance.margin.normal
-                color: Colours.m3Colors.m3OnSurfaceVariant
-                font.pixelSize: Appearance.fonts.size.normal
-                horizontalAlignment: Text.AlignHCenter
-                text: qsTr("No matching settings")
-                visible: searchModel.count === 0 && !searchModel.indexing
+            boundsBehavior: Flickable.StopAtBounds
+            clip: true
+            contentHeight: resultsColumn.implicitHeight
+            contentWidth: width
+            interactive: contentHeight > height
+            ScrollBar.vertical: ScrollBar {
+                policy: ScrollBar.AsNeeded
             }
 
-            Repeater {
-                model: searchModel
-                delegate: Rectangle {
-                    id: resultDelegate
+            ColumnLayout {
+                id: resultsColumn
 
-                    required property string cardKey
-                    required property string cardTitle
-                    required property string description
-                    required property int    index
-                    required property string matchedReason
-                    required property string optionKey
-                    required property string optionLabel
-                    required property string pageIcon
-                    required property int    pageIndex
-                    required property string pageLabel
-                    required property string technicalKey
+                spacing: Appearance.spacing.smaller
+                width: resultsFlickable.width
 
-                    readonly property string breadcrumbText: {
-                        if (optionLabel !== "" && cardTitle !== "" && cardTitle !== pageLabel)
-                            return `${pageLabel} › ${cardTitle}`;
-                        return pageLabel;
-                    }
-                    readonly property string primaryTitle: optionLabel !== "" ? optionLabel : cardTitle
-                    readonly property string snippetText: {
-                        if (matchedReason === "key" && technicalKey !== "" && technicalKey !== primaryTitle)
-                            return technicalKey;
-                        if (matchedReason === "description" && description !== "")
-                            return description;
-                        return "";
-                    }
-
+                StyledText {
                     Layout.fillWidth: true
-                    color: {
-                        if (resultDelegate.index === root.selectedIndex)
-                            return Colours.m3Colors.m3SurfaceContainerHighest;
-                        return "transparent";
-                    }
-                    implicitHeight: resultRow.implicitHeight + (Appearance.margin.normal * 2)
-                    radius: Appearance.rounding.small
+                    Layout.margins: Appearance.margin.normal
+                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    font.pixelSize: Appearance.fonts.size.normal
+                    horizontalAlignment: Text.AlignHCenter
+                    text: qsTr("No matching settings")
+                    visible: searchModel.count === 0 && !searchModel.indexing
+                }
 
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        hoverEnabled: true
-                        onClicked: root.activateIndex(resultDelegate.index)
-                        onEntered: root.selectedIndex = resultDelegate.index
-                    }
+                Repeater {
+                    id: resultRepeater
 
-                    RowLayout {
-                        id: resultRow
+                    model: searchModel
+                    delegate: Rectangle {
+                        id: resultDelegate
 
-                        anchors.fill: parent
-                        anchors.margins: Appearance.margin.normal
-                        spacing: Appearance.spacing.normal
+                        required property string cardKey
+                        required property string cardTitle
+                        required property string description
+                        required property int    index
+                        required property string matchedReason
+                        required property string optionKey
+                        required property string optionLabel
+                        required property string pageIcon
+                        required property int    pageIndex
+                        required property string pageLabel
+                        required property string technicalKey
 
-                        Icon {
-                            Layout.alignment: Qt.AlignVCenter
-                            color: Colours.m3Colors.m3OnSurfaceVariant
-                            font.pixelSize: Appearance.fonts.size.large
-                            icon: resultDelegate.pageIcon !== "" ? resultDelegate.pageIcon : "tune"
+                        readonly property string breadcrumbText: {
+                            if (optionLabel !== "" && cardTitle !== "" && cardTitle !== pageLabel)
+                                return `${pageLabel} › ${cardTitle}`;
+                            return pageLabel;
+                        }
+                        readonly property string primaryTitle: optionLabel !== "" ? optionLabel : cardTitle
+                        readonly property string snippetText: {
+                            if (matchedReason === "key" && technicalKey !== "" && technicalKey !== primaryTitle)
+                                return technicalKey;
+                            if (matchedReason === "description" && description !== "")
+                                return description;
+                            return "";
                         }
 
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 2
+                        Layout.fillWidth: true
+                        color: {
+                            if (resultDelegate.index === root.selectedIndex)
+                                return Colours.m3Colors.m3SurfaceContainerHighest;
+                            return "transparent";
+                        }
+                        implicitHeight: resultRow.implicitHeight + (Appearance.margin.normal * 2)
+                        radius: Appearance.rounding.small
 
-                            StyledText {
-                                Layout.fillWidth: true
-                                color: Colours.m3Colors.m3OnSurface
-                                elide: Text.ElideRight
-                                font.pixelSize: Appearance.fonts.size.normal
-                                font.weight: Font.Medium
-                                text: searchModel.highlight(resultDelegate.primaryTitle, Colours.m3Colors.m3Primary.toString())
-                                textFormat: Text.RichText
-                            }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            hoverEnabled: true
+                            onClicked: root.activateIndex(resultDelegate.index)
+                            onEntered: root.selectedIndex = resultDelegate.index
+                        }
 
-                            StyledText {
-                                Layout.fillWidth: true
+                        RowLayout {
+                            id: resultRow
+
+                            anchors.fill: parent
+                            anchors.margins: Appearance.margin.normal
+                            spacing: Appearance.spacing.normal
+
+                            Icon {
+                                Layout.alignment: Qt.AlignVCenter
                                 color: Colours.m3Colors.m3OnSurfaceVariant
-                                elide: Text.ElideRight
-                                font.pixelSize: Appearance.fonts.size.small
-                                text: searchModel.highlight(resultDelegate.breadcrumbText, Colours.m3Colors.m3Primary.toString())
-                                textFormat: Text.RichText
+                                font.pixelSize: Appearance.fonts.size.large
+                                icon: resultDelegate.pageIcon !== "" ? resultDelegate.pageIcon : "tune"
                             }
 
-                            StyledText {
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                color: Qt.alpha(Colours.m3Colors.m3OnSurfaceVariant, 0.78)
-                                elide: Text.ElideRight
-                                font.pixelSize: Appearance.fonts.size.small
-                                text: searchModel.highlight(resultDelegate.snippetText, Colours.m3Colors.m3Primary.toString())
-                                textFormat: Text.RichText
-                                visible: resultDelegate.snippetText !== ""
+                                spacing: 2
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    color: Colours.m3Colors.m3OnSurface
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Appearance.fonts.size.normal
+                                    font.weight: Font.Medium
+                                    text: searchModel.highlight(resultDelegate.primaryTitle, Colours.m3Colors.m3Primary.toString())
+                                    textFormat: Text.RichText
+                                }
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    color: Colours.m3Colors.m3OnSurfaceVariant
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Appearance.fonts.size.small
+                                    text: searchModel.highlight(resultDelegate.breadcrumbText, Colours.m3Colors.m3Primary.toString())
+                                    textFormat: Text.RichText
+                                }
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    color: Qt.alpha(Colours.m3Colors.m3OnSurfaceVariant, 0.78)
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Appearance.fonts.size.small
+                                    text: searchModel.highlight(resultDelegate.snippetText, Colours.m3Colors.m3Primary.toString())
+                                    textFormat: Text.RichText
+                                    visible: resultDelegate.snippetText !== ""
+                                }
                             }
                         }
                     }
