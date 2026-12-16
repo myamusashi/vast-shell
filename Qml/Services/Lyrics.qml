@@ -34,8 +34,8 @@ Singleton {
     function               loadActiveTrack(): void {
         const player  = Players.active;
         const nextKey = root.trackKeyFor(player);
-        if (!nextKey) {
-            if (internal.loadedTrackKey !== "") {
+        if (!nextKey || player.playbackState === MprisPlaybackState.Stopped) {
+            if (internal.loadedTrackKey !== "" || internal.loadedPlayer !== null) {
                 internal.loadedTrackKey = "";
                 internal.loadedPlayer   = null;
                 LyricsProvider.clear();
@@ -52,8 +52,9 @@ Singleton {
         }
         internal.loadedTrackKey = nextKey;
         internal.loadedPlayer   = player;
-        LyricsProvider.fetch(player.trackTitle, player.trackArtist, player.length);
+        LyricsProvider.clear();
         root.syncPlayback();
+        LyricsProvider.fetch(player.trackTitle, player.trackArtist, player.length);
     }
 
     function               refreshPosition(): void {
@@ -69,7 +70,7 @@ Singleton {
     // Detects unannounced seeks, drift, and loop restarts against the scheduler's monotonic position.
     function               resyncIfDrifted(): void {
         const player = Players.active;
-        if (!player?.trackTitle)
+        if (!player?.trackTitle || !root.synced)
             return;
         const position = Players.boundedPosition(player);
         if (!player.isPlaying) {
@@ -211,7 +212,7 @@ Singleton {
                 return;
             const nextKey      = root.trackKeyFor(player);
             const playbackRate = player.rate > 0 ? player.rate : 1.0;
-            if (!nextKey) {
+            if (!nextKey || player.playbackState === MprisPlaybackState.Stopped) {
                 internal.loadedTrackKey = "";
                 internal.loadedPlayer   = null;
                 LyricsProvider.clear();
@@ -253,7 +254,7 @@ Singleton {
         function onIsQuickSettingsOpenChanged() {
             if (!GlobalStates.isQuickSettingsOpen)
                 return;
-            if (!Players.active?.trackTitle)
+            if (!Players.active?.trackTitle || !root.synced)
                 return;
             root.syncPlayback();
         }

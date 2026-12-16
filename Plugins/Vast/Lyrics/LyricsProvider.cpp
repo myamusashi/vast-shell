@@ -87,6 +87,7 @@ void LyricsProvider::fetch(const QString& title, const QString& artist, double d
     if (tryLoadFromCache(title, artist, durationSecs, key))
         return;
 
+    clearLyricsData();
     setState(State::Loading);
     fetchFromSearch(title, artist, durationSecs, key);
 }
@@ -104,6 +105,7 @@ void LyricsProvider::fetchFromSearch(const QString& title, const QString& artist
                 fetchFromGet(title, artist, durationSecs, cacheKey);
                 return;
             }
+            clearLyricsData();
             setState(State::Error);
             return;
         }
@@ -130,11 +132,13 @@ void LyricsProvider::fetchFromGet(const QString& title, const QString& artist, d
 
         const int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         if (statusCode == 404) {
+            clearLyricsData();
             setState(State::NotFound);
             return;
         }
 
         if (reply->error() != QNetworkReply::NoError) {
+            clearLyricsData();
             setState(State::Error);
             return;
         }
@@ -143,6 +147,7 @@ void LyricsProvider::fetchFromGet(const QString& title, const QString& artist, d
         const auto       json = QJsonDocument::fromJson(data).object();
 
         if (json.contains(QStringLiteral("code"))) {
+            clearLyricsData();
             setState(State::NotFound);
             return;
         }
@@ -153,6 +158,7 @@ void LyricsProvider::fetchFromGet(const QString& title, const QString& artist, d
             return;
         }
 
+        clearLyricsData();
         setState(State::NotFound);
     });
 }
@@ -165,6 +171,17 @@ void LyricsProvider::clear() {
     mWordSynced = false;
     mScheduler->reset();
     setState(State::Idle);
+    Q_EMIT lyricsChanged();
+}
+
+void LyricsProvider::clearLyricsData() {
+    if (mLines.isEmpty() && mWordLines.isEmpty() && !mSynced && !mWordSynced)
+        return;
+    mLines.clear();
+    mWordLines.clear();
+    mSynced     = false;
+    mWordSynced = false;
+    mScheduler->reset();
     Q_EMIT lyricsChanged();
 }
 

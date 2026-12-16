@@ -93,6 +93,7 @@ class LyricsProvider : public QObject {
 
   private:
     void                   setState(State s);
+    void                   clearLyricsData();
     void                   applyParseResult(const vast::LrcParser::Result& result);
     [[nodiscard]] bool     tryLoadFromCache(const QString& title, const QString& artist, double durationSecs, const QString& cacheKey);
     void                   fetchFromSearch(const QString& title, const QString& artist, double durationSecs, const QString& cacheKey);
