@@ -15,27 +15,27 @@
         <translation>Kualitas udara</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="77"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="79"/>
         <source>Current conditions</source>
         <translation>Cuaca sekarang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="174"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="176"/>
         <source>United States AQI:</source>
         <translation>United States AQI:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="174"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="176"/>
         <source>European AQi:</source>
         <translation>Eropa AQI:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="210"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="212"/>
         <source>United States AQI</source>
         <translation>AQI Amerika Serikat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="210"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/AQI.qml" line="212"/>
         <source>European AQI</source>
         <translation>AQI Eropa</translation>
     </message>
@@ -155,207 +155,207 @@
 <context>
     <name>AppearancePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="56"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="60"/>
         <source>Appearance &amp; Theming</source>
         <translation>Tampilan &amp; Tema</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="60"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="64"/>
         <source>Color System</source>
         <translation>Sistem Warna</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="67"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="71"/>
         <source>Dark Mode:</source>
         <translation>Mode Gelap:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="66"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="70"/>
         <source>Use a dark color palette for the entire shell.</source>
         <translation>Gunakan palet gelap untuk semua shell.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="77"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="81"/>
         <source>Use Static Colors:</source>
         <translation>Gunakan Warna Statis:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="88"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="92"/>
         <source>Static Colors Path:</source>
         <translation>Jalur Warna Statis:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="76"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="80"/>
         <source>Load colors from a custom JSON file and override the generated palette.</source>
         <translation>Muat warna dari berkas JSON kustom dan ganti palet yang dihasilkan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="87"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="91"/>
         <source>File path to the custom colors JSON when static colors are enabled.</source>
         <translation>Path ke berkas JSON warna kustom ketika warna statis dinyalakan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="119"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="123"/>
         <source>Material Scheme:</source>
         <translation>Skema Material:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="118"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="122"/>
         <source>Material You color scheme variant for palette generation.</source>
         <translation>Variasi skema Material You untuk menghasilkan palet warna.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="137"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="141"/>
         <source>Typography System</source>
         <translation>Sistem Tipografi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="144"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="148"/>
         <source>Sans Serif Font:</source>
         <translation>Font Sans Serif:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="143"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="147"/>
         <source>Primary font for UI text and labels.</source>
         <translation>Font utama untuk teks dan label.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="155"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="159"/>
         <source>Monospace Font:</source>
         <translation>Font Monospace:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="154"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="158"/>
         <source>Font for code and monospaced text.</source>
         <translation>Font untuk kode dan teks monospaced.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="166"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="170"/>
         <source>Nerd Font:</source>
         <translation>Font Nerd:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="165"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="169"/>
         <source>Nerd font used for icon or font text.</source>
         <translation>Nerd font untuk ikon atau text font.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="177"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="181"/>
         <source>Font Size Scale:</source>
         <translation>Skala Ukuran Font:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="176"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="180"/>
         <source>Global multiplier for all font sizes.</source>
         <translation>Pengganda global untuk semua ukuran font.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="199"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="203"/>
         <source>Icons</source>
         <translation>Ikon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="202"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="206"/>
         <source>Icon font used across the shell. Both sets ship with the shell; only the selected one is loaded.</source>
         <translation>Font ikon yang digunakan di seluruh antarmuka. Kedua set dikirim bersama antarmuka; hanya yang dipilih yang dimuat.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="203"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="207"/>
         <source>Icon Set:</source>
         <translation>Set Ikon:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="231"/>
         <source>Reload icon fonts</source>
         <translation>Muat ulang font ikon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="237"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241"/>
         <source>Rendering with &quot;%1&quot;%2%3.</source>
         <translation>Merender dengan &quot;%1&quot;%2%3.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="237"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241"/>
         <source> (registered)</source>
         <translation> (terdaftar)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="237"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241"/>
         <source> (system font)</source>
         <translation> (font sistem)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="237"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241"/>
         <source> Font file not found.</source>
         <translation> Berkas font tidak ditemukan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="265"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="269"/>
         <source>Shapes &amp; Layout</source>
         <translation>Bentuk &amp; Tata Letak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="272"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="276"/>
         <source>UI Corner Roundness (Normal):</source>
         <translation>Kelengkungan Sudut UI (Normal):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="271"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="275"/>
         <source>Corner radius.</source>
         <translation>Radius sudut.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="286"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="290"/>
         <source>Element Spacing (Normal):</source>
         <translation>Jarak Elemen (Normal):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="285"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="289"/>
         <source>Default spacing between UI elements.</source>
         <translation>Jarak antar elemen antarmuka pengguna.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="300"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="304"/>
         <source>Padding (Normal):</source>
         <translation>Padding (Normal):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="299"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="303"/>
         <source>Inner padding.</source>
         <translation>Padding bagian dalam.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="314"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="318"/>
         <source>Margin (Normal):</source>
         <translation>Margin (Normal):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="313"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="317"/>
         <source>Outer margin.</source>
         <translation>Margin bagian luar.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="329"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="333"/>
         <source>Motion &amp; Animation</source>
         <translation>Gerakan &amp; Animasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="333"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="337"/>
         <source>Animation Durations Scale:</source>
         <translation>Skala Durasi Animasi:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="332"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="336"/>
         <source>Multiplier for all animation durations. Higher is slower.</source>
         <translation>Pengganda semua durasi animasi. Makin besar makin pelan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="393"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="397"/>
         <source>Search font...</source>
         <translation>Cari font...</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="465"/>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="469"/>
         <source>System default</source>
         <translation>Pengaturan standar</translation>
     </message>
@@ -427,12 +427,13 @@
 <context>
     <name>Auth</name>
     <message>
-        <location filename="../Qml/Greeter/Auth.qml" line="158"/>
+        <location filename="../Qml/Greeter/Auth.qml" line="200"/>
+        <location filename="../Qml/Greeter/Auth.qml" line="210"/>
         <source>Authenticating…</source>
         <translation>Otentikasi...</translation>
     </message>
     <message>
-        <location filename="../Qml/Greeter/Auth.qml" line="208"/>
+        <location filename="../Qml/Greeter/Auth.qml" line="266"/>
         <source>Session Start</source>
         <translation>Mulai Sesi</translation>
     </message>
@@ -465,14 +466,37 @@
         <translation>Pindai perangkat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Bluetooth/AvailableDevices.qml" line="66"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Bluetooth/AvailableDevices.qml" line="69"/>
         <source>Searching for devices…</source>
         <translation>Mencari perangkat...</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Bluetooth/AvailableDevices.qml" line="74"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Bluetooth/AvailableDevices.qml" line="81"/>
         <source>No new devices — turn on scanning</source>
         <translation>Tidak ada perangkat baru — nyalakan scan</translation>
+    </message>
+</context>
+<context>
+    <name>Bar</name>
+    <message>
+        <location filename="../Qml/Modules/Lock/Bar.qml" line="165"/>
+        <source>Incorrect password</source>
+        <translation>Password salah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/Bar.qml" line="184"/>
+        <source>CAPS</source>
+        <translation>CAPS</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/Bar.qml" line="193"/>
+        <source>Unlocking…</source>
+        <translation>Membuka kunci…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/Bar.qml" line="193"/>
+        <source>Type password to unlock</source>
+        <translation>Ketik password untuk membuka kunci</translation>
     </message>
 </context>
 <context>
@@ -969,12 +993,12 @@
 <context>
     <name>CaptureScreen</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/CaptureScreen.qml" line="24"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/CaptureScreen.qml" line="25"/>
         <source>Screen Recorder</source>
         <translation>Perekam Layar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/CaptureScreen.qml" line="24"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/CaptureScreen.qml" line="25"/>
         <location filename="../Qml/Modules/Drawers/CaptureScreen/CaptureScreen.qml" line="108"/>
         <source>Screenshot</source>
         <translation>Tangkapan Layar</translation>
@@ -1003,7 +1027,7 @@
 <context>
     <name>CaptureScreenVideo</name>
     <message>
-        <location filename="../Qml/Services/CaptureScreenVideo/CaptureScreenVideo.qml" line="74"/>
+        <location filename="../Qml/Services/CaptureScreenVideo/CaptureScreenVideo.qml" line="75"/>
         <source>Open</source>
         <translation>Buka</translation>
     </message>
@@ -1104,7 +1128,7 @@
 <context>
     <name>Card</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/WallpaperSelector/Card.qml" line="144"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/WallpaperSelector/Card.qml" line="158"/>
         <source>%1 — Click to apply</source>
         <translation>%1 — Klik untuk menerapkan</translation>
     </message>
@@ -1112,27 +1136,27 @@
 <context>
     <name>Clipboard</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="76"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="98"/>
         <source>Clipboard</source>
         <translation>Clipboard</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="71"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="93"/>
         <source>Delete this entry? This cannot be undone.</source>
         <translation>Hapus entri ini? Tindakan ini tidak bisa di balikan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="72"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="94"/>
         <source>Delete %1 entries? This cannot be undone.</source>
         <translation>Hapus entri %1? Tindakan ini tidak bisa dibalikkan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="75"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="97"/>
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="74"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Clipboard.qml" line="96"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
@@ -1176,7 +1200,6 @@
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="75"/>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="104"/>
         <source>Height:</source>
         <translation>Tinggi:</translation>
     </message>
@@ -1194,6 +1217,11 @@
         <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="103"/>
         <source>The maximum of entries to saving clipboard (default: 300)</source>
         <translation>Jumlah maksimum entri yang disimpan di clipboard (default: 300)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="104"/>
+        <source>Max Entries:</source>
+        <translation>Entri Maks:</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="119"/>
@@ -1254,104 +1282,84 @@
 <context>
     <name>Clock</name>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Sunday</source>
-        <translation>Minggu</translation>
+        <translation type="vanished">Minggu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Monday</source>
-        <translation>Senin</translation>
+        <translation type="vanished">Senin</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Tuesday</source>
-        <translation>Selasa</translation>
+        <translation type="vanished">Selasa</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Wednesday</source>
-        <translation>Rabu</translation>
+        <translation type="vanished">Rabu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Thuesday</source>
-        <translation>Kamis</translation>
+        <translation type="vanished">Kamis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Friday</source>
-        <translation>Jumat</translation>
+        <translation type="vanished">Jumat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="17"/>
         <source>Saturday</source>
-        <translation>Sabtu</translation>
+        <translation type="vanished">Sabtu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Jan</source>
-        <translation>Jan</translation>
+        <translation type="vanished">Jan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Feb</source>
-        <translation>Feb</translation>
+        <translation type="vanished">Feb</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Mar</source>
-        <translation>Mar</translation>
+        <translation type="vanished">Mar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Apr</source>
-        <translation>Apr</translation>
+        <translation type="vanished">Apr</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Mei</source>
-        <translation>Mei</translation>
+        <translation type="vanished">Mei</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Jun</source>
-        <translation>Jun</translation>
+        <translation type="vanished">Jun</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Jul</source>
-        <translation>Jul</translation>
+        <translation type="vanished">Jul</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Aug</source>
-        <translation>Agu</translation>
+        <translation type="vanished">Agu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Sep</source>
-        <translation>Sep</translation>
+        <translation type="vanished">Sep</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Okt</source>
-        <translation>Okt</translation>
+        <translation type="vanished">Okt</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Nov</source>
-        <translation>Nov</translation>
+        <translation type="vanished">Nov</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="22"/>
         <source>Des</source>
-        <translation>Des</translation>
+        <translation type="vanished">Des</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Lock/Clock.qml" line="45"/>
         <source>%1 %2</source>
-        <translation>%1 %2</translation>
+        <translation type="vanished">%1 %2</translation>
     </message>
 </context>
 <context>
@@ -1365,18 +1373,18 @@
 <context>
     <name>Configs</name>
     <message>
-        <location filename="../Qml/Core/Configs/Configs.qml" line="51"/>
+        <location filename="../Qml/Core/Configs/Configs.qml" line="53"/>
         <source>Failed to read config files</source>
         <translation>Gagal membaca berkas konfigurasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/Configs.qml" line="51"/>
-        <location filename="../Qml/Core/Configs/Configs.qml" line="57"/>
+        <location filename="../Qml/Core/Configs/Configs.qml" line="53"/>
+        <location filename="../Qml/Core/Configs/Configs.qml" line="59"/>
         <source>Configuration</source>
         <translation>Konfigurasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/Configs.qml" line="57"/>
+        <location filename="../Qml/Core/Configs/Configs.qml" line="59"/>
         <source>Failed to save config: %1</source>
         <translation>Gagal menyimpan konfigurasi: %1</translation>
     </message>
@@ -1770,39 +1778,39 @@
         <translation>Tampilkan lebih banyak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="229"/>
+        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="230"/>
         <source>Reply</source>
         <translation>Balas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="277"/>
+        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="278"/>
         <source>Cancel reply</source>
         <translation>Batalkan balasan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="288"/>
+        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="289"/>
         <source>Reply…</source>
         <translation>Balas…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="307"/>
+        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="308"/>
         <source>Type a message to reply</source>
         <translation>Ketik pesan untuk membalas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="311"/>
+        <location filename="../Qml/Modules/Drawers/Notifications/Components/Content.qml" line="312"/>
         <source>Send reply</source>
         <translation>Kirim balasan</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="102"/>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="220"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="225"/>
         <source>entry</source>
         <translation>entri</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="102"/>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="220"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="225"/>
         <source>entries</source>
         <translation>entri</translation>
     </message>
@@ -1813,12 +1821,12 @@
     </message>
     <message>
         <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="103"/>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="221"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="226"/>
         <source>Clipboard</source>
         <translation>Clipboard</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="221"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Content.qml" line="226"/>
         <source>Deleted %1 %2</source>
         <translation>Menghapus %1 %2</translation>
     </message>
@@ -1836,84 +1844,117 @@
 <context>
     <name>ContentMediaPlayer</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="148"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="151"/>
         <source>Hide lyrics</source>
         <translation>Sembunyikan lirik</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="159"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="162"/>
         <source>Shuffle not supported by player</source>
         <translation>Acak tidak didukung oleh pemutar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="165"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="168"/>
         <source>Disable shuffle</source>
         <translation>Matikan acak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="165"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="168"/>
         <source>Enable shuffle</source>
         <translation>Aktifkan acak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="180"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="183"/>
         <source>Previous track</source>
         <translation>Lagu sebelumnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="192"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="195"/>
         <source>Pause</source>
         <translation>Dijeda</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="192"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="195"/>
         <source>Play</source>
         <translation>Mulai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="204"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="207"/>
         <source>Next track</source>
         <translation>Lagu berikutnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="212"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="215"/>
         <source>Repeat not supported by player</source>
         <translation>Ulangi tidak didukung oleh pemutar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="217"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="220"/>
         <source>Repeat: Playlist</source>
         <translation>Ulangi: Daftar putar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="217"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="220"/>
         <source>Repeat: Track</source>
         <translation>Ulangi: Lagu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="217"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="220"/>
         <source>Repeat: Off</source>
         <translation>Ulangi: Mati</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="142"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="145"/>
         <source>Loading lyrics…</source>
         <translation>Memuat lirik…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="142"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="145"/>
         <source>Lyrics unavailable</source>
         <translation>Lirik tidak tersedia</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="148"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="151"/>
         <source>Show lyrics</source>
         <translation>Tampilkan lirik</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="242"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/ContentMediaPlayer.qml" line="250"/>
         <source>Switch player (%1)</source>
         <translation>Ganti pemutar (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>DashboardPanel</name>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="65"/>
+        <source>%1% · Charging</source>
+        <translation>%1% · Mengisi daya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="138"/>
+        <source>Feels like %1°</source>
+        <translation>Terasa seperti %1°</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="144"/>
+        <source>Humidity %1%</source>
+        <translation>Kelembapan %1%</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="150"/>
+        <source>UV %1</source>
+        <translation>UV %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="186"/>
+        <source>Unmute</source>
+        <translation>Bunyikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/DashboardPanel.qml" line="186"/>
+        <source>Mute</source>
+        <translation>Bisukan</translation>
     </message>
 </context>
 <context>
@@ -2241,32 +2282,32 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>DockContextMenu</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="102"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="104"/>
         <source>Open</source>
         <translation>Buka</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="110"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="112"/>
         <source>New Window</source>
         <translation>Jendela Baru</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="118"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="120"/>
         <source>Unpin from Dock</source>
         <translation>Lepas dari Dock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="118"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="120"/>
         <source>Pin to Dock</source>
         <translation>Sematkan ke Dock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="127"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="129"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="137"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockContextMenu.qml" line="139"/>
         <source>Close All Windows</source>
         <translation>Tutup Semua Jendela</translation>
     </message>
@@ -2327,22 +2368,22 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>DockPreviewContextMenu</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="125"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="127"/>
         <source>Focus</source>
         <translation>Fokus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="135"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="137"/>
         <source>Toggle Floating</source>
         <translation>Toggle Floating</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="145"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="147"/>
         <source>Fullscreen</source>
         <translation>Layar penuh</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="157"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockPreviewContextMenu.qml" line="159"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
@@ -2350,12 +2391,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>DockRow</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockRow.qml" line="202"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockRow.qml" line="206"/>
         <source>Close Launcher</source>
         <translation>Tutup Peluncur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockRow.qml" line="202"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Dock/DockRow.qml" line="206"/>
         <source>App Launcher</source>
         <translation>Peluncur Aplikasi</translation>
     </message>
@@ -2463,44 +2504,402 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     </message>
 </context>
 <context>
+    <name>EnvServices</name>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="129"/>
+        <source>Variable name is required.</source>
+        <translation>Nama variabel wajib diisi.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="131"/>
+        <source>Name must start with a letter or underscore and contain only letters, digits, and underscores.</source>
+        <translation>Nama harus diawali huruf atau garis bawah dan hanya berisi huruf, angka, dan garis bawah.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="133"/>
+        <source>This variable is enabled more than once; later entries overwrite earlier ones.</source>
+        <translation>Variabel ini diaktifkan lebih dari sekali; entri berikutnya menimpa entri sebelumnya.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="136"/>
+        <source>Value cannot contain line breaks.</source>
+        <translation>Nilai tidak boleh mengandung baris baru.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="148"/>
+        <source>Hyprland reads values as raw strings; surrounding quotes are kept literally.</source>
+        <translation>Hyprland membaca nilai sebagai string mentah; tanda kutip di sekitarnya tetap disertakan apa adanya.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="151"/>
+        <source>Read on compositor startup; restart Hyprland (or configure via UWSM) for changes to take effect.</source>
+        <translation>Dibaca saat compositor dimulai; mulai ulang Hyprland (atau konfigurasikan lewat UWSM) agar perubahan berlaku.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="154"/>
+        <source>Heavily discouraged by Hyprland; use for debugging only.</source>
+        <translation>Sangat tidak disarankan oleh Hyprland; gunakan hanya untuk debugging.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="248"/>
+        <source>Failed to read environment variables: %1</source>
+        <translation>Gagal membaca variabel lingkungan: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="248"/>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="250"/>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="253"/>
+        <source>Hyprland</source>
+        <translation>Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="250"/>
+        <source>Failed to save environment variables: %1</source>
+        <translation>Gagal menyimpan variabel lingkungan: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/EnvServices.qml" line="253"/>
+        <source>Environment variables saved</source>
+        <translation>Variabel lingkungan disimpan</translation>
+    </message>
+</context>
+<context>
+    <name>EnvVarCard</name>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="76"/>
+        <source>Entry #%1 — variables apply top to bottom</source>
+        <translation>Entri #%1 — variabel diterapkan dari atas ke bawah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="88"/>
+        <source>Disable variable</source>
+        <translation>Nonaktifkan variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="88"/>
+        <source>Enable variable</source>
+        <translation>Aktifkan variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="122"/>
+        <source>Untitled variable</source>
+        <translation>Variabel tanpa nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="129"/>
+        <source>Disabled</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="138"/>
+        <source>Note</source>
+        <translation>Catatan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="148"/>
+        <source>1 issue</source>
+        <translation>1 masalah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="148"/>
+        <source>%1 issues</source>
+        <translation>%1 masalah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="167"/>
+        <source>Already at top</source>
+        <translation>Sudah di paling atas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="167"/>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="179"/>
+        <source>Clear filter to reorder variables</source>
+        <translation>Hapus filter untuk mengubah urutan variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="171"/>
+        <source>Move variable up</source>
+        <translation>Pindahkan variabel ke atas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="179"/>
+        <source>Already at bottom</source>
+        <translation>Sudah di paling bawah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="183"/>
+        <source>Move variable down</source>
+        <translation>Pindahkan variabel ke bawah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="193"/>
+        <source>Duplicate variable</source>
+        <translation>Duplikat variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="207"/>
+        <source>Delete variable</source>
+        <translation>Hapus variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="220"/>
+        <source>Collapse variable</source>
+        <translation>Ciutkan variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="220"/>
+        <source>Expand variable</source>
+        <translation>Perluas variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="250"/>
+        <source>(empty)</source>
+        <translation>(kosong)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="256"/>
+        <source>D-Bus</source>
+        <translation>D-Bus</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCard.qml" line="257"/>
+        <source>Exported to systemd and D-Bus activation environments via hl.env(name, value, true)</source>
+        <translation>Diekspor ke lingkungan aktivasi systemd dan D-Bus melalui hl.env(name, value, true)</translation>
+    </message>
+</context>
+<context>
+    <name>EnvVarCardEditor</name>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="135"/>
+        <source>Variable name</source>
+        <translation>Nama variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="143"/>
+        <source>e.g. QT_QPA_PLATFORM</source>
+        <translation>mis. QT_QPA_PLATFORM</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="165"/>
+        <source>Value</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="177"/>
+        <source>Raw value without surrounding quotes</source>
+        <translation>Nilai mentah tanpa tanda kutip di sekitarnya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="205"/>
+        <source>Suggested values</source>
+        <translation>Nilai yang disarankan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="243"/>
+        <source>Export to systemd and D-Bus</source>
+        <translation>Ekspor ke systemd dan D-Bus</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvVarCardEditor.qml" line="250"/>
+        <source>Calls hl.env(name, value, true) so systemd user services and D-Bus portals inherit this variable.</source>
+        <translation>Memanggil hl.env(name, value, true) agar layanan pengguna systemd dan portal D-Bus mewarisi variabel ini.</translation>
+    </message>
+</context>
+<context>
+    <name>EnvironmentPage</name>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="24"/>
+        <source> (added)</source>
+        <translation> (ditambahkan)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="33"/>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="34"/>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="33"/>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="34"/>
+        <source>Enabled</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="33"/>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="34"/>
+        <source>Disabled</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="33"/>
+        <source>Issues (%1)</source>
+        <translation>Masalah (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="131"/>
+        <source>Hyprland Environment</source>
+        <translation>Lingkungan Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="165"/>
+        <source>Hyprland with Lua configuration was not detected. Environment variables are saved, but only Hyprland applies them.</source>
+        <translation>Hyprland dengan konfigurasi Lua tidak terdeteksi. Variabel lingkungan tetap disimpan, tetapi hanya Hyprland yang menerapkannya.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="176"/>
+        <source>Values are passed to hl.env() as raw strings without quotes. Compositor startup variables (HYPRLAND_*, AQ_*) and running apps require restarting Hyprland to take full effect. If you use UWSM, the Hyprland wiki recommends ~/.config/uwsm/env instead.</source>
+        <translation>Nilai diteruskan ke hl.env() sebagai string mentah tanpa tanda kutip. Variabel startup compositor (HYPRLAND_*, AQ_*) dan aplikasi yang sedang berjalan memerlukan restart Hyprland agar berlaku penuh. Jika memakai UWSM, wiki Hyprland menyarankan ~/.config/uwsm/env.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="182"/>
+        <source>Environment Variables</source>
+        <translation>Variabel Lingkungan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="191"/>
+        <source>Entries apply top to bottom via hl.env(). Enable D-Bus export for variables needed by systemd user services and desktop portals.</source>
+        <translation>Entri diterapkan dari atas ke bawah melalui hl.env(). Aktifkan ekspor D-Bus untuk variabel yang dibutuhkan layanan pengguna systemd dan portal desktop.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="202"/>
+        <source>%1 / %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="204"/>
+        <source>1 variable</source>
+        <translation>1 variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="205"/>
+        <source>%1 variables</source>
+        <translation>%1 variabel</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="215"/>
+        <source>1 invalid</source>
+        <translation>1 tidak valid</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="215"/>
+        <source>%1 invalid</source>
+        <translation>%1 tidak valid</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="229"/>
+        <source>Add from Hyprland wiki preset...</source>
+        <translation>Tambah dari preset wiki Hyprland...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="254"/>
+        <source>Filter by variable name, value, or category...</source>
+        <translation>Filter berdasarkan nama variabel, nilai, atau kategori...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="277"/>
+        <source>Collapse all shown variables</source>
+        <translation>Ciutkan semua variabel yang ditampilkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="277"/>
+        <source>Expand all shown variables</source>
+        <translation>Perluas semua variabel yang ditampilkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="285"/>
+        <source>No environment variables yet. Pick a preset from the Hyprland wiki above or add a custom variable below.</source>
+        <translation>Belum ada variabel lingkungan. Pilih preset dari wiki Hyprland di atas atau tambahkan variabel kustom di bawah.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="298"/>
+        <source>No environment variables match the current filter.</source>
+        <translation>Tidak ada variabel lingkungan yang cocok dengan filter saat ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="304"/>
+        <source>Clear filter</source>
+        <translation>Hapus filter</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="336"/>
+        <source>Already at top</source>
+        <translation>Sudah di paling atas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="341"/>
+        <source>Scroll to top</source>
+        <translation>Gulir ke atas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="347"/>
+        <source>Already at bottom</source>
+        <translation>Sudah di paling bawah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="352"/>
+        <source>Scroll to bottom</source>
+        <translation>Gulir ke bawah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="359"/>
+        <source>Fix the marked variables to apply.</source>
+        <translation>Perbaiki variabel yang ditandai untuk menerapkan.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="368"/>
+        <source>Revert</source>
+        <translation>Kembalikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="377"/>
+        <source>Apply</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/Hyprland/EnvironmentPage.qml" line="383"/>
+        <source>Add variable</source>
+        <translation>Tambah variabel</translation>
+    </message>
+</context>
+<context>
     <name>EthernetList</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="31"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="32"/>
         <source>Ethernet</source>
         <translation>Ethernet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="39"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="40"/>
         <source>No wired device</source>
         <translation>Tidak ada perangkat kabel</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="43"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="44"/>
         <source>Interface</source>
         <translation>Antarmuka</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="49"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="50"/>
         <source>Link speed</source>
         <translation>Kecepatan tautan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="55"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="56"/>
         <source>Hardware address</source>
         <translation>Alamat Hardware</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="67"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="68"/>
         <source>Autoconnect</source>
         <translation>Koneksi Otomatis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="93"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="94"/>
         <source>Connect</source>
         <translation>Sambungkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="102"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/EthernetList.qml" line="103"/>
         <source>Disconnect</source>
         <translation>Putuskan</translation>
     </message>
@@ -2508,47 +2907,47 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>Events</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="68"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="78"/>
         <source>Add todo…</source>
         <translation>Tambah tugas…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="83"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="93"/>
         <source>Save todo</source>
         <translation>Simpan tugas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="83"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="93"/>
         <source>Add todo</source>
         <translation>Tambah tugas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="143"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="153"/>
         <source>No events</source>
         <translation>Tidak ada acara</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="186"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="200"/>
         <source>Mark as incomplete</source>
         <translation>Tandai belum selesai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="186"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="200"/>
         <source>Mark as complete</source>
         <translation>Tandai selesai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="209"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="232"/>
         <source>Edit todo…</source>
         <translation>Ubah tugas…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="226"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="250"/>
         <source>Edit todo</source>
         <translation>Ubah tugas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="236"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Events/Events.qml" line="260"/>
         <source>Delete todo</source>
         <translation>Hapus tugas</translation>
     </message>
@@ -2638,47 +3037,47 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>ForecastDaily</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="47"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="44"/>
         <source>Daily Forecast</source>
         <translation>Prakiraan harian</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="135"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="132"/>
         <source>Today</source>
         <translation>Hari ini</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Sun</source>
         <translation>Min</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Mon</source>
         <translation>Sen</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Tue</source>
         <translation>Sel</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Wed</source>
         <translation>Rabu</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Thu</source>
         <translation>Kam</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Fri</source>
         <translation>Jum</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="23"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastDaily.qml" line="20"/>
         <source>Sat</source>
         <translation>Sab</translation>
     </message>
@@ -2686,7 +3085,7 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>ForecastHourly</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastHourly.qml" line="49"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/ForecastHourly.qml" line="46"/>
         <source>Hourly forecast</source>
         <translation>Prakiraan cuaca per jam</translation>
     </message>
@@ -2797,32 +3196,32 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>GeneralConfig</name>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="28"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="29"/>
         <source>Low battery</source>
         <translation>Baterai lemah</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="29"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="30"/>
         <source>You might want to plug in a charger</source>
         <translation>Kamu mungkin mau colok chargernya</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="34"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="35"/>
         <source>Did you see the previous message?</source>
         <translation>Kamu bisa lihat pesan sebelumnya kan?</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="35"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="36"/>
         <source>You should probably plug in a charger &lt;b&gt;now&lt;/b&gt;</source>
         <translation>Kamu mungkin ingin colok charger kamu &lt;b&gt;sekarang&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="40"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="41"/>
         <source>Critical battery level</source>
         <translation>Level baterai kritis</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="41"/>
+        <location filename="../Qml/Core/Configs/GeneralConfig.qml" line="42"/>
         <source>PLUG THE CHARGER RIGHT NOW!!</source>
         <translation>MASUKAN CHARGER NYA SEKARANG!!</translation>
     </message>
@@ -2915,17 +3314,62 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Indikator pengisian daya tersebar di tepi layar:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="216"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="176"/>
+        <source>Screen Border Shadow</source>
+        <translation>Bayangan Tepi Layar</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="179"/>
+        <source>Draw soft inner shadows along the screen border and attached drawers.</source>
+        <translation>Gambar bayangan dalam yang lembut di sepanjang tepi layar dan drawer yang menempel.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="180"/>
+        <source>Enable Shadow:</source>
+        <translation>Aktifkan Bayangan:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="193"/>
+        <source>Blur radius of the screen border and drawer shadow in pixels.</source>
+        <translation>Radius blur bayangan tepi layar dan drawer dalam piksel.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="194"/>
+        <source>Shadow Blur:</source>
+        <translation>Blur Bayangan:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="214"/>
+        <source>Opacity of the screen border and drawer shadow.</source>
+        <translation>Opasitas bayangan tepi layar dan drawer.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="215"/>
+        <source>Shadow Opacity:</source>
+        <translation>Opasitas Bayangan:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="236"/>
+        <source>Controls how solid the shadow falloff stays before fading out (0 = soft, 1 = solid).</source>
+        <translation>Mengatur seberapa pekat bayangan bertahan sebelum memudar (0 = lembut, 1 = pekat).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="237"/>
+        <source>Shadow Solidity:</source>
+        <translation>Kepekatan Bayangan:</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="300"/>
         <source>Battery</source>
         <translation>Baterai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="219"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="303"/>
         <source>Send a critical notification when battery drops to or below this percentage.</source>
         <translation>Kirim notification kritis saat baterai turun ke atau di bawah persentase ini.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="220"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="304"/>
         <source>Critical Battery Level (%):</source>
         <translation>Level Baterai Kritis (%):</translation>
     </message>
@@ -2935,47 +3379,47 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Ketebalan indikator tepi yang bercahaya saat terdeteksi sedang diisi daya.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="176"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="260"/>
         <source>Default Applications</source>
         <translation>Aplikasi Default</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="185"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="269"/>
         <source>Terminal:</source>
         <translation>Terminal:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="184"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="268"/>
         <source>Default terminal emulator for opening shell commands.</source>
         <translation>Emulator terminal bawaan untuk menjalankan perintah shell.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="193"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="277"/>
         <source>File Explorer:</source>
         <translation>Penjelajah File:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="192"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="276"/>
         <source>Default file manager for opening folders.</source>
         <translation>File manager bawaan untuk mebuka folder.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="201"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="285"/>
         <source>Image Viewer:</source>
         <translation>Penampil Gambar:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="200"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="284"/>
         <source>Default app for viewing images.</source>
         <translation>Aplikasi bawaan untuk melihat gambar.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="209"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="293"/>
         <source>Video Viewer:</source>
         <translation>Penampil Video:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="208"/>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="292"/>
         <source>Default app for playing videos.</source>
         <translation>Aplikasi bawaan untuk memutar vidio.</translation>
     </message>
@@ -3002,14 +3446,106 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>GlobalStates</name>
     <message>
-        <location filename="../Qml/Core/States/GlobalStates.qml" line="93"/>
+        <location filename="../Qml/Core/States/GlobalStates.qml" line="101"/>
         <source>Drag and drop is active. Drop files onto the island to share them.</source>
         <translation>Fitur drag and drop sedang aktif. Letakkan berkas di atas drag and drop untuk membagikannya.</translation>
     </message>
     <message>
-        <location filename="../Qml/Core/States/GlobalStates.qml" line="93"/>
+        <location filename="../Qml/Core/States/GlobalStates.qml" line="101"/>
         <source>Drag and Drop</source>
         <translation>Seret dan Lepas</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterConfirmDialog</name>
+    <message>
+        <location filename="../Qml/Greeter/GreeterConfirmDialog.qml" line="26"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterConfirmDialog.qml" line="27"/>
+        <source>Confirm</source>
+        <translation>Konfirmasi</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterDynamicIsland</name>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="33"/>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="37"/>
+        <source>Internal</source>
+        <translation>Internal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="56"/>
+        <source>Ethernet</source>
+        <translation>Ethernet</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="58"/>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="59"/>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="259"/>
+        <source>CAPS</source>
+        <translation>CAPS</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="279"/>
+        <source>NUM</source>
+        <translation>NUM</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="401"/>
+        <source>%1% · Charging</source>
+        <translation>%1% · Mengisi daya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="422"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="423"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="423"/>
+        <source>Suspend</source>
+        <translation>Tangguhkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="423"/>
+        <source>Do you want to suspend the system?</source>
+        <translation>Apakah Anda ingin menangguhkan sistem?</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="436"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="437"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="437"/>
+        <source>Reboot</source>
+        <translation>Mulai ulang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="437"/>
+        <source>Do you want to reboot the system?</source>
+        <translation>Apakah Anda ingin memulai ulang sistem?</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="450"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="451"/>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="451"/>
+        <source>Power off</source>
+        <translation>Matikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/GreeterDynamicIsland.qml" line="451"/>
+        <source>Do you want to shut down the system?</source>
+        <translation>Apakah Anda ingin mematikan sistem?</translation>
     </message>
 </context>
 <context>
@@ -3088,32 +3624,32 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Wifi/Header.qml" line="19"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Wifi/Header.qml" line="20"/>
         <source>Internet</source>
         <translation>Internet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Wifi/Header.qml" line="27"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Wifi/Header.qml" line="31"/>
         <source>Tap/click a network to connect</source>
         <translation>Tap/klik menyambungkan untuk jaringan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="52"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="53"/>
         <source>Select month and year</source>
         <translation>Pilih bulan dan tahun</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="67"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="68"/>
         <source>Previous month</source>
         <translation>Bulan sebelumnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="78"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/Calendar/Header.qml" line="79"/>
         <source>Next month</source>
         <translation>Bulan berikutnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Header.qml" line="52"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Header.qml" line="54"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
@@ -3131,9 +3667,532 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Segarkan cuaca</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/Headers.qml" line="172"/>
+        <location filename="../Qml/Modules/Drawers/Weather/Headers.qml" line="180"/>
         <source>Feels like %1°</source>
         <translation>Terasa seperti %1°</translation>
+    </message>
+</context>
+<context>
+    <name>HostDetailPane</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="28"/>
+        <source>Probing...</source>
+        <translation>Memeriksa...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="30"/>
+        <source>Reachable · %1 ms</source>
+        <translation>Terjangkau · %1 ms</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="30"/>
+        <source>Reachable</source>
+        <translation>Terjangkau</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="32"/>
+        <source>Unreachable · %1</source>
+        <translation>Tidak terjangkau · %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="32"/>
+        <source>Unreachable</source>
+        <translation>Tidak terjangkau</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="33"/>
+        <source>Not probed</source>
+        <translation>Belum diperiksa</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="46"/>
+        <source>Select a saved host or add a new connection.</source>
+        <translation>Pilih host tersimpan atau tambahkan koneksi baru.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="121"/>
+        <source>Password in keyring</source>
+        <translation>Password ada di keyring</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="123"/>
+        <source>Password not stored yet</source>
+        <translation>Password belum disimpan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="125"/>
+        <source>Prompt on connect</source>
+        <translation>Tanya saat terhubung</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="136"/>
+        <source>Toggle favorite</source>
+        <translation>Alihkan favorit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="145"/>
+        <source>Edit host</source>
+        <translation>Ubah host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="154"/>
+        <source>Duplicate host</source>
+        <translation>Duplikat host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="163"/>
+        <source>Delete host</source>
+        <translation>Hapus host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="177"/>
+        <source>Connect (%1)</source>
+        <translation>Hubungkan (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="188"/>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="199"/>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="272"/>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="210"/>
+        <source>Cloudflare</source>
+        <translation>Cloudflare</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="225"/>
+        <source>Probe Routes</source>
+        <translation>Periksa Rute</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="256"/>
+        <source>Connectivity Routes (Auto order: LAN → Tailscale → Cloudflare)</source>
+        <translation>Rute Konektivitas (Urutan otomatis: LAN → Tailscale → Cloudflare)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="260"/>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="269"/>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="278"/>
+        <source>Not configured</source>
+        <translation>Belum dikonfigurasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="263"/>
+        <source>Local Network</source>
+        <translation>Jaringan Lokal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="281"/>
+        <source>Cloudflare Access</source>
+        <translation>Cloudflare Access</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="283"/>
+        <source>On-demand tunnel</source>
+        <translation>Tunnel sesuai permintaan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="283"/>
+        <source>cloudflared not on PATH</source>
+        <translation>cloudflared tidak ada di PATH</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="313"/>
+        <source>FreeRDP 3 Preset</source>
+        <translation>Preset FreeRDP 3</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="321"/>
+        <source>Client: %1</source>
+        <translation>Klien: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="329"/>
+        <source>Fullscreen</source>
+        <translation>Layar penuh</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="330"/>
+        <source>Dynamic %1×%2</source>
+        <translation>Dinamis %1×%2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="330"/>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="335"/>
+        <source>Multi-monitor</source>
+        <translation>Multi-monitor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="340"/>
+        <source>Scale %1%</source>
+        <translation>Skala %1%</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="345"/>
+        <source>Clipboard</source>
+        <translation>Clipboard</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="350"/>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="355"/>
+        <source>Microphone</source>
+        <translation>Mikrofon</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="360"/>
+        <source>GFX AVC444</source>
+        <translation>GFX AVC444</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="365"/>
+        <source>Cert: %1</source>
+        <translation>Sertifikat: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="369"/>
+        <source>Share: %1</source>
+        <translation>Berbagi: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="378"/>
+        <source>Extra flags: %1</source>
+        <translation>Flag tambahan: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="390"/>
+        <source>Delete &quot;%1&quot; and remove any saved password from the system keyring?</source>
+        <translation>Hapus &quot;%1&quot; dan hapus password tersimpan dari keyring sistem?</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="391"/>
+        <source>Delete</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostDetailPane.qml" line="392"/>
+        <source>Delete Host</source>
+        <translation>Hapus Host</translation>
+    </message>
+</context>
+<context>
+    <name>HostEditorPane</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="18"/>
+        <source>Trust on First Use (TOFU)</source>
+        <translation>Percaya pada Penggunaan Pertama (TOFU)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="22"/>
+        <source>Ignore Certificate</source>
+        <translation>Abaikan Sertifikat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="26"/>
+        <source>Strict Verification</source>
+        <translation>Verifikasi Ketat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="32"/>
+        <source>Auto-detect FreeRDP 3</source>
+        <translation>Deteksi otomatis FreeRDP 3</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="64"/>
+        <source>Auto (LAN → Tailscale → Cloudflare)</source>
+        <translation>Otomatis (LAN → Tailscale → Cloudflare)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="68"/>
+        <source>Local Network (LAN)</source>
+        <translation>Jaringan Lokal (LAN)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="72"/>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="76"/>
+        <source>Cloudflare Access</source>
+        <translation>Cloudflare Access</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="227"/>
+        <source>New Remote Desktop Host</source>
+        <translation>Host Remote Desktop Baru</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="227"/>
+        <source>Edit Host</source>
+        <translation>Ubah Host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="233"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="242"/>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="264"/>
+        <source>Identity</source>
+        <translation>Identitas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="276"/>
+        <source>Display Name</source>
+        <translation>Nama Tampilan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="278"/>
+        <source>Workstation</source>
+        <translation>Workstation</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="286"/>
+        <source>Group</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="288"/>
+        <source>Office / Home</source>
+        <translation>Kantor / Rumah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="295"/>
+        <source>Pin as favorite</source>
+        <translation>Sematkan sebagai favorit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="299"/>
+        <source>Credentials</source>
+        <translation>Kredensial</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="311"/>
+        <source>Username</source>
+        <translation>Nama pengguna</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="313"/>
+        <source>Administrator</source>
+        <translation>Administrator</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="321"/>
+        <source>Domain (optional)</source>
+        <translation>Domain (opsional)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="323"/>
+        <source>CORP</source>
+        <translation>CORP</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="334"/>
+        <source>Leave blank to keep keyring password</source>
+        <translation>Biarkan kosong untuk mempertahankan password di keyring</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="334"/>
+        <source>Password (optional; prompted on connect if empty)</source>
+        <translation>Password (opsional; ditanya saat terhubung jika kosong)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="346"/>
+        <source>Save password in system keyring</source>
+        <translation>Simpan password di keyring sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="346"/>
+        <source>System keyring unavailable (org.freedesktop.secrets)</source>
+        <translation>Keyring sistem tidak tersedia (org.freedesktop.secrets)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="353"/>
+        <source>Clear Stored</source>
+        <translation>Hapus yang Tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="364"/>
+        <source>Connectivity (Multi-Endpoint)</source>
+        <translation>Konektivitas (Multi-Endpoint)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="375"/>
+        <source>Preferred Route</source>
+        <translation>Rute Pilihan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="402"/>
+        <source>Local Network Host / IP</source>
+        <translation>Host / IP Jaringan Lokal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="404"/>
+        <source>192.168.1.50</source>
+        <translation>192.168.1.50</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="412"/>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="437"/>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="427"/>
+        <source>Tailscale IP or MagicDNS</source>
+        <translation>IP Tailscale atau MagicDNS</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="429"/>
+        <source>workstation.tailnet.ts.net</source>
+        <translation>workstation.tailnet.ts.net</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="452"/>
+        <source>Pick discovered Tailscale peer</source>
+        <translation>Pilih peer Tailscale yang ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="459"/>
+        <source>Fill from Tailscale peer...</source>
+        <translation>Isi dari peer Tailscale...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="478"/>
+        <source>Cloudflare Access Hostname</source>
+        <translation>Hostname Cloudflare Access</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="480"/>
+        <source>rdp.example.com</source>
+        <translation>rdp.example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="484"/>
+        <source>FreeRDP 3 Options</source>
+        <translation>Opsi FreeRDP 3</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="544"/>
+        <source>Width</source>
+        <translation>Lebar</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="555"/>
+        <source>Height</source>
+        <translation>Tinggi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="573"/>
+        <source>Dynamic resolution</source>
+        <translation>Resolusi dinamis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="580"/>
+        <source>Fullscreen</source>
+        <translation>Layar penuh</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="587"/>
+        <source>Multi-monitor</source>
+        <translation>Multi-monitor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="595"/>
+        <source>GFX H.264 AVC444</source>
+        <translation>GFX H.264 AVC444</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="603"/>
+        <source>Clipboard sharing</source>
+        <translation>Berbagi clipboard</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="611"/>
+        <source>Audio output</source>
+        <translation>Output audio</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="618"/>
+        <source>Microphone input</source>
+        <translation>Input mikrofon</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="631"/>
+        <source>Drive Share Name</source>
+        <translation>Nama Berbagi Drive</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="633"/>
+        <source>Shared</source>
+        <translation>Dibagikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="641"/>
+        <source>Shared Local Folder Path</source>
+        <translation>Path Folder Lokal yang Dibagikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="643"/>
+        <source>/home/user/Shared</source>
+        <translation>/home/user/Shared</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="652"/>
+        <source>Extra FreeRDP 3 CLI Flags</source>
+        <translation>Flag CLI FreeRDP 3 Tambahan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostEditorPane.qml" line="654"/>
+        <source>/network:auto /floatbar:sticky:off</source>
+        <translation>/network:auto /floatbar:sticky:off</translation>
+    </message>
+</context>
+<context>
+    <name>HostListItem</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostListItem.qml" line="126"/>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostListItem.qml" line="131"/>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostListItem.qml" line="136"/>
+        <source>Cloudflare</source>
+        <translation>Cloudflare</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostListItem.qml" line="144"/>
+        <source>Active</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/HostListItem.qml" line="169"/>
+        <source>Connect</source>
+        <translation>Hubungkan</translation>
     </message>
 </context>
 <context>
@@ -3190,6 +4249,215 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Humidity.qml" line="57"/>
         <source>Today&apos;s average</source>
         <translation>Rata-rata hari ini</translation>
+    </message>
+</context>
+<context>
+    <name>HyprlandEnvSchema</name>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="15"/>
+        <source>Toolkit Backend</source>
+        <translation>Backend Toolkit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="19"/>
+        <source>XDG Specifications</source>
+        <translation>Spesifikasi XDG</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="23"/>
+        <source>Qt</source>
+        <translation>Qt</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="27"/>
+        <source>Theming &amp; Cursors</source>
+        <translation>Tema &amp; Kursor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="31"/>
+        <source>NVIDIA</source>
+        <translation>NVIDIA</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="35"/>
+        <source>Hyprland</source>
+        <translation>Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="39"/>
+        <source>Aquamarine</source>
+        <translation>Aquamarine</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="48"/>
+        <source>GTK: use Wayland if available, otherwise fall back to X11.</source>
+        <translation>GTK: gunakan Wayland jika tersedia, jika tidak kembali ke X11.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="55"/>
+        <source>Qt: use Wayland if available, otherwise fall back to X11 (xcb).</source>
+        <translation>Qt: gunakan Wayland jika tersedia, jika tidak kembali ke X11 (xcb).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="62"/>
+        <source>Run SDL2 applications on Wayland. Remove or set x11 for older SDL games.</source>
+        <translation>Jalankan aplikasi SDL2 di Wayland. Hapus atau setel x11 untuk game SDL lama.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="69"/>
+        <source>Force Clutter applications to use the Wayland backend.</source>
+        <translation>Paksa aplikasi Clutter memakai backend Wayland.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="76"/>
+        <source>Hint Electron and Chromium applications to run natively on Wayland via Ozone.</source>
+        <translation>Beri petunjuk agar aplikasi Electron dan Chromium berjalan native di Wayland melalui Ozone.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="83"/>
+        <source>Enable native Wayland support in Firefox and other Mozilla applications.</source>
+        <translation>Aktifkan dukungan Wayland native di Firefox dan aplikasi Mozilla lainnya.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="91"/>
+        <source>Desktop identifier used by xdg-desktop-portal and desktop applications.</source>
+        <translation>Pengenal desktop yang dipakai xdg-desktop-portal dan aplikasi desktop.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="99"/>
+        <source>Session display server protocol type.</source>
+        <translation>Tipe protokol display server sesi.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="107"/>
+        <source>Session desktop name used by portals and desktop integrations.</source>
+        <translation>Nama desktop sesi yang dipakai portal dan integrasi desktop.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="114"/>
+        <source>Enable automatic HiDPI scaling based on monitor pixel density.</source>
+        <translation>Aktifkan penskalaan HiDPI otomatis berdasarkan kepadatan piksel monitor.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="121"/>
+        <source>Disable client-side window decorations drawn by Qt on Wayland.</source>
+        <translation>Nonaktifkan dekorasi jendela sisi klien yang digambar Qt di Wayland.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="128"/>
+        <source>Platform theme plugin used to style Qt applications.</source>
+        <translation>Plugin tema platform untuk menata gaya aplikasi Qt.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="135"/>
+        <source>Force a GTK theme name; usually prefer gsettings or nwg-look instead.</source>
+        <translation>Paksa nama tema GTK; biasanya lebih baik memakai gsettings atau nwg-look.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="142"/>
+        <source>XCursor theme name for XWayland and non-hyprcursor applications.</source>
+        <translation>Nama tema XCursor untuk XWayland dan aplikasi non-hyprcursor.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="149"/>
+        <source>Cursor size in pixels for XCursor applications.</source>
+        <translation>Ukuran kursor dalam piksel untuk aplikasi XCursor.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="156"/>
+        <source>Hyprcursor theme name for Hyprland and hyprcursor-aware clients.</source>
+        <translation>Nama tema Hyprcursor untuk Hyprland dan klien yang mendukung hyprcursor.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="163"/>
+        <source>Cursor size in pixels for Hyprcursor.</source>
+        <translation>Ukuran kursor dalam piksel untuk Hyprcursor.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="170"/>
+        <source>Hardware video acceleration (VA-API) driver for NVIDIA GPUs.</source>
+        <translation>Driver akselerasi video perangkat keras (VA-API) untuk GPU NVIDIA.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="177"/>
+        <source>Force GBM as the buffer backend on NVIDIA GPUs.</source>
+        <translation>Paksa GBM sebagai backend buffer pada GPU NVIDIA.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="184"/>
+        <source>Select NVIDIA&apos;s GLX vendor library for OpenGL applications.</source>
+        <translation>Pilih pustaka vendor GLX NVIDIA untuk aplikasi OpenGL.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="191"/>
+        <source>Backend used by nvidia-vaapi-driver for hardware video decoding.</source>
+        <translation>Backend yang dipakai nvidia-vaapi-driver untuk dekode video perangkat keras.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="199"/>
+        <source>Enable more verbose Hyprland logging for debugging.</source>
+        <translation>Aktifkan log Hyprland yang lebih rinci untuk debugging.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="207"/>
+        <source>Disable realtime (RT) priority setting by Hyprland.</source>
+        <translation>Nonaktifkan pengaturan prioritas realtime (RT) oleh Hyprland.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="215"/>
+        <source>Disable systemd sd_notify calls when running under systemd.</source>
+        <translation>Nonaktifkan panggilan systemd sd_notify saat berjalan di bawah systemd.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="223"/>
+        <source>Disable Hyprland&apos;s management of variables in systemd and D-Bus activation environments.</source>
+        <translation>Nonaktifkan pengelolaan variabel Hyprland di lingkungan aktivasi systemd dan D-Bus.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="231"/>
+        <source>Suppress the Hyprland watchdog warning on startup.</source>
+        <translation>Sembunyikan peringatan watchdog Hyprland saat startup.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="239"/>
+        <source>Custom file path for the Hyprland configuration file.</source>
+        <translation>Path file kustom untuk file konfigurasi Hyprland.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="247"/>
+        <source>Enable very verbose Aquamarine backend trace logging.</source>
+        <translation>Aktifkan log trace backend Aquamarine yang sangat rinci.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="255"/>
+        <source>Explicit colon-separated list of DRM GPU devices; first device is primary.</source>
+        <translation>Daftar perangkat GPU DRM yang dipisah titik dua; perangkat pertama adalah yang utama.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="263"/>
+        <source>Control forcing linear explicit modifiers on multi-GPU buffers (0 works around some NVIDIA issues).</source>
+        <translation>Kontrol pemaksaan modifier eksplisit linear pada buffer multi-GPU (0 mengatasi beberapa masalah NVIDIA).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="271"/>
+        <source>Disable modifiers for DRM buffers as a workaround for severe graphical corruption.</source>
+        <translation>Nonaktifkan modifier untuk buffer DRM sebagai solusi atas kerusakan grafis parah.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="279"/>
+        <source>Disable passing explicit sync fences for multi-GPU scanouts.</source>
+        <translation>Nonaktifkan pengiriman fence explicit sync untuk scanout multi-GPU.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="288"/>
+        <source>Disable atomic KMS modesetting (heavily discouraged; debugging only).</source>
+        <translation>Nonaktifkan modesetting KMS atomik (sangat tidak disarankan; hanya untuk debugging).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="294"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandEnvSchema.qml" line="299"/>
+        <source>Custom</source>
+        <translation>Kustom</translation>
     </message>
 </context>
 <context>
@@ -5662,31 +6930,37 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>HyprlandSetupServices</name>
     <message>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="240"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="314"/>
         <source>Failed to create vast_shell.lua</source>
         <translation>Gagal membuat vast_shell.lua</translation>
     </message>
     <message>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="226"/>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="265"/>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="339"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="300"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="348"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="362"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="437"/>
         <source>Hyprland</source>
         <translation>Hyprland</translation>
     </message>
     <message>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="226"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="300"/>
         <source>Failed to read lua/json.lua: %1</source>
         <translation>Gagal membaca lua/json.lua: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="232"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="306"/>
         <source>Failed to create vast_shell_json.lua</source>
         <translation>Gagal membuat berkas vast_shell_json.lua</translation>
     </message>
     <message>
-        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="249"/>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="323"/>
         <source>Failed to create vast_shell_rules.lua</source>
         <translation>Gagal membuat vast_shell_rules.lua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Services/Hyprland/HyprlandSetupServices.qml" line="332"/>
+        <source>Failed to create vast_shell_env.lua</source>
+        <translation>Gagal membuat vast_shell_env.lua</translation>
     </message>
 </context>
 <context>
@@ -5786,122 +7060,122 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>InternetPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="80"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="86"/>
         <source>Network &amp; Internet</source>
         <translation>Jaringan &amp; Internet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="99"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="105"/>
         <source>Hotspot</source>
         <translation>Hotspot</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="115"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="121"/>
         <source>Enable hotspot &amp; sharing internet:</source>
         <translation>Nyalakan hotspot &amp; berbagi internet:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="114"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="120"/>
         <source>Toggle Wi-Fi hotspot and internet sharing.</source>
         <translation>Aktifkan atau nonaktifkan hotspot Wi-Fi dan berbagi koneksi internet.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="130"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="136"/>
         <source>User hotspot:</source>
         <translation>hotspot user:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="129"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="135"/>
         <source>SSID broadcast name for the hotspot.</source>
         <translation>Nama SSID yang disiarkan untuk hotspot.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="143"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="149"/>
         <source>Password hotspot:</source>
         <translation>hotspot password:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="142"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="148"/>
         <source>Password required.</source>
         <translation>Password dibutuhkan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="158"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="164"/>
         <source>Hotspot interface:</source>
         <translation>interface hotspot:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="157"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163"/>
         <source>Network interface used for hotspot sharing.</source>
         <translation>Antarmuka jaringan yang digunakan untuk berbagi hotspot.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169"/>
         <source>Default: %1</source>
         <translation>Default: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169"/>
         <source>none detected</source>
         <translation>tidak terdeteksi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="170"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="176"/>
         <source>Bandwidth:</source>
         <translation>Bandwidth:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="333"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="340"/>
         <source>Disconnect</source>
         <translation>Putuskan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="333"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="340"/>
         <source>Connect</source>
         <translation>Sambungkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="350"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="357"/>
         <source>Edit connection</source>
         <translation>Edit koneksi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="363"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="370"/>
         <source>Forget network</source>
         <translation>Lupakan jaringan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="175"/>
         <source>Wi-Fi band for the hotspot.</source>
         <translation>Pita frekuensi Wi-Fi untuk hotspot.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="195"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="201"/>
         <source>Apply &amp;&amp; Restart</source>
         <translation>Menerapkan &amp;&amp; Restart</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="215"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="222"/>
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="219"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="226"/>
         <source>Enable Wi-Fi:</source>
         <translation>Wi-Fi nyala:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="218"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="225"/>
         <source>Turn Wi-Fi scanning and connections.</source>
         <translation>Menyalakan pemindaian koneksi Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="135"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="141"/>
         <source>Default: MyHotspot</source>
         <translation>Default: MyHotspot</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="149"/>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="155"/>
         <source>Default: password123</source>
         <translation>Default: password123</translation>
     </message>
@@ -6209,12 +7483,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>LauncherRow</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Launcher/LauncherRow.qml" line="116"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Launcher/LauncherRow.qml" line="125"/>
         <source>Unpin from Dock</source>
         <translation>Lepas dari Dock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/BottomDrawers/Launcher/LauncherRow.qml" line="116"/>
+        <location filename="../Qml/Modules/Drawers/BottomDrawers/Launcher/LauncherRow.qml" line="125"/>
         <source>Pin to Dock</source>
         <translation>Sematkan ke Dock</translation>
     </message>
@@ -6501,6 +7775,122 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="57"/>
         <source>Source</source>
         <translation>Sumber</translation>
+    </message>
+</context>
+<context>
+    <name>LoginForm</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="21"/>
+        <source>Unlocking vault...</source>
+        <translation>Membuka kunci vault...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="107"/>
+        <source>Unlock Vault</source>
+        <translation>Buka Kunci Vault</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="115"/>
+        <source>Connect to your self-hosted Vaultwarden server</source>
+        <translation>Hubungkan ke server Vaultwarden self-hosted Anda</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="125"/>
+        <source>Server URL</source>
+        <translation>URL Server</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="127"/>
+        <source>https://vault.example.com</source>
+        <translation>https://vault.example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="137"/>
+        <source>Email</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="139"/>
+        <source>you@example.com</source>
+        <translation>you@example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="152"/>
+        <source>Master password</source>
+        <translation>Password utama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="197"/>
+        <source>Unlocking...</source>
+        <translation>Membuka kunci...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/LoginForm.qml" line="197"/>
+        <source>Unlock</source>
+        <translation>Buka kunci</translation>
+    </message>
+</context>
+<context>
+    <name>MediaPlayer</name>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="29"/>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="149"/>
+        <source>Shuffle</source>
+        <translation>Acak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="163"/>
+        <source>Repeat</source>
+        <translation>Ulangi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="187"/>
+        <source>Switch player</source>
+        <translation>Ganti pemutar</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="213"/>
+        <source>No synced lyrics available</source>
+        <translation>Tidak ada lirik tersinkron</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="317"/>
+        <source>Unknown Track</source>
+        <translation>Lagu Tidak Dikenal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="351"/>
+        <source>Previous track</source>
+        <translation>Lagu sebelumnya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="367"/>
+        <source>Pause</source>
+        <translation>Jeda</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="367"/>
+        <source>Play</source>
+        <translation>Putar</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="381"/>
+        <source>Next track</source>
+        <translation>Lagu berikutnya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="395"/>
+        <source>Hide lyrics &amp; controls</source>
+        <translation>Sembunyikan lirik &amp; kontrol</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/MediaPlayer.qml" line="395"/>
+        <source>Show lyrics &amp; controls</source>
+        <translation>Tampilkan lirik &amp; kontrol</translation>
     </message>
 </context>
 <context>
@@ -6838,17 +8228,17 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Bulan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="73"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="78"/>
         <source>Illumination: %1%</source>
         <translation>Iluminasi:%1%</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="93"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="101"/>
         <source>Moonrise: %1</source>
         <translation>Bulan naik: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="113"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Moon.qml" line="124"/>
         <source>Moonset: %1</source>
         <translation>Bulan turun: %1</translation>
     </message>
@@ -6856,27 +8246,27 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>Mpris</name>
     <message>
-        <location filename="../Qml/Widgets/Mpris.qml" line="191"/>
+        <location filename="../Qml/Widgets/Mpris.qml" line="196"/>
         <source>Previous track</source>
         <translation>Lagu sebelumnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/Mpris.qml" line="195"/>
+        <location filename="../Qml/Widgets/Mpris.qml" line="200"/>
         <source>No active media player</source>
         <translation>Tidak ada pemutar media aktif</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/Mpris.qml" line="195"/>
+        <location filename="../Qml/Widgets/Mpris.qml" line="200"/>
         <source>Pause</source>
         <translation>Dijeda</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/Mpris.qml" line="195"/>
+        <location filename="../Qml/Widgets/Mpris.qml" line="200"/>
         <source>Play</source>
         <translation>Putar</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/Mpris.qml" line="199"/>
+        <location filename="../Qml/Widgets/Mpris.qml" line="204"/>
         <source>Next track</source>
         <translation>Lagu berikutnya</translation>
     </message>
@@ -6907,32 +8297,57 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>NetworkInfoColumn</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="151"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="159"/>
         <source>Ethernet</source>
         <translation>Ethernet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="165"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="176"/>
         <source>Connected</source>
         <translation>Terhubung</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="165"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="176"/>
         <source>Not Connected</source>
         <translation>Tidak Terhubung</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="215"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="188"/>
+        <source>1 active session</source>
+        <translation>1 sesi aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="188"/>
+        <source>%1 active sessions</source>
+        <translation>%1 sesi aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="190"/>
+        <source>Tailscale · %1 peers online</source>
+        <translation>Tailscale · %1 peer online</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="191"/>
+        <source>Manage FreeRDP connections</source>
+        <translation>Kelola koneksi FreeRDP</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="237"/>
+        <source>Remote Desktop</source>
+        <translation>Remote Desktop</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="298"/>
         <source>Internet</source>
         <translation>Internet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="223"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="307"/>
         <source>WiFi Disconnected</source>
         <translation>WiFi Terputus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="88"/>
+        <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/NetworkInfoColumn.qml" line="92"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
@@ -7096,6 +8511,69 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     </message>
 </context>
 <context>
+    <name>NotificationPanel</name>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="33"/>
+        <source>Notifications (%1)</source>
+        <translation>Notifikasi (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="33"/>
+        <source>Notifications</source>
+        <translation>Notifikasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="41"/>
+        <source>Show notification content</source>
+        <translation>Tampilkan isi notifikasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="41"/>
+        <source>Hide notification content</source>
+        <translation>Sembunyikan isi notifikasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="53"/>
+        <source>Disable Do Not Disturb</source>
+        <translation>Nonaktifkan Jangan Ganggu</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="53"/>
+        <source>Enable Do Not Disturb</source>
+        <translation>Aktifkan Jangan Ganggu</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="66"/>
+        <source>Clear all</source>
+        <translation>Hapus semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="98"/>
+        <source>Do Not Disturb is on</source>
+        <translation>Jangan Ganggu aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="98"/>
+        <source>No notifications</source>
+        <translation>Tidak ada notifikasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="150"/>
+        <source>Notification</source>
+        <translation>Notifikasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="167"/>
+        <source>Dismiss</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/NotificationPanel.qml" line="193"/>
+        <source>Content hidden</source>
+        <translation>Konten disembunyikan</translation>
+    </message>
+</context>
+<context>
     <name>Notifications</name>
     <message>
         <location filename="../Qml/Modules/Drawers/QuickSettings/Settings/Notifications.qml" line="53"/>
@@ -7170,12 +8648,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>OSD</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/OSD/OSD.qml" line="74"/>
+        <location filename="../Qml/Modules/Drawers/OSD/OSD.qml" line="84"/>
         <source>Caps lock</source>
         <translation>Caps Lock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/OSD/OSD.qml" line="80"/>
+        <location filename="../Qml/Modules/Drawers/OSD/OSD.qml" line="90"/>
         <source>Num Lock</source>
         <translation>Num Lock</translation>
     </message>
@@ -7330,7 +8808,7 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Menangkap</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Screenshot/PageActions.qml" line="99"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Screenshot/PageActions.qml" line="100"/>
         <source>Captures</source>
         <translation>Tangkapan</translation>
     </message>
@@ -7343,17 +8821,17 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Input Audio</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="94"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="93"/>
         <source>Microphones</source>
         <translation>Mikrofon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="129"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="128"/>
         <source>Desktop Audio</source>
         <translation>Audio Desktop</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="160"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageAudio.qml" line="159"/>
         <source>No Audio</source>
         <translation>Tidak ada Audio</translation>
     </message>
@@ -7366,7 +8844,7 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Tangkapan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Screenshot/PageCaptures.qml" line="157"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Screenshot/PageCaptures.qml" line="160"/>
         <source>No captures yet</source>
         <translation>Belum ada tangkapan</translation>
     </message>
@@ -7379,7 +8857,7 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Rekaman</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageHistory.qml" line="218"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageHistory.qml" line="222"/>
         <source>Open in video viewer</source>
         <translation>Buka di pemutar video</translation>
     </message>
@@ -7413,32 +8891,32 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Portal</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="236"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="249"/>
         <source>Settings</source>
         <translation>Pengaturan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="283"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="296"/>
         <source>Recordings</source>
         <translation>Rekaman</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="349"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="362"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="349"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="362"/>
         <source>Pause</source>
         <translation>Dijeda</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="395"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="410"/>
         <source>Stop</source>
         <translation>Berhenti</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="395"/>
+        <location filename="../Qml/Modules/Drawers/CaptureScreen/Video/PageMain.qml" line="410"/>
         <source>Start Recording</source>
         <translation>Mulai Merekam</translation>
     </message>
@@ -7595,14 +9073,302 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>PanelScreenshot</name>
     <message>
-        <location filename="../Qml/Services/CaptureScreenImage/PanelScreenshot.qml" line="117"/>
+        <location filename="../Qml/Services/CaptureScreenImage/PanelScreenshot.qml" line="153"/>
         <source>Open Image</source>
         <translation>Buka Gambar</translation>
     </message>
     <message>
-        <location filename="../Qml/Services/CaptureScreenImage/PanelScreenshot.qml" line="121"/>
+        <location filename="../Qml/Services/CaptureScreenImage/PanelScreenshot.qml" line="157"/>
         <source>Show in Folder</source>
         <translation>Tampilkan di Folder</translation>
+    </message>
+</context>
+<context>
+    <name>PasskeyDetailPane</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="61"/>
+        <source>Select a passkey to inspect details</source>
+        <translation>Pilih passkey untuk melihat detail</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="121"/>
+        <source>Created by LightAuth</source>
+        <translation>Dibuat oleh LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="121"/>
+        <source>Other client</source>
+        <translation>Klien lain</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="132"/>
+        <source>Vault Item Name</source>
+        <translation>Nama Item Vault</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="137"/>
+        <source>Relying Party</source>
+        <translation>Relying Party</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="142"/>
+        <source>Site Name</source>
+        <translation>Nama Situs</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="148"/>
+        <source>Account</source>
+        <translation>Akun</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="154"/>
+        <source>Display Name</source>
+        <translation>Nama Tampilan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="160"/>
+        <source>Discoverable</source>
+        <translation>Dapat ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="161"/>
+        <source>Yes</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="161"/>
+        <source>No</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="165"/>
+        <source>Signature Counter</source>
+        <translation>Penghitung Tanda Tangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="170"/>
+        <source>Created</source>
+        <translation>Dibuat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="176"/>
+        <source>Credential ID</source>
+        <translation>ID Kredensial</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="214"/>
+        <source>New vault item name</source>
+        <translation>Nama item vault baru</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="231"/>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="289"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="239"/>
+        <source>Save name</source>
+        <translation>Simpan nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="274"/>
+        <source>Remove this passkey from Vaultwarden? Non-passkey login fields on the same item are preserved.</source>
+        <translation>Hapus passkey ini dari Vaultwarden? Kolom login non-passkey pada item yang sama tetap dipertahankan.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="297"/>
+        <source>Confirm delete</source>
+        <translation>Konfirmasi hapus</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="319"/>
+        <source>Rename item</source>
+        <translation>Ganti nama item</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyDetailPane.qml" line="340"/>
+        <source>Delete passkey</source>
+        <translation>Hapus passkey</translation>
+    </message>
+</context>
+<context>
+    <name>PasskeyListItem</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyListItem.qml" line="28"/>
+        <source>Unnamed account</source>
+        <translation>Akun tanpa nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyListItem.qml" line="110"/>
+        <source>LightAuth</source>
+        <translation>LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PasskeyListItem.qml" line="110"/>
+        <source>Other</source>
+        <translation>Lainnya</translation>
+    </message>
+</context>
+<context>
+    <name>PasskeyManager</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="73"/>
+        <source>5 minutes</source>
+        <translation>5 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="77"/>
+        <source>15 minutes</source>
+        <translation>15 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="81"/>
+        <source>30 minutes</source>
+        <translation>30 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="85"/>
+        <source>1 hour</source>
+        <translation>1 jam</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="89"/>
+        <source>Never</source>
+        <translation>Tidak pernah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="100"/>
+        <source>lightauthd is unreachable: %1</source>
+        <translation>lightauthd tidak dapat dijangkau: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="101"/>
+        <source>lightauthd is not running or unreachable.</source>
+        <translation>lightauthd tidak berjalan atau tidak dapat dijangkau.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="105"/>
+        <source>No passkeys in vault</source>
+        <translation>Tidak ada passkey di vault</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="106"/>
+        <source>No matching passkeys</source>
+        <translation>Tidak ada passkey yang cocok</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="111"/>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="115"/>
+        <source>LightAuth</source>
+        <translation>LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="119"/>
+        <source>Other client</source>
+        <translation>Klien lain</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="124"/>
+        <source>Daemon offline</source>
+        <translation>Daemon offline</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="126"/>
+        <source>Screen locked</source>
+        <translation>Layar terkunci</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="128"/>
+        <source>Locked</source>
+        <translation>Terkunci</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="130"/>
+        <source>Unlocked · %1</source>
+        <translation>Terbuka · %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="131"/>
+        <source>Unlocked</source>
+        <translation>Terbuka</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="169"/>
+        <source>LightAuth Passkey Manager</source>
+        <translation>Pengelola Passkey LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="213"/>
+        <source>LightAuth Passkeys</source>
+        <translation>Passkey LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="246"/>
+        <source>Sync vault</source>
+        <translation>Sinkronkan vault</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="256"/>
+        <source>Lock</source>
+        <translation>Kunci</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="301"/>
+        <source>Reconnect</source>
+        <translation>Hubungkan ulang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="416"/>
+        <source>Dismiss</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/PasskeyManager.qml" line="446"/>
+        <source>Search passkeys by site, account, or item name (Ctrl+F)</source>
+        <translation>Cari passkey berdasarkan situs, akun, atau nama item (Ctrl+F)</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordPromptOverlay</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="86"/>
+        <source>Connect to %1</source>
+        <translation>Hubungkan ke %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="94"/>
+        <source>Account: %1 · Route: %2</source>
+        <translation>Akun: %1 · Rute: %2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="94"/>
+        <source>Route: %1</source>
+        <translation>Rute: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="115"/>
+        <source>Password (leave blank for FreeRDP prompt)</source>
+        <translation>Password (kosongkan untuk prompt FreeRDP)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="128"/>
+        <source>Save password in system keyring</source>
+        <translation>Simpan password di keyring sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="147"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/PasswordPromptOverlay.qml" line="156"/>
+        <source>Connect</source>
+        <translation>Hubungkan</translation>
     </message>
 </context>
 <context>
@@ -8016,17 +9782,17 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>Precipitation</name>
     <message>
         <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Precipitation.qml" line="40"/>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Precipitation.qml" line="39"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Precipitation.qml" line="42"/>
         <source>Precipitation</source>
         <translation>Curah hujan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Precipitation.qml" line="60"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Precipitation.qml" line="62"/>
         <source>Today&apos;s amount</source>
         <translation>Jumlah hari ini</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Precipitation.qml" line="74"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Precipitation.qml" line="77"/>
         <source>Total rain for the day</source>
         <translation>Total hujan pada hari ini</translation>
     </message>
@@ -8063,37 +9829,37 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Ngulang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="237"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="240"/>
         <source>Image</source>
         <translation>Gambar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="237"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="240"/>
         <source>Text</source>
         <translation>Teks</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="300"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="313"/>
         <source>Unpin</source>
         <translation>Lepas sematan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="300"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="313"/>
         <source>Pin</source>
         <translation>Sematkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="307"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="320"/>
         <source>Copy</source>
         <translation>Salin</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="369"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="382"/>
         <source>Preview truncated (%1) — copy to get the full content</source>
         <translation>Pratinjau terpotong (%1), salin untuk melihat konten lengkapnya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="481"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/Preview.qml" line="497"/>
         <source>Loading…</source>
         <translation>Memuat...</translation>
     </message>
@@ -8228,6 +9994,298 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     </message>
 </context>
 <context>
+    <name>PromptApprovalView</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="24"/>
+        <source>Unnamed account</source>
+        <translation>Akun tanpa nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="29"/>
+        <source>Discoverable</source>
+        <translation>Dapat ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="30"/>
+        <source>Non-discoverable</source>
+        <translation>Tidak dapat ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="33"/>
+        <source>LightAuth</source>
+        <translation>LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="34"/>
+        <source>Other client</source>
+        <translation>Klien lain</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="41"/>
+        <source>Unknown site</source>
+        <translation>Situs tidak dikenal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="80"/>
+        <source>SITE</source>
+        <translation>SITUS</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="107"/>
+        <source>ACCOUNT</source>
+        <translation>AKUN</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="138"/>
+        <source>VAULT ITEM TO CREATE</source>
+        <translation>ITEM VAULT YANG AKAN DIBUAT</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="138"/>
+        <source>VAULT ITEM</source>
+        <translation>ITEM VAULT</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="171"/>
+        <source>Deny</source>
+        <translation>Tolak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="181"/>
+        <source>Create passkey</source>
+        <translation>Buat passkey</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptApprovalView.qml" line="181"/>
+        <source>Approve</source>
+        <translation>Setujui</translation>
+    </message>
+</context>
+<context>
+    <name>PromptCandidateList</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="86"/>
+        <source>Select a passkey for %1 (Up/Down, 1–9, Enter)</source>
+        <translation>Pilih passkey untuk %1 (Atas/Bawah, 1–9, Enter)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="86"/>
+        <source>this site</source>
+        <translation>situs ini</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="120"/>
+        <source>Unnamed account</source>
+        <translation>Akun tanpa nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="204"/>
+        <source>LightAuth</source>
+        <translation>LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="204"/>
+        <source>Other client</source>
+        <translation>Klien lain</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="238"/>
+        <source>Deny</source>
+        <translation>Tolak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptCandidateList.qml" line="246"/>
+        <source>Continue</source>
+        <translation>Lanjutkan</translation>
+    </message>
+</context>
+<context>
+    <name>PromptUnlockView</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="17"/>
+        <source>Passkey request</source>
+        <translation>Permintaan passkey</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="21"/>
+        <source>Unlock your vault to continue this request</source>
+        <translation>Buka kunci vault Anda untuk melanjutkan permintaan ini</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="26"/>
+        <source>Unlocking vault...</source>
+        <translation>Membuka kunci vault...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="109"/>
+        <source>Server URL</source>
+        <translation>URL Server</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="111"/>
+        <source>https://vault.example.com</source>
+        <translation>https://vault.example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="123"/>
+        <source>Email</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="125"/>
+        <source>you@example.com</source>
+        <translation>you@example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="140"/>
+        <source>Master password</source>
+        <translation>Password utama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="190"/>
+        <source>Hide account</source>
+        <translation>Sembunyikan akun</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="190"/>
+        <source>Account</source>
+        <translation>Akun</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="203"/>
+        <source>Deny</source>
+        <translation>Tolak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="211"/>
+        <source>Unlocking...</source>
+        <translation>Membuka kunci...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/Components/PromptUnlockView.qml" line="211"/>
+        <source>Unlock</source>
+        <translation>Buka kunci</translation>
+    </message>
+</context>
+<context>
+    <name>QuickConnectView</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="19"/>
+        <source>Local Network</source>
+        <translation>Jaringan Lokal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="23"/>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="27"/>
+        <source>Cloudflare Access</source>
+        <translation>Cloudflare Access</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="95"/>
+        <source>Quick Connect</source>
+        <translation>Koneksi Cepat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="102"/>
+        <source>Launch an ad-hoc FreeRDP 3 session over LAN, Tailscale, or a managed cloudflared tunnel.</source>
+        <translation>Jalankan sesi FreeRDP 3 ad-hoc melalui LAN, Tailscale, atau tunnel cloudflared terkelola.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="123"/>
+        <source>Cloudflare Access Hostname</source>
+        <translation>Hostname Cloudflare Access</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="123"/>
+        <source>Host / IP Address</source>
+        <translation>Host / Alamat IP</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="125"/>
+        <source>rdp.example.com</source>
+        <translation>rdp.example.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="125"/>
+        <source>100.64.x.x or host.tailnet.ts.net</source>
+        <translation>100.64.x.x atau host.tailnet.ts.net</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="125"/>
+        <source>192.168.1.50</source>
+        <translation>192.168.1.50</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="133"/>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="149"/>
+        <source>Username</source>
+        <translation>Nama pengguna</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="151"/>
+        <source>Administrator</source>
+        <translation>Administrator</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="159"/>
+        <source>Domain</source>
+        <translation>Domain</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="161"/>
+        <source>Optional</source>
+        <translation>Opsional</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="172"/>
+        <source>Password (piped via stdin; leave blank for interactive login)</source>
+        <translation>Password (dikirim via stdin; kosongkan untuk login interaktif)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="186"/>
+        <source>Dynamic resolution</source>
+        <translation>Resolusi dinamis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="192"/>
+        <source>Fullscreen</source>
+        <translation>Layar penuh</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="199"/>
+        <source>Clipboard</source>
+        <translation>Clipboard</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="206"/>
+        <source>Audio output</source>
+        <translation>Output audio</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="213"/>
+        <source>GFX AVC444</source>
+        <translation>GFX AVC444</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="229"/>
+        <source>Save &amp; Connect</source>
+        <translation>Simpan &amp; Hubungkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/QuickConnectView.qml" line="239"/>
+        <source>Connect</source>
+        <translation>Hubungkan</translation>
+    </message>
+</context>
+<context>
     <name>QuickSettings</name>
     <message>
         <location filename="../Qml/Modules/Drawers/QuickSettings/QuickSettings.qml" line="65"/>
@@ -8293,6 +10351,196 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <location filename="../Qml/Widgets/RecordIndicator.qml" line="113"/>
         <source>Click icon to stop recording · %1%2</source>
         <translation>Klik ikon untuk menghentikan perekaman · %1%2</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteDesktop</name>
+    <message>
+        <location filename="../Qml/Widgets/RemoteDesktop.qml" line="64"/>
+        <source>Remote Desktop · Click to open manager</source>
+        <translation>Remote Desktop · Klik untuk membuka pengelola</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Widgets/RemoteDesktop.qml" line="66"/>
+        <source>Remote Desktop (%1 active): %2</source>
+        <translation>Remote Desktop (%1 aktif): %2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Widgets/RemoteDesktop.qml" line="66"/>
+        <source>Remote Desktop · %1 active sessions</source>
+        <translation>Remote Desktop · %1 sesi aktif</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteDesktopManager</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="54"/>
+        <source>Remote Desktop · %1</source>
+        <translation>Remote Desktop · %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="78"/>
+        <source>No saved hosts yet. Click &quot;New Host&quot; or import a Tailscale peer.</source>
+        <translation>Belum ada host tersimpan. Klik &quot;Host Baru&quot; atau impor peer Tailscale.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="79"/>
+        <source>No hosts match your search or transport filter.</source>
+        <translation>Tidak ada host yang cocok dengan pencarian atau filter transport.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="83"/>
+        <source>Client: %1</source>
+        <translation>Klien: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="83"/>
+        <source>FreeRDP 3 missing</source>
+        <translation>FreeRDP 3 tidak ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="85"/>
+        <source>Tailscale: %1 online</source>
+        <translation>Tailscale: %1 online</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="85"/>
+        <source>Tailscale: %1</source>
+        <translation>Tailscale: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="85"/>
+        <source>stopped</source>
+        <translation>berhenti</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="87"/>
+        <source>Active: %1</source>
+        <translation>Aktif: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="93"/>
+        <source>Hosts</source>
+        <translation>Host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="97"/>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="119"/>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="101"/>
+        <source>Quick Connect</source>
+        <translation>Koneksi Cepat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="107"/>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="111"/>
+        <source>Favorites</source>
+        <translation>Favorit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="115"/>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="123"/>
+        <source>Cloudflare</source>
+        <translation>Cloudflare</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="186"/>
+        <source>Remote Desktop Manager</source>
+        <translation>Pengelola Remote Desktop</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="254"/>
+        <source>Remote Desktop</source>
+        <translation>Remote Desktop</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="280"/>
+        <source>Refresh environment &amp; Tailscale</source>
+        <translation>Segarkan lingkungan &amp; Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="294"/>
+        <source>Sessions (%1)</source>
+        <translation>Sesi (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="294"/>
+        <source>Sessions</source>
+        <translation>Sesi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="305"/>
+        <source>New Host</source>
+        <translation>Host Baru</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="343"/>
+        <source>No FreeRDP 3 binary found on PATH (checked sdl-freerdp3, wlfreerdp3, xfreerdp3). You can still edit profiles; install FreeRDP 3 to connect.</source>
+        <translation>Biner FreeRDP 3 tidak ditemukan di PATH (diperiksa sdl-freerdp3, wlfreerdp3, xfreerdp3). Anda masih bisa mengubah profil; pasang FreeRDP 3 untuk terhubung.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="381"/>
+        <source>Dismiss</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/RemoteDesktopManager.qml" line="405"/>
+        <source>Search saved hosts by name, group, IP, Tailscale, or Cloudflare (Ctrl+F)</source>
+        <translation>Cari host tersimpan berdasarkan nama, grup, IP, Tailscale, atau Cloudflare (Ctrl+F)</translation>
+    </message>
+</context>
+<context>
+    <name>RequestPrompt</name>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="26"/>
+        <source>Master password required</source>
+        <translation>Password utama diperlukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="28"/>
+        <source>Multiple passkeys match this site</source>
+        <translation>Beberapa passkey cocok dengan situs ini</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="30"/>
+        <source>Save a new passkey to your Vaultwarden vault</source>
+        <translation>Simpan passkey baru ke vault Vaultwarden Anda</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="31"/>
+        <source>Verify your identity to sign in</source>
+        <translation>Verifikasi identitas Anda untuk masuk</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="35"/>
+        <source>Unlock LightAuth</source>
+        <translation>Buka Kunci LightAuth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="37"/>
+        <source>Choose Passkey</source>
+        <translation>Pilih Passkey</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="38"/>
+        <source>Register Passkey</source>
+        <translation>Daftarkan Passkey</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/LightAuth/RequestPrompt.qml" line="38"/>
+        <source>Sign In with Passkey</source>
+        <translation>Masuk dengan Passkey</translation>
     </message>
 </context>
 <context>
@@ -8583,42 +10831,42 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>SearchBar</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="51"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="59"/>
         <source>Search clipboard…</source>
         <translation>Cari di clipboard...</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="89"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="97"/>
         <source>Text</source>
         <translation>Teks</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="91"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="99"/>
         <source>HTML</source>
         <translation>HTML</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="93"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="101"/>
         <source>Links &amp; Files</source>
         <translation>Link &amp; File</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="95"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="103"/>
         <source>Image</source>
         <translation>Gambar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="97"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="105"/>
         <source>All</source>
         <translation>Semua</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="141"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="149"/>
         <source>Filter: %1 (Click or press Tab to cycle)</source>
         <translation>Filter: %1 (Klik atau tekan Tab untuk berganti)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="158"/>
+        <location filename="../Qml/Modules/Drawers/Clipboard/SearchBar.qml" line="166"/>
         <source>VISUAL</source>
         <translation>VISUAL</translation>
     </message>
@@ -8634,128 +10882,176 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>Session</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="69"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="22"/>
         <source>Shutdown</source>
         <translation>Matikan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="74"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="27"/>
         <source>Reboot</source>
         <translation>Mulai ulang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="79"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="32"/>
         <source>Sleep</source>
         <translation>Tidur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="84"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="37"/>
         <source>Logout</source>
         <translation>Keluar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="89"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="42"/>
         <source>Lockscreen</source>
         <translation>Layar kunci</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="208"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="210"/>
         <source>Session</source>
         <translation>Sesi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="207"/>
+        <location filename="../Qml/Modules/Drawers/Session/Session.qml" line="209"/>
         <source>Do you want to %1?</source>
         <translation>Kamu mau melakukan %1?</translation>
     </message>
 </context>
 <context>
+    <name>SessionsDrawer</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="88"/>
+        <source>Sessions &amp; Diagnostics (%1 active · %2 tunnels)</source>
+        <translation>Sesi &amp; Diagnostik (%1 aktif · %2 tunnel)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="97"/>
+        <source>Copy Logs</source>
+        <translation>Salin Log</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="108"/>
+        <source>Clear Ended</source>
+        <translation>Hapus yang Berakhir</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="118"/>
+        <source>Disconnect All</source>
+        <translation>Putuskan Semua</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="228"/>
+        <source>Disconnect</source>
+        <translation>Putuskan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="228"/>
+        <source>Reconnect</source>
+        <translation>Hubungkan ulang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="243"/>
+        <source>Open Cloudflare Auth</source>
+        <translation>Buka Cloudflare Auth</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="256"/>
+        <source>No sessions yet</source>
+        <translation>Belum ada sesi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/SessionsDrawer.qml" line="286"/>
+        <source>Select a session to view live FreeRDP and cloudflared logs.</source>
+        <translation>Pilih sesi untuk melihat log FreeRDP dan cloudflared secara langsung.</translation>
+    </message>
+</context>
+<context>
     <name>Settings</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="69"/>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="73"/>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="199"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="35"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="40"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="220"/>
         <source>General</source>
         <translation>Umum</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="82"/>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="86"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="53"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="58"/>
         <source>Appearance</source>
         <translation>Tampilan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="152"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="154"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="165"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="172"/>
         <source>Greeter</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="99"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="76"/>
         <source>Top Bar</source>
         <translation>Bilah Atas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="90"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="64"/>
         <source>Wallpaper</source>
         <translation>Wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="103"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="82"/>
         <source>Media Player</source>
         <translation>Pemutar Media</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="107"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="88"/>
         <source>Weather</source>
         <translation>Cuaca</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="77"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="46"/>
         <source>Language</source>
         <translation>Bahasa</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="95"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="71"/>
         <source>Modules</source>
         <translation>Modul</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="119"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="106"/>
         <source>Capture Video</source>
         <translation>Merekam Video</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="123"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="112"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="127"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="118"/>
         <source>Privacy Nodes</source>
         <translation>Node privasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="131"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="124"/>
         <source>Dock</source>
         <translation>Dock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="135"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="130"/>
         <source>Templates</source>
         <translation>Templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="139"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="136"/>
         <source>Overview</source>
         <translation>Overview</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="144"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="143"/>
         <source>Connectivity</source>
         <translation>Konektivitas</translation>
     </message>
@@ -8765,112 +11061,117 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Jaringan &amp; Internet</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="173"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="184"/>
         <source>Lockscreen</source>
         <translation>Layar kunci</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="178"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="191"/>
         <source>System</source>
         <translation>Sistem</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="182"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="196"/>
         <source>About</source>
         <translation>Tentang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="186"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="202"/>
         <source>System Monitor</source>
         <translation>Monitor Sistem</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="191"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="209"/>
         <source>Hyprland Configurations</source>
         <translation>Konfigurasi Hyprland</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="195"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="214"/>
         <source>Monitors</source>
         <translation>Monitor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="203"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="226"/>
         <source>Decoration</source>
         <translation>Dekorasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="207"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="232"/>
         <source>Input</source>
         <translation>Input</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="211"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="238"/>
         <source>Group</source>
         <translation>Grup</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="215"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="244"/>
         <source>Misc</source>
         <translation>Lain-lain</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="219"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="250"/>
         <source>Binds</source>
         <translation>Pintasan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="223"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="256"/>
         <source>Render</source>
         <translation>Render</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="227"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="262"/>
         <source>Cursor</source>
         <translation>Kursor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="231"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="268"/>
         <source>Debug</source>
         <translation>Debug</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="235"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="274"/>
         <source>Advanced</source>
         <translation>Lanjutan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="239"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="280"/>
         <source>Window Rules</source>
         <translation>Aturan Jendela</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="243"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="286"/>
         <source>Layer Rules</source>
         <translation>Aturan Layer</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="115"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="292"/>
+        <source>Environment</source>
+        <translation>Lingkungan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="100"/>
         <source>Clipboard</source>
         <translation>Papan Klip</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="111"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="94"/>
         <source>Notification</source>
         <translation>Notifikasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="156"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="160"/>
         <source>KDE Connect</source>
         <translation>KDE Connect</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="161"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="167"/>
         <source>Session</source>
         <translation>Sesi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Settings.qml" line="169"/>
+        <location filename="../Qml/Modules/Settings/Settings.qml" line="178"/>
         <source>Idle</source>
         <translation>Nganggur</translation>
     </message>
@@ -8878,9 +11179,27 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>SettingsSearchField</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="683"/>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="106"/>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="123"/>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="143"/>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="160"/>
+        <source>Rules</source>
+        <translation>Aturan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="180"/>
+        <source>Environment Variables</source>
+        <translation>Variabel Lingkungan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="274"/>
         <source>Search settings…</source>
         <translation>Mencari pengaturan...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Components/SettingsSearchField.qml" line="348"/>
+        <source>No matching settings</source>
+        <translation>Tidak ada pengaturan yang cocok</translation>
     </message>
 </context>
 <context>
@@ -8904,22 +11223,22 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>StyledTextInput</name>
     <message>
-        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="168"/>
+        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="173"/>
         <source>Password invalid</source>
         <translation>Password tidak valid</translation>
     </message>
     <message>
-        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="168"/>
+        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="173"/>
         <source>Enter password</source>
         <translation>Masukkan password</translation>
     </message>
     <message>
-        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="286"/>
+        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="298"/>
         <source>Show password</source>
         <translation>Tampilkan kata sandi</translation>
     </message>
     <message>
-        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="286"/>
+        <location filename="../Qml/Components/Base/StyledTextInput.qml" line="298"/>
         <source>Hide password</source>
         <translation>Sembunyikan kata sandi</translation>
     </message>
@@ -8938,9 +11257,105 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Matahari terbit</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Sun.qml" line="108"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Sun.qml" line="112"/>
         <source>Sunset</source>
         <translation>Matahari terbenam</translation>
+    </message>
+</context>
+<context>
+    <name>Surface</name>
+    <message>
+        <location filename="../Qml/Greeter/Surface.qml" line="327"/>
+        <source>Confirm</source>
+        <translation>Konfirmasi</translation>
+    </message>
+</context>
+<context>
+    <name>TailscalePeersView</name>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="17"/>
+        <source>tailscale binary was not found on PATH.</source>
+        <translation>Biner tailscale tidak ditemukan di PATH.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="19"/>
+        <source>Tailscale is not running (%1).</source>
+        <translation>Tailscale tidak berjalan (%1).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="19"/>
+        <source>stopped</source>
+        <translation>berhenti</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="21"/>
+        <source>No peers reported by tailscale status.</source>
+        <translation>Tidak ada peer yang dilaporkan oleh tailscale status.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="22"/>
+        <source>No Tailscale peers match the current filter.</source>
+        <translation>Tidak ada peer Tailscale yang cocok dengan filter saat ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="44"/>
+        <source>Search Tailscale peers by hostname, MagicDNS, IP, OS, or tag</source>
+        <translation>Cari peer Tailscale berdasarkan hostname, MagicDNS, IP, OS, atau tag</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="55"/>
+        <source>Online only</source>
+        <translation>Hanya yang online</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="69"/>
+        <source>Refresh Tailscale peers</source>
+        <translation>Segarkan peer Tailscale</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="109"/>
+        <source>Tailscale CLI not detected</source>
+        <translation>Tailscale CLI tidak terdeteksi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="110"/>
+        <source>Unknown</source>
+        <translation>Tidak diketahui</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="112"/>
+        <source>Tailscale: %1 · MagicDNS: %2 · %3/%4 online</source>
+        <translation>Tailscale: %1 · MagicDNS: %2 · %3/%4 online</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="112"/>
+        <source>Tailscale: %1 · %2/%3 online</source>
+        <translation>Tailscale: %1 · %2/%3 online</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="220"/>
+        <source>Relay: %1</source>
+        <translation>Relay: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="237"/>
+        <source>Saved</source>
+        <translation>Tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="269"/>
+        <source>Open Host</source>
+        <translation>Buka Host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="269"/>
+        <source>Save as Host</source>
+        <translation>Simpan sebagai Host</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/RemoteDesktop/Components/TailscalePeersView.qml" line="285"/>
+        <source>Connect</source>
+        <translation>Hubungkan</translation>
     </message>
 </context>
 <context>
@@ -9117,6 +11532,45 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     </message>
 </context>
 <context>
+    <name>TopBar</name>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="296"/>
+        <source>Click Reboot again to confirm</source>
+        <translation>Klik Mulai ulang lagi untuk mengonfirmasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="296"/>
+        <source>Click Power off again to confirm</source>
+        <translation>Klik Matikan lagi untuk mengonfirmasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="296"/>
+        <source>System Power</source>
+        <translation>Daya Sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="304"/>
+        <source>Suspend</source>
+        <translation>Tangguhkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="314"/>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="324"/>
+        <source>Confirm</source>
+        <translation>Konfirmasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="314"/>
+        <source>Reboot</source>
+        <translation>Mulai ulang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Lock/TopBar.qml" line="324"/>
+        <source>Power off</source>
+        <translation>Matikan</translation>
+    </message>
+</context>
+<context>
     <name>UVIndex</name>
     <message>
         <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/UVIndex.qml" line="37"/>
@@ -9137,20 +11591,30 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>UserCard</name>
     <message>
-        <location filename="../Qml/Greeter/UserCard.qml" line="117"/>
+        <location filename="../Qml/Greeter/UserCard.qml" line="204"/>
         <source>Password</source>
         <translation>Kata sandi</translation>
     </message>
     <message>
-        <location filename="../Qml/Greeter/UserCard.qml" line="129"/>
-        <location filename="../Qml/Greeter/UserCard.qml" line="129"/>
+        <location filename="../Qml/Greeter/UserCard.qml" line="204"/>
+        <source>Response</source>
+        <translation>Respons</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/UserCard.qml" line="251"/>
+        <location filename="../Qml/Greeter/UserCard.qml" line="251"/>
         <source>Session</source>
         <translation>Sesi</translation>
     </message>
     <message>
-        <location filename="../Qml/Greeter/UserCard.qml" line="148"/>
+        <location filename="../Qml/Greeter/UserCard.qml" line="278"/>
         <source>Sign in</source>
         <translation>Masuk</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Greeter/UserCard.qml" line="278"/>
+        <source>Signing in…</source>
+        <translation>Sedang masuk…</translation>
     </message>
 </context>
 <context>
@@ -9198,27 +11662,32 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>VolumePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="32"/>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="34"/>
+        <source>Level Meters</source>
+        <translation>Pengukur Level</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="38"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="58"/>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="64"/>
         <source>Playback</source>
         <translation>Pemutaran</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="62"/>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="68"/>
         <source>Output Devices</source>
         <translation>Perangkat Keluar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="66"/>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="72"/>
         <source>Input Devices</source>
         <translation>Perangkat Masuk</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="70"/>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="76"/>
         <source>Configuration</source>
         <translation>Konfigurasi</translation>
     </message>
@@ -9706,38 +12175,38 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WeatherSummary</name>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="68"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="74"/>
         <source>US Air Quality Index: %1</source>
         <translation>Indeks Kualitas Udara AS: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="73"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="79"/>
         <source>Humidity: %1%</source>
         <translation>Kelembapan: %1%</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="78"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="84"/>
         <source>UV Index: %1</source>
         <translation>Indeks UV: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="82"/>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="83"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="88"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="89"/>
         <source>Feels like %1°</source>
         <translation>seperti %1°</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="88"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="94"/>
         <source>Daily precipitation: %1 mm</source>
         <translation>Curah hujan harian: %1 mm</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="94"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="100"/>
         <source>Sunset at %1</source>
         <translation>Matahari terbenam pukul %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="94"/>
+        <location filename="../Qml/Modules/Drawers/Dashboard/WeatherSummary/WeatherSummary.qml" line="100"/>
         <source>Sunrise at %1</source>
         <translation>Matahari terbit pukul %1</translation>
     </message>
@@ -9792,7 +12261,7 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Angin</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Wind.qml" line="58"/>
+        <location filename="../Qml/Modules/Drawers/Weather/WeatherItem/Pages/Wind.qml" line="60"/>
         <source>Today&apos;s average</source>
         <translation>Rata-rata hari ini</translation>
     </message>
@@ -9828,9 +12297,14 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WindowPreviewGrid</name>
     <message>
-        <location filename="../Qml/Modules/Overview/WindowPreviewGrid.qml" line="109"/>
+        <location filename="../Qml/Modules/Overview/WindowPreviewGrid.qml" line="115"/>
         <source>No open windows in Workspace %1</source>
         <translation>Tidak ada window yang terbuka di Workspace %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Overview/WindowPreviewGrid.qml" line="170"/>
+        <source>Drop to move to Workspace %1</source>
+        <translation>Lepas untuk memindahkan ke Workspace %1</translation>
     </message>
 </context>
 <context>
@@ -10336,42 +12810,42 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WiredDeviceCard</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="23"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="24"/>
         <source>Wired</source>
         <translation>Kabel (Wired)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="29"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="30"/>
         <source>No wired network devices found.</source>
         <translation>Tidak ada perangkat jaringan kabel yang ditemukan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="52"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="53"/>
         <source>No carrier</source>
         <translation>Tidak ada carrier</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="54"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="55"/>
         <source>Link %1 Mbps</source>
         <translation>Link %1 Mbps</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="149"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="150"/>
         <source>Disconnect</source>
         <translation>Putuskan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="149"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="150"/>
         <source>Connect</source>
         <translation>Sambungkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="166"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="167"/>
         <source>Edit connection</source>
         <translation>Edit koneksi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="179"/>
+        <location filename="../Qml/Modules/Settings/Pages/Internet/WiredDeviceCard.qml" line="180"/>
         <source>Forget connection</source>
         <translation>Lupakan koneksi</translation>
     </message>
@@ -10379,12 +12853,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WorkspaceName</name>
     <message>
-        <location filename="../Qml/Widgets/WorkspaceName.qml" line="200"/>
+        <location filename="../Qml/Widgets/WorkspaceName.qml" line="204"/>
         <source>Workspace %1 · %2</source>
         <translation>Ruang kerja %1 · %2</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/WorkspaceName.qml" line="201"/>
+        <location filename="../Qml/Widgets/WorkspaceName.qml" line="205"/>
         <source>Workspace %1 · Desktop</source>
         <translation>Ruang kerja %1 · Desktop</translation>
     </message>
@@ -10392,12 +12866,12 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>Workspaces</name>
     <message>
-        <location filename="../Qml/Widgets/Workspaces.qml" line="250"/>
+        <location filename="../Qml/Widgets/Workspaces.qml" line="253"/>
         <source>Workspace %1 (Active)</source>
         <translation>Ruang kerja %1 (Aktif)</translation>
     </message>
     <message>
-        <location filename="../Qml/Widgets/Workspaces.qml" line="250"/>
+        <location filename="../Qml/Widgets/Workspaces.qml" line="253"/>
         <source>Workspace %1 · Empty</source>
         <translation>Ruang kerja %1 · Kosong</translation>
     </message>
