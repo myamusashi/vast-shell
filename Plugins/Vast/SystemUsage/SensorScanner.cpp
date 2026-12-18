@@ -7,6 +7,7 @@
 #include <qstringview.h>
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 #include <ranges>
 #include <utility>
@@ -37,18 +38,6 @@ namespace vast {
                 return std::nullopt;
 
             return scaledValue;
-        }
-
-        [[nodiscard]] bool hasNumericSuffix(QStringView name, QStringView prefix) {
-            if (!name.startsWith(prefix))
-                return false;
-            const auto suffix = name.mid(prefix.size());
-            return !suffix.isEmpty() && std::ranges::all_of(suffix, [](QChar character) { return character.isDigit(); });
-        }
-
-        [[nodiscard]] bool isVpnName(QStringView interfaceName) {
-            return hasNumericSuffix(interfaceName, u"tun") || hasNumericSuffix(interfaceName, u"tap") || interfaceName.startsWith(u"wg") ||
-                interfaceName.contains(u"CloudflareWARP", Qt::CaseInsensitive);
         }
 
         struct SensorCandidate {
@@ -209,66 +198,47 @@ namespace vast {
         return QString::fromUtf8(readAllTrimmed(mBatteryTechPath));
     }
 
-    void SensorScanner::updateInterfaces(const QList<QString>& names) {
-        QList<QString> sortedNames = names;
-        std::ranges::sort(sortedNames);
-        if (sortedNames == mInterfaceNames)
-            return;
+    SBatteryHealthSummary SensorScanner::readBatteryHealth() const {
+        SBatteryHealthSummary summary;
+        const QDir            powerDir(mSysRoot + u"/class/power_supply");
+        const auto            batteryDirs = powerDir.entryList(QStringList{QStringLiteral("BAT*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
 
-        mInterfaceNames  = std::move(sortedNames);
-        mWirelessScanned = false;
-        mCachedWirelessInterface.clear();
-        mVpnCandidates.clear();
+        auto                  readCapacity = [](const QString& batteryPath, QStringView primaryFile, QStringView fallbackFile) -> std::optional<qint64> {
+            QByteArray raw = readAllTrimmed(batteryPath + u'/' + primaryFile);
+            if (raw.isEmpty())
+                raw = readAllTrimmed(batteryPath + u'/' + fallbackFile);
+            if (raw.isEmpty())
+                return std::nullopt;
+            bool         ok    = false;
+            const qint64 value = raw.toLongLong(&ok);
+            return ok && value >= 0 ? std::optional<qint64>(value) : std::nullopt;
+        };
 
-        if (mInterfaceNames.isEmpty())
-            return;
-
-        refreshVpnCandidates();
-    }
-
-    QString SensorScanner::detectWirelessInterface() {
-        if (!mWirelessScanned) {
-            mCachedWirelessInterface = scanWirelessInterface();
-            mWirelessScanned         = true;
-        }
-        return mCachedWirelessInterface;
-    }
-
-    QString SensorScanner::detectVpnStatus() {
-        for (const auto& candidate : std::as_const(mVpnCandidates)) {
-            const QString ifacePath = mSysRoot + u"/class/net/" + candidate;
-            const QString operstate = QString::fromUtf8(readAllTrimmed(ifacePath + u"/operstate"));
-            if (operstate == u"up" || operstate == u"unknown")
-                return QStringLiteral("connected");
-        }
-
-        return QStringLiteral("disconnected");
-    }
-
-    void SensorScanner::refreshVpnCandidates() {
-        mVpnCandidates.clear();
-        for (const auto& candidate : std::as_const(mInterfaceNames)) {
-            if (isVpnName(candidate)) {
-                mVpnCandidates.append(candidate);
+        for (const QString& name : batteryDirs) {
+            const QString batteryPath = powerDir.absoluteFilePath(name);
+            const auto    designOpt   = readCapacity(batteryPath, u"energy_full_design", u"charge_full_design");
+            const auto    currentOpt  = readCapacity(batteryPath, u"energy_full", u"charge_full");
+            if (!designOpt || !currentOpt)
                 continue;
-            }
-            const QByteArray uevent = readAllTrimmed(mSysRoot + u"/class/net/" + candidate + u"/uevent");
-            if (uevent.contains("DEVTYPE=wireguard"))
-                mVpnCandidates.append(candidate);
-        }
-    }
 
-    QString SensorScanner::scanWirelessInterface() const {
-        const QDir netDir(mSysRoot + u"/class/net");
-        const auto interfaces = netDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+            const qint64 design  = *designOpt;
+            const qint64 current = *currentOpt;
+            const double health  = design > 0 ? std::round((static_cast<double>(current) / static_cast<double>(design)) * 10000.0) / 100.0 : 0.0;
 
-        for (const auto& iface : interfaces) {
-            if (QFile::exists(netDir.absoluteFilePath(iface) + u"/wireless")) {
-                return iface;
-            }
+            summary.batteries.append(SBatteryHealthInfo{
+                .name            = name,
+                .designCapacity  = design,
+                .currentCapacity = current,
+                .healthPercent   = health,
+            });
+            summary.totalDesignCapacity += design;
+            summary.totalCurrentCapacity += current;
         }
 
-        return {};
+        if (summary.totalDesignCapacity > 0)
+            summary.overallHealthPercent = std::round((static_cast<double>(summary.totalCurrentCapacity) / static_cast<double>(summary.totalDesignCapacity)) * 10000.0) / 100.0;
+
+        return summary;
     }
 
 } // namespace vast

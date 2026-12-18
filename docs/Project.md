@@ -29,22 +29,27 @@ vast-shell/
 
 ### C++ plugins
 
-Each directory under `Plugins/Vast/` is a QML module with the URI `Vast.<Name>`:
+`Plugins/Vast/` houses focused QML modules (`URI Vast.<Name>`) alongside internal C++ libraries:
 
-| Module | Provides |
-|---|---|
-| `Audio` | PipeWire devices, profiles and cards |
-| `Brightness` | `BrightnessManager` (ddcutil and sysfs) |
-| `Clipboard` | SQLite-backed history, Wayland `ext_data_control_v1` backend |
-| `ImageCache` | Persistent image cache |
-| `Jobs` | `JobExecutor` thread pool |
-| `Keylock` | Caps Lock and Num Lock state (evdev) |
-| `Lyrics` | Provider, cache, LRC parser, scheduler |
-| `Search` | Fuzzy search, file search, launch history |
-| `Translation` | `TranslationManager` |
-| `Utils` | `ColorMaterial`, `ColorUtils`, `PaletteAnimator`, Bluetooth pairing agent |
-| `MaterialColor` | Static library for color generation (no QML types) |
-| `Tests` | Qt Test suites, see [Testing](Testing.md) |
+| Module | Type | Provides |
+|---|---|---|
+| `Audio` | `Vast.Audio` | PipeWire devices, profiles, and cards |
+| `Bluetooth` | `Vast.Bluetooth` | BlueZ pairing agent (`BluetoothAgentManager`) |
+| `Brightness` | `Vast.Brightness` | `BrightnessManager` (ddcutil and sysfs) |
+| `Clipboard` | `Vast.Clipboard` | SQLite-backed history, Wayland `ext_data_control_v1` backend |
+| `Color` | `Vast.Color` + `vast-materialcolor` | Material color engine (`ImageQuantizer`, `MaterialRoles`, `PaletteBuilder`), `ColorMaterial`, `ColorPreview`, `ColorUtils`, `PaletteAnimator` |
+| `Core` | Shared C++ lib (`vast-core`) | `FuzzyCore`, `FuzzyMatcher` |
+| `ImageCache` | `Vast.ImageCache` | Persistent provider image cache & track art preloader |
+| `Jobs` | Shared C++ lib (`vast-jobs`) | `JobExecutor` serialized background worker |
+| `KdeConnect` | `Vast.KdeConnect` | `KdeConnectShare` and `KdeConnectReceive` D-Bus bridges |
+| `Keylock` | `Vast.Keylock` | Caps Lock and Num Lock state (evdev) |
+| `Lyrics` | `Vast.Lyrics` | Provider, cache, LRC parser, scheduler, Scene Graph renderers (`LyricsCanvas`, `AnimatedLyricText`) |
+| `Network` | `Vast.Network` | NetworkManager IPv4/IPv6 binary codec, form state parser, validation, and patch diffing (`NetworkSettingsCodec`) |
+| `Portal` | `Vast.Portal` | XDG Desktop Portal `FileChooser` |
+| `Search` | `Vast.Search` | Fuzzy app/file search, launch history, QML settings search scanner/index |
+| `SystemUsage` | `Vast.SystemUsage` | CPU, RAM, storage, sensors, battery health, network/VPN, and graphics API monitor |
+| `Translation` | `Vast.Translation` | `TranslationManager` |
+| `Tests` | Qt Test suites | Unit & sanitizer suites, see [Testing](Testing.md) |
 
 ### Vendored dependencies
 
@@ -65,7 +70,7 @@ wallpaper path
   → MaterialRoles       (about 60 roles, 2021 and 2025 specs)
   → PaletteBuilder / PaletteValidation
   → PaletteAnimator     (OKLab blend, no flicker)
-  → M3TemplateColors    → Colours.m3Colors
+  → MaterialTemplateColors → ColorsService.m3Colors
 ```
 
 ## CI

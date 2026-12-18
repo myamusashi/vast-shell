@@ -1,6 +1,7 @@
 #include "../../SystemUsage/CpuCoresModel.hpp"
 #include "../../SystemUsage/FilesystemsModel.hpp"
 #include "../../SystemUsage/GraphicsInfoProbe.hpp"
+#include "../../SystemUsage/NetworkInterfaceScanner.hpp"
 #include "../../SystemUsage/SensorScanner.hpp"
 #include "../../SystemUsage/SystemFormatters.hpp"
 #include "../../SystemUsage/SystemStatParsers.hpp"
@@ -241,6 +242,7 @@ class tst_SystemUsage : public QObject {
     void testWirelessBitrateConcurrentRequestIgnored();
     void testSystemUsageMonitorNetworkUnplug();
     void testSystemUsageMonitorLspci();
+    void testBatteryHealthSysfs();
 
   private:
     std::unique_ptr<QTemporaryDir> mBusDir;
@@ -1178,7 +1180,7 @@ void tst_SystemUsage::testSensorScannerVpnNameClassification() {
     for (const auto& name : names)
         QVERIFY(writeSysfsFile(sysRoot, u"class/net/" + name + u"/operstate", "up\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     for (const auto& name : names) {
         scanner.updateInterfaces({name});
         const QString status = scanner.detectVpnStatus();
@@ -1196,7 +1198,7 @@ void tst_SystemUsage::testSensorScannerVpnWireguardCustomName() {
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/mullvad-us1/uevent", "DEVTYPE=wireguard\n"));
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/mullvad-us1/operstate", "unknown\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("lo"), QStringLiteral("mullvad-us1")});
     QCOMPARE(scanner.detectVpnStatus(), QStringLiteral("connected"));
 
@@ -1209,7 +1211,7 @@ void tst_SystemUsage::testSensorScannerVpnOperstateFlip() {
     QVERIFY(sysRoot.isValid());
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/tun0/operstate", "up\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("lo"), QStringLiteral("tun0")});
     QCOMPARE(scanner.detectVpnStatus(), QStringLiteral("connected"));
 
@@ -1228,7 +1230,7 @@ void tst_SystemUsage::testSensorScannerInterfaceAppearDisappear() {
     QVERIFY(sysRoot.isValid());
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/wg0/operstate", "up\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("lo")});
     QCOMPARE(scanner.detectVpnStatus(), QStringLiteral("disconnected"));
 
@@ -1244,7 +1246,7 @@ void tst_SystemUsage::testSensorScannerWirelessReplug() {
     QVERIFY(sysRoot.isValid());
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/wlp3s0/wireless", ""));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("lo"), QStringLiteral("wlp3s0")});
     QCOMPARE(scanner.detectWirelessInterface(), QStringLiteral("wlp3s0"));
 
@@ -1263,7 +1265,7 @@ void tst_SystemUsage::testSensorScannerWiredOnlyInterfaceCache() {
     QVERIFY(sysRoot.isValid());
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/eth0/operstate", "up\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("eth0")});
     QCOMPARE(scanner.detectWirelessInterface(), QStringLiteral(""));
 
@@ -1288,7 +1290,7 @@ void tst_SystemUsage::testSensorScannerUnorderedInterfacesNoRescan() {
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/custom-wg/operstate", "up\n"));
     QVERIFY(writeSysfsFile(sysRoot, u"class/net/eth0/operstate", "up\n"));
 
-    SensorScanner scanner(sysRoot.path());
+    NetworkInterfaceScanner scanner(sysRoot.path());
     scanner.updateInterfaces({QStringLiteral("eth0"), QStringLiteral("custom-wg")});
     QCOMPARE(scanner.detectVpnStatus(), QStringLiteral("connected"));
 
@@ -1488,6 +1490,28 @@ void tst_SystemUsage::testSystemUsageMonitorLspci() {
         monitor.detectGpuNameFromLspciAsync();
         QTest::qWait(50);
     }
+}
+
+void tst_SystemUsage::testBatteryHealthSysfs() {
+    QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+    QVERIFY(writeSysfsFile(tempDir, u"class/power_supply/BAT0/energy_full_design", "50000000\n"));
+    QVERIFY(writeSysfsFile(tempDir, u"class/power_supply/BAT0/energy_full", "45000000\n"));
+    QVERIFY(writeSysfsFile(tempDir, u"class/power_supply/BAT1/charge_full_design", "40000000\n"));
+    QVERIFY(writeSysfsFile(tempDir, u"class/power_supply/BAT1/charge_full", "36000000\n"));
+
+    SystemUsageMonitor monitor(nullptr, QStringLiteral("/nonexistent/netdev"), QStringLiteral("/nonexistent/lspci"), tempDir.path());
+    QCOMPARE(monitor.batteryCount(), 2);
+    QCOMPARE(monitor.totalDesignCapacity(), 90000000.0);
+    QCOMPARE(monitor.totalCurrentCapacity(), 81000000.0);
+    QCOMPARE(monitor.overallBatteryHealth(), 90.0);
+
+    const QVariantList batteries = monitor.batteries();
+    QCOMPARE(batteries.size(), 2);
+    QCOMPARE(batteries[0].toMap().value(QStringLiteral("name")).toString(), QStringLiteral("BAT0"));
+    QCOMPARE(batteries[0].toMap().value(QStringLiteral("health")).toDouble(), 90.0);
+    QCOMPARE(batteries[1].toMap().value(QStringLiteral("name")).toString(), QStringLiteral("BAT1"));
+    QCOMPARE(batteries[1].toMap().value(QStringLiteral("health")).toDouble(), 90.0);
 }
 
 QTEST_MAIN(tst_SystemUsage)

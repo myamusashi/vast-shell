@@ -16,6 +16,7 @@ set(VAST_TEST_SUBDIRS
     Keylock
     Lyrics
     MaterialColor
+    Network
     Sanitizer
     Search
     SystemUsage

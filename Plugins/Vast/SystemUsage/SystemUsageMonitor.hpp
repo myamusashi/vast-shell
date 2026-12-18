@@ -3,6 +3,7 @@
 #include "CpuCoresModel.hpp"
 #include "FilesystemsModel.hpp"
 #include "GraphicsInfoProbe.hpp"
+#include "NetworkInterfaceScanner.hpp"
 #include "SensorScanner.hpp"
 #include "SystemFormatters.hpp"
 #include "SystemStatParsers.hpp"
@@ -17,6 +18,7 @@
 #include <qtimer.h>
 #include <qtmetamacros.h>
 #include <qtypes.h>
+#include <qvariant.h>
 #include <cmath>
 
 class tst_SystemUsage;
@@ -42,6 +44,11 @@ namespace vast {
 
         // Temperatures & Battery
         Q_PROPERTY(double batteryTemp READ batteryTemp NOTIFY batteryTempChanged)
+        Q_PROPERTY(QVariantList batteries READ batteries NOTIFY batteryHealthChanged)
+        Q_PROPERTY(int batteryCount READ batteryCount NOTIFY batteryHealthChanged)
+        Q_PROPERTY(double totalDesignCapacity READ totalDesignCapacity NOTIFY batteryHealthChanged)
+        Q_PROPERTY(double totalCurrentCapacity READ totalCurrentCapacity NOTIFY batteryHealthChanged)
+        Q_PROPERTY(double overallBatteryHealth READ overallBatteryHealth NOTIFY batteryHealthChanged)
         Q_PROPERTY(double cpuTemp READ cpuTemp NOTIFY cpuTempChanged)
         Q_PROPERTY(double gpuTemp READ gpuTemp NOTIFY gpuTempChanged)
 
@@ -128,6 +135,21 @@ namespace vast {
 
         [[nodiscard]] double batteryTemp() const noexcept {
             return mBatteryTemp;
+        }
+        [[nodiscard]] const QVariantList& batteries() const noexcept {
+            return mBatteries;
+        }
+        [[nodiscard]] int batteryCount() const noexcept {
+            return static_cast<int>(mBatteries.size());
+        }
+        [[nodiscard]] double totalDesignCapacity() const noexcept {
+            return mTotalDesignCapacity;
+        }
+        [[nodiscard]] double totalCurrentCapacity() const noexcept {
+            return mTotalCurrentCapacity;
+        }
+        [[nodiscard]] double overallBatteryHealth() const noexcept {
+            return mOverallBatteryHealth;
         }
         [[nodiscard]] double cpuTemp() const noexcept {
             return mCpuTemp;
@@ -258,6 +280,7 @@ namespace vast {
         void runningChanged();
         void gpuNameChanged();
         void batteryTechnologiesChanged();
+        void batteryHealthChanged();
         void batteryTempChanged();
         void cpuTempChanged();
         void gpuTempChanged();
@@ -310,6 +333,7 @@ namespace vast {
         QHash<QString, sysusage::NetInterfaceCounters> mPreviousNetCounters;
         QHash<int, QString>                            mFrequencyPathByCoreId;
         SensorScanner                                  mSensorScanner;
+        NetworkInterfaceScanner                        mNetworkScanner;
         // Owned via Qt parent-child. Not exposed to QML directly; results arrive via bitrateResolved.
         WirelessBitrateReader*    mWirelessReader{nullptr};
         GraphicsInfoProbe*        mGraphicsProbe{nullptr};
@@ -320,51 +344,60 @@ namespace vast {
         FilesystemsModel* mFilesystemsModel{nullptr};
 
         // Cached dynamic values
-        double  mBatteryTemp{0.0};
-        double  mCpuTemp{0.0};
-        double  mGpuTemp{0.0};
-        int     mCpuPerc{0};
-        quint64 mMemTotal{0};
-        quint64 mMemUsed{0};
-        double  mMemUsedGiB{0.0};
-        quint64 mDiskTotal{0};
-        quint64 mDiskUsed{0};
-        double  mDiskUsedGiB{0.0};
-        double  mDiskPercent{0.0};
-        quint64 mStorageAppsData{0};
-        quint64 mStorageSystem{0};
-        quint64 mStorageFree{0};
-        QString mUptimeFormatted;
+        QVariantList mBatteries;
+        double       mTotalDesignCapacity{0.0};
+        double       mTotalCurrentCapacity{0.0};
+        double       mOverallBatteryHealth{0.0};
+        double       mBatteryTemp{0.0};
+        double       mCpuTemp{0.0};
+        double       mGpuTemp{0.0};
+        int          mCpuPerc{0};
+        quint64      mMemTotal{0};
+        quint64      mMemUsed{0};
+        double       mMemUsedGiB{0.0};
+        quint64      mDiskTotal{0};
+        quint64      mDiskUsed{0};
+        double       mDiskUsedGiB{0.0};
+        double       mDiskPercent{0.0};
+        quint64      mStorageAppsData{0};
+        quint64      mStorageSystem{0};
+        quint64      mStorageFree{0};
+        QString      mUptimeFormatted;
 
-        QString mWiredInterface;
-        QString mWirelessInterface;
-        int     mWirelessLinkSpeed{0};
-        QString mStatusVPNInterface{QStringLiteral("disconnected")};
-        double  mWiredDownloadSpeed{0.0};
-        double  mWiredUploadSpeed{0.0};
-        double  mWirelessDownloadSpeed{0.0};
-        double  mWirelessUploadSpeed{0.0};
-        double  mTotalWiredDownloadUsage{0.0};
-        double  mTotalWiredUploadUsage{0.0};
-        double  mTotalWirelessDownloadUsage{0.0};
-        double  mTotalWirelessUploadUsage{0.0};
+        QString      mWiredInterface;
+        QString      mWirelessInterface;
+        int          mWirelessLinkSpeed{0};
+        QString      mStatusVPNInterface{QStringLiteral("disconnected")};
+        double       mWiredDownloadSpeed{0.0};
+        double       mWiredUploadSpeed{0.0};
+        double       mWirelessDownloadSpeed{0.0};
+        double       mWirelessUploadSpeed{0.0};
+        double       mTotalWiredDownloadUsage{0.0};
+        double       mTotalWiredUploadUsage{0.0};
+        double       mTotalWirelessDownloadUsage{0.0};
+        double       mTotalWirelessUploadUsage{0.0};
 
-        QString mProcNetDevPath;
-        QString mLspciProgram;
+        QString      mProcNetDevPath;
+        QString      mLspciProgram;
 
-        void    initializeStaticInfo();
-        void    detectGpuNameFromLspciAsync();
-        void    applyGpuName(const QString& name);
-        void    sampleCpu();
-        void    sampleMemory();
-        void    sampleUptime();
-        void    updateTemperature(std::optional<double> reading, double& cachedValue, void (SystemUsageMonitor::*changedSignal)());
-        void    sampleSensors();
-        void    sampleNetwork(double elapsedSeconds);
-        void    resetWiredState();
-        void    resetWirelessState();
-        void    sampleStorageAsync();
-        void    applyStorageSummary(const sysusage::StorageSummary& summary);
+        void         initializeStaticInfo();
+        void         detectGpuNameFromLspciAsync();
+        void         applyGpuName(const QString& name);
+        void         sampleCpu();
+        void         sampleMemory();
+        void         sampleUptime();
+        void         updateTemperature(std::optional<double> reading, double& cachedValue, void (SystemUsageMonitor::*changedSignal)());
+        void         sampleSensors();
+        void         refreshBatteryHealth();
+        void         sampleNetwork(double elapsedSeconds);
+        void         updateInterfaceMetrics(const QString& interfaceName, const QHash<QString, sysusage::NetInterfaceCounters>& currentCounters, double elapsedSeconds,
+                                            double& totalDownUsage, void (SystemUsageMonitor::*totalDownSignal)(), double& totalUpUsage, void (SystemUsageMonitor::*totalUpSignal)(),
+                                            double& downSpeed, void (SystemUsageMonitor::*downSpeedSignal)(), double& upSpeed, void (SystemUsageMonitor::*upSpeedSignal)(),
+                                            void (SystemUsageMonitor::*resetFn)());
+        void         resetWiredState();
+        void         resetWirelessState();
+        void         sampleStorageAsync();
+        void         applyStorageSummary(const sysusage::StorageSummary& summary);
 
         friend class ::tst_SystemUsage;
     };

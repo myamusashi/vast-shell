@@ -9,6 +9,8 @@ vast_module(vast-systemusage
         ModelDiffHelper.hpp
         GraphicsInfoProbe.hpp
         GraphicsInfoProbe.cpp
+        NetworkInterfaceScanner.hpp
+        NetworkInterfaceScanner.cpp
         SensorScanner.hpp
         SensorScanner.cpp
         StorageCollector.hpp

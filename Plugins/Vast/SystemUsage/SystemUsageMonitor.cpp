@@ -70,8 +70,8 @@ namespace vast {
     } // namespace
 
     SystemUsageMonitor::SystemUsageMonitor(QObject* parent, QString procNetDevPath, QString lspciProgram, QString sysRoot) :
-        QObject(parent), mTimer(new QTimer(this)), mSensorScanner(std::move(sysRoot)), mWirelessReader(new WirelessBitrateReader(this)), mCpuCoresModel(new CpuCoresModel(this)),
-        mFilesystemsModel(new FilesystemsModel(this)), mProcNetDevPath(std::move(procNetDevPath)), mLspciProgram(std::move(lspciProgram)) {
+        QObject(parent), mTimer(new QTimer(this)), mSensorScanner(sysRoot), mNetworkScanner(std::move(sysRoot)), mWirelessReader(new WirelessBitrateReader(this)),
+        mCpuCoresModel(new CpuCoresModel(this)), mFilesystemsModel(new FilesystemsModel(this)), mProcNetDevPath(std::move(procNetDevPath)), mLspciProgram(std::move(lspciProgram)) {
         initializeStaticInfo();
 
         connect(mWirelessReader, &WirelessBitrateReader::bitrateResolved, this, [this](const QString& interfaceName, int bitrateMbps) {
@@ -182,9 +182,10 @@ namespace vast {
         // 5. Sensor scanner init
         mSensorScanner.scan();
         mBatteryTechnologies = mSensorScanner.readBatteryTechnology();
+        refreshBatteryHealth();
         for (const auto& coreInfo : mSensorScanner.coreFrequencyPaths())
             mFrequencyPathByCoreId.insert(coreInfo.coreId, coreInfo.frequencyPath);
-        mWirelessInterface = mSensorScanner.detectWirelessInterface();
+        mWirelessInterface = mNetworkScanner.detectWirelessInterface();
 
         // 6. lspci fallback is async; skip entirely when udev already resolved the name
         if (mGpuName.isEmpty())
@@ -314,6 +315,33 @@ namespace vast {
         updateTemperature(mSensorScanner.readBatteryTemperature(), mBatteryTemp, &SystemUsageMonitor::batteryTempChanged);
     }
 
+    void SystemUsageMonitor::refreshBatteryHealth() {
+        const SBatteryHealthSummary summary = mSensorScanner.readBatteryHealth();
+        QVariantList                entries;
+        entries.reserve(summary.batteries.size());
+        for (const auto& battery : summary.batteries) {
+            entries.append(QVariantMap{
+                {QStringLiteral("name"), battery.name},
+                {QStringLiteral("designCapacity"), static_cast<double>(battery.designCapacity)},
+                {QStringLiteral("currentCapacity"), static_cast<double>(battery.currentCapacity)},
+                {QStringLiteral("health"), battery.healthPercent},
+            });
+        }
+
+        const auto   nextDesign  = static_cast<double>(summary.totalDesignCapacity);
+        const auto   nextCurrent = static_cast<double>(summary.totalCurrentCapacity);
+        const double nextOverall = summary.overallHealthPercent;
+
+        if (entries != mBatteries || std::abs(nextDesign - mTotalDesignCapacity) > 0.5 || std::abs(nextCurrent - mTotalCurrentCapacity) > 0.5 ||
+            std::abs(nextOverall - mOverallBatteryHealth) >= 0.01) {
+            mBatteries            = std::move(entries);
+            mTotalDesignCapacity  = nextDesign;
+            mTotalCurrentCapacity = nextCurrent;
+            mOverallBatteryHealth = nextOverall;
+            Q_EMIT batteryHealthChanged();
+        }
+    }
+
     void SystemUsageMonitor::resetWiredState() {
         if (mWiredDownloadSpeed > 0.0) {
             mWiredDownloadSpeed = 0.0;
@@ -347,7 +375,7 @@ namespace vast {
     void SystemUsageMonitor::sampleNetwork(double elapsedSeconds) {
         const QByteArray netdevContent = readFileTrimmed(mProcNetDevPath);
         if (netdevContent.isEmpty()) {
-            mSensorScanner.updateInterfaces({});
+            mNetworkScanner.updateInterfaces({});
             resetWiredState();
             resetWirelessState();
             if (mStatusVPNInterface != QStringLiteral("disconnected")) {
@@ -359,90 +387,33 @@ namespace vast {
         }
 
         const auto currentCounters = sysusage::parseNetDev(netdevContent);
-        mSensorScanner.updateInterfaces(currentCounters.keys());
+        mNetworkScanner.updateInterfaces(currentCounters.keys());
 
         if (!mWirelessInterface.isEmpty() && !currentCounters.contains(mWirelessInterface)) {
             resetWirelessState();
         }
 
         if (mWirelessInterface.isEmpty()) {
-            const QString wireless = mSensorScanner.detectWirelessInterface();
+            const QString wireless = mNetworkScanner.detectWirelessInterface();
             if (!wireless.isEmpty()) {
                 mWirelessInterface = wireless;
                 Q_EMIT wirelessInterfaceChanged();
             }
         }
 
-        // Process wired interface metrics
-        if (!mWiredInterface.isEmpty() && currentCounters.contains(mWiredInterface)) {
-            const auto   current   = currentCounters.value(mWiredInterface);
-            const double totalDown = static_cast<double>(current.rxBytes) / 1048576.0;
-            const double totalUp   = static_cast<double>(current.txBytes) / 1048576.0;
+        updateInterfaceMetrics(mWiredInterface, currentCounters, elapsedSeconds, mTotalWiredDownloadUsage, &SystemUsageMonitor::totalWiredDownloadUsageChanged,
+                               mTotalWiredUploadUsage, &SystemUsageMonitor::totalWiredUploadUsageChanged, mWiredDownloadSpeed, &SystemUsageMonitor::wiredDownloadSpeedChanged,
+                               mWiredUploadSpeed, &SystemUsageMonitor::wiredUploadSpeedChanged, &SystemUsageMonitor::resetWiredState);
 
-            if (std::abs(totalDown - mTotalWiredDownloadUsage) >= 0.01) {
-                mTotalWiredDownloadUsage = totalDown;
-                Q_EMIT totalWiredDownloadUsageChanged();
-            }
-            if (std::abs(totalUp - mTotalWiredUploadUsage) >= 0.01) {
-                mTotalWiredUploadUsage = totalUp;
-                Q_EMIT totalWiredUploadUsageChanged();
-            }
-
-            if (mPreviousNetCounters.contains(mWiredInterface)) {
-                const auto   prev      = mPreviousNetCounters.value(mWiredInterface);
-                const double downSpeed = sysusage::computeNetSpeedMiBps(prev.rxBytes, current.rxBytes, elapsedSeconds);
-                const double upSpeed   = sysusage::computeNetSpeedMiBps(prev.txBytes, current.txBytes, elapsedSeconds);
-
-                if (std::abs(downSpeed - mWiredDownloadSpeed) >= 0.005) {
-                    mWiredDownloadSpeed = downSpeed;
-                    Q_EMIT wiredDownloadSpeedChanged();
-                }
-                if (std::abs(upSpeed - mWiredUploadSpeed) >= 0.005) {
-                    mWiredUploadSpeed = upSpeed;
-                    Q_EMIT wiredUploadSpeedChanged();
-                }
-            }
-        } else {
-            resetWiredState();
-        }
-
-        // Process wireless interface metrics
-        if (!mWirelessInterface.isEmpty() && currentCounters.contains(mWirelessInterface)) {
-            const auto   current   = currentCounters.value(mWirelessInterface);
-            const double totalDown = static_cast<double>(current.rxBytes) / 1048576.0;
-            const double totalUp   = static_cast<double>(current.txBytes) / 1048576.0;
-
-            if (std::abs(totalDown - mTotalWirelessDownloadUsage) >= 0.01) {
-                mTotalWirelessDownloadUsage = totalDown;
-                Q_EMIT totalWirelessDownloadUsageChanged();
-            }
-            if (std::abs(totalUp - mTotalWirelessUploadUsage) >= 0.01) {
-                mTotalWirelessUploadUsage = totalUp;
-                Q_EMIT totalWirelessUploadUsageChanged();
-            }
-
-            if (mPreviousNetCounters.contains(mWirelessInterface)) {
-                const auto   prev      = mPreviousNetCounters.value(mWirelessInterface);
-                const double downSpeed = sysusage::computeNetSpeedMiBps(prev.rxBytes, current.rxBytes, elapsedSeconds);
-                const double upSpeed   = sysusage::computeNetSpeedMiBps(prev.txBytes, current.txBytes, elapsedSeconds);
-
-                if (std::abs(downSpeed - mWirelessDownloadSpeed) >= 0.005) {
-                    mWirelessDownloadSpeed = downSpeed;
-                    Q_EMIT wirelessDownloadSpeedChanged();
-                }
-                if (std::abs(upSpeed - mWirelessUploadSpeed) >= 0.005) {
-                    mWirelessUploadSpeed = upSpeed;
-                    Q_EMIT wirelessUploadSpeedChanged();
-                }
-            }
-        } else {
-            resetWirelessState();
-        }
+        updateInterfaceMetrics(mWirelessInterface, currentCounters, elapsedSeconds, mTotalWirelessDownloadUsage, &SystemUsageMonitor::totalWirelessDownloadUsageChanged,
+                               mTotalWirelessUploadUsage, &SystemUsageMonitor::totalWirelessUploadUsageChanged, mWirelessDownloadSpeed,
+                               &SystemUsageMonitor::wirelessDownloadSpeedChanged, mWirelessUploadSpeed, &SystemUsageMonitor::wirelessUploadSpeedChanged,
+                               &SystemUsageMonitor::resetWirelessState);
 
         mPreviousNetCounters = currentCounters;
 
         // Check VPN status
-        const QString vpn = mSensorScanner.detectVpnStatus();
+        const QString vpn = mNetworkScanner.detectVpnStatus();
         if (vpn != mStatusVPNInterface) {
             mStatusVPNInterface = vpn;
             Q_EMIT statusVPNInterfaceChanged();
@@ -452,6 +423,44 @@ namespace vast {
         if ((!mLastWirelessSample.isValid() || mLastWirelessSample.elapsed() >= WIRELESS_SAMPLE_INTERVAL_MILLISECONDS) && !mWirelessInterface.isEmpty()) {
             if (mWirelessReader->requestBitrateMbps(mWirelessInterface)) {
                 mLastWirelessSample.restart();
+            }
+        }
+    }
+
+    void SystemUsageMonitor::updateInterfaceMetrics(const QString& interfaceName, const QHash<QString, sysusage::NetInterfaceCounters>& currentCounters, double elapsedSeconds,
+                                                    double& totalDownUsage, void (SystemUsageMonitor::*totalDownSignal)(), double& totalUpUsage,
+                                                    void (SystemUsageMonitor::*totalUpSignal)(), double& downSpeed, void (SystemUsageMonitor::*downSpeedSignal)(), double& upSpeed,
+                                                    void (SystemUsageMonitor::*upSpeedSignal)(), void (SystemUsageMonitor::*resetFn)()) {
+        if (interfaceName.isEmpty() || !currentCounters.contains(interfaceName)) {
+            (this->*resetFn)();
+            return;
+        }
+
+        const auto   current   = currentCounters.value(interfaceName);
+        const double totalDown = static_cast<double>(current.rxBytes) / 1048576.0;
+        const double totalUp   = static_cast<double>(current.txBytes) / 1048576.0;
+
+        if (std::abs(totalDown - totalDownUsage) >= 0.01) {
+            totalDownUsage = totalDown;
+            Q_EMIT(this->*totalDownSignal)();
+        }
+        if (std::abs(totalUp - totalUpUsage) >= 0.01) {
+            totalUpUsage = totalUp;
+            Q_EMIT(this->*totalUpSignal)();
+        }
+
+        if (mPreviousNetCounters.contains(interfaceName)) {
+            const auto   prev         = mPreviousNetCounters.value(interfaceName);
+            const double newDownSpeed = sysusage::computeNetSpeedMiBps(prev.rxBytes, current.rxBytes, elapsedSeconds);
+            const double newUpSpeed   = sysusage::computeNetSpeedMiBps(prev.txBytes, current.txBytes, elapsedSeconds);
+
+            if (std::abs(newDownSpeed - downSpeed) >= 0.005) {
+                downSpeed = newDownSpeed;
+                Q_EMIT(this->*downSpeedSignal)();
+            }
+            if (std::abs(newUpSpeed - upSpeed) >= 0.005) {
+                upSpeed = newUpSpeed;
+                Q_EMIT(this->*upSpeedSignal)();
             }
         }
     }
