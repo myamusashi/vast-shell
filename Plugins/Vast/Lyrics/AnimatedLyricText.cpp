@@ -1,6 +1,6 @@
 #include "AnimatedLyricText.hpp"
 
-#include "../Utils/ColorUtils.hpp"
+#include "../Color/ColorUtils.hpp"
 
 #include <qcolor.h>
 #include <qfont.h>

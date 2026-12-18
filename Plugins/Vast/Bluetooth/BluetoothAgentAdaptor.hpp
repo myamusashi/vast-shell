@@ -2,7 +2,7 @@
 #pragma once
 
 #include <qdbusabstractadaptor.h>
-#include <QDBusObjectPath>
+#include <qdbusextratypes.h>
 #include <qobject.h>
 #include <qstring.h>
 

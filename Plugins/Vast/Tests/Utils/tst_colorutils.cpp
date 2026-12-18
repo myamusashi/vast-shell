@@ -5,7 +5,7 @@
 #include <qvariant.h>
 #include <qvariantmap.h>
 
-#include "../../Utils/ColorUtils.hpp"
+#include "../../Color/ColorUtils.hpp"
 
 namespace {
 

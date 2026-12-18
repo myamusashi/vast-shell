@@ -6,7 +6,7 @@
 #include <qmap.h>
 #include <qobject.h>
 #include <qstring.h>
-#include "../MaterialColor/PaletteBuilder.hpp"
+#include "PaletteBuilder.hpp"
 
 namespace {
 

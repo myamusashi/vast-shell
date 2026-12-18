@@ -1,27 +1,18 @@
-vast_module(vast-core
-    URI Vast
-    SOURCES
-        FuzzyCore.hpp
-        FuzzyCore.cpp
-        FuzzyMatcher.hpp
-        FuzzyMatcher.cpp
-    LIBRARIES
-        Qt::Gui
-        fzy_core
-)
-
+add_subdirectory(Core)
 add_subdirectory(Jobs)
 add_subdirectory(Audio)
+add_subdirectory(Bluetooth)
 add_subdirectory(Brightness)
 add_subdirectory(Clipboard)
+add_subdirectory(Color)
 add_subdirectory(ImageCache)
+add_subdirectory(KdeConnect)
 add_subdirectory(Keylock)
 add_subdirectory(Lyrics)
-add_subdirectory(MaterialColor)
+add_subdirectory(Portal)
 add_subdirectory(Search)
 add_subdirectory(SystemUsage)
 add_subdirectory(Translation)
-add_subdirectory(Utils)
 
 if(VAST_BUILD_TESTS)
     add_subdirectory(Tests)

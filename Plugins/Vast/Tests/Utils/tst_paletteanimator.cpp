@@ -6,8 +6,8 @@
 
 #include <memory>
 
-#include "../../Utils/ColorUtils.hpp"
-#include "../../Utils/PaletteAnimator.hpp"
+#include "../../Color/ColorUtils.hpp"
+#include "../../Color/PaletteAnimator.hpp"
 
 namespace {
 

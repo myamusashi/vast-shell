@@ -11,7 +11,7 @@
 #include <qstring.h>
 
 TranslationManager::TranslationManager(QObject* parent) :
-    QObject(parent), mTranslator(std::make_unique<QTranslator>()), mCurrentLanguage(QStringLiteral("en_US")), mTranslationPath(QString::fromUtf8(DEFAULT_TRANSLATION_PATH)),
+    QObject(parent), mTranslator(new QTranslator(this)), mCurrentLanguage(QStringLiteral("en_US")), mTranslationPath(QString::fromUtf8(DEFAULT_TRANSLATION_PATH)),
     // clang-format off
     M_AVAILABLE_LANGUAGES({
         QStringLiteral("en_US"), 
@@ -35,15 +35,19 @@ bool TranslationManager::loadTranslation(const QString& language, const QString&
 
     qDebug() << "Loading translation:" << filePath;
 
-    auto candidate = std::make_unique<QTranslator>();
+    auto* candidate = new QTranslator(this);
     if (!candidate->load(filePath)) {
+        delete candidate;
         qWarning() << "Failed to load translation:" << filePath << "— keeping" << mCurrentLanguage;
         return false;
     }
 
-    QGuiApplication::removeTranslator(mTranslator.get());
-    mTranslator = std::move(candidate);
-    QGuiApplication::installTranslator(mTranslator.get());
+    if (mTranslator) {
+        QGuiApplication::removeTranslator(mTranslator);
+        delete mTranslator;
+    }
+    mTranslator = candidate;
+    QGuiApplication::installTranslator(mTranslator);
 
     mTranslationPath = translationPath;
     mCurrentLanguage = language;

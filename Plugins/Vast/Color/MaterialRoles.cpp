@@ -1792,7 +1792,31 @@ namespace {
     constexpr bool safeCompare(double a, double b, double epsilon = 1e-9) {
         return std::abs(a - b) <= (epsilon * std::max({1.0, std::abs(a), std::abs(b)}));
     }
-}
+
+    double resolveDualBackgroundTone(double candidateTone, double bgTone1, double bgTone2, double desiredRatio) {
+        const double upper = std::max(bgTone1, bgTone2);
+        const double lower = std::min(bgTone1, bgTone2);
+
+        if (RatioOfTones(upper, candidateTone) >= desiredRatio && RatioOfTones(lower, candidateTone) >= desiredRatio)
+            return candidateTone;
+
+        const double        lightOption = Lighter(upper, desiredRatio);
+        const double        darkOption  = Darker(lower, desiredRatio);
+
+        std::vector<double> availables;
+        if (!safeCompare(lightOption, -1))
+            availables.push_back(lightOption);
+        if (!safeCompare(darkOption, -1))
+            availables.push_back(darkOption);
+
+        const bool prefersLight = TonePrefersLightForeground(bgTone1) || TonePrefersLightForeground(bgTone2);
+        if (prefersLight)
+            return lightOption < 0 ? 100.0 : lightOption;
+        if (availables.size() == 1)
+            return availables[0];
+        return darkOption < 0 ? 0.0 : darkOption;
+    }
+} // namespace
 
 // Tone/HCT resolution (ColorCalculationDelegateImpl2021 / Impl2025)
 
@@ -1891,30 +1915,7 @@ double MaterialScheme::resolveTone(MaterialRole role) const {
             if (!bgRole2 || !bgRole)
                 return mToneCache.emplace(role, answer).first->second;
 
-            const double bgTone1 = toneOf(*bgRole);
-            const double bgTone2 = toneOf(*bgRole2);
-            const double upper   = std::max(bgTone1, bgTone2);
-            const double lower   = std::min(bgTone1, bgTone2);
-
-            if (RatioOfTones(upper, answer) >= desiredRatio && RatioOfTones(lower, answer) >= desiredRatio)
-                return mToneCache.emplace(role, answer).first->second;
-
-            const double        lightOption = Lighter(upper, desiredRatio);
-            const double        darkOption  = Darker(lower, desiredRatio);
-
-            std::vector<double> availables;
-            if (!safeCompare(lightOption, -1))
-                availables.push_back(lightOption);
-            if (!safeCompare(darkOption, -1))
-                availables.push_back(darkOption);
-
-            const bool prefersLight = TonePrefersLightForeground(bgTone1) || TonePrefersLightForeground(bgTone2);
-            if (prefersLight)
-                answer = lightOption < 0 ? 100.0 : lightOption;
-            else if (availables.size() == 1)
-                answer = availables[0];
-            else
-                answer = darkOption < 0 ? 0.0 : darkOption;
+            answer = resolveDualBackgroundTone(answer, toneOf(*bgRole), toneOf(*bgRole2), desiredRatio);
         }
     } else {
         // 2025 delegate.
@@ -1979,30 +1980,7 @@ double MaterialScheme::resolveTone(MaterialRole role) const {
             if (!bgRole2 || !bgRole)
                 return mToneCache.emplace(role, answer).first->second;
 
-            const double bgTone1 = toneOf(*bgRole);
-            const double bgTone2 = toneOf(*bgRole2);
-            const double upper   = std::max(bgTone1, bgTone2);
-            const double lower   = std::min(bgTone1, bgTone2);
-
-            if (RatioOfTones(upper, answer) >= desiredRatio && RatioOfTones(lower, answer) >= desiredRatio)
-                return mToneCache.emplace(role, answer).first->second;
-
-            const double        lightOption = Lighter(upper, desiredRatio);
-            const double        darkOption  = Darker(lower, desiredRatio);
-
-            std::vector<double> availables;
-            if (!safeCompare(lightOption, -1))
-                availables.push_back(lightOption);
-            if (!safeCompare(darkOption, -1))
-                availables.push_back(darkOption);
-
-            const bool prefersLight = TonePrefersLightForeground(bgTone1) || TonePrefersLightForeground(bgTone2);
-            if (prefersLight)
-                answer = lightOption < 0 ? 100.0 : lightOption;
-            else if (availables.size() == 1)
-                answer = availables[0];
-            else
-                answer = darkOption < 0 ? 0.0 : darkOption;
+            answer = resolveDualBackgroundTone(answer, toneOf(*bgRole), toneOf(*bgRole2), desiredRatio);
         }
     }
 

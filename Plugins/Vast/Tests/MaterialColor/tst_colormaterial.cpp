@@ -12,7 +12,7 @@
 #include <qurl.h>
 #include <qvariant.h>
 
-#include "../../Utils/ColorMaterial.hpp"
+#include "../../Color/ColorMaterial.hpp"
 
 namespace {
 

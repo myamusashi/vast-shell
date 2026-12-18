@@ -29,7 +29,10 @@ target_link_libraries(tst_sanitizer PRIVATE
     vast-materialcolor
     vast-search
     vast-systemusage
-    vast-utils
+    vast-bluetooth
+    vast-color
+    vast-kdeconnect
+    vast-portal
 )
 
 if(VAST_ENABLE_SANITIZERS)

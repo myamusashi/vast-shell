@@ -22,3 +22,20 @@ target_link_libraries(vast-materialcolor PUBLIC
     Qt6::Core
     Qt6::Gui
 )
+
+vast_module(vast-color
+    URI Vast.Color
+    PCH_SET large
+    SOURCES
+        ColorMaterial.hpp
+        ColorMaterial.cpp
+        ColorPreview.hpp
+        ColorPreview.cpp
+        ColorUtils.hpp
+        ColorUtils.cpp
+        PaletteAnimator.hpp
+        PaletteAnimator.cpp
+    LIBRARIES
+        vast-materialcolor
+        vast-jobs
+)

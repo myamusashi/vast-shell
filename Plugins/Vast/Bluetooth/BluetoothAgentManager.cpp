@@ -1,7 +1,7 @@
 #include "BluetoothAgentManager.hpp"
 #include "BluetoothAgentAdaptor.hpp"
 
-#include <QDBusPendingCallWatcher>
+#include <qdbuspendingcall.h>
 #include <qdbuspendingreply.h>
 #include <qloggingcategory.h>
 

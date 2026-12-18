@@ -2,12 +2,11 @@
 
 #include <qcontainerfwd.h>
 #include <qobject.h>
+#include <qpointer.h>
 #include <qtmetamacros.h>
 #include <qqmlintegration.h>
 #include <qtranslator.h>
 #include <qstring.h>
-
-#include <memory>
 
 class TranslationManager : public QObject {
     Q_OBJECT
@@ -30,8 +29,9 @@ class TranslationManager : public QObject {
     void languageChanged();
 
   private:
-    std::unique_ptr<QTranslator> mTranslator;
-    QString                      mCurrentLanguage;
-    QString                      mTranslationPath;
-    const QStringList            M_AVAILABLE_LANGUAGES;
+    // Owned by this via Qt parent-child hierarchy.
+    QPointer<QTranslator> mTranslator;
+    QString               mCurrentLanguage;
+    QString               mTranslationPath;
+    const QStringList     M_AVAILABLE_LANGUAGES;
 };

@@ -13,7 +13,7 @@
 #include <memory>
 #include <optional>
 
-#include "../../Utils/KdeConnectShare.hpp"
+#include "../../KdeConnect/KdeConnectShare.hpp"
 
 namespace {
 

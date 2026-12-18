@@ -111,6 +111,7 @@ class LyricsCanvas : public QQuickItem {
   protected:
     void     geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;
     void     wheelEvent(QWheelEvent* event) override;
+    void     updatePolish() override;
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* updatePaintNodeData) override;
 
   private:
@@ -136,6 +137,7 @@ class LyricsCanvas : public QQuickItem {
 
     void                                      rebuildEntries();
     void                                      relayoutEntries();
+    void                                      refreshActiveWordCache();
     void                                      updateTargetScroll(bool animate);
     void                                      startAnimationLoop();
     void                                      onAnimationTick();

@@ -1,6 +1,6 @@
 #include "LyricsCanvas.hpp"
 
-#include "../Utils/ColorUtils.hpp"
+#include "../Color/ColorUtils.hpp"
 
 #include <qcolor.h>
 #include <qevent.h>
@@ -139,6 +139,7 @@ void LyricsCanvas::setCurrentLineIndex(int index) {
         auto& activeEntry = *mEntries[static_cast<std::size_t>(mCurrentLineIndex)];
         activeEntry.timeline.updatePosition(mPositionMs);
         activeEntry.cachedWordIndex = -1;
+        polish();
     }
 
     updateTargetScroll(mActive && isVisible() && !mScrollSnapPending);
@@ -156,8 +157,10 @@ void LyricsCanvas::setPositionMs(qint64 positionMs) {
 
     if (mSynced && mCurrentLineIndex >= 0 && static_cast<std::size_t>(mCurrentLineIndex) < mEntries.size()) {
         auto& activeEntry = *mEntries[static_cast<std::size_t>(mCurrentLineIndex)];
-        if (activeEntry.timeline.updatePosition(positionMs))
+        if (activeEntry.timeline.updatePosition(positionMs)) {
+            polish();
             update();
+        }
     }
 
     Q_EMIT positionMsChanged();
@@ -405,6 +408,7 @@ void LyricsCanvas::relayoutEntries() {
     setImplicitHeight(mContentHeight);
 
     updateTargetScroll(!mScrollSnapPending && mActive && isVisible());
+    refreshActiveWordCache();
     update();
 }
 
@@ -507,15 +511,34 @@ void LyricsCanvas::ensureWordCache(SLyricEntry& entry, qsizetype activeWordIndex
     entry.cachedWordIndex = activeWordIndex;
 }
 
+void LyricsCanvas::refreshActiveWordCache() {
+    if (mLayoutDirty || width() <= 0.0)
+        return;
+
+    if (mSynced && mCurrentLineIndex >= 0 && static_cast<std::size_t>(mCurrentLineIndex) < mEntries.size()) {
+        auto& activeEntry = *mEntries[static_cast<std::size_t>(mCurrentLineIndex)];
+        if (!activeEntry.timeline.isEmpty()) {
+            activeEntry.timeline.updatePosition(mPositionMs);
+            const qsizetype activeIdx = activeEntry.timeline.activeWordIndex();
+            if (activeIdx >= 0)
+                ensureWordCache(activeEntry, activeIdx);
+        }
+    }
+}
+
+void LyricsCanvas::updatePolish() {
+    if (mLayoutDirty)
+        relayoutEntries();
+    else
+        refreshActiveWordCache();
+}
+
 QSGNode* LyricsCanvas::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* /*updatePaintNodeData*/) {
     QQuickWindow* win = window();
-    if (win == nullptr || mEntries.empty() || width() <= 0.0) {
+    if (win == nullptr || mEntries.empty() || width() <= 0.0 || mLayoutDirty) {
         delete oldNode;
         return nullptr;
     }
-
-    if (mLayoutDirty)
-        relayoutEntries();
 
     auto* rootNode = dynamic_cast<CLyricsCanvasSGNode*>(oldNode);
     if (rootNode == nullptr)
@@ -569,14 +592,12 @@ QSGNode* LyricsCanvas::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* /*
             vast::lyric_render::configureTextNode(lineNode->baseTextNode, effectiveActive, mRaised, safeStyle);
             lineNode->baseTextNode->addTextLayout(QPointF(0.0, 0.0), &entry.textLayout);
         } else {
-            entry.timeline.updatePosition(mPositionMs);
             const qsizetype activeIdx = entry.timeline.activeWordIndex();
 
             vast::lyric_render::configureTextNode(lineNode->baseTextNode, safeInactive, mRaised, safeStyle);
             lineNode->baseTextNode->addTextLayout(QPointF(0.0, 0.0), &entry.textLayout);
 
-            if (activeIdx >= 0) {
-                ensureWordCache(entry, activeIdx);
+            if (activeIdx >= 0 && entry.cachedWordIndex == activeIdx) {
                 const double progress = entry.timeline.activeWordProgress(mPositionMs);
 
                 vast::lyric_render::ensureClipNodePool(lineNode->clipNodes, lineNode->clippedTextNodes, entry.cachedSegments.size(), lineNode->mainOpacityNode, win);

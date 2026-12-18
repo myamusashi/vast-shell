@@ -45,6 +45,7 @@ namespace vast {
         [[nodiscard]] static QString normalizeText(const QString& text);
         [[nodiscard]] static QString escapeHtml(const QString& text);
         [[nodiscard]] static QString highlightedHtml(const QString& text, const QString& query, const QString& color);
+        [[nodiscard]] static int     boundedLevenshtein(const QString& a, const QString& b, int maxDist);
 
         [[nodiscard]] static double  fuzzyScore(const QString& query, const QString& text);
         [[nodiscard]] static double  multiWordScore(const QStringList& queryWords, const QString& normalizedText);

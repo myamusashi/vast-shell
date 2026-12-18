@@ -16,10 +16,10 @@
 #include <memory>
 #include <optional>
 
-#include <QDBusObjectPath>
+#include <qdbusextratypes.h>
 
-#include "../../Utils/BluetoothAgentAdaptor.hpp"
-#include "../../Utils/BluetoothAgentManager.hpp"
+#include "../../Bluetooth/BluetoothAgentAdaptor.hpp"
+#include "../../Bluetooth/BluetoothAgentManager.hpp"
 
 namespace {
 

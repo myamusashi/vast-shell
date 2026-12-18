@@ -21,6 +21,6 @@ vast_module(vast-lyrics
     LIBRARIES
         Qt::Gui
         Qt::Network
-        vast-utils
+        vast-color
         yaml-cpp::yaml-cpp
 )

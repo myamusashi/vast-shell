@@ -47,7 +47,7 @@ target_link_libraries(tst_colormaterial PRIVATE
     Qt6::Gui
     Qt6::Qml
     Qt6::Test
-    vast-utils
+    vast-color
     vast-test-wallpaper-fixtures
 )
 

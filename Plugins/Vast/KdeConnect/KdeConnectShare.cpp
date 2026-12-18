@@ -1,6 +1,7 @@
 #include "KdeConnectShare.hpp"
 #include <qdbuspendingcall.h>
 #include <qdebug.h>
+#include <qfileinfo.h>
 #include <qlogging.h>
 #include <qobject.h>
 #include <qstringlist.h>
@@ -30,11 +31,22 @@ namespace vast {
         return message;
     }
 
+    bool KdeConnectShare::fileExists(const QString& path) {
+        return !path.isEmpty() && QFileInfo::exists(path);
+    }
+
+    bool KdeConnectShare::isReadableFile(const QString& path) {
+        if (path.isEmpty())
+            return false;
+        const QFileInfo info(path);
+        return info.isFile() && info.isReadable();
+    }
+
     void KdeConnectShare::share(const QString& deviceId, const QString& localPath) {
         const QDBusMessage message = buildShareMessage(deviceId, localPath);
         if (message.type() == QDBusMessage::InvalidMessage) {
             const QString reason = deviceId.isEmpty() ? QStringLiteral("empty device id") : QStringLiteral("empty path");
-            qWarning() << "[Vast.Utils] KDE Connect share rejected:" << reason;
+            qWarning() << "[Vast.KdeConnect] KDE Connect share rejected:" << reason;
             Q_EMIT shareFailed(deviceId, reason);
             return;
         }
@@ -45,7 +57,7 @@ namespace vast {
             watcher->deleteLater();
 
             if (reply.type() == QDBusMessage::ErrorMessage) {
-                qWarning() << "[Vast.Utils] KDE Connect share failed:" << reply.errorMessage();
+                qWarning() << "[Vast.KdeConnect] KDE Connect share failed:" << reply.errorMessage();
                 Q_EMIT shareFailed(deviceId, reply.errorMessage());
                 return;
             }

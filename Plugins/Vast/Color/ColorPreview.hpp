@@ -7,6 +7,7 @@
 class ColorPreview : public QObject {
     Q_OBJECT
     QML_ELEMENT
+    QML_SINGLETON
 
   public:
     explicit ColorPreview(QObject* parent = nullptr);

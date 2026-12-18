@@ -12,7 +12,7 @@
 #include <memory>
 #include <optional>
 
-#include "../../Utils/KdeConnectReceive.hpp"
+#include "../../KdeConnect/KdeConnectReceive.hpp"
 
 namespace {
 

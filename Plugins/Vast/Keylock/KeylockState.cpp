@@ -28,7 +28,8 @@ namespace vast {
 
     Keylock::~Keylock() {
         std::ranges::for_each(mOpen, [](OpenDevice d) {
-            delete d.notifier;
+            if (d.notifier)
+                d.notifier->setEnabled(false);
             if (d.fd >= 0)
                 ::close(d.fd);
         });
@@ -37,15 +38,15 @@ namespace vast {
     void Keylock::openDevices() {
         const auto devices = findKeyboards();
 
-        qDebug() << "KeylockState: found" << devices.size() << "device(s)";
+        qDebug() << "Keylock: found" << devices.size() << "device(s)";
 
         if (devices.isEmpty()) {
-            qWarning("KeylockState: no keyboard found — check /dev/input permissions");
+            qWarning("Keylock: no keyboard found — check /dev/input permissions");
             return;
         }
 
         for (const auto& dev : devices) {
-            auto* notifier = new QSocketNotifier(dev.fd, QSocketNotifier::Read);
+            auto* notifier = new QSocketNotifier(dev.fd, QSocketNotifier::Read, this);
             connect(notifier, &QSocketNotifier::activated, this, [this, fd = dev.fd, hasLED = dev.hasLED] { onReadReady(fd, hasLED); });
             mOpen.push_back(OpenDevice{.fd = dev.fd, .notifier = notifier});
             readInitialState(dev.fd, dev.hasLED);
