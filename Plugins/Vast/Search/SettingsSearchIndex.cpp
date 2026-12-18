@@ -1,7 +1,7 @@
 #include "SettingsSearchIndex.hpp"
 
-#include "../FuzzyCore.hpp"
-#include "../FuzzyMatcher.hpp"
+#include "../Core/FuzzyCore.hpp"
+#include "../Core/FuzzyMatcher.hpp"
 #include "SettingsQmlScanner.hpp"
 
 #include <qbytearray.h>
@@ -52,40 +52,8 @@ namespace vast {
             return QCoreApplication::translate(ctxUtf8.constData(), srcUtf8.constData());
         }
 
-        // Bounded Levenshtein distance with early exit when exceeding maxDist.
         int boundedLevenshtein(const QString& a, const QString& b, int maxDist) {
-            const qsizetype lenA = a.size();
-            const qsizetype lenB = b.size();
-            if (std::abs(lenA - lenB) > maxDist)
-                return maxDist + 1;
-
-            const QString&   shorter = (lenA <= lenB) ? a : b;
-            const QString&   longer  = (lenA <= lenB) ? b : a;
-            const auto       sLen    = static_cast<size_t>(shorter.size());
-            const auto       lLen    = static_cast<size_t>(longer.size());
-
-            std::vector<int> prev(sLen + 1, 0);
-            std::vector<int> curr(sLen + 1, 0);
-            for (size_t j = 0; j <= sLen; ++j)
-                prev.at(j) = static_cast<int>(j);
-
-            for (size_t i = 1; i <= lLen; ++i) {
-                curr.at(0) = static_cast<int>(i);
-                int rowMin = curr.at(0);
-
-                for (size_t j = 1; j <= sLen; ++j) {
-                    const int cost = (longer.at(static_cast<qsizetype>(i - 1)) == shorter.at(static_cast<qsizetype>(j - 1))) ? 0 : 1;
-                    curr.at(j)     = std::min({prev.at(j) + 1, curr.at(j - 1) + 1, prev.at(j - 1) + cost});
-                    rowMin         = std::min(rowMin, curr.at(j));
-                }
-
-                if (rowMin > maxDist)
-                    return maxDist + 1;
-
-                std::swap(prev, curr);
-            }
-
-            return prev.at(sLen);
+            return FuzzyMatcher::boundedLevenshtein(a, b, maxDist);
         }
 
         // Returns a normalized [0.0, 1.0] score for one query token against one

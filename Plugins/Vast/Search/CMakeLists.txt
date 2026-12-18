@@ -8,6 +8,8 @@ vast_module(vast-search
         FileSearchModel.cpp
         LaunchHistoryStore.hpp
         LaunchHistoryStore.cpp
+        QmlTokenizer.hpp
+        QmlTokenizer.cpp
         SearchEngine.hpp
         SearchEngine.cpp
         SettingsQmlScanner.hpp

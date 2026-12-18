@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QAbstractListModel>
+#include <qabstractitemmodel.h>
 #include <qhashfunctions.h>
 #include <qhash.h>
 #include <qcontainerfwd.h>
@@ -28,7 +28,7 @@ struct ProfileEntry {
 class AudioProfilesModel : public QAbstractListModel {
     Q_OBJECT
     QML_ELEMENT
-    QML_UNCREATABLE("Access via AudioProfilesWatcher.profiles")
+    QML_UNCREATABLE("Access via AudioCard.profiles")
 
     // A notify property, not an invokable: a QML binding that calls count()
     // registers no dependency and is never re-evaluated when the model fills.

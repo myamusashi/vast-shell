@@ -1,7 +1,7 @@
 #include "AudioDevicesWatcher.hpp"
 #include "AudioDevicesModel.hpp"
+#include "PipeWireHelpers.hpp"
 
-#include <mutex>
 #include <qdebug.h>
 #include <qjsengine.h>
 #include <qobject.h>
@@ -35,37 +35,10 @@ extern "C" {
 
 namespace {
 
-    struct PwThreadLoopDeleter {
-        void operator()(pw_thread_loop* p) const {
-            pw_thread_loop_destroy(p);
-        }
-    };
-    struct PwContextDeleter {
-        void operator()(pw_context* p) const {
-            pw_context_destroy(p);
-        }
-    };
-    struct PwCoreDeleter {
-        void operator()(pw_core* p) const {
-            pw_core_disconnect(p);
-        }
-    };
-    struct PwRegistryDeleter {
-        void operator()(pw_registry* p) const {
-            pw_proxy_destroy(reinterpret_cast<pw_proxy*>(p));
-        }
-    };
-    struct PwMetadataDeleter {
-        void operator()(pw_metadata* p) const {
-            pw_proxy_destroy(reinterpret_cast<pw_proxy*>(p));
-        }
-    };
-
-    using UniquePwThreadLoop = std::unique_ptr<pw_thread_loop, PwThreadLoopDeleter>;
-    using UniquePwContext    = std::unique_ptr<pw_context, PwContextDeleter>;
-    using UniquePwCore       = std::unique_ptr<pw_core, PwCoreDeleter>;
-    using UniquePwRegistry   = std::unique_ptr<pw_registry, PwRegistryDeleter>;
-    using UniquePwMetadata   = std::unique_ptr<pw_metadata, PwMetadataDeleter>;
+    using vast::audio::PwConnection;
+    using vast::audio::pwSafeCopy;
+    using vast::audio::pwSafeLookup;
+    using vast::audio::UniquePwMetadata;
 
     constexpr int K_MAX_STR = 256;
 
@@ -89,19 +62,12 @@ namespace {
     void        adOnProxyDestroy(void* data);
 
     const char* adSafeLookup(const spa_dict* dict, const char* key) {
-        if (!dict)
-            return "";
-        const char* v = spa_dict_lookup(dict, key);
-        return v ? v : "";
+        return pwSafeLookup(dict, key);
     }
 
     template <std::size_t N>
     void adSafeCopy(std::array<char, N>& dst, const char* src) {
-        if (!src) {
-            dst.at(0) = '\0';
-            return;
-        }
-        std::snprintf(dst.data(), N, "%s", src);
+        pwSafeCopy(dst, src);
     }
 
     const char* adStateToString(pw_node_state state) {
@@ -122,47 +88,25 @@ namespace {
         PwApp(PwApp&&)                 = delete;
         PwApp& operator=(PwApp&&)      = delete;
 
-        PwApp() {
-            static std::once_flag sInit;
-            std::call_once(sInit, [] {
-                int argc = 0;
-                pw_init(&argc, nullptr);
-            });
+        PwApp() : mConn("pw-devices") {
+            pw_registry_add_listener(mConn.registry.get(), &mRegistryListener, &S_REGISTRY_EVENTS, this);
 
-            mLoop.reset(pw_thread_loop_new("pw-devices", nullptr));
-            if (!mLoop)
-                throw std::runtime_error("pw_thread_loop_new failed");
-
-            mContext.reset(pw_context_new(pw_thread_loop_get_loop(mLoop.get()), nullptr, 0));
-            if (!mContext)
-                throw std::runtime_error("pw_context_new failed");
-
-            mCore.reset(pw_context_connect(mContext.get(), nullptr, 0));
-            if (!mCore)
-                throw std::runtime_error("pw_context_connect failed");
-
-            mRegistry.reset(pw_core_get_registry(mCore.get(), PW_VERSION_REGISTRY, 0));
-            if (!mRegistry)
-                throw std::runtime_error("pw_core_get_registry failed");
-
-            pw_registry_add_listener(mRegistry.get(), &mRegistryListener, &S_REGISTRY_EVENTS, this);
-
-            if (pw_thread_loop_start(mLoop.get()) < 0)
+            if (pw_thread_loop_start(mConn.loop.get()) < 0)
                 throw std::runtime_error("pw_thread_loop_start failed");
         }
 
         ~PwApp() {
-            pw_thread_loop_stop(mLoop.get());
+            pw_thread_loop_stop(mConn.loop.get());
             std::ranges::for_each(mNodes, [](AdNodeT* n) { pw_proxy_destroy(n->proxy); });
             mNodes.clear();
             spa_hook_remove(&mRegistryListener);
         }
 
         [[nodiscard]] pw_thread_loop* loop() const {
-            return mLoop.get();
+            return mConn.loop.get();
         }
         [[nodiscard]] pw_registry* registry() const {
-            return mRegistry.get();
+            return mConn.registry.get();
         }
         [[nodiscard]] pw_metadata* metadata() const {
             return mMetadata.get();
@@ -203,11 +147,8 @@ namespace {
             pw_metadata_set_property(mMetadata.get(), PW_ID_CORE, key, "Spa:String:JSON", value.c_str());
         }
 
-        UniquePwThreadLoop mLoop;
-        UniquePwContext    mContext;
-        UniquePwCore       mCore;
-        UniquePwRegistry   mRegistry;
-        UniquePwMetadata   mMetadata;
+        PwConnection     mConn;
+        UniquePwMetadata mMetadata;
     };
 
     void adNodeEventInfo(void* data, const pw_node_info* info) {
@@ -347,10 +288,11 @@ struct AudioDevicesWatcher::PwState {
     std::unique_ptr<PwApp> app;
 };
 
-AudioDevicesWatcher* AudioDevicesWatcher::create(QQmlEngine* /*unused*/, QJSEngine* /*unused*/) {
-    static AudioDevicesWatcher sInstance;
-    QJSEngine::setObjectOwnership(&sInstance, QJSEngine::CppOwnership);
-    return &sInstance;
+AudioDevicesWatcher* AudioDevicesWatcher::create(QQmlEngine* engine, QJSEngine* /*unused*/) {
+    // Parented to the QML engine so teardown runs before QCoreApplication exits.
+    auto* instance = new AudioDevicesWatcher(engine);
+    QJSEngine::setObjectOwnership(instance, QJSEngine::CppOwnership);
+    return instance;
 }
 
 AudioDevicesWatcher::AudioDevicesWatcher(QObject* parent) : QObject(parent), mModel(new AudioDevicesModel(this)), mTimer(new QTimer(this)), mPw(std::make_unique<PwState>()) {

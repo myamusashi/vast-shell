@@ -3,8 +3,8 @@
 #include <qstringlist.h>
 #include <qtest.h>
 
-#include "../../FuzzyCore.hpp"
-#include "../../FuzzyMatcher.hpp"
+#include "../../Core/FuzzyCore.hpp"
+#include "../../Core/FuzzyMatcher.hpp"
 
 #include <array>
 

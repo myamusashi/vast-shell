@@ -1,5 +1,5 @@
 #include "SearchEngine.hpp"
-#include "../FuzzyMatcher.hpp"
+#include "../Core/FuzzyMatcher.hpp"
 #include "../Jobs/JobExecutor.hpp"
 #include "FileSearchModel.hpp"
 #include "LaunchHistoryStore.hpp"

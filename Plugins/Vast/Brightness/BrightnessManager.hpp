@@ -1,11 +1,9 @@
 #pragma once
 
 #include "BrightnessProfileStore.hpp"
+#include "DisplayWorker.hpp"
 
-#include <ddcutil_types.h>
 #include <qcontainerfwd.h>
-#include <map>
-#include <memory>
 #include <qobject.h>
 #include <qqmlintegration.h>
 #include <qstring.h>
@@ -14,93 +12,12 @@
 #include <qvariant.h>
 #include <qvariantmap.h>
 
-#include <atomic>
-#include <cstdint>
 #include <expected>
 #include <filesystem>
-#include <string>
-#include <utility>
-
-extern "C" {
-#include <ddcutil_c_api.h>
-}
+#include <map>
+#include <memory>
 
 namespace vast {
-
-    struct BrightnessError {
-        std::string message;
-        int         code{0};
-        bool        unavailable{false};
-    };
-
-    enum class DisplayType : uint8_t {
-        Ddc,
-        Backlight
-    };
-
-    struct DdcTarget {
-        DDCA_IO_Mode       mode{DDCA_IO_I2C};
-        int                bus{0};
-        int                device{0};
-
-        [[nodiscard]] bool operator==(const DdcTarget&) const noexcept = default;
-    };
-
-    struct DisplayMeta {
-        QString               id;
-        QString               name;
-        DisplayType           type;
-        std::filesystem::path backlightPath;
-        DdcTarget             ddc;
-    };
-
-    class DisplayWorker final {
-      public:
-        ~DisplayWorker()                          = default;
-        DisplayWorker(DisplayWorker&&)            = delete;
-        DisplayWorker& operator=(DisplayWorker&&) = delete;
-        explicit DisplayWorker(DisplayMeta meta, int initialBrightness) : mMeta(std::move(meta)), mCurrentBrightness(initialBrightness) {}
-
-        DisplayWorker(const DisplayWorker&)                              = delete;
-        DisplayWorker&                   operator=(const DisplayWorker&) = delete;
-
-        [[nodiscard]] const DisplayMeta& meta() const noexcept {
-            return mMeta;
-        }
-
-        [[nodiscard]] int currentBrightness() const noexcept {
-            return mCurrentBrightness;
-        }
-        void setCurrentBrightness(int v) noexcept {
-            mCurrentBrightness = v;
-        }
-
-        void storePending(int percent) noexcept {
-            mPendingValue.store(percent, std::memory_order_release);
-        }
-        [[nodiscard]] bool hasPending() const noexcept {
-            return mPendingValue.load(std::memory_order_acquire) != K_EMPTY;
-        }
-        [[nodiscard]] int takePending() noexcept {
-            return mPendingValue.exchange(K_EMPTY, std::memory_order_acq_rel);
-        }
-
-        // Serializes hardware access: at most one queued write per display.
-        [[nodiscard]] bool beginWrite() noexcept {
-            return !mWriteInFlight.exchange(true, std::memory_order_acq_rel);
-        }
-        void endWrite() noexcept {
-            mWriteInFlight.store(false, std::memory_order_release);
-        }
-
-      private:
-        static constexpr int K_EMPTY = -1;
-
-        DisplayMeta          mMeta;
-        std::atomic<int>     mPendingValue{K_EMPTY};
-        std::atomic<bool>    mWriteInFlight{false};
-        int                  mCurrentBrightness; // main-thread only
-    };
 
     class BrightnessManager final : public QObject {
         Q_OBJECT
@@ -147,13 +64,10 @@ namespace vast {
         void displayListChanged();
 
       private:
-        [[nodiscard]] static std::expected<int, BrightnessError>  readDdcBrightness(DdcTarget target) noexcept;
-        [[nodiscard]] static std::expected<void, BrightnessError> writeDdcBrightness(DdcTarget target, int percent) noexcept;
-        [[nodiscard]] static WorkerMap                            scanDisplays() noexcept;
-        void                                                      dispatchWrite(const QString& id, const std::shared_ptr<DisplayWorker>& worker);
+        void                   dispatchWrite(const QString& id, const std::shared_ptr<DisplayWorker>& worker);
 
-        WorkerMap                                                 mWorkers;
-        BrightnessProfileStore                                    mProfileStore;
+        WorkerMap              mWorkers;
+        BrightnessProfileStore mProfileStore;
     };
 
 } // namespace vast

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QAbstractListModel>
+#include <qabstractitemmodel.h>
 #include <qcontainerfwd.h>
 #include <qhash.h>
 #include <qlist.h>
@@ -54,6 +54,7 @@ class AudioCardsModel : public QAbstractListModel {
     bool                                 removeCard(quint32 deviceId);
     bool                                 upsertCard(const CardEntry& entry);
 
+    // Returned AudioCard* is owned by AudioCardsModel (CppOwnership).
     [[nodiscard]] Q_INVOKABLE AudioCard* card(int row) const;
 
     [[nodiscard]] qsizetype              count() const {

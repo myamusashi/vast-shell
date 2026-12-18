@@ -2,7 +2,7 @@
 
 #include "ClipboardEntry.hpp"
 
-#include <QAbstractListModel>
+#include <qabstractitemmodel.h>
 #include <cstdint>
 #include <qhash.h>
 #include <qlist.h>

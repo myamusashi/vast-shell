@@ -16,6 +16,7 @@ vast_module(vast-audio
         AudioCard.cpp
         AudioCardsModel.hpp
         AudioCardsModel.cpp
+        PipeWireHelpers.hpp
     LIBRARIES
         PkgConfig::PIPEWIRE
 )

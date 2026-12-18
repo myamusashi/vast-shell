@@ -79,18 +79,19 @@ namespace vast {
 
         QPointer<ClipboardModel>            mModel;
         std::unique_ptr<WaylandDataControl> mWayland;
-        std::unique_ptr<ClipboardDatabase>  mDatabase;
+        // Owned by this via Qt parent-child hierarchy.
+        ClipboardDatabase* mDatabase{nullptr};
 
-        LoopbackGuard                       mLoopbackGuard;
+        LoopbackGuard      mLoopbackGuard;
 
-        qint64                              mLastCopyId{-1};
-        qint64                              mLastCopyTimestamp{0};
+        qint64             mLastCopyId{-1};
+        qint64             mLastCopyTimestamp{0};
 
-        qint64                              mPendingEntryId{-1};
-        int                                 mMaxEntries{500};
-        int                                 mMaxMegabytes{64};
-        bool                                mEnabled{true};
+        qint64             mPendingEntryId{-1};
+        int                mMaxEntries{500};
+        int                mMaxMegabytes{64};
+        bool               mEnabled{true};
 
-        QString                             mActiveWindow;
+        QString            mActiveWindow;
     };
 }

@@ -1,6 +1,7 @@
 #include "AudioCardsModel.hpp"
 
 #include <qabstractitemmodel.h>
+#include <qjsengine.h>
 
 #include <algorithm>
 #include <utility>
@@ -52,6 +53,8 @@ bool AudioCardsModel::upsertCard(const CardEntry& entry) {
         const int row = static_cast<int>(mCards.size());
         beginInsertRows({}, row, row);
         auto* card = new AudioCard(this);
+        QJSEngine::setObjectOwnership(card, QJSEngine::CppOwnership);
+        QJSEngine::setObjectOwnership(card->profiles(), QJSEngine::CppOwnership);
         mCards.append(card);
         endInsertRows();
         Q_EMIT countChanged();

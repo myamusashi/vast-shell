@@ -1,5 +1,5 @@
 #include "DirectoryWalker.hpp"
-#include "../FuzzyMatcher.hpp"
+#include "../Core/FuzzyMatcher.hpp"
 #include "../Jobs/JobExecutor.hpp"
 
 #include <qcoreapplication.h>

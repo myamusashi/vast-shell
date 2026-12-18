@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QAbstractListModel>
+#include <qabstractitemmodel.h>
 #include <qcontainerfwd.h>
 #include <qlist.h>
 #include <qmap.h>

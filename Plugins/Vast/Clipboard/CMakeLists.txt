@@ -46,6 +46,8 @@ vast_module(vast-clipboard
         ClipboardModel.cpp
         ClipboardManager.hpp
         ClipboardManager.cpp
+        HtmlTextExtractor.hpp
+        HtmlTextExtractor.cpp
         LoopbackGuard.hpp
         LoopbackGuard.cpp
         WaylandDataControl.hpp

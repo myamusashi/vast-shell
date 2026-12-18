@@ -1,7 +1,7 @@
 #include "ClipboardContentClassifier.hpp"
 #include "ClipboardEntry.hpp"
 #include "WaylandDataControl.hpp"
-#include "../FuzzyCore.hpp"
+#include "../Core/FuzzyCore.hpp"
 
 #include <qbytearray.h>
 #include <qbytearrayview.h>

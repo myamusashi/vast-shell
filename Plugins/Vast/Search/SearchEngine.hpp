@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../FuzzyMatcher.hpp"
+#include "../Core/FuzzyMatcher.hpp"
 #include "LaunchHistoryStore.hpp"
 #include "FileSearchModel.hpp"
 

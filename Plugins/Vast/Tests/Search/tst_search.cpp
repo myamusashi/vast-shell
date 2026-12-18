@@ -19,8 +19,8 @@
 #include "../../Search/DirectoryWalker.hpp"
 #include "../../Search/FileSearchModel.hpp"
 #include "../../Search/LaunchHistoryStore.hpp"
-#include "../../FuzzyCore.hpp"
-#include "../../FuzzyMatcher.hpp"
+#include "../../Core/FuzzyCore.hpp"
+#include "../../Core/FuzzyMatcher.hpp"
 #include "../../Search/SearchEngine.hpp"
 
 namespace {

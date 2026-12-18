@@ -2,12 +2,13 @@
 #include "ClipboardDatabase.hpp"
 #include "ClipboardContentClassifier.hpp"
 #include "ClipboardPreviewCache.hpp"
+#include "HtmlTextExtractor.hpp"
 #include "WaylandDataControl.hpp"
 #include "../Jobs/JobExecutor.hpp"
 
-#include <ClipboardModel.hpp>
+#include "ClipboardModel.hpp"
+#include "ClipboardEntry.hpp"
 #include <memory>
-#include <ClipboardEntry.hpp>
 #include <qcontainerfwd.h>
 #include <qcoreapplication.h>
 #include <qobject.h>
@@ -29,7 +30,7 @@
 namespace vast {
 
     ClipboardManager::ClipboardManager(QObject* parent) :
-        QObject{parent}, mModel{new ClipboardModel{this}}, mWayland{std::make_unique<WaylandDataControl>()}, mDatabase{std::make_unique<ClipboardDatabase>(this)} {
+        QObject{parent}, mModel{new ClipboardModel{this}}, mWayland{std::make_unique<WaylandDataControl>()}, mDatabase{new ClipboardDatabase{this}} {
         qRegisterMetaType<ClipboardEntry>();
     }
 
@@ -81,7 +82,7 @@ namespace vast {
         connect(mWayland.get(), &WaylandDataControl::deviceFinished, this, []() { qWarning() << "[ClipboardManager] Wayland data control device finished"; }, Qt::QueuedConnection);
 
         connect(
-            mDatabase.get(), &ClipboardDatabase::entryInserted, this,
+            mDatabase, &ClipboardDatabase::entryInserted, this,
             [this](const ClipboardEntry& entry) {
                 if (!mModel) [[unlikely]]
                     return;
@@ -95,7 +96,7 @@ namespace vast {
             Qt::DirectConnection);
 
         connect(
-            mDatabase.get(), &ClipboardDatabase::entryRemoved, this,
+            mDatabase, &ClipboardDatabase::entryRemoved, this,
             [this](qint64 id) {
                 if (mModel)
                     mModel->removeById(id);
@@ -103,7 +104,7 @@ namespace vast {
             Qt::DirectConnection);
 
         connect(
-            mDatabase.get(), &ClipboardDatabase::entryPinChanged, this,
+            mDatabase, &ClipboardDatabase::entryPinChanged, this,
             [this](qint64 id, bool pinned) {
                 if (mModel)
                     mModel->setPinById(id, pinned);
@@ -290,7 +291,7 @@ namespace vast {
                 if (!entry->content.trimmed().isEmpty())
                     parts.append(entry->content.trimmed());
             } else if (entry->type == ClipboardType::Html) {
-                const QString plain = QString::fromUtf8(WaylandDataControl::htmlToPlainText(entry->content.toUtf8()));
+                const QString plain = QString::fromUtf8(HtmlTextExtractor::toPlainText(entry->content.toUtf8()));
                 if (!plain.isEmpty())
                     parts.append(plain);
             }
@@ -469,7 +470,7 @@ namespace vast {
         constexpr qsizetype kMaxPreviewChars = 4096;
         if (entry.type == ClipboardType::Html) {
             const QString slice = ClipboardContentClassifier::extractHtmlSlice(entry.content, 16384);
-            QString       plain = QString::fromUtf8(WaylandDataControl::htmlToPlainText(slice.toUtf8()));
+            QString       plain = QString::fromUtf8(HtmlTextExtractor::toPlainText(slice.toUtf8()));
             if (plain.size() > kMaxPreviewChars)
                 plain.truncate(kMaxPreviewChars);
             map.insert(QStringLiteral("content"), QVariant::fromValue(std::move(plain)));
