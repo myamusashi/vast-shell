@@ -6,7 +6,7 @@ import Quickshell.Services.Pam
 import Quickshell.Wayland
 
 import qs.Core.Utils
-import qs.Services
+import qs.Components.Input
 
 Scope {
     id: root

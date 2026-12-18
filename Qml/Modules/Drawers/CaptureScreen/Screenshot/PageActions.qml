@@ -8,8 +8,8 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Capture
+import qs.Services.Theme
 
 WrapperItem {
     id: root
@@ -36,7 +36,7 @@ WrapperItem {
             width: flickable.width
 
             StyledText {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.DemiBold
                 leftPadding: Appearance.margin.smaller
@@ -51,7 +51,7 @@ WrapperItem {
                 rowSpacing: Appearance.spacing.small
 
                 Repeater {
-                    model: ScreenCapture.screenshotOptions
+                    model: ScreenCaptureService.screenshotOptions
                     delegate: CaptureRow {
                         required property var modelData
 
@@ -73,7 +73,7 @@ WrapperItem {
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.max(32, Appearance.margin.normal + Appearance.fonts.size.larger)
-                color: historyRowMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
+                color: historyRowMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.05) : "transparent"
                 radius: Appearance.rounding.small
 
                 RowLayout {
@@ -86,7 +86,7 @@ WrapperItem {
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.larger
                         icon: "history"
                         type: Icon.Material
@@ -94,21 +94,21 @@ WrapperItem {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.large
                         text: qsTr("Captures")
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.larger
                         icon: "chevron_right"
                         type: Icon.Material
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: historyRowMouseArea
 
                     anchors.fill: parent
@@ -131,7 +131,7 @@ WrapperItem {
         Layout.fillWidth: true
         Layout.preferredWidth: 0
         Layout.preferredHeight: Math.max(36, Math.ceil(row.implicitHeight) + Appearance.padding.normal * 2)
-        color: rowMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
+        color: rowMouse.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.05) : "transparent"
         radius: Appearance.rounding.small
 
         RowLayout {
@@ -146,7 +146,7 @@ WrapperItem {
             }
 
             Icon {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.larger
                 icon: captureRow.iconName
                 type: Icon.Material
@@ -154,7 +154,7 @@ WrapperItem {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.large
                 text: captureRow.label
@@ -163,7 +163,7 @@ WrapperItem {
             }
         }
 
-        MArea {
+        RippleMouseArea {
             id: rowMouse
 
             anchors.fill: parent

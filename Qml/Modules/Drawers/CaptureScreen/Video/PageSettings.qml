@@ -6,9 +6,8 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
-import qs.Services.CaptureScreenVideo
+import qs.Services.Capture
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -26,7 +25,7 @@ StyledRect {
         StyledRect {
             Layout.fillWidth: true
             Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-            color: backButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent"
+            color: backButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent"
             radius: Appearance.rounding.small
 
             RowLayout {
@@ -35,14 +34,14 @@ StyledRect {
                 spacing: Appearance.spacing.small
 
                 Icon {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
                     icon: "arrow_back"
                     type: Icon.Material
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Settings")
@@ -53,7 +52,7 @@ StyledRect {
                 }
             }
 
-            MArea {
+            RippleMouseArea {
                 id: backButtonMouseArea
 
                 anchors.fill: parent
@@ -98,8 +97,8 @@ StyledRect {
                             value: 120
                         }
                     ]
-                    selectedValue: CaptureScreenVideo.maxFps
-                    onSelected: value => CaptureScreenVideo.maxFps = value
+                    selectedValue: ScreenRecorderService.maxFps
+                    onSelected: value => ScreenRecorderService.maxFps = value
                 }
 
                 SettingSection {
@@ -122,8 +121,8 @@ StyledRect {
                             value: "ultra"
                         }
                     ]
-                    selectedValue: CaptureScreenVideo.quality
-                    onSelected: value => CaptureScreenVideo.quality = value
+                    selectedValue: ScreenRecorderService.quality
+                    onSelected: value => ScreenRecorderService.quality = value
                 }
 
                 SettingSection {
@@ -154,8 +153,8 @@ StyledRect {
                             value: "av1"
                         }
                     ]
-                    selectedValue: CaptureScreenVideo.videoCodec
-                    onSelected: value => CaptureScreenVideo.videoCodec = value
+                    selectedValue: ScreenRecorderService.videoCodec
+                    onSelected: value => ScreenRecorderService.videoCodec = value
                 }
 
                 SettingSection {
@@ -178,17 +177,17 @@ StyledRect {
                             value: "opus"
                         }
                     ]
-                    selectedValue: CaptureScreenVideo.audioCodec
-                    onSelected: value => CaptureScreenVideo.audioCodec = value
+                    selectedValue: ScreenRecorderService.audioCodec
+                    onSelected: value => ScreenRecorderService.audioCodec = value
                 }
 
                 SettingSection {
                     extraActive: item => {
                         switch (item.value) {
                         case "cursor":
-                            return CaptureScreenVideo.showCursor;
+                            return ScreenRecorderService.showCursor;
                         case "lowPower":
-                            return CaptureScreenVideo.lowPower;
+                            return ScreenRecorderService.lowPower;
                         default:
                             return false;
                         }
@@ -208,10 +207,10 @@ StyledRect {
                     onSelected: value => {
                         switch (value) {
                         case "cursor":
-                            CaptureScreenVideo.showCursor = !CaptureScreenVideo.showCursor;
+                            ScreenRecorderService.showCursor = !ScreenRecorderService.showCursor;
                             break;
                         case "lowPower":
-                            CaptureScreenVideo.lowPower = !CaptureScreenVideo.lowPower;
+                            ScreenRecorderService.lowPower = !ScreenRecorderService.lowPower;
                             break;
                         }
                     }
@@ -234,7 +233,7 @@ StyledRect {
         spacing: Appearance.spacing.small
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: section.label
         }
@@ -258,7 +257,7 @@ StyledRect {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 0
                     Layout.preferredHeight: 40
-                    color: optionDelegate.active ? Qt.alpha(Colours.m3Colors.m3Primary, 0.2) : (pillMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
+                    color: optionDelegate.active ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2) : (pillMouse.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
                     radius: Appearance.rounding.small
 
                     StyledText {
@@ -271,7 +270,7 @@ StyledRect {
                             verticalCenter: parent.verticalCenter
                         }
 
-                        color: optionDelegate.active ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                        color: optionDelegate.active ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: optionDelegate.active ? Font.DemiBold : Font.Normal
@@ -279,7 +278,7 @@ StyledRect {
                         text: optionDelegate.modelData.text ?? optionDelegate.modelData
                     }
 
-                    MArea {
+                    RippleMouseArea {
                         id: pillMouse
 
                         anchors.fill: parent

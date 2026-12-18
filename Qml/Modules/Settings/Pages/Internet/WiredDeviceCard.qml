@@ -11,7 +11,7 @@ import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -25,7 +25,7 @@ SettingsCard {
 
     StyledText {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         font.pixelSize: Appearance.fonts.size.normal
         text: qsTr("No wired network devices found.")
         visible: wiredDeviceRepeater.count === 0
@@ -78,15 +78,15 @@ SettingsCard {
 
                     required property Network modelData
 
-                    readonly property color   primaryTextColor: modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
+                    readonly property color   primaryTextColor: modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                     readonly property color   rowBackgroundColor: {
                         if (modelData.connected)
-                            return Colours.m3Colors.m3Primary;
+                            return ColorsService.m3Colors.m3Primary;
                         if (wiredTap.pressed)
-                            return Colours.m3Colors.m3SurfaceContainerHigh;
+                            return ColorsService.m3Colors.m3SurfaceContainerHigh;
                         return "transparent";
                     }
-                    readonly property color   secondaryTextColor: modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurfaceVariant
+                    readonly property color   secondaryTextColor: modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurfaceVariant
 
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true

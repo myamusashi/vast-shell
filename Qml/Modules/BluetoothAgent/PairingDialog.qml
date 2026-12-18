@@ -3,13 +3,13 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Vast.Utils
+import Vast.Bluetooth
 
 import qs.Components.Base
 import qs.Components.Dialog
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 Scope {
     id: root
@@ -109,7 +109,7 @@ Scope {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.fillWidth: true
                     Layout.maximumWidth: 360
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     horizontalAlignment: Text.AlignHCenter
                     text: {
@@ -183,12 +183,12 @@ Scope {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.preferredHeight: 48
                     Layout.preferredWidth: 48
-                    color: Qt.alpha(Colours.m3Colors.m3Primary, 0.12)
+                    color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.12)
                     radius: Appearance.rounding.full
 
                     Icon {
                         anchors.centerIn: parent
-                        color: Colours.m3Colors.m3Primary
+                        color: ColorsService.m3Colors.m3Primary
                         font.pixelSize: 28
                         icon: "bluetooth_connected"
                     }
@@ -200,7 +200,7 @@ Scope {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurface
+                        color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.larger
                         font.weight: Font.Bold
                         horizontalAlignment: Text.AlignHCenter
@@ -209,7 +209,7 @@ Scope {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
                         horizontalAlignment: Text.AlignHCenter
                         text: {

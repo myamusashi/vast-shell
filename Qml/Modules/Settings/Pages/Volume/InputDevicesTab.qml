@@ -6,8 +6,8 @@ import Quickshell
 import Quickshell.Services.Pipewire
 
 import qs.Core.Configs
-import qs.Services
 import qs.Components.Base
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -30,7 +30,7 @@ SettingsCard {
         spacing: Appearance.spacing.normal
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("No input devices detected.")
             visible: root.count === 0

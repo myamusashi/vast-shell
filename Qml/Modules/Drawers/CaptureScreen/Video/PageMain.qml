@@ -8,9 +8,8 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
-import qs.Services.CaptureScreenVideo
+import qs.Services.Capture
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -23,10 +22,10 @@ StyledRect {
     signal          openSettings
 
     function        updateAudioLabel() {
-        if (!CaptureScreenVideo.includeAudio) {
+        if (!ScreenRecorderService.includeAudio) {
             audioLabel = qsTr("No Audio");
-        } else if (CaptureScreenVideo.audioDeviceDescription) {
-            audioLabel = CaptureScreenVideo.audioDeviceDescription;
+        } else if (ScreenRecorderService.audioDeviceDescription) {
+            audioLabel = ScreenRecorderService.audioDeviceDescription;
         } else {
             audioLabel = qsTr("Choose an audio source...");
         }
@@ -47,7 +46,7 @@ StyledRect {
             root.updateAudioLabel();
         }
 
-        target: CaptureScreenVideo
+        target: ScreenRecorderService
     }
 
     Flickable {
@@ -71,7 +70,7 @@ StyledRect {
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: innerColumn.implicitHeight + Appearance.margin.small * 2
-                color: Colours.m3Colors.m3SurfaceContainerHighest
+                color: ColorsService.m3Colors.m3SurfaceContainerHighest
                 radius: Appearance.rounding.small
 
                 ColumnLayout {
@@ -85,7 +84,7 @@ StyledRect {
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: Font.DemiBold
                         text: qsTr("Source")
@@ -115,9 +114,9 @@ StyledRect {
                                 Layout.preferredWidth: 0
                                 Layout.margins: Appearance.margin.small
                                 Layout.preferredHeight: Math.max(45, Math.ceil(tileColumn.implicitHeight) + Appearance.padding.normal)
-                                border.color: index === root.sourceMode ? Qt.alpha(Colours.m3Colors.m3Primary, 0.4) : "transparent"
+                                border.color: index === root.sourceMode ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.4) : "transparent"
                                 border.width: 1
-                                color: index === root.sourceMode ? Qt.alpha(Colours.m3Colors.m3Primary, 0.2) : (sourceButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
+                                color: index === root.sourceMode ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2) : (sourceButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
                                 radius: Appearance.rounding.small
 
                                 ColumnLayout {
@@ -135,7 +134,7 @@ StyledRect {
 
                                     Icon {
                                         Layout.alignment: Qt.AlignHCenter
-                                        color: mainDelegate.index === root.sourceMode ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                                        color: mainDelegate.index === root.sourceMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                                         font.pixelSize: Appearance.fonts.size.large
                                         icon: mainDelegate.modelData.icon
                                         type: Icon.Material
@@ -144,7 +143,7 @@ StyledRect {
                                     StyledText {
                                         Layout.alignment: Qt.AlignHCenter
                                         Layout.fillWidth: true
-                                        color: mainDelegate.index === root.sourceMode ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                                        color: mainDelegate.index === root.sourceMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                                         elide: Text.ElideRight
                                         font.pixelSize: Appearance.fonts.size.normal
                                         font.weight: mainDelegate.index === root.sourceMode ? Font.DemiBold : Font.Normal
@@ -153,7 +152,7 @@ StyledRect {
                                     }
                                 }
 
-                                MArea {
+                                RippleMouseArea {
                                     id: sourceButtonMouseArea
 
                                     anchors.fill: parent
@@ -170,7 +169,7 @@ StyledRect {
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-                color: audioRowMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
+                color: audioRowMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.05) : "transparent"
                 radius: Appearance.rounding.small
 
                 RowLayout {
@@ -180,9 +179,9 @@ StyledRect {
                     spacing: Appearance.spacing.small
 
                     Icon {
-                        color: CaptureScreenVideo.includeAudio ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                        color: ScreenRecorderService.includeAudio ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: CaptureScreenVideo.includeAudio ? "mic" : "mic_off"
+                        icon: ScreenRecorderService.includeAudio ? "mic" : "mic_off"
                         type: Icon.Material
                     }
 
@@ -190,7 +189,7 @@ StyledRect {
                         id: audioLabelText
 
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         text: root.audioLabel
@@ -203,14 +202,14 @@ StyledRect {
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "chevron_right"
                         type: Icon.Material
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: audioRowMouseArea
 
                     anchors.fill: parent
@@ -223,7 +222,7 @@ StyledRect {
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-                color: settingsRowMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
+                color: settingsRowMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.05) : "transparent"
                 radius: Appearance.rounding.small
 
                 RowLayout {
@@ -236,7 +235,7 @@ StyledRect {
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "tune"
                         type: Icon.Material
@@ -244,20 +243,20 @@ StyledRect {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
                         text: qsTr("Settings")
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "chevron_right"
                         type: Icon.Material
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: settingsRowMouseArea
 
                     anchors.fill: parent
@@ -270,7 +269,7 @@ StyledRect {
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-                color: historyRowMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.05) : "transparent"
+                color: historyRowMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.05) : "transparent"
                 radius: Appearance.rounding.small
 
                 RowLayout {
@@ -283,7 +282,7 @@ StyledRect {
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "history"
                         type: Icon.Material
@@ -291,20 +290,20 @@ StyledRect {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
                         text: qsTr("Recordings")
                     }
 
                     Icon {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "chevron_right"
                         type: Icon.Material
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: historyRowMouseArea
 
                     anchors.fill: parent
@@ -335,12 +334,12 @@ StyledRect {
 
                     StyledRect {
                         Layout.preferredHeight: Appearance.spacing.normal + Appearance.spacing.large
-                        border.color: Colours.m3Colors.m3Primary
+                        border.color: ColorsService.m3Colors.m3Primary
                         border.width: 2
-                        color: pauseButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.3) : Qt.alpha(Colours.m3Colors.m3Primary, 0.2)
+                        color: pauseButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.3) : Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2)
                         implicitWidth: Math.ceil(pauseButtonRow.implicitWidth) + Appearance.margin.large + 15
                         radius: Appearance.rounding.full
-                        visible: CaptureScreenVideo.isRecording
+                        visible: ScreenRecorderService.isRecording
 
                         RowLayout {
                             id: pauseButtonRow
@@ -349,36 +348,36 @@ StyledRect {
                             spacing: Appearance.padding.small
 
                             Icon {
-                                color: Colours.m3Colors.m3Primary
+                                color: ColorsService.m3Colors.m3Primary
                                 font.pixelSize: Appearance.fonts.size.medium
-                                icon: CaptureScreenVideo.isPaused ? "play_arrow" : "pause"
+                                icon: ScreenRecorderService.isPaused ? "play_arrow" : "pause"
                                 type: Icon.Material
                             }
 
                             StyledText {
-                                color: Colours.m3Colors.m3Primary
+                                color: ColorsService.m3Colors.m3Primary
                                 font.pixelSize: Appearance.fonts.size.normal
                                 font.weight: Font.DemiBold
-                                text: CaptureScreenVideo.isPaused ? qsTr("Resume") : qsTr("Pause")
+                                text: ScreenRecorderService.isPaused ? qsTr("Resume") : qsTr("Pause")
                             }
                         }
 
-                        MArea {
+                        RippleMouseArea {
                             id: pauseButtonMouseArea
 
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             hoverEnabled: true
-                            onClicked: CaptureScreenVideo.togglePause()
+                            onClicked: ScreenRecorderService.togglePause()
                         }
                     }
 
                     StyledRect {
                         Layout.preferredHeight: Appearance.spacing.normal + Appearance.spacing.large
-                        border.color: CaptureScreenVideo.isRecording ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Red
+                        border.color: ScreenRecorderService.isRecording ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Red
                         border.width: 2
                         // qmlformat off
-                        color: CaptureScreenVideo.isRecording ? (recordButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Error, 0.3) : Qt.alpha(Colours.m3Colors.m3Error, 0.2)) : (recordButtonMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Red, 0.3) : Qt.alpha(Colours.m3Colors.m3Red, 0.2))
+                        color: ScreenRecorderService.isRecording ? (recordButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Error, 0.3) : Qt.alpha(ColorsService.m3Colors.m3Error, 0.2)) : (recordButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Red, 0.3) : Qt.alpha(ColorsService.m3Colors.m3Red, 0.2))
                         implicitWidth: Math.ceil(recordButtonRow.implicitWidth) + Appearance.margin.large + 15
                         // qmlformat on
                         radius: Appearance.rounding.full
@@ -390,10 +389,10 @@ StyledRect {
                             spacing: Appearance.padding.small
 
                             Rectangle {
-                                color: CaptureScreenVideo.isRecording ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Red
+                                color: ScreenRecorderService.isRecording ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Red
                                 implicitHeight: Appearance.margin.smaller
                                 implicitWidth: Appearance.margin.smaller
-                                radius: CaptureScreenVideo.isRecording ? Appearance.padding.small : Appearance.margin.small
+                                radius: ScreenRecorderService.isRecording ? Appearance.padding.small : Appearance.margin.small
                                 Behavior on radius {
                                     NAnim {
                                         duration: Appearance.animations.durations.small
@@ -404,31 +403,31 @@ StyledRect {
                             StyledText {
                                 id: buttonLabel
 
-                                color: CaptureScreenVideo.isRecording ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Red
+                                color: ScreenRecorderService.isRecording ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Red
                                 font.pixelSize: Appearance.fonts.size.normal
                                 font.weight: Font.DemiBold
-                                text: CaptureScreenVideo.isRecording ? qsTr("Stop") : qsTr("Start Recording")
+                                text: ScreenRecorderService.isRecording ? qsTr("Stop") : qsTr("Start Recording")
                             }
                         }
 
-                        MArea {
+                        RippleMouseArea {
                             id: recordButtonMouseArea
 
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             hoverEnabled: true
                             onClicked: {
-                                if (CaptureScreenVideo.isRecording) {
-                                    CaptureScreenVideo.stopRecording();
+                                if (ScreenRecorderService.isRecording) {
+                                    ScreenRecorderService.stopRecording();
                                 } else {
                                     switch (root.sourceMode) {
                                     case 0:
-                                        CaptureScreenVideo.startRecording("");
+                                        ScreenRecorderService.startRecording("");
                                         GlobalStates.isRecordingPanelOpen = false;
                                         break;
                                     case 1:
                                         GlobalStates.isRecordingPanelOpen = false;
-                                        ScreenCapture.openRegionSelector();
+                                        ScreenCaptureService.openRegionSelector();
                                         break;
                                     }
                                 }

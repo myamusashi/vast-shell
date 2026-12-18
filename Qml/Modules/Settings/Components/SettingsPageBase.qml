@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Services
 import qs.Core.Configs
 import qs.Components.Base
+import qs.Services.Theme
 
 import "../Components"
 
@@ -61,7 +61,7 @@ Item {
 
         StyledText {
             Layout.bottomMargin: Appearance.margin.normal
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.bold: true
             font.pixelSize: Appearance.fonts.size.extraLarge
             text: root.pageTitle

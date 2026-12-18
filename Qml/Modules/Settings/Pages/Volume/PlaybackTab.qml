@@ -8,8 +8,8 @@ import Quickshell.Widgets
 
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -31,7 +31,7 @@ SettingsCard {
         spacing: Appearance.spacing.normal
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("No active playback streams.")
             visible: root.count === 0

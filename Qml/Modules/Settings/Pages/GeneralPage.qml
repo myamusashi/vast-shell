@@ -6,9 +6,10 @@ import Quickshell
 
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
+import qs.Components.Input
+import qs.Core.States
+import qs.Services.Theme
 
 import "../Components"
 
@@ -38,7 +39,7 @@ SettingsPageBase {
         title: qsTr("Window & Focus")
 
         SettingRow {
-            description: FocusedMonitor.hasPrimaryMonitor ? qsTr("Overridden while %1 is set as the primary monitor in Hyprland Monitors.").arg(FocusedMonitor.primaryMonitorName) : qsTr("Automatically switch the active drawers to the monitor where cursor in.")
+            description: FocusedMonitorState.hasPrimaryMonitor ? qsTr("Overridden while %1 is set as the primary monitor in Hyprland Monitors.").arg(FocusedMonitorState.primaryMonitorName) : qsTr("Automatically switch the active drawers to the monitor where cursor in.")
             label: qsTr("Follow Focus Monitor:")
 
             StyledSwitch {
@@ -97,13 +98,13 @@ SettingsPageBase {
                 description: qsTr("Lower is more transparent.")
                 label: qsTr("Transparency Alpha:")
 
-                StyledSlide {
+                StyledSlider {
                     Layout.preferredWidth: 200
                     emptyRectColor: {
                         if (!enabled)
-                            Colours.m3Colors.m3OnSurface;
+                            ColorsService.m3Colors.m3OnSurface;
                         else
-                            Colours.m3Colors.m3SurfaceContainerHighest;
+                            ColorsService.m3Colors.m3SurfaceContainerHighest;
                     }
                     emptyRectOpacity: {
                         if (!enabled)
@@ -114,9 +115,9 @@ SettingsPageBase {
                     enabled: Configs.generals.transparent
                     filledRectColor: {
                         if (!enabled)
-                            Colours.m3Colors.m3OnSurface;
+                            ColorsService.m3Colors.m3OnSurface;
                         else
-                            Colours.m3Colors.m3Primary;
+                            ColorsService.m3Colors.m3Primary;
                     }
                     filledRectOpacity: {
                         if (!enabled)
@@ -127,9 +128,9 @@ SettingsPageBase {
                     from: 0.1
                     handleColor: {
                         if (!enabled)
-                            Colours.m3Colors.m3InverseOnSurface;
+                            ColorsService.m3Colors.m3InverseOnSurface;
                         else
-                            Colours.m3Colors.m3Primary;
+                            ColorsService.m3Colors.m3Primary;
                     }
                     handleOpacity: {
                         if (!enabled)
@@ -148,25 +149,12 @@ SettingsPageBase {
             SettingRow {
                 label: qsTr("How much radius blur for album cover:")
 
-                StyledSlide {
+                StyledSlider {
                     Layout.preferredWidth: 200
                     from: 1
                     to: 64
                     value: Configs.generals.coverBlurRadius
                     onMoved: Configs.generals.coverBlurRadius = value
-                }
-            }
-
-            SettingRow {
-                description: qsTr("Thickness of the glowing edge indicator when charging detected.")
-                label: qsTr("Charging indicator spreads on the screen edge:")
-
-                StyledSlide {
-                    Layout.preferredWidth: 200
-                    from: 1
-                    to: 64
-                    value: Configs.generals.chargingGlowSpread
-                    onMoved: Configs.generals.chargingGlowSpread = value
                 }
             }
         }
@@ -193,15 +181,15 @@ SettingsPageBase {
                 description: qsTr("Blur radius of the screen border and drawer shadow in pixels.")
                 label: qsTr("Shadow Blur:")
 
-                StyledSlide {
+                StyledSlider {
                     Layout.preferredWidth: 200
-                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectColor: enabled ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3OnSurface
                     emptyRectOpacity: enabled ? 1.0 : 0.12
                     enabled: Configs.generals.screenBorderShadow.enabled
-                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                     filledRectOpacity: enabled ? 1.0 : 0.38
                     from: 0
-                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3InverseOnSurface
                     handleOpacity: enabled ? 1.0 : 0.38
                     stepSize: 1
                     to: 32
@@ -214,15 +202,15 @@ SettingsPageBase {
                 description: qsTr("Opacity of the screen border and drawer shadow.")
                 label: qsTr("Shadow Opacity:")
 
-                StyledSlide {
+                StyledSlider {
                     Layout.preferredWidth: 200
-                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectColor: enabled ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3OnSurface
                     emptyRectOpacity: enabled ? 1.0 : 0.12
                     enabled: Configs.generals.screenBorderShadow.enabled
-                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                     filledRectOpacity: enabled ? 1.0 : 0.38
                     from: 0.0
-                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3InverseOnSurface
                     handleOpacity: enabled ? 1.0 : 0.38
                     popupDecimals: 2
                     stepSize: 0.05
@@ -236,15 +224,15 @@ SettingsPageBase {
                 description: qsTr("Controls how solid the shadow falloff stays before fading out (0 = soft, 1 = solid).")
                 label: qsTr("Shadow Solidity:")
 
-                StyledSlide {
+                StyledSlider {
                     Layout.preferredWidth: 200
-                    emptyRectColor: enabled ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3OnSurface
+                    emptyRectColor: enabled ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3OnSurface
                     emptyRectOpacity: enabled ? 1.0 : 0.12
                     enabled: Configs.generals.screenBorderShadow.enabled
-                    filledRectColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                    filledRectColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                     filledRectOpacity: enabled ? 1.0 : 0.38
                     from: 0.0
-                    handleColor: enabled ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3InverseOnSurface
+                    handleColor: enabled ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3InverseOnSurface
                     handleOpacity: enabled ? 1.0 : 0.38
                     popupDecimals: 2
                     stepSize: 0.05
@@ -303,7 +291,7 @@ SettingsPageBase {
             description: qsTr("Send a critical notification when battery drops to or below this percentage.")
             label: qsTr("Critical Battery Level (%):")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 1
                 showValuePopup: true

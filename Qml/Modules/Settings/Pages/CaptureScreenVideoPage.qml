@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import qs.Core.Configs
 import qs.Components.Base
 import qs.Components.Button
-import qs.Services.CaptureScreenVideo
+import qs.Services.Capture
 
 import "../Components"
 
@@ -44,7 +44,7 @@ SettingsPageBase {
                     textRole: "display"
                     onMenuItemActivated: index => {
                         Configs.captureScreenVideo.maxFps = model[index].value;
-                        CaptureScreenVideo.maxFps         = model[index].value;
+                        ScreenRecorderService.maxFps      = model[index].value;
                     }
                 }
             }
@@ -80,7 +80,7 @@ SettingsPageBase {
                     textRole: "display"
                     onMenuItemActivated: index => {
                         Configs.captureScreenVideo.quality = model[index].value;
-                        CaptureScreenVideo.quality         = model[index].value;
+                        ScreenRecorderService.quality      = model[index].value;
                     }
                 }
             }
@@ -124,7 +124,7 @@ SettingsPageBase {
                     textRole: "display"
                     onMenuItemActivated: index => {
                         Configs.captureScreenVideo.videoCodec = model[index].value;
-                        CaptureScreenVideo.videoCodec         = model[index].value;
+                        ScreenRecorderService.videoCodec      = model[index].value;
                     }
                 }
             }
@@ -160,7 +160,7 @@ SettingsPageBase {
                     textRole: "display"
                     onMenuItemActivated: index => {
                         Configs.captureScreenVideo.audioCodec = model[index].value;
-                        CaptureScreenVideo.audioCodec         = model[index].value;
+                        ScreenRecorderService.audioCodec      = model[index].value;
                     }
                 }
             }
@@ -174,7 +174,7 @@ SettingsPageBase {
                 checked: Configs.captureScreenVideo.showCursor
                 onCheckedChanged: {
                     Configs.captureScreenVideo.showCursor = checked;
-                    CaptureScreenVideo.showCursor         = checked;
+                    ScreenRecorderService.showCursor      = checked;
                 }
             }
         }
@@ -187,7 +187,7 @@ SettingsPageBase {
                 checked: Configs.captureScreenVideo.lowPower
                 onCheckedChanged: {
                     Configs.captureScreenVideo.lowPower = checked;
-                    CaptureScreenVideo.lowPower         = checked;
+                    ScreenRecorderService.lowPower      = checked;
                 }
             }
         }

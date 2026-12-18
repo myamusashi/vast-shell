@@ -2,17 +2,16 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
+import qs.Components.Drawer
 import qs.Services.Bar
+import qs.Services.Notifications
 
 Drawer {
     id: root
 
-    readonly property bool onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property bool onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
 
     alignment: Qt.AlignRight
     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
@@ -23,7 +22,7 @@ Drawer {
     edge: Qt.TopEdge
     filletRadius: 40
     length: BarPanelSizing.notificationPopupWidth(parentHoleWidth, parentHoleWidth - filletRadius)
-    open: !Configs.bar.compactNotch && onFocusedMonitor && Notifs.popups.length > 0
+    open: !Configs.bar.compactNotch && onFocusedMonitor && NotificationsService.popups.length > 0
 
     Loader {
         id: notifListLoader

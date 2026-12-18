@@ -3,15 +3,15 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.Components.Base
-import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
 import qs.Services
-
-import "Dock" as DockModule
-import "Launcher" as LauncherModule
-import "WallpaperSelector" as WallpaperModule
+import qs.Components.Drawer
+import qs.Modules.Drawers.BottomDrawers.Dock
+import qs.Modules.Drawers.BottomDrawers.Launcher
+import qs.Modules.Drawers.BottomDrawers.WallpaperSelector
+import qs.Services.Wallpaper
 
 Item {
     id: root
@@ -19,7 +19,7 @@ Item {
     required property ScreenBorder border
 
     readonly property real         availableHeight: Math.max(0, parentHoleHeight - reservedHeight)
-    readonly property real         baseDockLength: Math.round(DockServices.contentLength(maxContentWidth))
+    readonly property real         baseDockLength: Math.round(DockService.contentLength(maxContentWidth))
     readonly property list<Item>   blurMaskItems: [dockBlurMask, panelBlurMask]
     readonly property var          borderShadowCutouts: {
         if (snappedTotalDepth <= 0)
@@ -104,7 +104,7 @@ Item {
         if (deepLink === "")
             return;
 
-        LauncherServices.query     = deepLink;
+        LauncherService.query      = deepLink;
         GlobalStates.launcherQuery = "";
     }
 
@@ -116,7 +116,7 @@ Item {
         if (!root.isFocusedMonitor)
             return;
 
-        DockServices.setReservedBottomSpace(root.reservedHeight);
+        DockService.setReservedBottomSpace(root.reservedHeight);
     }
 
     height: snappedTotalDepth
@@ -258,13 +258,13 @@ Item {
     }
     Component.onCompleted: {
         root.syncReservedSpace();
-        Wallpaper.requestThumbnailChecks();
+        WallpaperService.requestThumbnailChecks();
     }
     onIsFocusedMonitorChanged: syncReservedSpace()
     onIsLauncherActiveChanged: {
         if (!isLauncherActive) {
             if (isFocusedMonitor) {
-                LauncherServices.reset();
+                LauncherService.reset();
                 GlobalStates.requestGc();
             }
             return;
@@ -275,7 +275,7 @@ Item {
         if (!isFocusedMonitor)
             return;
 
-        LauncherServices.reset();
+        LauncherService.reset();
         consumeLauncherDeepLink();
     }
     onIsWallpaperActiveChanged: {
@@ -292,7 +292,7 @@ Item {
         if (!isFocusedMonitor)
             return;
 
-        Wallpaper.wallpaperType = MediaKind.isVideo(Paths.currentWallpaper) ? 1 : 0;
+        WallpaperService.wallpaperType = MediaKindUtils.isVideo(Paths.currentWallpaper) ? 1 : 0;
     }
     onReservedHeightChanged: syncReservedSpace()
 
@@ -408,7 +408,7 @@ Item {
                 x: Math.round((root.width - width) / 2)
                 y: root.height - height
 
-                DockModule.DockRow {
+                DockRow {
                     parentWindow: root.parentWindow
                     screen: root.border.window
                 }
@@ -433,7 +433,7 @@ Item {
                     width: root.launcherLength
                     x: root.centeredScreenX(width) - root.x - panelClip.x
                     y: 0
-                    sourceComponent: LauncherModule.Launcher {}
+                    sourceComponent: Launcher {}
                 }
 
                 Item {
@@ -444,7 +444,7 @@ Item {
                     x: root.centeredScreenX(width) - root.x - panelClip.x
                     y: 0
 
-                    WallpaperModule.WallpaperSelector {}
+                    WallpaperSelector {}
                 }
             }
         }

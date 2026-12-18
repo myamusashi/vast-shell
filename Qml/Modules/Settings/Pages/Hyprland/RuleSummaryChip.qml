@@ -6,17 +6,16 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Rectangle {
     id: root
 
     readonly property string resolvedTooltipText: root.tooltipText !== "" ? root.tooltipText : (chipText.truncated ? root.text : "")
 
-    property color           backgroundColor: Colours.m3Colors.m3SurfaceContainerHighest
+    property color           backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHighest
     property color           borderColor: "transparent"
-    property color           contentColor: Colours.m3Colors.m3OnSurfaceVariant
+    property color           contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
     property string          iconName: ""
     property real            maximumWidth: 260
     property bool            monospace: false

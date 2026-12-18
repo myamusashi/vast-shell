@@ -4,22 +4,24 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
 
-    readonly property bool   authenticationFailed: PolAgent.agent?.flow?.failed ?? false // qmllint disable
-    readonly property bool   responseVisible: PolAgent.agent?.flow?.responseVisible ?? false // qmllint disable
-    readonly property bool   supplementaryIsError: PolAgent.agent?.flow?.supplementaryIsError ?? false // qmllint disable
+    readonly property bool   authenticationFailed: PolkitAgentService.agent?.flow?.failed ?? false // qmllint disable
+    readonly property bool   responseVisible: PolkitAgentService.agent?.flow?.responseVisible ?? false // qmllint disable
+    readonly property bool   supplementaryIsError: PolkitAgentService.agent?.flow?.supplementaryIsError ?? false // qmllint disable
 
     property alias           passwordInput: passwordField
 
     // AuthFlow state; null-safe because the flow only exists during an active request.
-    readonly property string supplementaryMessage: PolAgent.agent?.flow?.supplementaryMessage ?? "" // qmllint disable
+    readonly property string supplementaryMessage: PolkitAgentService.agent?.flow?.supplementaryMessage ?? "" // qmllint disable
 
     function                 cancel() {
         passwordField.text = "";
-        PolAgent.cancel();
+        PolkitAgentService.cancel();
     }
 
     function                 submit() {
@@ -27,19 +29,19 @@ ColumnLayout {
 
         passwordField.text = "";
         if (response.length > 0)
-            PolAgent.submit(response);
+            PolkitAgentService.submit(response);
     }
 
     spacing: Appearance.spacing.small
 
     StyledText {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.medium
         font.weight: Font.Medium
         maximumLineCount: 3
-        text: PolAgent.agent?.flow?.inputPrompt ?? "" // qmllint disable
+        text: PolkitAgentService.agent?.flow?.inputPrompt ?? "" // qmllint disable
         visible: text !== ""
         wrapMode: Text.Wrap
     }
@@ -60,7 +62,7 @@ ColumnLayout {
 
     StyledText {
         Layout.fillWidth: true
-        color: root.supplementaryIsError ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurfaceVariant
+        color: root.supplementaryIsError ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurfaceVariant
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
         font.weight: Font.Medium
@@ -72,7 +74,7 @@ ColumnLayout {
 
     StyledText {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3Error
+        color: ColorsService.m3Colors.m3Error
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
         font.weight: Font.Medium

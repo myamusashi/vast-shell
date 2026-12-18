@@ -103,7 +103,7 @@ LazyLoader {
                 MenuItem {
                     label: qsTr("Open")
                     onTriggered: {
-                        DockServices.activatePinned(root.currentEntry);
+                        DockService.activatePinned(root.currentEntry);
                         root.closeMenu();
                     }
                 }
@@ -111,16 +111,16 @@ LazyLoader {
                 MenuItem {
                     label: qsTr("New Window")
                     onTriggered: {
-                        DockServices.launchEntry(root.currentEntry);
+                        DockService.launchEntry(root.currentEntry);
                         root.closeMenu();
                     }
                 }
 
                 MenuItem {
-                    label: DockServices.pinnedIds.includes(root.currentEntry ? root.currentEntry.id : "") ? qsTr("Unpin from Dock") : qsTr("Pin to Dock")
+                    label: DockService.pinnedIds.includes(root.currentEntry ? root.currentEntry.id : "") ? qsTr("Unpin from Dock") : qsTr("Pin to Dock")
                     onTriggered: {
                         if (root.currentEntry)
-                            DockServices.togglePin(root.currentEntry.id);
+                            DockService.togglePin(root.currentEntry.id);
                         root.closeMenu();
                     }
                 }
@@ -137,10 +137,10 @@ LazyLoader {
 
                 MenuItem {
                     label: qsTr("Close All Windows")
-                    visible: root.currentEntry !== null && DockServices.runningEntryIds.includes(root.currentEntry.id)
+                    visible: root.currentEntry !== null && DockService.runningEntryIds.includes(root.currentEntry.id)
                     onTriggered: {
                         if (root.currentEntry)
-                            DockServices.closeAllWindows(root.currentEntry.id);
+                            DockService.closeAllWindows(root.currentEntry.id);
                         root.closeMenu();
                     }
                 }

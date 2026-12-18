@@ -8,8 +8,8 @@ import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -34,17 +34,17 @@ Item {
     required property string workspaceName
     required property var    workspaceToplevels
 
-    readonly property color  cardBorderColor: OverviewServices.workspaceCardBorderColor(root.isDragOver, root.isKeyboardFocused, root.isSelected, root.isHovered)
+    readonly property color  cardBorderColor: OverviewService.workspaceCardBorderColor(root.isDragOver, root.isKeyboardFocused, root.isSelected, root.isHovered)
     readonly property int    cardBorderWidth: (root.isKeyboardFocused || root.isDragOver) ? 2 : 1
     readonly property int    elevationLevel: (root.isKeyboardFocused || root.isDragOver) ? 3 : ((root.isSelected || root.isHovered) ? 2 : 1)
     readonly property color  headerTextColor: {
         if (root.isDragOver)
-            return Colours.m3Colors.m3Tertiary;
+            return ColorsService.m3Colors.m3Tertiary;
         if (root.isMonitorActive || root.isKeyboardFocused)
-            return Colours.m3Colors.m3Primary;
-        return Colours.m3Colors.m3OnSurface;
+            return ColorsService.m3Colors.m3Primary;
+        return ColorsService.m3Colors.m3OnSurface;
     }
-    readonly property string resolvedLabel: OverviewServices.workspaceLabel(root.workspaceAddress, root.workspaceName, root.isNewWorkspaceCard)
+    readonly property string resolvedLabel: OverviewService.workspaceLabel(root.workspaceAddress, root.workspaceName, root.isNewWorkspaceCard)
 
     signal                   clicked(string workspaceAddress)
     signal                   doubleClicked(string workspaceAddress)
@@ -76,7 +76,7 @@ Item {
         }
 
         color: "transparent"
-        border.color: root.isDragOver ? Qt.alpha(Colours.m3Colors.m3Tertiary, 0.35) : Qt.alpha(Colours.m3Colors.m3Primary, 0.28)
+        border.color: root.isDragOver ? Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35) : Qt.alpha(ColorsService.m3Colors.m3Primary, 0.28)
         border.width: 3
         radius: cardContainer.radius + 3
         visible: root.isKeyboardFocused || root.isDragOver
@@ -89,7 +89,7 @@ Item {
         border.color: root.cardBorderColor
         border.width: root.cardBorderWidth
         clip: true
-        color: (root.isSelected || root.isKeyboardFocused) ? Colours.m3Colors.m3SurfaceContainerHighest : Colours.m3Colors.m3SurfaceContainerHigh
+        color: (root.isSelected || root.isKeyboardFocused) ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3SurfaceContainerHigh
         radius: Appearance.rounding.small
         Behavior on border.color {
             CAnim {
@@ -102,14 +102,14 @@ Item {
             }
         }
 
-        MArea {
+        RippleMouseArea {
             id: cardMouseArea
 
             acceptedButtons: Qt.LeftButton
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
             hoverEnabled: root.allowHover
-            layerColor: Colours.m3Colors.m3Primary
+            layerColor: ColorsService.m3Colors.m3Primary
             layerRadius: cardContainer.radius
             onClicked: root.clicked(root.workspaceAddress)
             onDoubleClicked: {
@@ -141,7 +141,7 @@ Item {
 
                 Icon {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3Tertiary
+                    color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
                     icon: "arrow_downward"
                     visible: root.isDragOver
@@ -149,14 +149,14 @@ Item {
 
                 Icon {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3Tertiary
+                    color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
                     icon: "lock"
                     visible: !root.isDragOver && root.isLockedSource
                 }
 
                 StyledRect {
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     implicitHeight: 6
                     implicitWidth: 6
                     radius: 3
@@ -169,7 +169,7 @@ Item {
 
                 Layout.fillHeight: true
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3SurfaceContainerLow
+                color: ColorsService.m3Colors.m3SurfaceContainerLow
                 radius: Math.max(4, Appearance.rounding.small - 4)
 
                 Image {
@@ -184,7 +184,7 @@ Item {
 
                 StyledRect {
                     anchors.fill: parent
-                    color: Qt.alpha(Colours.m3Colors.m3Surface, 0.35)
+                    color: Qt.alpha(ColorsService.m3Colors.m3Surface, 0.35)
                     visible: !root.isNewWorkspaceCard && root.wallpaperSource !== ""
                 }
 
@@ -209,15 +209,15 @@ Item {
                             required property int      index
                             required property var      modelData
 
-                            readonly property var      entry: DockServices.entryForToplevel(modelData)
+                            readonly property var      entry: DockService.entryForToplevel(modelData)
                             readonly property var      ipc: modelData?.lastIpcObject ?? null
                             readonly property bool     isDragged: root.draggedWindowAddress !== "" && root.draggedWindowAddress === (modelData?.address ?? "")
-                            readonly property var      tileMetrics: OverviewServices.miniTileMetrics(ipc, index, root.monitorX, root.monitorY, root.monitorWidth, root.monitorHeight)
+                            readonly property var      tileMetrics: OverviewService.miniTileMetrics(ipc, index, root.monitorX, root.monitorY, root.monitorWidth, root.monitorHeight)
                             readonly property Toplevel waylandHandle: modelData?.wayland ?? null // qmllint disable
 
-                            border.color: (miniTileMouseArea.containsMouse && root.allowTileDrag) ? Colours.m3Colors.m3Primary : Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.9)
+                            border.color: (miniTileMouseArea.containsMouse && root.allowTileDrag) ? ColorsService.m3Colors.m3Primary : Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.9)
                             border.width: 1
-                            color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.9)
+                            color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.9)
                             height: Math.max(18, Math.round(miniTileContainer.height * tileMetrics.height))
                             opacity: miniTile.isDragged ? 0.35 : 1.0
                             radius: 4
@@ -291,7 +291,7 @@ Item {
                                     if (!pressed)
                                         return;
                                     const currentScenePoint = mapToItem(null, mouse.x, mouse.y);
-                                    if (!dragActive && OverviewServices.hasExceededDragThreshold(currentScenePoint, pressScenePoint, dragThreshold)) {
+                                    if (!dragActive && OverviewService.hasExceededDragThreshold(currentScenePoint, pressScenePoint, dragThreshold)) {
                                         dragActive = true;
                                         root.toplevelDragStarted(miniTile.modelData, currentScenePoint.x, currentScenePoint.y);
                                     }
@@ -318,7 +318,7 @@ Item {
 
                 Icon {
                     anchors.centerIn: parent
-                    color: root.isKeyboardFocused || root.isDragOver ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                    color: root.isKeyboardFocused || root.isDragOver ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.extraLarge
                     icon: "add"
                     visible: root.isNewWorkspaceCard
@@ -332,7 +332,7 @@ Item {
 
                 StyledRect {
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     height: 4
                     radius: 2
                     width: (!root.isNewWorkspaceCard && root.isMonitorActive) ? 28 : 0

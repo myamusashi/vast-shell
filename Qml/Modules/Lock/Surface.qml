@@ -9,7 +9,8 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 WlSessionLockSurface {
     id: root
@@ -18,26 +19,26 @@ WlSessionLockSurface {
     required property Pam           pam
 
     readonly property bool          hasOpenOverlay: islandExpanded || bottomItem.mediaExpanded
-    readonly property bool          isVideoWallpaper: MediaKind.isVideo(Paths.currentWallpaper)
+    readonly property bool          isVideoWallpaper: MediaKindUtils.isVideo(Paths.currentWallpaper)
     readonly property list<string>  maskChars: ["║", "║▌█", "║▌", "▌│", "█║", "𝄂▌║", "▌│", "█║", "𝄂▌║"]
     readonly property color         maskColor: {
         if (root.showErrorMessage)
-            return Colours.m3Colors.m3Error;
+            return ColorsService.m3Colors.m3Error;
         if (root.pam?.isUnlock ?? false)
-            return Colours.m3Colors.m3Green;
+            return ColorsService.m3Colors.m3Green;
         if (root.pam?.unlockInProgress ?? false)
-            return Colours.m3Colors.m3OnSurface;
+            return ColorsService.m3Colors.m3OnSurface;
         if (root.inputBuffer.length > 0)
-            return Colours.m3Colors.m3Primary;
-        return Colours.m3Colors.m3OnSurface;
+            return ColorsService.m3Colors.m3Primary;
+        return ColorsService.m3Colors.m3OnSurface;
     }
     readonly property bool          playLiveVideo: root.isVideoWallpaper && Configs.lockscreen.playVideoWallpaper
     readonly property string        staticWallpaperSource: {
         if (root.playLiveVideo || Paths.currentWallpaper === "")
             return "";
         if (root.isVideoWallpaper)
-            return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
-        const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+            return "file://" + MediaKindUtils.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + WallpaperService.thumbnailVersion;
+        const resolvedPath = MediaKindUtils.staticPathFor(Paths.currentWallpaper);
         return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
     }
     readonly property string        videoWallpaperSource: {
@@ -265,7 +266,7 @@ WlSessionLockSurface {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Colours.m3Colors.m3Surface
+                    color: ColorsService.m3Colors.m3Surface
                 }
 
                 Image {
@@ -313,7 +314,7 @@ WlSessionLockSurface {
 
             Rectangle {
                 anchors.fill: parent
-                color: Colours.m3Colors.m3Scrim
+                color: ColorsService.m3Colors.m3Scrim
                 opacity: Configs.lockscreen.scrimOpacity
             }
         }
@@ -488,7 +489,7 @@ WlSessionLockSurface {
 
             ScriptAction {
                 script: {
-                    bottomItem.lockIcon.color = Colours.m3Colors.m3Green;
+                    bottomItem.lockIcon.color = ColorsService.m3Colors.m3Green;
                     bottomItem.iconName       = "lock_open_right";
                 }
             }

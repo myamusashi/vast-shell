@@ -4,9 +4,10 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
-import qs.Widgets as Wid
+import qs.Widgets.Bar
+import qs.Widgets.Bar.Tray
+import qs.Components.Drawer
 
 RowLayout {
     id: root
@@ -17,40 +18,40 @@ RowLayout {
     property bool                  compactMode: false
     property var                   notchController: null
 
-    Wid.Clock {
+    ClockWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
         notchController: root.notchController
     }
 
-    Wid.NotificationDots {
+    NotificationDotsWidget {
         Layout.alignment: Qt.AlignVCenter
         notchController: root.notchController
     }
 
-    Wid.Tray {
+    TrayWidget {
         Layout.alignment: Qt.AlignVCenter
         monitor: root.monitor
         notchController: root.notchController
         screenBorder: root.screenBorder
     }
 
-    Wid.KdeConnect {
+    KdeConnectWidget {
         Layout.alignment: Qt.AlignVCenter
     }
 
-    Wid.Battery {
+    BatteryWidget {
         Layout.alignment: Qt.AlignVCenter
         heightBattery: Math.max(12, Math.min(18, Math.round(root.height * 0.54)))
         widthBattery: Math.round(heightBattery * 2)
     }
 
-    Wid.Sound {
+    SoundWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
     }
 
-    Wid.Privacy {
+    PrivacyWidget {
         Layout.alignment: Qt.AlignVCenter
         visible: Configs.privacy.enablePrivacyIndicator
     }

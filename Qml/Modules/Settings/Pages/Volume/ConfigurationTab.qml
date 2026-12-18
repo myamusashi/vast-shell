@@ -5,9 +5,9 @@ import QtQuick.Layouts
 import Vast.Audio
 
 import qs.Core.Configs
-import qs.Services
 import qs.Components.Base
-import qs.Widgets
+import qs.Widgets.Shared
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -36,7 +36,7 @@ ColumnLayout {
     }
 
     StyledText {
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         font.pixelSize: Appearance.fonts.size.normal
         text: qsTr("No audio cards detected.")
         visible: root.count === 0
@@ -53,7 +53,7 @@ ColumnLayout {
 
             title: cardDelegate.description || cardDelegate.name
 
-            AudioProfiles {
+            AudioProfilesControl {
                 Layout.fillWidth: true
                 card: cardDelegate.card
             }

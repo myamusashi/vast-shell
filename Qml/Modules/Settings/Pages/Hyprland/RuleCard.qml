@@ -7,8 +7,7 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Rectangle {
     id: root
@@ -105,13 +104,13 @@ Rectangle {
     Layout.fillWidth: true
     border.color: {
         if (root.invalid)
-            return Colours.m3Colors.m3Error;
+            return ColorsService.m3Colors.m3Error;
         if (root.expanded)
-            return Colours.m3Colors.m3Primary;
-        return Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.55);
+            return ColorsService.m3Colors.m3Primary;
+        return Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.55);
     }
     border.width: root.invalid ? 2 : 1
-    color: Colours.m3Colors.m3SurfaceContainer
+    color: ColorsService.m3Colors.m3SurfaceContainer
     implicitHeight: cardLayout.implicitHeight + (Appearance.margin.normal * 2)
     radius: Appearance.rounding.normal
     Component.onCompleted: {
@@ -139,8 +138,8 @@ Rectangle {
 
             RuleSummaryChip {
                 Layout.alignment: Qt.AlignVCenter
-                backgroundColor: Colours.m3Colors.m3SurfaceContainerHighest
-                contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHighest
+                contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                 maximumWidth: 64
                 monospace: true
                 text: `#${root.ruleOrderIndex + 1}`
@@ -183,7 +182,7 @@ Rectangle {
                         readonly property bool untitled: root.customName === "" && root.allMatchSummaries.length === 0
 
                         Layout.fillWidth: true
-                        color: untitled ? Colours.m3Colors.m3OnSurfaceVariant : Colours.m3Colors.m3OnSurface
+                        color: untitled ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3OnSurface
                         elide: Text.ElideRight
                         font.italic: untitled
                         font.pixelSize: Appearance.fonts.size.normal
@@ -194,16 +193,16 @@ Rectangle {
 
                     RuleSummaryChip {
                         Layout.alignment: Qt.AlignVCenter
-                        backgroundColor: Colours.m3Colors.m3SurfaceContainerHighest
-                        contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                        backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHighest
+                        contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                         text: qsTr("Disabled")
                         visible: !root.ruleEnabled && !root.expanded
                     }
 
                     RuleSummaryChip {
                         Layout.alignment: Qt.AlignVCenter
-                        backgroundColor: Colours.m3Colors.m3ErrorContainer
-                        contentColor: Colours.m3Colors.m3OnErrorContainer
+                        backgroundColor: ColorsService.m3Colors.m3ErrorContainer
+                        contentColor: ColorsService.m3Colors.m3OnErrorContainer
                         iconName: "error"
                         text: root.ruleProblems.length === 1 ? qsTr("1 issue") : qsTr("%1 issues").arg(root.ruleProblems.length)
                         tooltipText: root.ruleProblems.join("\n")
@@ -225,7 +224,7 @@ Rectangle {
                 buttonEnabled: root.reorderAllowed && root.ruleOrderIndex > 0
                 color: "transparent"
                 disabledTooltipText: root.reorderAllowed ? qsTr("Already at top") : qsTr("Clear filter to reorder rules")
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "keyboard_arrow_up"
                 size: "small"
                 tooltipText: qsTr("Move rule up")
@@ -237,7 +236,7 @@ Rectangle {
                 buttonEnabled: root.reorderAllowed && root.ruleOrderIndex < root.ruleCount - 1
                 color: "transparent"
                 disabledTooltipText: root.reorderAllowed ? qsTr("Already at bottom") : qsTr("Clear filter to reorder rules")
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "keyboard_arrow_down"
                 size: "small"
                 tooltipText: qsTr("Move rule down")
@@ -247,7 +246,7 @@ Rectangle {
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
                 color: "transparent"
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "content_copy"
                 size: "small"
                 tooltipText: qsTr("Duplicate rule")
@@ -261,7 +260,7 @@ Rectangle {
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
                 color: "transparent"
-                icon.color: Colours.m3Colors.m3Error
+                icon.color: ColorsService.m3Colors.m3Error
                 icon.name: "delete"
                 size: "small"
                 tooltipText: qsTr("Delete rule")
@@ -273,8 +272,8 @@ Rectangle {
 
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
-                color: root.expanded ? Colours.m3Colors.m3PrimaryContainer : "transparent"
-                icon.color: root.expanded ? Colours.m3Colors.m3OnPrimaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+                color: root.expanded ? ColorsService.m3Colors.m3PrimaryContainer : "transparent"
+                icon.color: root.expanded ? ColorsService.m3Colors.m3OnPrimaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: root.expanded ? "expand_less" : "expand_more"
                 size: "small"
                 tooltipText: root.expanded ? qsTr("Collapse rule") : qsTr("Expand rule")
@@ -297,8 +296,8 @@ Rectangle {
                 width: parent.width
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3ErrorContainer
-                    contentColor: Colours.m3Colors.m3OnErrorContainer
+                    backgroundColor: ColorsService.m3Colors.m3ErrorContainer
+                    contentColor: ColorsService.m3Colors.m3OnErrorContainer
                     text: qsTr("No match properties")
                     visible: root.allMatchSummaries.length === 0
                 }
@@ -308,15 +307,15 @@ Rectangle {
                     delegate: RuleSummaryChip {
                         required property string modelData
 
-                        backgroundColor: Colours.m3Colors.m3PrimaryContainer
-                        contentColor: Colours.m3Colors.m3OnPrimaryContainer
+                        backgroundColor: ColorsService.m3Colors.m3PrimaryContainer
+                        contentColor: ColorsService.m3Colors.m3OnPrimaryContainer
                         text: modelData
                     }
                 }
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3PrimaryContainer
-                    contentColor: Colours.m3Colors.m3OnPrimaryContainer
+                    backgroundColor: ColorsService.m3Colors.m3PrimaryContainer
+                    contentColor: ColorsService.m3Colors.m3OnPrimaryContainer
                     monospace: true
                     text: `+${root.allMatchSummaries.length - root.maxMatchChips}`
                     tooltipText: root.overflowMatchTooltip
@@ -331,15 +330,15 @@ Rectangle {
                         id: arrowIcon
 
                         anchors.centerIn: parent
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
                         icon: "arrow_forward"
                     }
                 }
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3SurfaceContainerHighest
-                    contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                    backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHighest
+                    contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                     text: qsTr("No effects")
                     visible: root.allEffectSummaries.length === 0
                 }
@@ -349,15 +348,15 @@ Rectangle {
                     delegate: RuleSummaryChip {
                         required property string modelData
 
-                        backgroundColor: Colours.m3Colors.m3SecondaryContainer
-                        contentColor: Colours.m3Colors.m3OnSecondaryContainer
+                        backgroundColor: ColorsService.m3Colors.m3SecondaryContainer
+                        contentColor: ColorsService.m3Colors.m3OnSecondaryContainer
                         text: modelData
                     }
                 }
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3SecondaryContainer
-                    contentColor: Colours.m3Colors.m3OnSecondaryContainer
+                    backgroundColor: ColorsService.m3Colors.m3SecondaryContainer
+                    contentColor: ColorsService.m3Colors.m3OnSecondaryContainer
                     monospace: true
                     text: `+${root.allEffectSummaries.length - root.maxEffectChips}`
                     tooltipText: root.overflowEffectTooltip

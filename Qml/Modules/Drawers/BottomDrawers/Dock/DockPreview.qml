@@ -11,7 +11,10 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
+import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
+import qs.Widgets.Shared
 
 Scope {
     id: root
@@ -22,7 +25,7 @@ Scope {
     readonly property real      cellGap: Appearance.margin.small
     readonly property real      cellSize: 150
     readonly property int       columns: 3
-    readonly property var       hoveredToplevels: DockServices.scopedToplevelsForEntry(root.hoveredEntryId)
+    readonly property var       hoveredToplevels: DockService.scopedToplevelsForEntry(root.hoveredEntryId)
     readonly property real      maxBoardHeight: {
         const naturalHeight = 3 * root.cellSize + 2 * root.cellGap + root.cardPadding * 2;
         const targetScreen  = root.parentWindow ? root.parentWindow.screen : null;
@@ -71,7 +74,7 @@ Scope {
         const toplevel = root.orderedToplevels[index];
         if (!toplevel)
             return;
-        DockServices.focusToplevel(toplevel);
+        DockService.focusToplevel(toplevel);
         root.closePopup();
     }
 
@@ -114,7 +117,7 @@ Scope {
     }
 
     function                    showForIcon(entryId: string, iconLeft: real, iconTop: real, iconWidth: real, iconHeight: real): void {
-        const toplevels = DockServices.scopedToplevelsForEntry(entryId);
+        const toplevels = DockService.scopedToplevelsForEntry(entryId);
 
         if (toplevels.length === 0) {
             root.closePopup();
@@ -199,7 +202,7 @@ Scope {
                 id: board
 
                 anchors.bottom: parent.bottom
-                border.color: Colours.m3Colors.m3OutlineVariant
+                border.color: ColorsService.m3Colors.m3OutlineVariant
                 border.width: 1
                 color: GlobalStates.drawerColors
                 height: Math.max(1, root.boardHeight)
@@ -231,8 +234,12 @@ Scope {
 
                         Repeater {
                             model: root.shownCount
-                            delegate: PreviewCell {
+                            delegate: ToplevelPreviewCell {
+                                captureActive: root.showing
+                                cellSize: root.cellSize
+                                interactive: true
                                 toplevel: root.orderedToplevels[index]
+                                onActivated: cellIndex => root.activatePreview(cellIndex)
                                 onContextMenuRequested: (targetToplevel, windowX, windowY) => root.openPreviewContextMenu(targetToplevel, windowX, windowY, popupWindow.height)
                             }
                         }
@@ -266,90 +273,5 @@ Scope {
             }
         }
         onWindowFocused: root.closePopup()
-    }
-
-    component PreviewCell: StyledRect {
-        id: cell
-
-        required property int index
-        required property var toplevel
-
-        property var          toplevelData: toplevel?.lastIpcObject
-        property var          waylandHandle: toplevel?.wayland ?? null
-
-        signal                contextMenuRequested(var targetToplevel, real windowX, real windowY)
-
-        border.color: Colours.m3Colors.m3OutlineVariant
-        border.width: 1
-        clip: true
-        color: Colours.m3Colors.m3SurfaceContainerHigh
-        implicitHeight: root.cellSize
-        implicitWidth: root.cellSize
-        radius: Appearance.rounding.small
-
-        ScreencopyView {
-            anchors.centerIn: parent
-            captureSource: root.showing ? cell.waylandHandle : null
-            constraintSize: Qt.size(Math.floor(cell.width - Appearance.margin.small * 2), Math.floor(cell.height - Appearance.margin.small * 2))
-            height: implicitHeight
-            live: false
-            opacity: 0.5
-            width: implicitWidth
-        }
-
-        ColumnLayout {
-
-            function iconForToplevel(toplevel: var): string {
-                const windowClass = toplevel?.class;
-                const entry       = windowClass ? DesktopEntries.heuristicLookup(windowClass) : null;
-                return entry?.icon ? Quickshell.iconPath(entry.icon, "image-missing") : "";
-            }
-
-            anchors {
-                left: parent.left
-                leftMargin: Appearance.margin.small
-                right: parent.right
-                rightMargin: Appearance.margin.small
-                verticalCenter: parent.verticalCenter
-            }
-
-            spacing: 2
-
-            IconImage {
-                Layout.alignment: Qt.AlignCenter
-                asynchronous: false
-                backer.cache: true
-                implicitSize: Math.round(Appearance.fonts.size.large * 1.5)
-                source: parent.iconForToplevel(cell?.toplevelData)
-                visible: source !== ""
-            }
-
-            StyledText {
-                Layout.alignment: Qt.AlignCenter
-                Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurface
-                elide: Text.ElideRight
-                font.pixelSize: Appearance.fonts.size.small
-                horizontalAlignment: Text.AlignHCenter
-                maximumLineCount: 2
-                text: cell?.toplevelData?.title ?? ""
-                verticalAlignment: Text.AlignVCenter
-                wrapMode: Text.Wrap
-            }
-        }
-
-        MouseArea {
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            onClicked: mouse => {
-                if (mouse.button === Qt.RightButton) {
-                    const point = cell.mapToItem(null, mouse.x, mouse.y);
-                    cell.contextMenuRequested(cell.toplevel, Math.round(point.x), Math.round(point.y));
-                    return;
-                }
-                root.activatePreview(cell.index);
-            }
-        }
     }
 }

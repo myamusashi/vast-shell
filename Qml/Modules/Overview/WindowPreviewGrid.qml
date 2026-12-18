@@ -6,8 +6,8 @@ import Quickshell
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -27,7 +27,7 @@ Item {
     readonly property real   cardAspectRatio: Math.max(1.2, Math.min(2.0, root.monitorAspectRatio))
     readonly property int    cardSpacing: Appearance.spacing.large
     readonly property int    gridColumns: gridMetrics.columns
-    readonly property var    gridMetrics: OverviewServices.computeGridMetrics(root.toplevels.length, root.width - Appearance.margin.large * 2, root.height - Appearance.margin.large * 2, root.cardAspectRatio, root.cardSpacing)
+    readonly property var    gridMetrics: OverviewService.computeGridMetrics(root.toplevels.length, root.width - Appearance.margin.large * 2, root.height - Appearance.margin.large * 2, root.cardAspectRatio, root.cardSpacing)
     readonly property int    gridRows: gridMetrics.rows
 
     signal                   windowActivated(var toplevel)
@@ -86,9 +86,9 @@ Item {
 
     StyledRect {
         anchors.centerIn: parent
-        border.color: Colours.m3Colors.m3OutlineVariant
+        border.color: ColorsService.m3Colors.m3OutlineVariant
         border.width: 1
-        color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.85)
+        color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.85)
         implicitHeight: emptyLayout.implicitHeight + Appearance.padding.large * 4
         implicitWidth: Math.max(280, emptyLayout.implicitWidth + Appearance.padding.large * 4)
         radius: Appearance.rounding.large
@@ -102,14 +102,14 @@ Item {
 
             Icon {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.extraLarge * 1.5
                 icon: "desktop_windows"
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.Medium
                 text: qsTr("No open windows in Workspace %1").arg(root.workspaceAddress)
@@ -121,9 +121,9 @@ Item {
         id: dropTargetOverlay
 
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3Tertiary
+        border.color: ColorsService.m3Colors.m3Tertiary
         border.width: 2
-        color: Qt.alpha(Colours.m3Colors.m3Tertiary, 0.08)
+        color: Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.08)
         opacity: root.isDropTarget ? 1.0 : 0.0
         radius: Appearance.rounding.large
         visible: opacity > 0.001
@@ -142,9 +142,9 @@ Item {
                 horizontalCenter: parent.horizontalCenter
             }
 
-            border.color: Colours.m3Colors.m3Tertiary
+            border.color: ColorsService.m3Colors.m3Tertiary
             border.width: 1
-            color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.94)
+            color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHighest, 0.94)
             implicitHeight: dropBannerRow.implicitHeight + Appearance.padding.small * 2
             implicitWidth: dropBannerRow.implicitWidth + Appearance.padding.large * 2
             radius: Appearance.rounding.full
@@ -157,14 +157,14 @@ Item {
 
                 Icon {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3Tertiary
+                    color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
                     icon: "arrow_downward"
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.small
                     font.weight: Font.DemiBold
                     text: qsTr("Drop to move to Workspace %1").arg(root.workspaceAddress)

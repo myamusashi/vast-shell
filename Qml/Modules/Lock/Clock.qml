@@ -7,7 +7,7 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 WrapperRectangle {
     id: root
@@ -23,7 +23,7 @@ WrapperRectangle {
 
         StyledText {
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             font.weight: Font.Medium
             text: Qt.formatDateTime(Time.date, "ddd, d MMM")
@@ -33,12 +33,12 @@ WrapperRectangle {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredHeight: 14
             Layout.preferredWidth: 1
-            color: Colours.m3Colors.m3OutlineVariant
+            color: ColorsService.m3Colors.m3OutlineVariant
         }
 
         StyledText {
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.extraLarge
             font.weight: Font.DemiBold
             renderType: Text.NativeRendering

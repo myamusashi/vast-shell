@@ -8,8 +8,8 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -23,7 +23,7 @@ Item {
     required property string kind
     required property string name
 
-    readonly property bool   isPinned: root.kind === "app" && DockServices.pinnedIds.includes(root.itemId)
+    readonly property bool   isPinned: root.kind === "app" && DockService.pinnedIds.includes(root.itemId)
 
     signal                   rowClicked(int rowIndex)
     signal                   rowHovered(int rowIndex)
@@ -31,7 +31,7 @@ Item {
     implicitHeight: Math.max(50, Math.ceil(rowContent.implicitHeight) + Appearance.padding.small * 2)
     implicitWidth: 300
 
-    MArea {
+    RippleMouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: root.rowClicked(root.index)
@@ -62,7 +62,7 @@ Item {
 
             Icon {
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.larger
                 icon: root.icon
                 visible: root.kind === "file"
@@ -76,17 +76,17 @@ Item {
             spacing: 2
 
             HighlightText {
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.large
                 font.weight: Font.DemiBold
                 fullText: root.name
-                searchText: LauncherServices.rowSearchText
+                searchText: LauncherService.rowSearchText
                 width: parent.width
             }
 
             StyledText {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 text: root.comment
@@ -106,16 +106,16 @@ Item {
 
             Icon {
                 anchors.centerIn: parent
-                color: root.isPinned ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                color: root.isPinned ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.large
                 icon: root.isPinned ? "keep" : "keep_off"
             }
 
-            MArea {
+            RippleMouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 layerRadius: Appearance.rounding.normal
-                onClicked: DockServices.togglePin(root.itemId)
+                onClicked: DockService.togglePin(root.itemId)
                 onEntered: root.rowHovered(root.index)
             }
 

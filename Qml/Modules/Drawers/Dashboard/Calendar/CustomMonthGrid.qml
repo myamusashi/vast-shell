@@ -6,6 +6,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -88,7 +89,7 @@ Item {
     StyledRect {
         id: hoverHighlight
 
-        color: Colours.m3Colors.m3SurfaceVariant
+        color: ColorsService.m3Colors.m3SurfaceVariant
         height: root.cellHeight
         radius: Appearance.rounding.small
         visible: root.hoveredInCurrentMonth
@@ -98,7 +99,7 @@ Item {
 
         StyledRect {
             anchors.fill: parent
-            color: Colours.m3Colors.m3Primary
+            color: ColorsService.m3Colors.m3Primary
             opacity: gridMouseArea.pressed ? 0.2 : 0.08
             radius: parent.radius
         }
@@ -109,11 +110,11 @@ Item {
             text: {
                 if (!root.hoveredInCurrentMonth || !Configs.generals.showHolidays)
                     return "";
-                HolidayModel.holidaysByDate;
+                HolidayService.holidaysByDate;
                 const cell = root.cells[root.hoveredIndex];
                 if (!cell)
                     return "";
-                return HolidayModel.getHolidaysForDate(cell.isoDate).map(h => h.name).join(" • ");
+                return HolidayService.getHolidaysForDate(cell.isoDate).map(h => h.name).join(" • ");
             }
         }
     }
@@ -135,7 +136,7 @@ Item {
     StyledRect {
         id: todayRing
 
-        border.color: Colours.m3Colors.m3Primary
+        border.color: ColorsService.m3Colors.m3Primary
         border.width: 2
         color: "transparent"
         height: root.cellHeight - 2

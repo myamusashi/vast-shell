@@ -9,7 +9,7 @@ import qs.Services
 DialogBox {
     id: root
 
-    activeAsync: PolAgent.agent?.isActive
+    activeAsync: PolkitAgentService.agent?.isActive
     cardPaddingHeight: 32
 
     // Compact card proportions for the auth prompt.

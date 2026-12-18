@@ -8,8 +8,9 @@ import qs.Components.Button
 import qs.Components.Dialog.FileDialog
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -18,18 +19,18 @@ Rectangle {
 
     required property string modelData
 
-    readonly property var    availableModes: MonitorServices.liveMonitorFor(modelData)?.lastIpcObject?.availableModes ?? []
+    readonly property var    availableModes: MonitorService.liveMonitorFor(modelData)?.lastIpcObject?.availableModes ?? []
     readonly property var    cmValues: ["auto", "srgb", "dcip3", "dp3", "adobe", "wide", "edid", "hdr", "hdredid"]
     readonly property var    entry: item.entry ?? {}
-    readonly property var    item: MonitorServices.monitorItemForKey(modelData) ?? ({
+    readonly property var    item: MonitorService.monitorItemForKey(modelData) ?? ({
             entry: {},
             live: false
         })
-    readonly property bool   modified: MonitorServices.isMonitorModified(modelData)
+    readonly property bool   modified: MonitorService.isMonitorModified(modelData)
     readonly property var    transformLabels: [qsTr("Normal"), qsTr("90°"), qsTr("180°"), qsTr("270°"), qsTr("Flipped"), qsTr("Flipped 90°"), qsTr("Flipped 180°"), qsTr("Flipped 270°")]
 
     function                 applyMode(mode: string): void {
-        const parsed = MonitorServices.parseModeString(mode);
+        const parsed = MonitorService.parseModeString(mode);
         if (parsed === null)
             return;
         setField("width", parsed.width);
@@ -46,7 +47,7 @@ Rectangle {
 
     function                 currentModeIndex(): int {
         return availableModes.findIndex(mode => {
-            const parsed = MonitorServices.parseModeString(mode);
+            const parsed = MonitorService.parseModeString(mode);
             return parsed !== null && parsed.width === (entry.width ?? -1) && parsed.height === (entry.height ?? -1) && Math.abs(parsed.refreshRate - (entry.refreshRate ?? 0)) < 0.01;
         });
     }
@@ -59,11 +60,11 @@ Rectangle {
     }
 
     function                 setField(field: string, value: var): void {
-        MonitorServices.setField(modelData, field, value);
+        MonitorService.setField(modelData, field, value);
     }
 
     Layout.fillWidth: true
-    color: Colours.m3Colors.m3SurfaceContainerHighest
+    color: ColorsService.m3Colors.m3SurfaceContainerHighest
     implicitHeight: contentColumn.implicitHeight + Appearance.margin.large * 2
     radius: Appearance.rounding.normal
     component EditorField: MaterialTextField {
@@ -92,7 +93,7 @@ Rectangle {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.large
                     font.weight: Font.DemiBold
@@ -101,7 +102,7 @@ Rectangle {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.small
                     text: (root.item.live ? qsTr("connected") : qsTr("not connected")) + (root.entry.lastConnector ? ` · ${root.entry.lastConnector}` : "") + (root.entry.primary === true ? ` · ${qsTr("primary")}` : "")
@@ -114,7 +115,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignVCenter
                 Layout.preferredHeight: 6
                 Layout.preferredWidth: 6
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 radius: 3
                 visible: root.modified
 
@@ -128,8 +129,8 @@ Rectangle {
                 enabled: root.modified
                 outlined: true
                 text: qsTr("Revert")
-                textColor: Colours.m3Colors.m3OnSurface
-                onClicked: MonitorServices.revertMonitor(root.modelData)
+                textColor: ColorsService.m3Colors.m3OnSurface
+                onClicked: MonitorService.revertMonitor(root.modelData)
             }
         }
 
@@ -154,7 +155,7 @@ Rectangle {
             }
 
             StyledText {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 text: `${root.entry.width ?? "?"}x${root.entry.height ?? "?"}@${root.entry.refreshRate ?? "?"}`
                 visible: !(root.item.live && root.availableModes.length > 0)
             }
@@ -332,7 +333,7 @@ Rectangle {
 
             StyledSwitch {
                 checked: root.entry.primary === true
-                onToggled: MonitorServices.setPrimary(root.modelData, checked)
+                onToggled: MonitorService.setPrimary(root.modelData, checked)
             }
         }
 

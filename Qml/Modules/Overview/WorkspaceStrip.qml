@@ -7,6 +7,7 @@ import Quickshell
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -46,12 +47,12 @@ Item {
     signal                   workspaceHoverExited(string workspaceAddress)
 
     function                 workspaceAddressAtScenePoint(sceneX: real, sceneY: real): string {
-        return OverviewServices.workspaceAddressAtScenePoint(workspaceRepeater, newWorkspaceCard, root.nextWorkspaceAddress, sceneX, sceneY);
+        return OverviewService.workspaceAddressAtScenePoint(workspaceRepeater, newWorkspaceCard, root.nextWorkspaceAddress, sceneX, sceneY);
     }
 
     implicitHeight: stripSurface.implicitHeight
     implicitWidth: Math.min(root.maxStripWidth, cardsFlickable.contentWidth + root.stripPadding * 2)
-    onFocusedCardIndexChanged: OverviewServices.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, focusedCardIndex)
+    onFocusedCardIndexChanged: OverviewService.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, focusedCardIndex)
 
     Elevation {
         level: 3
@@ -62,9 +63,9 @@ Item {
         id: stripSurface
 
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3OutlineVariant
+        border.color: ColorsService.m3Colors.m3OutlineVariant
         border.width: 1
-        color: OverviewServices.color
+        color: OverviewService.color
         implicitHeight: cardsFlickable.implicitHeight + root.stripPadding * 2
         radius: Appearance.rounding.large
 
@@ -89,8 +90,8 @@ Item {
             implicitHeight: cardsRow.implicitHeight + root.cardOverflowPadding * 2
             interactive: contentWidth > width && !root.isDragging
             pressDelay: 0
-            onContentWidthChanged: OverviewServices.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
-            onWidthChanged: OverviewServices.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
+            onContentWidthChanged: OverviewService.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
+            onWidthChanged: OverviewService.ensureCardVisible(cardsFlickable, workspaceRepeater, newWorkspaceCard, root.focusedCardIndex)
 
             RowLayout {
                 id: cardsRow
@@ -125,7 +126,7 @@ Item {
                         monitorWidth: root.monitorWidth
                         monitorX: root.monitorX
                         monitorY: root.monitorY
-                        wallpaperSource: Colours.wallpaperSource
+                        wallpaperSource: ColorsService.wallpaperSource
                         workspaceAddress: modelData.address
                         workspaceName: modelData.name
                         workspaceToplevels: root.toplevelsByWorkspace[modelData.address] ?? []

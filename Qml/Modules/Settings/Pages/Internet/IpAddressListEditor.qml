@@ -6,7 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -73,25 +74,25 @@ ColumnLayout {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.normal
             font.weight: Font.Medium
             text: qsTr("Static addresses")
         }
 
         ExtendedFloatingButton {
-            color: Colours.m3Colors.m3SecondaryContainer
-            icon.color: Colours.m3Colors.m3OnSecondaryContainer
+            color: ColorsService.m3Colors.m3SecondaryContainer
+            icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
             icon.name: "add"
             text: qsTr("Add Address")
-            textColor: Colours.m3Colors.m3OnSecondaryContainer
+            textColor: ColorsService.m3Colors.m3OnSecondaryContainer
             onClicked: root.addEmptyAddress()
         }
     }
 
     StyledText {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         font.pixelSize: Appearance.fonts.size.small
         text: qsTr("No static addresses configured yet. Add at least one address for manual mode.")
         visible: root.addressModel.count === 0
@@ -133,7 +134,7 @@ ColumnLayout {
             FloatingButton {
                 backgroundRadius: Appearance.rounding.normal
                 color: "transparent"
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "delete"
                 icon.size: Appearance.fonts.size.large * 1.3
                 implicitHeight: 32

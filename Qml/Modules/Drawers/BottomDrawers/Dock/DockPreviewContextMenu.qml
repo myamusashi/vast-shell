@@ -14,8 +14,8 @@ LazyLoader {
     id: root
 
     readonly property real cardWidth: 220
-    readonly property bool isFloating: DockServices.isToplevelFloating(root.currentToplevel)
-    readonly property bool isFullscreen: DockServices.isToplevelFullscreen(root.currentToplevel)
+    readonly property bool isFloating: DockService.isToplevelFloating(root.currentToplevel)
+    readonly property bool isFullscreen: DockService.isToplevelFullscreen(root.currentToplevel)
 
     property real          anchorX: 0
     property real          anchorY: 0
@@ -127,7 +127,7 @@ LazyLoader {
                     label: qsTr("Focus")
                     onTriggered: {
                         if (root.currentToplevel)
-                            DockServices.focusToplevel(root.currentToplevel);
+                            DockService.focusToplevel(root.currentToplevel);
                         root.closeMenu();
                         root.windowFocused();
                     }
@@ -138,7 +138,7 @@ LazyLoader {
                     selected: root.isFloating
                     onTriggered: {
                         if (root.currentToplevel)
-                            DockServices.toggleFloating(root.currentToplevel);
+                            DockService.toggleFloating(root.currentToplevel);
                         root.closeMenu();
                     }
                 }
@@ -148,7 +148,7 @@ LazyLoader {
                     selected: root.isFullscreen
                     onTriggered: {
                         if (root.currentToplevel)
-                            DockServices.toggleFullscreen(root.currentToplevel);
+                            DockService.toggleFullscreen(root.currentToplevel);
                         root.closeMenu();
                     }
                 }
@@ -159,7 +159,7 @@ LazyLoader {
                     label: qsTr("Close")
                     onTriggered: {
                         if (root.currentToplevel)
-                            DockServices.closeToplevel(root.currentToplevel);
+                            DockService.closeToplevel(root.currentToplevel);
                         root.closeMenu();
                     }
                 }

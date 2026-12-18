@@ -8,5 +8,5 @@ HyprlandRulesPage {
     pageTitle: qsTr("Window Rules")
     schema: WindowRuleSchema
     searchPlaceholder: qsTr("Filter by name, class, title, or effect...")
-    services: WindowRuleServices
+    services: WindowRuleService
 }

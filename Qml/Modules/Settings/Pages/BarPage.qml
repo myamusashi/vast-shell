@@ -46,7 +46,7 @@ SettingsPageBase {
             description: qsTr("Height of the top bar in pixels.")
             label: qsTr("Bar Height:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 20
                 stepSize: 1
@@ -64,7 +64,7 @@ SettingsPageBase {
             description: qsTr("How many workspace indicators are shown on the bar.")
             label: qsTr("Number of Visible Workspaces:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 1
                 showValuePopup: true

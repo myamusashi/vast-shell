@@ -5,6 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Components.Menu
+import qs.Components.Input
 
 import "../../Components"
 

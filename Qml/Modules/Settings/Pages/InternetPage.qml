@@ -9,12 +9,14 @@ import Quickshell.Widgets
 import qs.Components.Feedback
 import qs.Components.Base
 import qs.Components.Button
-import qs.Components.Dialog
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Core.States
 import qs.Services
+import qs.Components.Input
+import qs.Widgets.Shared
+import qs.Services.Theme
 
 import "../Components"
 import "./Internet"
@@ -80,7 +82,7 @@ Item {
 
         StyledText {
             Layout.bottomMargin: Appearance.margin.normal
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.bold: true
             font.pixelSize: Appearance.fonts.size.extraLarge
             text: qsTr("Network & Internet")
@@ -107,13 +109,13 @@ Item {
                     Progress {
                         Layout.alignment: Qt.AlignTop
                         Layout.fillWidth: true
-                        condition: Hotspot.status === Hotspot.Status.Starting || Hotspot.status === Hotspot.Status.Stopping
+                        condition: HotspotService.status === HotspotService.Status.Starting || HotspotService.status === HotspotService.Status.Stopping
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3Error
-                        text: Hotspot.errorMessage
-                        visible: Hotspot.errorMessage !== ""
+                        color: ColorsService.m3Colors.m3Error
+                        text: HotspotService.errorMessage
+                        visible: HotspotService.errorMessage !== ""
                     }
 
                     SettingRow {
@@ -122,9 +124,9 @@ Item {
 
                         StyledSwitch {
                             Layout.alignment: Qt.AlignRight
-                            checked: Hotspot.isActive
-                            enabled: Hotspot.status !== Hotspot.Status.Starting && Hotspot.status !== Hotspot.Status.Stopping
-                            onToggled: Hotspot.toggle()
+                            checked: HotspotService.isActive
+                            enabled: HotspotService.status !== HotspotService.Status.Starting && HotspotService.status !== HotspotService.Status.Stopping
+                            onToggled: HotspotService.toggle()
                         }
                     }
 
@@ -136,11 +138,11 @@ Item {
                             label: qsTr("User hotspot:")
 
                             MaterialTextField {
-                                enabled: !Hotspot.isActive
+                                enabled: !HotspotService.isActive
                                 opacity: enabled ? 1.0 : 0.5
                                 placeholderText: qsTr("Default: MyHotspot")
-                                text: Hotspot.ssid
-                                onTextChanged: Hotspot.ssid = text
+                                text: HotspotService.ssid
+                                onTextChanged: HotspotService.ssid = text
                             }
                         }
 
@@ -149,13 +151,13 @@ Item {
                             label: qsTr("Password hotspot:")
 
                             StyledTextInput {
-                                enabled: !Hotspot.isActive
+                                enabled: !HotspotService.isActive
                                 opacity: enabled ? 1.0 : 0.5
                                 passwordMode: true
                                 placeholderText: qsTr("Default: password123")
-                                text: Hotspot.password
+                                text: HotspotService.password
                                 toggleButtonVisible: true
-                                onTextChanged: Hotspot.password = text
+                                onTextChanged: HotspotService.password = text
                             }
                         }
 
@@ -166,8 +168,8 @@ Item {
                             MaterialTextField {
                                 enabled: false
                                 opacity: 0.7
-                                placeholderText: qsTr("Default: %1").arg(Hotspot.hotspotInterface || qsTr("none detected"))
-                                text: Hotspot.hotspotInterface
+                                placeholderText: qsTr("Default: %1").arg(HotspotService.hotspotInterface || qsTr("none detected"))
+                                text: HotspotService.hotspotInterface
                             }
                         }
 
@@ -176,7 +178,7 @@ Item {
                             label: qsTr("Bandwidth:")
 
                             SplitButton {
-                                readonly property int selectedIndex: Hotspot.band === "a" ? 1 : 0
+                                readonly property int selectedIndex: HotspotService.band === "a" ? 1 : 0
 
                                 currentIndex: selectedIndex
                                 icon.name: "graphic_eq"
@@ -190,24 +192,24 @@ Item {
                                 ]
                                 text: model[selectedIndex]?.display ?? "bg (2.4 GHz)"
                                 textRole: "display"
-                                onMenuItemActivated: index => Hotspot.band = index === 0 ? "bg" : "a"
+                                onMenuItemActivated: index => HotspotService.band = index === 0 ? "bg" : "a"
                             }
                         }
                     }
 
                     ExtendedFloatingButton {
                         Layout.alignment: Qt.AlignRight
-                        color: Colours.m3Colors.m3Primary
+                        color: ColorsService.m3Colors.m3Primary
                         text: qsTr("Apply && Restart")
-                        textColor: Colours.m3Colors.m3OnPrimary
+                        textColor: ColorsService.m3Colors.m3OnPrimary
                         onClicked: {
-                            if (Hotspot.isActive) {
-                                Hotspot.stop();
+                            if (HotspotService.isActive) {
+                                HotspotService.stop();
                                 Qt.callLater(function () {
-                                    Qt.callLater(Hotspot.start);
+                                    Qt.callLater(HotspotService.start);
                                 });
                             } else {
-                                Hotspot.start();
+                                HotspotService.start();
                             }
                         }
                     }
@@ -253,7 +255,7 @@ Item {
 
                             required property var   modelData
 
-                            readonly property color actionIconColor: modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurfaceVariant
+                            readonly property color actionIconColor: modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurfaceVariant
 
                             function                tryConnect() {
                                 WifiUtils.tryConnect(networkDelegate.modelData, net => wifiPskDialog.show(net));
@@ -261,7 +263,7 @@ Item {
 
                             Layout.alignment: Qt.AlignVCenter
                             Layout.fillWidth: true
-                            color: modelData.connected ? Colours.m3Colors.m3Primary : networkTap.pressed ? Colours.m3Colors.m3SurfaceContainerHigh : "transparent"
+                            color: modelData.connected ? ColorsService.m3Colors.m3Primary : networkTap.pressed ? ColorsService.m3Colors.m3SurfaceContainerHigh : "transparent"
                             margin: Appearance.margin.small
                             radius: Appearance.rounding.large
 
@@ -289,14 +291,14 @@ Item {
 
                                     Icon {
                                         anchors.fill: parent
-                                        color: networkDelegate.modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
+                                        color: networkDelegate.modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                                         font.pixelSize: Appearance.fonts.size.large * 1.5
                                         icon: "signal_wifi_0_bar"
                                     }
 
                                     Icon {
                                         anchors.fill: parent
-                                        color: networkDelegate.modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
+                                        color: networkDelegate.modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                                         font.pixelSize: Appearance.fonts.size.large * 1.5
                                         icon: WifiUtils.iconFor(networkDelegate.modelData?.signalStrength ?? 0, networkDelegate.modelData ? !networkDelegate.modelData.known : false)
                                     }
@@ -310,7 +312,7 @@ Item {
                                         id: wifiSsidText
 
                                         Layout.fillWidth: true
-                                        color: networkDelegate.modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
+                                        color: networkDelegate.modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                                         elide: Text.ElideRight
                                         font.pixelSize: Appearance.fonts.size.normal
                                         text: networkDelegate.modelData?.name ?? ""
@@ -323,7 +325,7 @@ Item {
                                     }
 
                                     StyledText {
-                                        color: networkDelegate.modelData.connected ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurfaceVariant
+                                        color: networkDelegate.modelData.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurfaceVariant
                                         font.pixelSize: Appearance.fonts.size.small
                                         text: ConnectionState.toString(networkDelegate.modelData.state)
                                     }

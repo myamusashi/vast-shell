@@ -36,7 +36,7 @@ SettingsPageBase {
             description: qsTr("Height of the dock in pixels.")
             label: qsTr("Dock Height:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 48
                 stepSize: 1
@@ -50,7 +50,7 @@ SettingsPageBase {
             description: qsTr("Size of every dock icon slot in pixels.")
             label: qsTr("Icon Size:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 28
                 stepSize: 1

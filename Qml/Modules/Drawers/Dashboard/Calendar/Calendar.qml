@@ -7,7 +7,8 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
-import qs.Widgets
+import qs.Components.Input
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -45,11 +46,11 @@ ColumnLayout {
     spacing: Appearance.spacing.normal
     Component.onCompleted: {
         if (Configs.generals.showHolidays)
-            HolidayModel.ensureYear(currentYear);
+            HolidayService.ensureYear(currentYear);
     }
     onCurrentYearChanged: {
         if (Configs.generals.showHolidays)
-            HolidayModel.ensureYear(currentYear);
+            HolidayService.ensureYear(currentYear);
     }
 
     Timer {
@@ -70,7 +71,7 @@ ColumnLayout {
 
         function onShowHolidaysChanged() {
             if (Configs.generals.showHolidays)
-                HolidayModel.ensureYear(root.currentYear);
+                HolidayService.ensureYear(root.currentYear);
         }
 
         target: Configs.generals
@@ -87,7 +88,7 @@ ColumnLayout {
             anchors.fill: parent
             spacing: 0
 
-            Header {
+            CalendarHeader {
                 id: calendarHeader
 
                 currentMonth: root.currentMonth
@@ -115,7 +116,7 @@ ColumnLayout {
 
                     StyledText {
                         anchors.centerIn: parent
-                        color: (dayOfWeekItem.dayOfWeek === 0 || dayOfWeekItem.dayOfWeek === 6) ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurface
+                        color: (dayOfWeekItem.dayOfWeek === 0 || dayOfWeekItem.dayOfWeek === 6) ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Math.round(Appearance.fonts.size.small * 1.2)
                         font.weight: 600
                         horizontalAlignment: Text.AlignHCenter

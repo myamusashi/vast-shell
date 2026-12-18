@@ -8,7 +8,7 @@ import qs.Components.Button
 import qs.Components.Menu
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 RowLayout {
     id: root
@@ -66,7 +66,7 @@ RowLayout {
                 spacing: Appearance.spacing.small
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.Medium
@@ -76,8 +76,8 @@ RowLayout {
 
                 RuleSummaryChip {
                     Layout.alignment: Qt.AlignVCenter
-                    backgroundColor: Colours.m3Colors.m3SurfaceContainerHighest
-                    contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                    backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHighest
+                    contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                     text: root.descriptor?.dynamic ? qsTr("dynamic") : qsTr("static")
                     tooltipText: {
                         if (root.descriptor?.dynamic)
@@ -94,7 +94,7 @@ RowLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.58)
+                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.58)
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 maximumLineCount: 1
@@ -126,8 +126,8 @@ RowLayout {
                 id: pickButton
 
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3SecondaryContainer
-                icon.color: Colours.m3Colors.m3OnSecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
+                icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
                 icon.name: "list_alt"
                 size: "small"
                 tooltipText: qsTr("Pick from running")
@@ -162,7 +162,7 @@ RowLayout {
         FloatingButton {
             Layout.alignment: Qt.AlignVCenter
             color: "transparent"
-            icon.color: Colours.m3Colors.m3OnSurfaceVariant
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
             icon.name: "close"
             size: "small"
             tooltipText: qsTr("Remove %1").arg(root.label)

@@ -5,6 +5,7 @@ import QtQuick
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -19,7 +20,7 @@ Item {
     readonly property int  dayOfWeek: cellData.dayOfWeek
     readonly property int  gridColumn: index % 7
     readonly property int  gridRow: Math.floor(index / 7)
-    readonly property var  holidayEntries: (Configs.generals.showHolidays && HolidayModel.loaded) ? (HolidayModel.holidaysByDate[cellData.isoDate] ?? []) : []
+    readonly property var  holidayEntries: (Configs.generals.showHolidays && HolidayService.loaded) ? (HolidayService.holidaysByDate[cellData.isoDate] ?? []) : []
     readonly property bool isCurrentMonth: cellData.month === currentMonth
     readonly property bool isToday: cellData.today
     readonly property bool showHoliday: holidayEntries.length > 0
@@ -40,8 +41,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             color: {
                 if (root.isToday)
-                    return Colours.m3Colors.m3Primary;
-                const baseColor = (root.dayOfWeek === 0 || root.dayOfWeek === 6) ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurface;
+                    return ColorsService.m3Colors.m3Primary;
+                const baseColor = (root.dayOfWeek === 0 || root.dayOfWeek === 6) ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurface;
                 return root.isCurrentMonth ? baseColor : Qt.alpha(baseColor, 0.2);
             }
             font.pixelSize: Math.round(Appearance.fonts.size.small * 1.3)
@@ -67,8 +68,8 @@ Item {
                         color: {
                             const entry = root.holidayEntries[index];
                             if (entry && entry.type === "leave")
-                                return Colours.m3Colors.m3Secondary;
-                            return Colours.m3Colors.m3Tertiary;
+                                return ColorsService.m3Colors.m3Secondary;
+                            return ColorsService.m3Colors.m3Tertiary;
                         }
                         implicitHeight: 6
                         implicitWidth: 6
@@ -78,7 +79,7 @@ Item {
 
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Math.max(8, Math.round(Appearance.fonts.size.small * 0.65))
                     text: root.holidayEntries.length > 3 ? "+" + (root.holidayEntries.length - 3) : ""
                     visible: root.holidayEntries.length > 3

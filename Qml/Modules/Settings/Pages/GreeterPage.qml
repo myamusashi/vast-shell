@@ -8,9 +8,8 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Dialog.FileDialog
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Greeter
-import qs.Services
+import qs.Services.Theme
 
 import "../Components"
 
@@ -58,8 +57,8 @@ SettingsPageBase {
             ExtendedFloatingButton {
                 icon.name: "image"
                 text: qsTr("Upload static")
-                textColor: Colours.m3Colors.m3OnSecondaryContainer
-                color: Colours.m3Colors.m3SecondaryContainer
+                textColor: ColorsService.m3Colors.m3OnSecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
                 onClicked: {
                     page.videoUploadMode = false;
                     wallpaperDialog.openFileDialog();
@@ -69,8 +68,8 @@ SettingsPageBase {
             ExtendedFloatingButton {
                 icon.name: "video_file"
                 text: qsTr("Upload video")
-                textColor: Colours.m3Colors.m3OnSecondaryContainer
-                color: Colours.m3Colors.m3SecondaryContainer
+                textColor: ColorsService.m3Colors.m3OnSecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
                 onClicked: {
                     page.videoUploadMode = true;
                     wallpaperDialog.openFileDialog();
@@ -114,12 +113,12 @@ SettingsPageBase {
 
                     Rectangle {
                         anchors.fill: parent
-                        color: Colours.m3Colors.m3SurfaceContainerHigh
+                        color: ColorsService.m3Colors.m3SurfaceContainerHigh
                         visible: !parent.visible
 
                         Icon {
                             anchors.centerIn: parent
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.extraLarge
                             icon: "image"
                         }
@@ -127,7 +126,7 @@ SettingsPageBase {
                         StyledText {
                             anchors.centerIn: parent
                             anchors.verticalCenterOffset: 28
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.normal
                             text: qsTr("Preview not available yet")
                         }

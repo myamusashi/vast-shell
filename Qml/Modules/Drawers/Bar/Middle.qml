@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.DrawerComponents
-import qs.Widgets
+import qs.Components.Drawer
+import qs.Widgets.Bar
 
 RowLayout {
     id: root
@@ -16,7 +16,7 @@ RowLayout {
     property bool                  compactMode: false
     property var                   notchController: null
 
-    Mpris {
+    MprisWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
         monitor: root.monitor
@@ -24,7 +24,7 @@ RowLayout {
         screenBorder: root.screenBorder
     }
 
-    RecordIndicator {
+    RecordIndicatorWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
     }

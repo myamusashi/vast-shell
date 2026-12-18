@@ -9,8 +9,8 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -28,20 +28,20 @@ Item {
 
     readonly property color    cardBorderColor: {
         if (root.isLocked)
-            return Colours.m3Colors.m3Tertiary;
+            return ColorsService.m3Colors.m3Tertiary;
         if (root.isKeyboardFocused)
-            return Colours.m3Colors.m3Primary;
+            return ColorsService.m3Colors.m3Primary;
         if (root.isHovered)
-            return Colours.m3Colors.m3Outline;
-        return Colours.m3Colors.m3OutlineVariant;
+            return ColorsService.m3Colors.m3Outline;
+        return ColorsService.m3Colors.m3OutlineVariant;
     }
-    readonly property var      desktopEntry: DockServices.entryForToplevel(root.toplevel)
+    readonly property var      desktopEntry: DockService.entryForToplevel(root.toplevel)
     readonly property color    headerBackgroundColor: {
         if (root.isLocked)
-            return Qt.alpha(Colours.m3Colors.m3Tertiary, 0.24);
+            return Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.24);
         if (root.isKeyboardFocused)
-            return Qt.alpha(Colours.m3Colors.m3Primary, 0.2);
-        return Colours.m3Colors.m3SurfaceContainerHighest;
+            return Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2);
+        return ColorsService.m3Colors.m3SurfaceContainerHighest;
     }
     readonly property string   iconPath: Quickshell.iconPath(desktopEntry?.icon ?? "", "application-x-executable")
     readonly property Toplevel waylandHandle: root.toplevel?.wayland ?? null // qmllint disable
@@ -86,7 +86,7 @@ Item {
             margins: -3
         }
 
-        border.color: Qt.alpha(Colours.m3Colors.m3Tertiary, 0.35)
+        border.color: Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35)
         border.width: 3
         color: "transparent"
         radius: cardSurface.radius + 3
@@ -99,7 +99,7 @@ Item {
         anchors.fill: parent
         border.color: root.cardBorderColor
         border.width: (root.isLocked || root.isKeyboardFocused) ? 2 : 1
-        color: Colours.m3Colors.m3SurfaceContainerHigh
+        color: ColorsService.m3Colors.m3SurfaceContainerHigh
         radius: Appearance.rounding.normal
         Behavior on border.color {
             CAnim {
@@ -140,7 +140,7 @@ Item {
                         id: titleText
 
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurface
+                        color: ColorsService.m3Colors.m3OnSurface
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.small
                         font.weight: Font.Medium
@@ -158,17 +158,17 @@ Item {
 
                         readonly property color  buttonColor: {
                             if (root.isLocked)
-                                return Colours.m3Colors.m3TertiaryContainer;
+                                return ColorsService.m3Colors.m3TertiaryContainer;
                             if (lockArea.containsMouse)
-                                return Qt.alpha(Colours.m3Colors.m3Primary, 0.16);
+                                return Qt.alpha(ColorsService.m3Colors.m3Primary, 0.16);
                             return "transparent";
                         }
                         readonly property color  iconColor: {
                             if (root.isLocked)
-                                return Colours.m3Colors.m3OnTertiaryContainer;
+                                return ColorsService.m3Colors.m3OnTertiaryContainer;
                             if (lockArea.containsMouse)
-                                return Colours.m3Colors.m3Primary;
-                            return Colours.m3Colors.m3OnSurfaceVariant;
+                                return ColorsService.m3Colors.m3Primary;
+                            return ColorsService.m3Colors.m3OnSurfaceVariant;
                         }
                         readonly property string tooltipText: {
                             if (root.isLocked)
@@ -198,7 +198,7 @@ Item {
 
                             StyledText {
                                 Layout.alignment: Qt.AlignVCenter
-                                color: Colours.m3Colors.m3OnTertiaryContainer
+                                color: ColorsService.m3Colors.m3OnTertiaryContainer
                                 font.pixelSize: Appearance.fonts.size.small - 1
                                 font.weight: Font.DemiBold
                                 text: qsTr("Locked")
@@ -206,13 +206,13 @@ Item {
                             }
                         }
 
-                        MArea {
+                        RippleMouseArea {
                             id: lockArea
 
                             acceptedButtons: Qt.LeftButton
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            layerColor: root.isLocked ? Colours.m3Colors.m3Tertiary : Colours.m3Colors.m3Primary
+                            layerColor: root.isLocked ? ColorsService.m3Colors.m3Tertiary : ColorsService.m3Colors.m3Primary
                             layerRadius: lockButton.radius
                             onClicked: root.lockToggled(root.toplevel, root.cardIndex)
                         }
@@ -228,25 +228,25 @@ Item {
                         id: closeButton
 
                         Layout.alignment: Qt.AlignVCenter
-                        color: closeArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Error, 0.2) : "transparent"
+                        color: closeArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Error, 0.2) : "transparent"
                         implicitHeight: 24
                         implicitWidth: 24
                         radius: Appearance.rounding.full
 
                         Icon {
                             anchors.centerIn: parent
-                            color: closeArea.containsMouse ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurfaceVariant
+                            color: closeArea.containsMouse ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.large
                             icon: "close"
                         }
 
-                        MArea {
+                        RippleMouseArea {
                             id: closeArea
 
                             acceptedButtons: Qt.LeftButton
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            layerColor: Colours.m3Colors.m3Error
+                            layerColor: ColorsService.m3Colors.m3Error
                             layerRadius: closeButton.radius
                             onClicked: root.closeRequested(root.toplevel)
                         }
@@ -295,7 +295,7 @@ Item {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.small
                         horizontalAlignment: Text.AlignHCenter
@@ -303,7 +303,7 @@ Item {
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: cardMouseArea
 
                     readonly property int dragThreshold: 8
@@ -335,7 +335,7 @@ Item {
                         if (!pressed)
                             return;
                         const currentScenePoint = mapToItem(null, mouse.x, mouse.y);
-                        if (!dragActive && OverviewServices.hasExceededDragThreshold(currentScenePoint, pressScenePoint, dragThreshold)) {
+                        if (!dragActive && OverviewService.hasExceededDragThreshold(currentScenePoint, pressScenePoint, dragThreshold)) {
                             dragActive    = true;
                             root.dragging = true;
                             root.dragStarted(root.toplevel, currentScenePoint.x, currentScenePoint.y, root.cardWidth, root.cardHeight);
@@ -367,9 +367,9 @@ Item {
                         horizontalCenter: parent.horizontalCenter
                     }
 
-                    border.color: Qt.alpha(Colours.m3Colors.m3Tertiary, 0.7)
+                    border.color: Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.7)
                     border.width: 1
-                    color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.92)
+                    color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHighest, 0.92)
                     implicitHeight: lockedOverlayRow.implicitHeight + Appearance.padding.small * 2
                     implicitWidth: lockedOverlayRow.implicitWidth + Appearance.padding.normal * 2
                     radius: Appearance.rounding.full
@@ -384,14 +384,14 @@ Item {
 
                         Icon {
                             Layout.alignment: Qt.AlignVCenter
-                            color: Colours.m3Colors.m3Tertiary
+                            color: ColorsService.m3Colors.m3Tertiary
                             font.pixelSize: Appearance.fonts.size.normal
                             icon: "lock"
                         }
 
                         StyledText {
                             Layout.alignment: Qt.AlignVCenter
-                            color: Colours.m3Colors.m3OnSurface
+                            color: ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.small
                             font.weight: Font.Medium
                             text: qsTr("Move to workspace")

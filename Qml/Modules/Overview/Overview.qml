@@ -12,9 +12,12 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
 import qs.Services
+import qs.Services.Hyprland
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 Variants {
-    model: (OverviewServices.isFeatureEnabled && OverviewServices.surfaceMapped) ? Quickshell.screens : []
+    model: (OverviewService.isFeatureEnabled && OverviewService.surfaceMapped) ? Quickshell.screens : []
     delegate: PanelWindow {
         id: panelWindow
 
@@ -25,23 +28,23 @@ Variants {
                 return panelWindow.dragTargetWorkspaceAddress;
             return panelWindow.keyboardMoveTargetWorkspaceAddress;
         }
-        readonly property HyprlandMonitor currentHyprMonitor: Hypr.monitorFor(panelWindow.modelData)
+        readonly property HyprlandMonitor currentHyprMonitor: HyprlandService.monitorFor(panelWindow.modelData)
         readonly property string          effectiveWorkspaceAddress: {
             if (panelWindow.inputMode === "mouse" && panelWindow.draggedToplevel === null && panelWindow.lockedToplevel === null && panelWindow.hoveredWorkspaceAddress !== "")
                 return panelWindow.hoveredWorkspaceAddress;
             return panelWindow.selectedWorkspaceAddress;
         }
-        readonly property string          focusedCardWorkspaceAddress: OverviewServices.workspaceAddressForCardIndex(panelWindow, panelWindow.focusedCardIndex)
-        readonly property string          focusedCardWorkspaceLabel: OverviewServices.workspaceLabelForCardIndex(panelWindow, panelWindow.focusedCardIndex)
-        readonly property bool            isTargetMonitor: OverviewServices.isTargetMonitor(panelWindow.modelData.name)
-        readonly property string          keyboardMoveTargetWorkspaceAddress: OverviewServices.keyboardMoveTargetWorkspaceAddress(panelWindow)
+        readonly property string          focusedCardWorkspaceAddress: OverviewService.workspaceAddressForCardIndex(panelWindow, panelWindow.focusedCardIndex)
+        readonly property string          focusedCardWorkspaceLabel: OverviewService.workspaceLabelForCardIndex(panelWindow, panelWindow.focusedCardIndex)
+        readonly property bool            isTargetMonitor: OverviewService.isTargetMonitor(panelWindow.modelData.name)
+        readonly property string          keyboardMoveTargetWorkspaceAddress: OverviewService.keyboardMoveTargetWorkspaceAddress(panelWindow)
         readonly property string          lockedSourceWorkspaceAddress: {
             if (panelWindow.lockedToplevel)
-                return Hypr.toplevelWorkspaceAddress(panelWindow.lockedToplevel) || panelWindow.selectedWorkspaceAddress;
+                return HyprlandService.toplevelWorkspaceAddress(panelWindow.lockedToplevel) || panelWindow.selectedWorkspaceAddress;
             return "";
         }
         readonly property string          lockedWindowAddress: panelWindow.lockedToplevel?.address ?? ""
-        readonly property string          monitorActiveWorkspaceAddress: OverviewServices.monitorActiveWorkspaceAddress(panelWindow.currentHyprMonitor, panelWindow.isTargetMonitor)
+        readonly property string          monitorActiveWorkspaceAddress: OverviewService.monitorActiveWorkspaceAddress(panelWindow.currentHyprMonitor, panelWindow.isTargetMonitor)
         readonly property real            monitorAspectRatio: panelWindow.monitorHeight > 0 ? panelWindow.monitorWidth / panelWindow.monitorHeight : (16.0 / 9.0)
         readonly property real            monitorHeight: {
             const monitor = panelWindow.currentHyprMonitor;
@@ -62,23 +65,23 @@ Variants {
             const transform = panelWindow.currentHyprMonitor?.lastIpcObject.transform ?? 0;
             return transform === 1 || transform === 3 || transform === 5 || transform === 7;
         }
-        readonly property var             monitorToplevelsByWorkspace: OverviewServices.monitorToplevelsByWorkspace(panelWindow.modelData.name)
+        readonly property var             monitorToplevelsByWorkspace: OverviewService.monitorToplevelsByWorkspace(panelWindow.modelData.name)
         readonly property real            monitorWidth: {
             const monitor = panelWindow.currentHyprMonitor;
             if (monitor && monitor.width > 0 && monitor.height > 0)
                 return Math.round((panelWindow.monitorSwapsDimensions ? monitor.height : monitor.width) / panelWindow.monitorScale);
             return panelWindow.modelData.width;
         }
-        readonly property var             monitorWorkspaces: OverviewServices.monitorWorkspaces(panelWindow.modelData.name, panelWindow.monitorActiveWorkspaceAddress)
+        readonly property var             monitorWorkspaces: OverviewService.monitorWorkspaces(panelWindow.modelData.name, panelWindow.monitorActiveWorkspaceAddress)
         readonly property real            monitorX: panelWindow.currentHyprMonitor?.x ?? panelWindow.modelData.x
         readonly property real            monitorY: panelWindow.currentHyprMonitor?.y ?? panelWindow.modelData.y
-        readonly property string          nextWorkspaceAddress: OverviewServices.nextWorkspaceAddress(panelWindow.monitorActiveWorkspaceAddress)
+        readonly property string          nextWorkspaceAddress: OverviewService.nextWorkspaceAddress(panelWindow.monitorActiveWorkspaceAddress)
         readonly property string          staticWallpaperSource: {
             if (Paths.currentWallpaper === "")
                 return "";
-            if (MediaKind.isVideo(Paths.currentWallpaper))
-                return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
-            const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+            if (MediaKindUtils.isVideo(Paths.currentWallpaper))
+                return "file://" + MediaKindUtils.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + WallpaperService.thumbnailVersion;
+            const resolvedPath = MediaKindUtils.staticPathFor(Paths.currentWallpaper);
             return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
         }
         readonly property var             workspaceToplevels: panelWindow.monitorToplevelsByWorkspace[panelWindow.effectiveWorkspaceAddress] ?? []
@@ -123,7 +126,7 @@ Variants {
             panelWindow.draggedToplevel            = null;
             panelWindow.dragTargetWorkspaceAddress = "";
             panelWindow.isGridDropTarget           = false;
-            OverviewServices.moveToplevelToWorkspace(dragged, targetWorkspaceAddress);
+            OverviewService.moveToplevelToWorkspace(dragged, targetWorkspaceAddress);
         }
 
         function                          updateToplevelDragTarget(sceneX: real, sceneY: real): void {
@@ -133,7 +136,7 @@ Variants {
                 panelWindow.isGridDropTarget           = false;
                 return;
             }
-            const sourceWorkspaceAddress = Hypr.toplevelWorkspaceAddress(panelWindow.draggedToplevel);
+            const sourceWorkspaceAddress = HyprlandService.toplevelWorkspaceAddress(panelWindow.draggedToplevel);
             const stripTarget            = workspaceStrip.workspaceAddressAtScenePoint(sceneX, sceneY);
             if (stripTarget !== "") {
                 panelWindow.dragTargetWorkspaceAddress = stripTarget !== sourceWorkspaceAddress ? stripTarget : "";
@@ -156,7 +159,7 @@ Variants {
             top: true
         }
 
-        WlrLayershell.keyboardFocus: (panelWindow.isTargetMonitor && OverviewServices.isOpen) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: (panelWindow.isTargetMonitor && OverviewService.isOpen) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: LayerNamespaces.overview
         BackgroundEffect.blurRegion: backgroundRegion
@@ -178,14 +181,14 @@ Variants {
 
         Component.onCompleted: {
             if (panelWindow.isTargetMonitor) {
-                OverviewServices.resetPanelToActiveWorkspace(panelWindow);
+                OverviewService.resetPanelToActiveWorkspace(panelWindow);
                 // Wait for layer surface exclusive keyboard focus before grabbing Qt active focus.
                 Qt.callLater(() => keyboardFocusScope.forceActiveFocus());
             }
         }
         onIsTargetMonitorChanged: {
             if (panelWindow.isTargetMonitor) {
-                OverviewServices.resetPanelToActiveWorkspace(panelWindow);
+                OverviewService.resetPanelToActiveWorkspace(panelWindow);
                 Qt.callLater(() => keyboardFocusScope.forceActiveFocus());
             } else {
                 panelWindow.hoveredWorkspaceAddress     = "";
@@ -197,15 +200,15 @@ Variants {
                 panelWindow.pendingFocusedWindowAddress = "";
             }
         }
-        onMonitorActiveWorkspaceAddressChanged: OverviewServices.syncPanelToActiveWorkspace(panelWindow)
-        onMonitorWorkspacesChanged: OverviewServices.syncWorkspacesBounds(panelWindow)
-        onWorkspaceToplevelsChanged: OverviewServices.syncToplevelsBounds(panelWindow)
+        onMonitorActiveWorkspaceAddressChanged: OverviewService.syncPanelToActiveWorkspace(panelWindow)
+        onMonitorWorkspacesChanged: OverviewService.syncWorkspacesBounds(panelWindow)
+        onWorkspaceToplevelsChanged: OverviewService.syncToplevelsBounds(panelWindow)
 
         Connections {
 
             function onFollowActiveWorkspaceChanged(): void {
                 if (Configs.overview.followActiveWorkspace)
-                    OverviewServices.syncPanelToActiveWorkspace(panelWindow);
+                    OverviewService.syncPanelToActiveWorkspace(panelWindow);
             }
 
             target: Configs.overview
@@ -215,30 +218,30 @@ Variants {
 
             function onFocusedMonitorChanged(): void {
                 if (panelWindow.isTargetMonitor && Configs.generals.followFocusMonitor)
-                    OverviewServices.resetPanelToActiveWorkspace(panelWindow);
+                    OverviewService.resetPanelToActiveWorkspace(panelWindow);
             }
 
-            target: Hypr
+            target: HyprlandService
         }
 
         Connections {
 
             function onIsOpenChanged(): void {
-                if (OverviewServices.isOpen && panelWindow.isTargetMonitor) {
-                    OverviewServices.resetPanelToActiveWorkspace(panelWindow);
+                if (OverviewService.isOpen && panelWindow.isTargetMonitor) {
+                    OverviewService.resetPanelToActiveWorkspace(panelWindow);
                     // Wait for layer surface exclusive keyboard focus before grabbing Qt active focus.
                     Qt.callLater(() => keyboardFocusScope.forceActiveFocus());
                 }
             }
 
-            target: OverviewServices
+            target: OverviewService
         }
 
         HoverHandler {
-            enabled: !panelWindow.isTargetMonitor && OverviewServices.isOpen && Configs.generals.followFocusMonitor
+            enabled: !panelWindow.isTargetMonitor && OverviewService.isOpen && Configs.generals.followFocusMonitor
             onHoveredChanged: {
                 if (hovered)
-                    OverviewServices.requestMonitorFocus(panelWindow.modelData.name);
+                    OverviewService.requestMonitorFocus(panelWindow.modelData.name);
             }
         }
 
@@ -246,16 +249,16 @@ Variants {
             id: keyboardFocusScope
 
             anchors.fill: parent
-            focus: panelWindow.isTargetMonitor && OverviewServices.isOpen
+            focus: panelWindow.isTargetMonitor && OverviewService.isOpen
             Keys.onPressed: event => {
-                if (OverviewServices.handleKeyPress(panelWindow, event.key, event.modifiers, previewGrid.gridColumns, previewGrid.gridRows))
+                if (OverviewService.handleKeyPress(panelWindow, event.key, event.modifiers, previewGrid.gridColumns, previewGrid.gridRows))
                     event.accepted = true;
             }
 
             Item {
                 id: contentLayer
 
-                property real openProgress: (panelWindow.isTargetMonitor && OverviewServices.isOpen) ? 1.0 : 0.0
+                property real openProgress: (panelWindow.isTargetMonitor && OverviewService.isOpen) ? 1.0 : 0.0
 
                 anchors.fill: parent
                 visible: contentLayer.openProgress > 0.001
@@ -268,8 +271,8 @@ Variants {
 
                 HoverHandler {
                     blocking: false
-                    enabled: panelWindow.isTargetMonitor && OverviewServices.isOpen
-                    onPointChanged: OverviewServices.updatePointerInputMode(panelWindow, point.position)
+                    enabled: panelWindow.isTargetMonitor && OverviewService.isOpen
+                    onPointChanged: OverviewService.updatePointerInputMode(panelWindow, point.position)
                 }
 
                 Item {
@@ -299,7 +302,7 @@ Variants {
 
                 StyledRect {
                     anchors.fill: parent
-                    color: OverviewServices.color
+                    color: OverviewService.color
                     radius: 0
 
                     MouseArea {
@@ -325,7 +328,7 @@ Variants {
 
                     activeFocusZone: panelWindow.activeFocusZone
                     allowHover: panelWindow.isTargetMonitor && panelWindow.inputMode === "mouse" && panelWindow.draggedToplevel === null && panelWindow.lockedToplevel === null
-                    captureEnabled: panelWindow.isTargetMonitor && OverviewServices.isOpen
+                    captureEnabled: panelWindow.isTargetMonitor && OverviewService.isOpen
                     draggedWindowAddress: panelWindow.draggedToplevel?.address ?? ""
                     focusedWindowIndex: panelWindow.focusedWindowIndex
                     hoveredWindowAddress: panelWindow.hoveredWindowAddress
@@ -336,7 +339,7 @@ Variants {
                     scale: 0.94 + 0.06 * contentLayer.openProgress
                     toplevels: panelWindow.workspaceToplevels
                     workspaceAddress: panelWindow.effectiveWorkspaceAddress
-                    onWindowActivated: toplevel => OverviewServices.activateToplevel(toplevel, panelWindow.effectiveWorkspaceAddress)
+                    onWindowActivated: toplevel => OverviewService.activateToplevel(toplevel, panelWindow.effectiveWorkspaceAddress)
                     onWindowCloseRequested: toplevel => toplevel?.wayland?.close()
                     onWindowDragEnded: (sceneX, sceneY) => panelWindow.finishToplevelDrag(sceneX, sceneY)
                     onWindowDragMoved: (sceneX, sceneY) => panelWindow.updateToplevelDragTarget(sceneX, sceneY)
@@ -349,7 +352,7 @@ Variants {
                         if (panelWindow.hoveredWindowAddress === windowAddress)
                             panelWindow.hoveredWindowAddress = "";
                     }
-                    onWindowLockToggled: (toplevel, cardIndex) => OverviewServices.toggleLockedToplevel(panelWindow, toplevel, cardIndex)
+                    onWindowLockToggled: (toplevel, cardIndex) => OverviewService.toggleLockedToplevel(panelWindow, toplevel, cardIndex)
                 }
 
                 LockedWindowIndicator {
@@ -368,7 +371,7 @@ Variants {
                     openProgress: contentLayer.openProgress
                     targetWorkspaceLabel: panelWindow.focusedCardWorkspaceLabel
                     z: 5
-                    onUnlockRequested: OverviewServices.unlockToplevel(panelWindow, panelWindow.inputMode === "keyboard")
+                    onUnlockRequested: OverviewService.unlockToplevel(panelWindow, panelWindow.inputMode === "keyboard")
                 }
 
                 WorkspaceStrip {
@@ -383,7 +386,7 @@ Variants {
                     activeFocusZone: panelWindow.activeFocusZone
                     allowHover: panelWindow.isTargetMonitor && panelWindow.inputMode === "mouse" && panelWindow.draggedToplevel === null
                     allowTileDrag: panelWindow.isTargetMonitor && panelWindow.lockedToplevel === null
-                    captureEnabled: panelWindow.isTargetMonitor && OverviewServices.isOpen
+                    captureEnabled: panelWindow.isTargetMonitor && OverviewService.isOpen
                     dragScenePoint: panelWindow.dragScenePoint
                     dragTargetWorkspaceAddress: panelWindow.isGridDropTarget ? "" : panelWindow.activeMoveTargetWorkspaceAddress
                     draggedWindowAddress: panelWindow.draggedToplevel?.address ?? ""
@@ -406,9 +409,9 @@ Variants {
                     }
                     onNewWorkspaceClicked: {
                         if (panelWindow.lockedToplevel !== null)
-                            OverviewServices.commitLockedWindowMove(panelWindow, panelWindow.nextWorkspaceAddress);
+                            OverviewService.commitLockedWindowMove(panelWindow, panelWindow.nextWorkspaceAddress);
                         else
-                            OverviewServices.createNewWorkspace(panelWindow);
+                            OverviewService.createNewWorkspace(panelWindow);
                     }
                     onToplevelDragEnded: (sceneX, sceneY) => panelWindow.finishToplevelDrag(sceneX, sceneY)
                     onToplevelDragMoved: (sceneX, sceneY) => panelWindow.updateToplevelDragTarget(sceneX, sceneY)
@@ -417,7 +420,7 @@ Variants {
                         panelWindow.inputMode                   = "mouse";
                         panelWindow.pendingFocusedWindowAddress = "";
                         if (panelWindow.lockedToplevel !== null) {
-                            OverviewServices.commitLockedWindowMove(panelWindow, workspaceAddress);
+                            OverviewService.commitLockedWindowMove(panelWindow, workspaceAddress);
                             return;
                         }
                         panelWindow.activeFocusZone          = "cards";
@@ -426,7 +429,7 @@ Variants {
                     }
                     onWorkspaceDoubleClicked: workspaceAddress => {
                         if (panelWindow.lockedToplevel === null)
-                            OverviewServices.activateWorkspaceAndClose(workspaceAddress, panelWindow.modelData.name);
+                            OverviewService.activateWorkspaceAndClose(workspaceAddress, panelWindow.modelData.name);
                     }
                     onWorkspaceHoverEntered: workspaceAddress => panelWindow.hoveredWorkspaceAddress = workspaceAddress
                     onWorkspaceHoverExited: workspaceAddress => {
@@ -438,12 +441,12 @@ Variants {
                 StyledRect {
                     id: dragProxy
 
-                    readonly property var    draggedEntry: DockServices.entryForToplevel(panelWindow.draggedToplevel)
+                    readonly property var    draggedEntry: DockService.entryForToplevel(panelWindow.draggedToplevel)
                     readonly property string draggedTitle: panelWindow.draggedToplevel?.title ?? panelWindow.draggedToplevel?.lastIpcObject?.title ?? ""
 
-                    border.color: Colours.m3Colors.m3Primary
+                    border.color: ColorsService.m3Colors.m3Primary
                     border.width: 2
-                    color: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.92)
+                    color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHighest, 0.92)
                     height: panelWindow.dragCardSize.height
                     radius: Appearance.rounding.normal
                     visible: panelWindow.draggedToplevel !== null
@@ -466,7 +469,7 @@ Variants {
 
                         StyledText {
                             Layout.fillWidth: true
-                            color: Colours.m3Colors.m3OnSurface
+                            color: ColorsService.m3Colors.m3OnSurface
                             elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.small
                             font.weight: Font.Medium

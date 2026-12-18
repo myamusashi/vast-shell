@@ -7,6 +7,8 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 Item {
     id: root
@@ -23,7 +25,7 @@ Item {
             id: contentLayout
 
             function cycleCategory(step: int): void {
-                LauncherServices.cycleCategory(step);
+                LauncherService.cycleCategory(step);
                 selectionReset.restart();
             }
 
@@ -34,11 +36,11 @@ Item {
             Connections {
 
                 function onQueryChanged() {
-                    if (LauncherServices.query !== search.text)
-                        search.text = LauncherServices.query;
+                    if (LauncherService.query !== search.text)
+                        search.text = LauncherService.query;
                 }
 
-                target: LauncherServices
+                target: LauncherService
             }
 
             Timer {
@@ -56,7 +58,7 @@ Item {
                 id: search
 
                 Layout.fillWidth: true
-                label: LauncherServices.placeholderText
+                label: LauncherService.placeholderText
                 Keys.onPressed: function (event) {
                     switch (event.key) {
                     case Qt.Key_Escape:
@@ -83,13 +85,13 @@ Item {
                     event.accepted = true;
                 }
                 onAccepted: {
-                    const row = LauncherServices.filteredItems[listView.currentIndex];
+                    const row = LauncherService.filteredItems[listView.currentIndex];
 
                     if (row)
-                        LauncherServices.activateRow(row);
+                        LauncherService.activateRow(row);
                 }
                 onTextChanged: {
-                    LauncherServices.query = text;
+                    LauncherService.query = text;
                     selectionReset.restart();
                 }
             }
@@ -104,7 +106,7 @@ Item {
 
                     Layout.fillHeight: true
                     onCategorySelected: function (categoryId) {
-                        LauncherServices.activeCategory = categoryId;
+                        LauncherService.activeCategory = categoryId;
                         selectionReset.restart();
                     }
                 }
@@ -149,10 +151,10 @@ Item {
                         delegate: LauncherRow {
                             implicitWidth: listView.width
                             onRowClicked: rowIndex => {
-                                const row = LauncherServices.filteredItems[rowIndex];
+                                const row = LauncherService.filteredItems[rowIndex];
 
                                 if (row)
-                                    LauncherServices.activateRow(row);
+                                    LauncherService.activateRow(row);
                             }
                             onRowHovered: rowIndex => listView.currentIndex = rowIndex
                         }
@@ -168,10 +170,10 @@ Item {
                             }
                         }
                         highlight: StyledRect {
-                            color: Colours.m3Colors.m3SurfaceContainerHigh
+                            color: ColorsService.m3Colors.m3SurfaceContainerHigh
                             width: listView.width
                         }
-                        model: LauncherServices.resultsModel
+                        model: LauncherService.resultsModel
                         section.criteria: ViewSection.FullString
                         section.delegate: Item {
                             id: sectionHeader
@@ -192,7 +194,7 @@ Item {
                                     verticalCenter: parent.verticalCenter
                                 }
 
-                                color: Colours.m3Colors.m3Primary
+                                color: ColorsService.m3Colors.m3Primary
                                 elide: Text.ElideRight
                                 font.pixelSize: Appearance.fonts.size.normal
                                 font.weight: Font.DemiBold
@@ -229,11 +231,11 @@ Item {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.large
                         horizontalAlignment: Text.AlignHCenter
-                        text: LauncherServices.emptyText
+                        text: LauncherService.emptyText
                         visible: listView.count === 0
                         wrapMode: Text.WordWrap
                     }

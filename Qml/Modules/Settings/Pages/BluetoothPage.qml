@@ -9,7 +9,9 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Feedback
 import qs.Core.Configs
-import qs.Services
+import qs.Widgets.Shared
+import qs.Services.Bluetooth
+import qs.Services.Theme
 
 import "../Components"
 
@@ -23,74 +25,74 @@ SettingsPageBase {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3Error
+            color: ColorsService.m3Colors.m3Error
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("No Bluetooth adapter found. Ensure Bluetooth hardware is present and BlueZ is running.")
-            visible: !BluetoothServices.adapterAvailable
+            visible: !BluetoothService.adapterAvailable
             wrapMode: Text.WordWrap
         }
 
         SettingRow {
             description: qsTr("Turn the Bluetooth adapter on or off.")
             label: qsTr("Enable Bluetooth:")
-            visible: BluetoothServices.adapterAvailable
+            visible: BluetoothService.adapterAvailable
 
             StyledSwitch {
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: 52
-                checked: BluetoothServices.adapterEnabled
-                enabled: BluetoothServices.adapterAvailable && !BluetoothServices.adapterBlocked
-                onToggled: BluetoothServices.setEnabled(checked)
+                checked: BluetoothService.adapterEnabled
+                enabled: BluetoothService.adapterAvailable && !BluetoothService.adapterBlocked
+                onToggled: BluetoothService.setEnabled(checked)
             }
         }
 
         SettingRow {
             description: qsTr("Allow nearby devices to discover this machine.")
             label: qsTr("Discoverable:")
-            visible: BluetoothServices.adapterAvailable && BluetoothServices.adapterEnabled
+            visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled
 
             StyledSwitch {
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: 52
-                checked: BluetoothServices.discoverable
-                onToggled: BluetoothServices.setDiscoverable(checked)
+                checked: BluetoothService.discoverable
+                onToggled: BluetoothService.setDiscoverable(checked)
             }
         }
 
         SettingRow {
             description: qsTr("Allow nearby devices to request pairing.")
             label: qsTr("Pairable:")
-            visible: BluetoothServices.adapterAvailable && BluetoothServices.adapterEnabled
+            visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled
 
             StyledSwitch {
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: 52
-                checked: BluetoothServices.pairable
-                onToggled: BluetoothServices.setPairable(checked)
+                checked: BluetoothService.pairable
+                onToggled: BluetoothService.setPairable(checked)
             }
         }
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3Error
+            color: ColorsService.m3Colors.m3Error
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("Adapter is blocked by rfkill. Unblock it with: rfkill unblock bluetooth")
-            visible: BluetoothServices.adapterBlocked
+            visible: BluetoothService.adapterBlocked
             wrapMode: Text.WordWrap
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("Enabling…")
-            visible: BluetoothServices.adapterAvailable && BluetoothServices.adapter && BluetoothServices.adapter.state === BluetoothAdapterState.Enabling // qmllint disable
+            visible: BluetoothService.adapterAvailable && BluetoothService.adapter && BluetoothService.adapter.state === BluetoothAdapterState.Enabling // qmllint disable
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("Disabling…")
-            visible: BluetoothServices.adapterAvailable && BluetoothServices.adapter && BluetoothServices.adapter.state === BluetoothAdapterState.Disabling // qmllint disable
+            visible: BluetoothService.adapterAvailable && BluetoothService.adapter && BluetoothService.adapter.state === BluetoothAdapterState.Disabling // qmllint disable
         }
 
         GridLayout {
@@ -100,18 +102,18 @@ SettingsPageBase {
             SettingRow {
                 description: qsTr("Local Bluetooth adapter.")
                 label: qsTr("Adapter")
-                visible: BluetoothServices.adapterAvailable
+                visible: BluetoothService.adapterAvailable
 
                 StyledText {
                     Layout.maximumWidth: 320
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.normal
                     text: {
-                        if (!BluetoothServices.adapter)
+                        if (!BluetoothService.adapter)
                             return "—";
-                        const id   = BluetoothServices.adapter.adapterId || "";
-                        const name = BluetoothServices.adapter.name || "";
+                        const id   = BluetoothService.adapter.adapterId || "";
+                        const name = BluetoothService.adapter.name || "";
                         if (name && id)
                             return `${name} (${id})`;
                         return name || id || "—";
@@ -122,14 +124,14 @@ SettingsPageBase {
             SettingRow {
                 description: qsTr("Bluetooth device address.")
                 label: qsTr("Address")
-                visible: BluetoothServices.adapterAvailable
+                visible: BluetoothService.adapterAvailable
 
                 StyledText {
                     Layout.maximumWidth: 320
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     elide: Text.ElideMiddle
                     font.pixelSize: Appearance.fonts.size.small
-                    text: BluetoothServices.adapter ? BluetoothServices.adapter.dbusPath : "—"
+                    text: BluetoothService.adapter ? BluetoothService.adapter.dbusPath : "—"
                 }
             }
         }
@@ -137,7 +139,7 @@ SettingsPageBase {
 
     SettingsCard {
         title: qsTr("Paired devices")
-        visible: BluetoothServices.adapterEnabled
+        visible: BluetoothService.adapterEnabled
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -145,7 +147,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("No paired devices")
                 visible: pairedRepeater.count === 0
@@ -156,9 +158,9 @@ SettingsPageBase {
 
                 model: ScriptModel {
                     objectProp: "address"
-                    values: BluetoothServices.pairedDevices
+                    values: BluetoothService.pairedDevices
                 }
-                delegate: BluetoothDeviceDelegate {
+                delegate: BluetoothDeviceRow {
                     required property var modelData
 
                     device: modelData
@@ -175,11 +177,11 @@ SettingsPageBase {
     SettingsCard {
         showTitle: false
         title: qsTr("Available devices")
-        visible: BluetoothServices.adapterEnabled
+        visible: BluetoothService.adapterEnabled
 
         Progress {
             Layout.fillWidth: true
-            condition: BluetoothServices.isDiscovering
+            condition: BluetoothService.isDiscovering
         }
 
         RowLayout {
@@ -188,7 +190,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 font.pixelSize: Appearance.fonts.size.large
                 font.weight: Font.DemiBold
                 text: qsTr("Available devices")
@@ -196,19 +198,19 @@ SettingsPageBase {
 
             FloatingButton {
                 backgroundRadius: Appearance.rounding.small
-                buttonEnabled: BluetoothServices.adapterAvailable && !BluetoothServices.adapterBlocked
+                buttonEnabled: BluetoothService.adapterAvailable && !BluetoothService.adapterBlocked
                 color: "transparent"
-                disabledTooltipText: !BluetoothServices.adapterAvailable ? qsTr("No Bluetooth adapter available") : qsTr("Bluetooth adapter is blocked")
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                disabledTooltipText: !BluetoothService.adapterAvailable ? qsTr("No Bluetooth adapter available") : qsTr("Bluetooth adapter is blocked")
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "bluetooth_searching"
                 implicitHeight: 32
                 implicitWidth: 32
-                tooltipText: BluetoothServices.isDiscovering ? qsTr("Stop scanning") : qsTr("Scan for devices")
+                tooltipText: BluetoothService.isDiscovering ? qsTr("Stop scanning") : qsTr("Scan for devices")
                 onClicked: {
-                    if (BluetoothServices.isDiscovering)
-                        BluetoothServices.setDiscovering(false);
+                    if (BluetoothService.isDiscovering)
+                        BluetoothService.setDiscovering(false);
                     else
-                        BluetoothServices.setDiscovering(true);
+                        BluetoothService.setDiscovering(true);
                 }
             }
         }
@@ -217,20 +219,20 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 horizontalAlignment: Text.AlignHCenter
                 text: qsTr("No devices found — turn on scanning to discover nearby devices.")
-                visible: availableRepeater.count === 0 && !BluetoothServices.isDiscovering
+                visible: availableRepeater.count === 0 && !BluetoothService.isDiscovering
                 wrapMode: Text.WordWrap
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("Searching for devices…")
-                visible: availableRepeater.count === 0 && BluetoothServices.isDiscovering
+                visible: availableRepeater.count === 0 && BluetoothService.isDiscovering
             }
 
             Repeater {
@@ -238,9 +240,9 @@ SettingsPageBase {
 
                 model: ScriptModel {
                     objectProp: "address"
-                    values: BluetoothServices.availableDevices
+                    values: BluetoothService.availableDevices
                 }
-                delegate: BluetoothDeviceDelegate {
+                delegate: BluetoothDeviceRow {
                     required property var modelData
 
                     device: modelData

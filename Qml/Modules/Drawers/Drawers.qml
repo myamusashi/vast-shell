@@ -7,21 +7,17 @@ import qs.Components.Drawer
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Services
 import qs.Services.Bar
-
-import "Clipboard"
-import "Dashboard"
-import "QuickSettings"
-import "Notifications"
-import "Session"
-import "Weather"
-import "OSD"
-import "Bar"
-import "Volume"
-import "Brightness"
-import "CaptureScreen"
-import "BottomDrawers"
+import qs.Modules.Drawers.Bar
+import qs.Modules.Drawers.BottomDrawers
+import qs.Modules.Drawers.CaptureScreen
+import qs.Modules.Drawers.Clipboard
+import qs.Modules.Drawers.Dashboard
+import qs.Modules.Drawers.Notifications
+import qs.Modules.Drawers.Osd
+import qs.Modules.Drawers.QuickSettings
+import qs.Modules.Drawers.Session
+import qs.Modules.Drawers.Weather
 
 Variants {
     model: Quickshell.screens
@@ -31,9 +27,9 @@ Variants {
         required property ShellScreen modelData
 
         readonly property bool        barOpen: barAutoHide.barEffectiveOpen
-        readonly property bool        dockVisible: FocusedMonitor.isOnFocusedMonitor(modelData.name) && Configs.dock.enabled
-        readonly property bool        isFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(modelData.name)
-        readonly property bool        isKeyboardFocusMonitor: modelData.name === FocusedMonitor.targetMonitorName
+        readonly property bool        dockVisible: FocusedMonitorState.isOnFocusedMonitor(modelData.name) && Configs.dock.enabled
+        readonly property bool        isFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(modelData.name)
+        readonly property bool        isKeyboardFocusMonitor: modelData.name === FocusedMonitorState.targetMonitorName
         readonly property bool        needFocusKeyboard: {
             if (GlobalStates.keyboardFocusOwner === "inlineReply") {
                 const owner = GlobalStates.inlineReplyOwner;
@@ -150,7 +146,7 @@ Variants {
             window: panelWindow.modelData
             visible: !GlobalStates.isLockscreenOpen
 
-            Clipboard {
+            ClipboardDrawer {
                 id: clipboardDrawer
             }
 
@@ -170,11 +166,11 @@ Variants {
                 id: brightnessOsdDrawer
             }
 
-            OSD {
+            KeylockOsd {
                 id: osdDrawer
             }
 
-            Volume {
+            VolumeOsd {
                 id: volumeDrawer
                 session: sessionDrawer
             }
@@ -208,7 +204,7 @@ Variants {
                 monitor: panelWindow.modelData
             }
 
-            Weathers {
+            WeatherDrawer {
                 id: weathersDrawer
             }
 

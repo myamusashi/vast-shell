@@ -9,8 +9,8 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Capture
+import qs.Services.Theme
 
 WrapperItem {
     id: root
@@ -38,14 +38,14 @@ WrapperItem {
                 }
 
                 Icon {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
                     icon: "arrow_back"
                     type: Icon.Material
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Captures")
@@ -56,7 +56,7 @@ WrapperItem {
                 }
             }
 
-            MArea {
+            RippleMouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 hoverEnabled: true
@@ -87,7 +87,7 @@ WrapperItem {
                 required property int index
                 required property var modelData
 
-                color: gridView.currentIndex === index ? Qt.alpha(Colours.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
+                color: gridView.currentIndex === index ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
                 height: Math.max(40, gridView.cellHeight - Appearance.spacing.small)
                 radius: Appearance.rounding.small
                 width: Math.max(40, gridView.cellWidth - Appearance.spacing.small)
@@ -108,14 +108,14 @@ WrapperItem {
 
                 Icon {
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
                     icon: "image"
                     type: Icon.Material
                     visible: thumbnail.status !== Image.Ready && thumbnail.status !== Image.Loading
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: delegateMouse
 
                     anchors.fill: parent
@@ -133,7 +133,7 @@ WrapperItem {
                 }
             }
             model: ScriptModel {
-                values: [...ScreenCaptureHistory.screenshotFiles]
+                values: [...CaptureHistoryService.screenshotFiles]
             }
             Keys.onDownPressed: {
                 if (gridView.currentIndex < gridView.count - 1)
@@ -155,7 +155,7 @@ WrapperItem {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("No captures yet")
             visible: gridView.count === 0

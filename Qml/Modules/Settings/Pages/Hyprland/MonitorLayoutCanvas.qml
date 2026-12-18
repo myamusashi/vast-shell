@@ -4,8 +4,8 @@ import QtQuick
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Services.Theme
 
 Item {
     id: root
@@ -18,7 +18,7 @@ Item {
     readonly property real originX: contentX - world.xMin * pxPerLogical
     readonly property real originY: contentY - world.yMin * pxPerLogical
     readonly property real pxPerLogical: (world.width <= 0 || world.height <= 0) ? 1 : Math.min(width / world.width, height / world.height, 1)
-    readonly property var  rects: MonitorServices.drawableRects()
+    readonly property var  rects: MonitorService.drawableRects()
     readonly property real snapThreshold: 8 / pxPerLogical
     readonly property var  world: frozenWorld ?? liveWorld
 
@@ -67,13 +67,13 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3OutlineVariant
-        color: Colours.m3Colors.m3Surface
+        border.color: ColorsService.m3Colors.m3OutlineVariant
+        color: ColorsService.m3Colors.m3Surface
         radius: Appearance.rounding.normal
 
         StyledText {
             anchors.centerIn: parent
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             text: root.rects.length === 0 ? qsTr("No enabled monitors detected.") : ""
         }
     }
@@ -100,7 +100,7 @@ Item {
             margins: Appearance.margin.normal
         }
 
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         font.pixelSize: Appearance.fonts.size.small
         text: root.rects.length > 1 ? qsTr("Drag monitors to arrange them. Positions snap to edges and overlaps are prevented; coordinates are shown while dragging.") : qsTr("With a single enabled monitor its position stays managed by Hyprland.")
         visible: root.rects.length > 0

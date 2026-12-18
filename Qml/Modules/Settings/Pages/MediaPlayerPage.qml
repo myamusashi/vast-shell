@@ -29,7 +29,7 @@ SettingsPageBase {
             description: qsTr("Shift lyric timing in milliseconds (positive shows lyrics earlier, negative delays them).")
             label: qsTr("Lyrics timing offset (%1 ms):").arg(Configs.mediaPlayer.lyricsOffsetMs)
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: -1000
                 popupValueFormat: v => `${Math.round(v)} ms`

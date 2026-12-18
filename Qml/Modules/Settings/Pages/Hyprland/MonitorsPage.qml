@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -20,14 +20,14 @@ SettingsPageBase {
             }))
     readonly property var  historyMonitors: monitorSnapshot.filter(item => !item.live)
     readonly property bool isSelectedHistory: historyMonitors.some(item => item.key === root.selectedMonitorKey)
-    readonly property var  monitorSnapshot: MonitorServices.monitorList()
+    readonly property var  monitorSnapshot: MonitorService.monitorList()
 
     property string        monitorKeyCache: ""
     property var           monitorKeys: []
     property string        selectedMonitorKey: ""
 
     function               duplicateText(): string {
-        const duplicates = MonitorServices.duplicateIdentities();
+        const duplicates = MonitorService.duplicateIdentities();
         return qsTr("Multiple connected monitors share the same description (%1). Hyprland matches rules by description prefix, so the stored settings apply to all of them.").arg(duplicates.join(", "));
     }
 
@@ -43,7 +43,7 @@ SettingsPageBase {
     function               resolveSelectedMonitor(): void {
         if (selectedMonitorKey !== "" && monitorKeys.includes(selectedMonitorKey))
             return;
-        const focusedKey = Hypr.focusedMonitor ? MonitorServices.identityOf(Hypr.focusedMonitor) : "";
+        const focusedKey = HyprlandService.focusedMonitor ? MonitorService.identityOf(HyprlandService.focusedMonitor) : "";
         if (focusedKey !== "" && monitorKeys.includes(focusedKey)) {
             selectedMonitorKey = focusedKey;
             return;
@@ -58,14 +58,14 @@ SettingsPageBase {
     Connections {
 
         function onFocusedMonitorChanged(): void {
-            if (!Hypr.focusedMonitor)
+            if (!HyprlandService.focusedMonitor)
                 return;
-            const focusedKey = MonitorServices.identityOf(Hypr.focusedMonitor);
+            const focusedKey = MonitorService.identityOf(HyprlandService.focusedMonitor);
             if (root.monitorKeys.includes(focusedKey))
                 root.selectedMonitorKey = focusedKey;
         }
 
-        target: Hypr
+        target: HyprlandService
     }
 
     Component.onCompleted: root.refreshMonitorKeys()
@@ -74,11 +74,11 @@ SettingsPageBase {
 
     HyprlandNoticeCard {
         icon: "warning"
-        visible: !HyprlandSetupServices.onHyprland
+        visible: !SetupService.onHyprland
         warning: true
 
         StyledText {
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: qsTr("Hyprland with Lua configuration was not detected. Values are saved, but only Hyprland applies them.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
@@ -87,11 +87,11 @@ SettingsPageBase {
 
     HyprlandNoticeCard {
         icon: "warning"
-        visible: MonitorServices.duplicateIdentities().length > 0
+        visible: MonitorService.duplicateIdentities().length > 0
         warning: true
 
         StyledText {
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: root.duplicateText()
             wrapMode: Text.Wrap
             Layout.fillWidth: true
@@ -117,7 +117,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Select a monitor from the layout above, or choose from previously connected monitors.")
             }
@@ -139,7 +139,7 @@ SettingsPageBase {
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             text: qsTr("No monitors detected.")
             visible: root.selectedMonitorKey === ""
         }
@@ -156,16 +156,16 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
-            enabled: MonitorServices.dirty
+            enabled: MonitorService.dirty
             outlined: true
             text: qsTr("Revert")
-            textColor: Colours.m3Colors.m3OnSurface
-            onClicked: MonitorServices.discardAll()
+            textColor: ColorsService.m3Colors.m3OnSurface
+            onClicked: MonitorService.discardAll()
         },
         ExtendedFloatingButton {
-            enabled: MonitorServices.dirty
+            enabled: MonitorService.dirty
             text: qsTr("Apply")
-            onClicked: MonitorServices.apply()
+            onClicked: MonitorService.apply()
         }
     ]
 }

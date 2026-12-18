@@ -6,9 +6,8 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
-import qs.Services.CaptureScreenVideo
+import qs.Services.Capture
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -38,14 +37,14 @@ StyledRect {
                 }
 
                 Icon {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
                     icon: "arrow_back"
                     type: Icon.Material
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Audio Input")
@@ -56,7 +55,7 @@ StyledRect {
                 }
             }
 
-            MArea {
+            RippleMouseArea {
                 id: backButtonMouseArea
 
                 anchors.fill: parent
@@ -86,7 +85,7 @@ StyledRect {
                 width: flickable.width
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     leftPadding: Appearance.margin.smaller
@@ -95,18 +94,18 @@ StyledRect {
                 }
 
                 Repeater {
-                    model: CaptureScreenVideo.sources()
+                    model: ScreenRecorderService.sources()
                     delegate: AudioDeviceItem {
                         required property var modelData
 
                         audioDescription: modelData.description || modelData.name
                         audioName: modelData.name
                         iconName: "mic"
-                        isSelected: modelData.name === CaptureScreenVideo.audioDevice
+                        isSelected: modelData.name === ScreenRecorderService.audioDevice
                         onSelect: name => {
-                            CaptureScreenVideo.audioDevice  = name;
-                            CaptureScreenVideo.audioDeviceDescription = modelData.description || modelData.name;
-                            CaptureScreenVideo.includeAudio = true;
+                            ScreenRecorderService.audioDevice  = name;
+                            ScreenRecorderService.audioDeviceDescription = modelData.description || modelData.name;
+                            ScreenRecorderService.includeAudio = true;
                             root.goBack();
                         }
                     }
@@ -117,11 +116,11 @@ StyledRect {
                     Layout.leftMargin: Appearance.margin.smaller
                     Layout.preferredHeight: 1
                     Layout.rightMargin: Appearance.margin.smaller
-                    color: Qt.alpha(Colours.m3Colors.m3Outline, 0.15)
+                    color: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.15)
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     leftPadding: Appearance.margin.smaller
@@ -130,18 +129,18 @@ StyledRect {
                 }
 
                 Repeater {
-                    model: CaptureScreenVideo.monitors()
+                    model: ScreenRecorderService.monitors()
                     delegate: AudioDeviceItem {
                         required property var modelData
 
                         audioDescription: modelData.description || modelData.name
                         audioName: modelData.name
                         iconName: "speaker"
-                        isSelected: modelData.name === CaptureScreenVideo.audioDevice
+                        isSelected: modelData.name === ScreenRecorderService.audioDevice
                         onSelect: name => {
-                            CaptureScreenVideo.audioDevice  = name;
-                            CaptureScreenVideo.audioDeviceDescription = modelData.description || modelData.name;
-                            CaptureScreenVideo.includeAudio = true;
+                            ScreenRecorderService.audioDevice  = name;
+                            ScreenRecorderService.audioDeviceDescription = modelData.description || modelData.name;
+                            ScreenRecorderService.includeAudio = true;
                             root.goBack();
                         }
                     }
@@ -152,18 +151,18 @@ StyledRect {
                     Layout.leftMargin: Appearance.margin.smaller
                     Layout.preferredHeight: 1
                     Layout.rightMargin: Appearance.margin.smaller
-                    color: Qt.alpha(Colours.m3Colors.m3Outline, 0.15)
+                    color: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.15)
                 }
 
                 AudioDeviceItem {
                     audioDescription: qsTr("No Audio")
                     audioName: ""
                     iconName: "mic_off"
-                    isSelected: !CaptureScreenVideo.includeAudio
+                    isSelected: !ScreenRecorderService.includeAudio
                     onSelect: {
-                        CaptureScreenVideo.audioDevice  = "";
-                        CaptureScreenVideo.audioDeviceDescription = "";
-                        CaptureScreenVideo.includeAudio = false;
+                        ScreenRecorderService.audioDevice  = "";
+                        ScreenRecorderService.audioDeviceDescription = "";
+                        ScreenRecorderService.includeAudio = false;
                         root.goBack();
                     }
                 }

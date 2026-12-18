@@ -8,8 +8,9 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -18,12 +19,12 @@ SettingRow {
 
     required property var    descriptor
 
-    readonly property var    choices: HyprlandGeneralSchema.choicesFor(descriptor.path)
+    readonly property var    choices: GeneralSchema.choicesFor(descriptor.path)
     readonly property var    currentValue: pendingEntry === undefined ? defaultValue : pendingEntry
     readonly property var    defaultValue: descriptor.default
     readonly property string leafPath: descriptor.path.substring(descriptor.path.indexOf(".") + 1)
     readonly property bool   modified: pendingEntry !== undefined
-    readonly property var    pendingEntry: GeneralServices.pending[category]?.[leafPath]
+    readonly property var    pendingEntry: GeneralService.pending[category]?.[leafPath]
 
     property string          category
 
@@ -93,7 +94,7 @@ SettingRow {
 
     function                 descriptionText(): string {
         const parts = [];
-        const base  = HyprlandGeneralSchema.descriptionFor(descriptor.path);
+        const base  = GeneralSchema.descriptionFor(descriptor.path);
         if (base !== "")
             parts.push(base);
         if (descriptor.note !== undefined && descriptor.note !== "")
@@ -166,10 +167,10 @@ SettingRow {
     }
 
     function                 writeValue(value: var): void {
-        GeneralServices.setPendingValue(category, leafPath, value);
+        GeneralService.setPendingValue(category, leafPath, value);
     }
 
-    label: HyprlandGeneralSchema.optionLabel(descriptor.path)
+    label: GeneralSchema.optionLabel(descriptor.path)
     description: descriptionText()
 
     Rectangle {
@@ -178,7 +179,7 @@ SettingRow {
         Layout.alignment: Qt.AlignVCenter
         Layout.preferredHeight: 6
         Layout.preferredWidth: 6
-        color: Colours.m3Colors.m3Primary
+        color: ColorsService.m3Colors.m3Primary
         radius: 3
         visible: root.modified
 
@@ -267,7 +268,7 @@ SettingRow {
     Component {
         id: sliderEditor
 
-        StyledSlide {
+        StyledSlider {
             Layout.preferredWidth: 220
             from: root.descriptor.min
             popupDecimals: root.sliderDecimals()
@@ -395,7 +396,7 @@ SettingRow {
                 Layout.alignment: Qt.AlignVCenter
                 Layout.preferredHeight: 20
                 Layout.preferredWidth: 20
-                border.color: Colours.m3Colors.m3OutlineVariant
+                border.color: ColorsService.m3Colors.m3OutlineVariant
                 border.width: 1
                 color: root.swatchColor(root.currentValue)
                 radius: 4

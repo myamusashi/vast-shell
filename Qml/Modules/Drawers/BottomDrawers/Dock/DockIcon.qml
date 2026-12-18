@@ -8,8 +8,8 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -18,9 +18,9 @@ Item {
     required property var    entry
     required property var    toplevel
 
-    readonly property var    entryToplevels: isPinned ? DockServices.scopedToplevelsForEntry(entryId) : (toplevel !== null ? [toplevel] : [])
+    readonly property var    entryToplevels: isPinned ? DockService.scopedToplevelsForEntry(entryId) : (toplevel !== null ? [toplevel] : [])
     readonly property bool   hasFocusedToplevel: {
-        const focusedAddress = DockServices.focusedToplevelAddress;
+        const focusedAddress = DockService.focusedToplevelAddress;
         for (const item of entryToplevels) {
             if (item !== null && item !== undefined && (item.wayland?.activated === true || (focusedAddress !== "" && item.address === focusedAddress)))
                 return true;
@@ -85,9 +85,9 @@ Item {
             delegate: StyledRect {
                 required property var  modelData
 
-                readonly property bool isFocused: modelData !== null && modelData !== undefined && (modelData.wayland?.activated === true || (DockServices.focusedToplevelAddress !== "" && modelData.address === DockServices.focusedToplevelAddress))
+                readonly property bool isFocused: modelData !== null && modelData !== undefined && (modelData.wayland?.activated === true || (DockService.focusedToplevelAddress !== "" && modelData.address === DockService.focusedToplevelAddress))
 
-                color: isFocused ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                color: isFocused ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                 height: 4
                 radius: 2
                 width: isFocused ? 16 : 4
@@ -105,9 +105,9 @@ Item {
 
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        border.color: root.hasFocusedToplevel ? "transparent" : Colours.m3Colors.m3OutlineVariant
+        border.color: root.hasFocusedToplevel ? "transparent" : ColorsService.m3Colors.m3OutlineVariant
         border.width: root.hasFocusedToplevel ? 0 : 1
-        color: root.hasFocusedToplevel ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3SurfaceContainerHighest
+        color: root.hasFocusedToplevel ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3SurfaceContainerHighest
         height: Math.max(14, Math.ceil(countBadgeText.implicitHeight) + 2)
         radius: Appearance.rounding.full
         visible: root.showsNumberBadge
@@ -117,14 +117,14 @@ Item {
             id: countBadgeText
 
             anchors.centerIn: parent
-            color: root.hasFocusedToplevel ? Colours.m3Colors.m3OnPrimary : Colours.m3Colors.m3OnSurface
+            color: root.hasFocusedToplevel ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Math.max(9, Math.round(Appearance.fonts.size.small * 0.78))
             font.weight: Font.DemiBold
             text: String(root.runningCount)
         }
     }
 
-    MArea {
+    RippleMouseArea {
         property bool dragActive: false
         property real pressParentX: 0
         property bool suppressNextClick: false

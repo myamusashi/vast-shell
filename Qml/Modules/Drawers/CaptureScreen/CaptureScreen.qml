@@ -4,24 +4,23 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.DrawerComponents
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Services.CaptureScreenVideo
-import qs.Services
-
-import "Screenshot"
-import "Video"
+import qs.Components.Drawer
+import qs.Modules.Drawers.CaptureScreen.Screenshot
+import qs.Modules.Drawers.CaptureScreen.Video
+import qs.Services.Capture
+import qs.Services.Theme
 
 Drawer {
     id: root
 
     readonly property real   bottomClearance: GlobalStates.reservedBottomSpace + root.dockSpacing
     readonly property real   dockSpacing: Appearance.spacing.normal
-    readonly property bool   shown: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property bool   shown: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
     readonly property string title: mode === 0 ? qsTr("Screen Recorder") : qsTr("Screenshot")
     readonly property string titleIcon: mode === 0 ? "screen_record" : "photo_camera"
 
@@ -50,7 +49,7 @@ Drawer {
     yOffset: Math.max(-(parentHoleHeight - height) / 2, (parentHoleHeight - height) / 2 - root.bottomClearance)
     onOpenChanged: {
         if (open)
-            ScreenCaptureHistory.reloadFiles();
+            CaptureHistoryService.reloadFiles();
     }
 
     Loader {
@@ -72,7 +71,7 @@ Drawer {
 
                     Icon {
                         Layout.alignment: Qt.AlignVCenter
-                        color: Colours.m3Colors.m3OnSurface
+                        color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.large
                         icon: root.titleIcon
                         type: Icon.Material
@@ -81,7 +80,7 @@ Drawer {
                     StyledText {
                         Layout.alignment: Qt.AlignVCenter
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3OnSurface
+                        color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: Font.DemiBold
                         text: root.title
@@ -91,7 +90,7 @@ Drawer {
                         Layout.alignment: Qt.AlignVCenter
                         backgroundRadius: Appearance.rounding.normal
                         color: "transparent"
-                        icon.color: Colours.m3Colors.m3OnSurface
+                        icon.color: ColorsService.m3Colors.m3OnSurface
                         icon.name: "close"
                         icon.size: Appearance.fonts.size.large
                         implicitHeight: 28
@@ -109,16 +108,16 @@ Drawer {
                 onClicked: index => {
                     root.mode = index;
                     if (index === 1)
-                        ScreenCaptureHistory.reloadFiles();
+                        CaptureHistoryService.reloadFiles();
                 }
             }
 
             StyledRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Appearance.margin.normal + Appearance.fonts.size.normal
-                color: CaptureScreenVideo.isRecording ? Qt.alpha(Colours.m3Colors.m3Red, 0.15) : Colours.m3Colors.m3SurfaceContainerHighest
+                color: ScreenRecorderService.isRecording ? Qt.alpha(ColorsService.m3Colors.m3Red, 0.15) : ColorsService.m3Colors.m3SurfaceContainerHighest
                 radius: Appearance.rounding.small
-                visible: root.mode === 0 && CaptureScreenVideo.isRecording
+                visible: root.mode === 0 && ScreenRecorderService.isRecording
 
                 RowLayout {
                     spacing: Appearance.spacing.small
@@ -130,13 +129,13 @@ Drawer {
                     }
 
                     Rectangle {
-                        color: Colours.m3Colors.m3Red
+                        color: ColorsService.m3Colors.m3Red
                         implicitHeight: Appearance.spacing.small
                         implicitWidth: Appearance.spacing.small
                         radius: Appearance.padding.small
                         SequentialAnimation on opacity {
                             loops: Animation.Infinite
-                            running: CaptureScreenVideo.isRecording && !CaptureScreenVideo.isPaused
+                            running: ScreenRecorderService.isRecording && !ScreenRecorderService.isPaused
 
                             PropertyAnimation {
                                 duration: 600
@@ -151,10 +150,10 @@ Drawer {
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3Red
+                        color: ColorsService.m3Colors.m3Red
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: Font.DemiBold
-                        text: CaptureScreenVideo.isPaused ? qsTr("Paused") : qsTr("Recording")
+                        text: ScreenRecorderService.isPaused ? qsTr("Paused") : qsTr("Recording")
                     }
 
                     Item {
@@ -162,11 +161,11 @@ Drawer {
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3OnSurface
+                        color: ColorsService.m3Colors.m3OnSurface
                         font.bold: true
                         font.family: Fonts.mono
                         font.pixelSize: Appearance.fonts.size.normal
-                        text: FormatTimeUtils.formatDuration(CaptureScreenVideo.recordingElapsedSeconds)
+                        text: FormatTimeUtils.formatDuration(ScreenRecorderService.recordingElapsedSeconds)
                     }
                 }
             }
@@ -182,7 +181,7 @@ Drawer {
                     PageMain {
                         onOpenAudio: root.videoPage = 1
                         onOpenHistory: {
-                            ScreenCaptureHistory.reloadFiles();
+                            CaptureHistoryService.reloadFiles();
                             root.videoPage = 3;
                         }
                         onOpenSettings: root.videoPage = 2
@@ -207,7 +206,7 @@ Drawer {
 
                     PageActions {
                         onOpenHistory: {
-                            ScreenCaptureHistory.reloadFiles();
+                            CaptureHistoryService.reloadFiles();
                             root.screenshotPage = 1;
                         }
                     }

@@ -7,9 +7,9 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Menu
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -37,13 +37,13 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.35)
+        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.35)
         implicitHeight: 1
     }
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3ErrorContainer
+        color: ColorsService.m3Colors.m3ErrorContainer
         implicitHeight: errorBannerRow.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
         visible: root.invalid
@@ -62,14 +62,14 @@ ColumnLayout {
 
             Icon {
                 Layout.alignment: Qt.AlignTop
-                color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.large
                 icon: "error"
             }
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.small
                 text: root.entryProblems.join("\n")
                 wrapMode: Text.Wrap
@@ -79,7 +79,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3SurfaceContainerHighest
+        color: ColorsService.m3Colors.m3SurfaceContainerHighest
         implicitHeight: warningBannerRow.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
         visible: root.entryWarnings.length > 0
@@ -98,14 +98,14 @@ ColumnLayout {
 
             Icon {
                 Layout.alignment: Qt.AlignTop
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.large
                 icon: "warning"
             }
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: root.entryWarnings.join("\n")
                 wrapMode: Text.Wrap
@@ -115,7 +115,7 @@ ColumnLayout {
 
     StyledText {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         font.pixelSize: Appearance.fonts.size.small
         text: root.preset ? String(root.preset.description ?? "") : ""
         visible: text !== ""
@@ -129,7 +129,7 @@ ColumnLayout {
         rowSpacing: Appearance.spacing.small
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             font.weight: Font.Medium
             text: qsTr("Variable name")
@@ -145,21 +145,21 @@ ColumnLayout {
                 const trimmed = text.trim();
                 text          = trimmed;
                 if (trimmed !== (root.entry?.key ?? ""))
-                    EnvServices.setEntryField(root.entryId, "key", trimmed);
+                    EnvService.setEntryField(root.entryId, "key", trimmed);
             }
             onActiveFocusChanged: {
                 if (!activeFocus) {
                     const trimmed = text.trim();
                     text          = trimmed;
                     if (trimmed !== (root.entry?.key ?? ""))
-                        EnvServices.setEntryField(root.entryId, "key", trimmed);
+                        EnvService.setEntryField(root.entryId, "key", trimmed);
                 }
             }
-            onTextEdited: EnvServices.setEntryField(root.entryId, "key", text)
+            onTextEdited: EnvService.setEntryField(root.entryId, "key", text)
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             font.weight: Font.Medium
             text: qsTr("Value")
@@ -177,13 +177,13 @@ ColumnLayout {
                 placeholderText: qsTr("Raw value without surrounding quotes")
                 onAccepted: {
                     if (text !== (root.entry?.value ?? ""))
-                        EnvServices.setEntryField(root.entryId, "value", text);
+                        EnvService.setEntryField(root.entryId, "value", text);
                 }
                 onActiveFocusChanged: {
                     if (!activeFocus && text !== (root.entry?.value ?? ""))
-                        EnvServices.setEntryField(root.entryId, "value", text);
+                        EnvService.setEntryField(root.entryId, "value", text);
                 }
-                onTextEdited: EnvServices.setEntryField(root.entryId, "value", text)
+                onTextEdited: EnvService.setEntryField(root.entryId, "value", text)
             }
 
             Item {
@@ -198,8 +198,8 @@ ColumnLayout {
                     id: suggestionButton
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3SecondaryContainer
-                    icon.color: Colours.m3Colors.m3OnSecondaryContainer
+                    color: ColorsService.m3Colors.m3SecondaryContainer
+                    icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
                     icon.name: "list_alt"
                     size: "small"
                     tooltipText: qsTr("Suggested values")
@@ -219,7 +219,7 @@ ColumnLayout {
                         if (index >= 0 && index < root.suggestions.length) {
                             const chosen    = String(root.suggestions[index]);
                             valueField.text = chosen;
-                            EnvServices.setEntryField(root.entryId, "value", chosen);
+                            EnvService.setEntryField(root.entryId, "value", chosen);
                         }
                     }
                 }
@@ -237,7 +237,7 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.Medium
                 text: qsTr("Export to systemd and D-Bus")
@@ -245,7 +245,7 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.58)
+                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.58)
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Calls hl.env(name, value, true) so systemd user services and D-Bus portals inherit this variable.")
                 wrapMode: Text.Wrap
@@ -255,7 +255,7 @@ ColumnLayout {
         StyledSwitch {
             Layout.alignment: Qt.AlignVCenter
             checked: root.entryDbus
-            onToggled: EnvServices.setEntryField(root.entryId, "dbus", checked)
+            onToggled: EnvService.setEntryField(root.entryId, "dbus", checked)
         }
     }
 }

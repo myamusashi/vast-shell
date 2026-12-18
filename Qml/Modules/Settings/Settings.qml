@@ -4,11 +4,11 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.NavigationRail
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Core.States
-import qs.Services
+import qs.Components.Navigation
+import qs.Services.Theme
 
 import "./Components"
 import "./Pages"
@@ -371,7 +371,7 @@ LazyLoader {
                     anchors.left: sidebarArea.right
                     anchors.leftMargin: Appearance.spacing.large
                     anchors.top: parent.top
-                    color: Colours.m3Colors.m3OutlineVariant
+                    color: ColorsService.m3Colors.m3OutlineVariant
                     width: 1
                 }
 

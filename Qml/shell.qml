@@ -11,7 +11,6 @@
 import QtQuick
 import Quickshell
 
-import qs.Components.Feedback
 import qs.Modules.BluetoothAgent
 import qs.Modules.Drawers
 import qs.Modules.DynamicIslandHost.DragAndDrop
@@ -23,12 +22,14 @@ import qs.Modules.Overview
 import qs.Modules.Polkit
 import qs.Modules.Wallpaper
 import qs.Modules.Settings
+import qs.Modules.DynamicIslandHost
+import qs.Modules.Toast
 
 ShellRoot {
 
     Lockscreen {}
 
-    Wall {}
+    WallpaperLayer {}
 
     Polkit {}
 
@@ -50,5 +51,5 @@ ShellRoot {
 
     Overview {}
 
-    Toast {}
+    ToastOverlay {}
 }

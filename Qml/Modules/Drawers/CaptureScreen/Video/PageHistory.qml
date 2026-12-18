@@ -9,7 +9,9 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Capture
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 StyledRect {
     id: root
@@ -40,14 +42,14 @@ StyledRect {
                 }
 
                 Icon {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
                     icon: "arrow_back"
                     type: Icon.Material
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Recordings")
@@ -58,7 +60,7 @@ StyledRect {
                 }
             }
 
-            MArea {
+            RippleMouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 hoverEnabled: true
@@ -95,10 +97,10 @@ StyledRect {
                     loadedVideoPath       = path;
                     thumbLoader.thumbPath = "";
                     if (path)
-                        ThumbnailQueue.generate(path, ThumbnailQueue.pathFor(path, Paths.cacheDir + "/video-thumbnails"), null);
+                        ThumbnailQueueService.generate(path, ThumbnailQueueService.pathFor(path, Paths.cacheDir + "/video-thumbnails"), null);
                 }
 
-                color: listView.currentIndex === index ? Qt.alpha(Colours.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.08) : "transparent")
+                color: listView.currentIndex === index ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
                 height: 56
                 radius: Appearance.rounding.small
                 width: listView.width
@@ -113,7 +115,7 @@ StyledRect {
                         thumbLoader.thumbPath = thumbnailPath ? "file://" + thumbnailPath : "";
                     }
 
-                    target: ThumbnailQueue
+                    target: ThumbnailQueueService
                 }
 
                 RowLayout {
@@ -130,7 +132,7 @@ StyledRect {
                         Layout.preferredHeight: 40
                         Layout.preferredWidth: 40
                         sourceComponent: StyledRect {
-                            color: Colours.m3Colors.m3PrimaryContainer
+                            color: ColorsService.m3Colors.m3PrimaryContainer
                             implicitHeight: 40
                             implicitWidth: 40
                             radius: Appearance.rounding.small
@@ -152,7 +154,7 @@ StyledRect {
 
                             Icon {
                                 anchors.centerIn: parent
-                                color: Colours.m3Colors.m3OnPrimaryContainer
+                                color: ColorsService.m3Colors.m3OnPrimaryContainer
                                 font.pixelSize: 20
                                 icon: "play_circle"
                                 type: Icon.Material
@@ -170,7 +172,7 @@ StyledRect {
                             id: recordingNameText
 
                             Layout.fillWidth: true
-                            color: listView.currentIndex === delegateRoot.index ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurface
+                            color: listView.currentIndex === delegateRoot.index ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                             elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.normal
                             font.weight: Font.Medium
@@ -185,7 +187,7 @@ StyledRect {
 
                         StyledText {
                             Layout.fillWidth: true
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.small
                             text: {
@@ -205,12 +207,12 @@ StyledRect {
                         id: openExternalIcon
 
                         Layout.alignment: Qt.AlignVCenter
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
                         icon: "open_in_new"
                         type: Icon.Material
 
-                        MArea {
+                        RippleMouseArea {
                             anchors.fill: parent
                             anchors.margins: -5
                             cursorShape: Qt.PointingHandCursor
@@ -224,7 +226,7 @@ StyledRect {
                     }
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: delegateMouse
 
                     anchors.fill: parent
@@ -237,7 +239,7 @@ StyledRect {
                 }
             }
             model: ScriptModel {
-                values: [...ScreenCaptureHistory.screenrecordFiles]
+                values: [...CaptureHistoryService.screenrecordFiles]
             }
             Keys.onDownPressed: {
                 if (listView.currentIndex < listView.count - 1)

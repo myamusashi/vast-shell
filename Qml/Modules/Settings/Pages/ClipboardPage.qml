@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 import qs.Core.Configs
 import qs.Components.Base
+import qs.Components.Input
 
 import "../Components"
 
@@ -60,7 +61,7 @@ SettingsPageBase {
             description: qsTr("Width of the clipboard in pixels (default: 300)")
             label: qsTr("Width:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 100
                 stepSize: 10
@@ -74,7 +75,7 @@ SettingsPageBase {
             description: qsTr("Height of the clipboard in pixels (default: 700)")
             label: qsTr("Height:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 100
                 stepSize: 10
@@ -136,7 +137,7 @@ SettingsPageBase {
             description: qsTr("Width of the clipboard preview in pixels (default: 300)")
             label: qsTr("Preview Width:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 100
                 stepSize: 10

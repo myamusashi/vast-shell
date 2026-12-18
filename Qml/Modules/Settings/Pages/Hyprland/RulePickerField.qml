@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 
-import qs.Components.Base
 import qs.Components.Menu
+import qs.Components.Input
 
 Item {
     id: root

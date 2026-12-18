@@ -6,20 +6,21 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 import "../Components"
 
 SettingsPageBase {
     id: root
 
-    readonly property bool   currentIsVideo: MediaKind.isVideo(Paths.currentWallpaper)
+    readonly property bool   currentIsVideo: MediaKindUtils.isVideo(Paths.currentWallpaper)
     readonly property string sourcePreview: {
         if (Paths.currentWallpaper === "")
             return "";
         if (currentIsVideo)
-            return "file://" + MediaKind.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + Wallpaper.thumbnailVersion;
-        const resolvedPath = MediaKind.staticPathFor(Paths.currentWallpaper);
+            return "file://" + MediaKindUtils.videoThumbnailPathFor(Paths.currentWallpaper) + "?v=" + WallpaperService.thumbnailVersion;
+        const resolvedPath = MediaKindUtils.staticPathFor(Paths.currentWallpaper);
         return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
     }
 
@@ -36,7 +37,7 @@ SettingsPageBase {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
                 clip: true
-                color: Colours.m3Colors.m3SurfaceContainerHigh
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 radius: Appearance.rounding.small
 
                 Image {
@@ -51,7 +52,7 @@ SettingsPageBase {
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.small
                     horizontalAlignment: Text.AlignHCenter
                     text: qsTr("Source")
@@ -69,7 +70,7 @@ SettingsPageBase {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
                 clip: true
-                color: Colours.m3Colors.m3SurfaceContainerHigh
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 radius: Appearance.rounding.small
 
                 KawaseBlur {
@@ -80,7 +81,7 @@ SettingsPageBase {
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.small
                     horizontalAlignment: Text.AlignHCenter
                     text: qsTr("Kawase Blur")
@@ -103,7 +104,7 @@ SettingsPageBase {
             description: qsTr("Kawase blur strength applied to the lockscreen wallpaper. Set to 0 to disable blur.")
             label: qsTr("Blur radius:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 0
                 showValuePopup: true
@@ -118,7 +119,7 @@ SettingsPageBase {
             description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
             label: qsTr("Blur passes:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 enabled: Configs.lockscreen.blurRadius > 0
                 from: 1

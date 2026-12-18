@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
+import qs.Components.Input
 
 Loader {
     id: root

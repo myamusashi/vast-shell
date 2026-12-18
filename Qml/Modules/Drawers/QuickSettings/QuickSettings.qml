@@ -4,20 +4,18 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
 
-import qs.Components.Base.DrawerComponents
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
-
-import "Settings"
+import qs.Components.Drawer
+import qs.Services.Theme
+import qs.Modules.Drawers.QuickSettings.Pages
 
 Drawer {
     id: root
 
-    readonly property bool onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property bool onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
 
     property int           saveIndex: 0
 
@@ -47,7 +45,7 @@ Drawer {
 
             WrapperRectangle {
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
-                color: Colours.overlayColor(GlobalStates.drawerColors, Colours.m3Colors.m3SurfaceContainer, 0.5)
+                color: ColorsService.overlayColor(GlobalStates.drawerColors, ColorsService.m3Colors.m3SurfaceContainer, 0.5)
                 implicitHeight: 56
                 implicitWidth: Math.min(parent.width, tabGroup.implicitWidth + 32)
                 margin: Appearance.margin.normal
@@ -84,7 +82,7 @@ Drawer {
                     pageIndex: 0
                     content: Component {
 
-                        Settings {}
+                        OverviewTab {}
                     }
                 }
 
@@ -93,7 +91,7 @@ Drawer {
                     pageIndex: 1
                     content: Component {
 
-                        VolumeSettings {}
+                        AudioTab {}
                     }
                 }
             }

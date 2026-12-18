@@ -9,9 +9,10 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
-import qs.Widgets as W
+import qs.Widgets.Bar
+import qs.Services.Notifications
+import qs.Services.Theme
+import qs.Services.Weather
 
 StyledRect {
     id: root
@@ -23,7 +24,7 @@ StyledRect {
     readonly property int  collapsedWidth: pillHeader.implicitWidth + Appearance.padding.large * 2
     readonly property int  expandedHeight: pillHeader.implicitHeight + dashboardBody.implicitHeight + Appearance.padding.normal * 3 + Appearance.spacing.normal
     readonly property int  expandedWidth: 740
-    readonly property int  unreadCount: Notifs.notClosed.length
+    readonly property int  unreadCount: NotificationsService.notClosed.length
 
     property string        pendingPowerAction: ""
 
@@ -57,7 +58,7 @@ StyledRect {
     }
 
     activeFocusOnTab: false
-    border.color: expanded ? Qt.alpha(Colours.m3Colors.m3Primary, 0.55) : Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.55)
+    border.color: expanded ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.55) : Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.55)
     border.width: 1
     clip: true
     color: GlobalStates.drawerColors
@@ -155,39 +156,39 @@ StyledRect {
             // Weather glance
             RowLayout {
                 spacing: Appearance.spacing.smaller
-                visible: Configs.lockscreen.showWeatherPill && Weather.hasData
+                visible: Configs.lockscreen.showWeatherPill && WeatherService.hasData
 
                 Icon {
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: Weather.weatherIcon
+                    icon: WeatherService.weatherIcon
                     type: Icon.Weather
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
-                    text: `${Weather.temperature}°`
+                    text: `${WeatherService.temperature}°`
                 }
             }
 
             Rectangle {
                 Layout.preferredHeight: 14
                 Layout.preferredWidth: 1
-                color: Colours.m3Colors.m3OutlineVariant
-                visible: Configs.lockscreen.showWeatherPill && Weather.hasData
+                color: ColorsService.m3Colors.m3OutlineVariant
+                visible: Configs.lockscreen.showWeatherPill && WeatherService.hasData
             }
 
             // Center Clock & Date
-            Clock {
+            ClockWidget {
                 id: topClock
             }
 
             Rectangle {
                 Layout.preferredHeight: 14
                 Layout.preferredWidth: 1
-                color: Colours.m3Colors.m3OutlineVariant
+                color: ColorsService.m3Colors.m3OutlineVariant
                 visible: Configs.lockscreen.showNotificationsPill || root.batteryAvailable
             }
 
@@ -197,13 +198,13 @@ StyledRect {
                 visible: Configs.lockscreen.showNotificationsPill
 
                 Icon {
-                    color: root.unreadCount > 0 && !Notifs.dnd ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                    color: root.unreadCount > 0 && !NotificationsService.dnd ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: Notifs.dnd ? "notifications_off" : (root.unreadCount > 0 ? "notifications_active" : "notifications")
+                    icon: NotificationsService.dnd ? "notifications_off" : (root.unreadCount > 0 ? "notifications_active" : "notifications")
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.small
                     font.weight: Font.DemiBold
                     text: String(root.unreadCount)
@@ -211,7 +212,7 @@ StyledRect {
                 }
             }
 
-            W.Battery {
+            BatteryWidget {
                 heightBattery: 18
                 showTooltip: false
                 widthBattery: 34
@@ -245,7 +246,7 @@ StyledRect {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.5)
+            color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.5)
         }
 
         // Two-column unified dashboard: Weather & Controls | Notifications
@@ -263,7 +264,7 @@ StyledRect {
             Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 1
-                color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.5)
+                color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.5)
             }
 
             NotificationPanel {
@@ -279,7 +280,7 @@ StyledRect {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.5)
+            color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.5)
             visible: Configs.lockscreen.showPowerControls
         }
 
@@ -290,7 +291,7 @@ StyledRect {
 
             StyledText {
                 Layout.fillWidth: true
-                color: root.pendingPowerAction !== "" ? Colours.m3Colors.m3Error : Colours.m3Colors.m3OnSurfaceVariant
+                color: root.pendingPowerAction !== "" ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 font.weight: Font.Medium
                 text: root.pendingPowerAction === "reboot" ? qsTr("Click Reboot again to confirm") : root.pendingPowerAction === "poweroff" ? qsTr("Click Power off again to confirm") : qsTr("System Power")
@@ -298,31 +299,31 @@ StyledRect {
 
             ExtendedFloatingButton {
                 Layout.preferredHeight: 34
-                color: Colours.m3Colors.m3SurfaceContainerHighest
-                icon.color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3SurfaceContainerHighest
+                icon.color: ColorsService.m3Colors.m3OnSurface
                 icon.name: "bedtime"
                 text: qsTr("Suspend")
-                textColor: Colours.m3Colors.m3OnSurface
+                textColor: ColorsService.m3Colors.m3OnSurface
                 onClicked: root.triggerPowerAction("suspend", ["systemctl", "suspend"])
             }
 
             ExtendedFloatingButton {
                 Layout.preferredHeight: 34
-                color: root.pendingPowerAction === "reboot" ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainerHighest
-                icon.color: root.pendingPowerAction === "reboot" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                color: root.pendingPowerAction === "reboot" ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
+                icon.color: root.pendingPowerAction === "reboot" ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSurface
                 icon.name: "restart_alt"
                 text: root.pendingPowerAction === "reboot" ? qsTr("Confirm") : qsTr("Reboot")
-                textColor: root.pendingPowerAction === "reboot" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                textColor: root.pendingPowerAction === "reboot" ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSurface
                 onClicked: root.triggerPowerAction("reboot", ["systemctl", "reboot"])
             }
 
             ExtendedFloatingButton {
                 Layout.preferredHeight: 34
-                color: root.pendingPowerAction === "poweroff" ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainerHighest
-                icon.color: root.pendingPowerAction === "poweroff" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                color: root.pendingPowerAction === "poweroff" ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
+                icon.color: root.pendingPowerAction === "poweroff" ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSurface
                 icon.name: "power_settings_new"
                 text: root.pendingPowerAction === "poweroff" ? qsTr("Confirm") : qsTr("Power off")
-                textColor: root.pendingPowerAction === "poweroff" ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurface
+                textColor: root.pendingPowerAction === "poweroff" ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSurface
                 onClicked: root.triggerPowerAction("poweroff", ["systemctl", "poweroff"])
             }
         }

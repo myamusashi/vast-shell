@@ -8,5 +8,5 @@ HyprlandRulesPage {
     pageTitle: qsTr("Layer Rules")
     schema: LayerRuleSchema
     searchPlaceholder: qsTr("Filter by name, namespace, or effect...")
-    services: LayerRuleServices
+    services: LayerRuleService
 }

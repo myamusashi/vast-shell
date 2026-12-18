@@ -8,16 +8,16 @@ import Quickshell.Widgets
 
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
 import qs.Components.Tooltip
-import qs.Modules.Drawers.Notifications.Components as N
+import qs.Modules.Drawers.Notifications.Components
+import qs.Services.Notifications
+import qs.Services.Theme
 
 StyledRect {
     property alias loader: loader
 
-    color: Qt.alpha(Colours.m3Colors.m3SurfaceContainer, 0.4)
+    color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainer, 0.4)
     radius: Appearance.rounding.normal
 
     Row {
@@ -34,7 +34,7 @@ StyledRect {
 
         StyledRect {
             anchors.verticalCenter: parent.verticalCenter
-            color: Colours.m3Colors.m3SurfaceContainer
+            color: ColorsService.m3Colors.m3SurfaceContainer
             implicitHeight: 30
             implicitWidth: Math.ceil(clearMetrics.advanceWidth(textClear.text)) + 32
 
@@ -48,16 +48,16 @@ StyledRect {
                 id: textClear
 
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
                 text: qsTr("Clear all")
             }
 
-            MArea {
+            RippleMouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 hoverEnabled: true
-                onClicked: Notifs.clearAll()
+                onClicked: NotificationsService.clearAll()
             }
         }
 
@@ -65,7 +65,7 @@ StyledRect {
             id: dndButton
 
             anchors.verticalCenter: parent.verticalCenter
-            color: Colours.m3Colors.m3SurfaceContainer
+            color: ColorsService.m3Colors.m3SurfaceContainer
             implicitHeight: 30
             implicitWidth: 30
 
@@ -73,22 +73,22 @@ StyledRect {
                 id: iconDnD
 
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
-                icon: Notifs.dnd ? "notifications_off" : "notifications_active"
+                icon: NotificationsService.dnd ? "notifications_off" : "notifications_active"
                 type: Icon.Material
             }
 
-            MArea {
+            RippleMouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 hoverEnabled: true
-                onClicked: Notifs.dnd = !Notifs.dnd
+                onClicked: NotificationsService.dnd = !NotificationsService.dnd
             }
 
             Tooltip {
                 anchorItem: dndButton
-                text: Notifs.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
+                text: NotificationsService.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
             }
         }
     }
@@ -159,18 +159,18 @@ StyledRect {
 
                     WrapperRectangle {
                         clip: true
-                        color: root.modelData.urgency === NotificationUrgency.Critical ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainer
+                        color: root.modelData.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainer
                         margin: Appearance.margin.small
                         radius: Appearance.rounding.normal
 
                         border {
-                            color: root.modelData.urgency === NotificationUrgency.Critical ? Colours.m3Colors.m3Error : "transparent"
+                            color: root.modelData.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3Error : "transparent"
                             width: root.modelData.urgency === NotificationUrgency.Critical ? 1 : 0
                         }
 
                         Item {
 
-                            MArea {
+                            RippleMouseArea {
                                 id: delegateMouseNotif
 
                                 anchors.fill: parent
@@ -207,13 +207,13 @@ StyledRect {
                                     topMargin: Appearance.margin.small
                                 }
 
-                                N.NotifIcon {
+                                NotificationIcon {
                                     id: iconLayout
 
                                     modelData: root.modelData
                                 }
 
-                                N.Content {
+                                NotificationContent {
                                     id: contentLayout
 
                                     modelData: root.modelData
@@ -224,7 +224,7 @@ StyledRect {
                     }
                 }
                 model: ScriptModel {
-                    values: [...Notifs.notClosed]
+                    values: [...NotificationsService.notClosed]
                 }
 
                 anchors {
@@ -235,11 +235,11 @@ StyledRect {
 
             StyledText {
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.medium
                 opacity: 0.6
                 text: qsTr("No notifications")
-                visible: Notifs.notClosed.length === 0
+                visible: NotificationsService.notClosed.length === 0
             }
         }
 

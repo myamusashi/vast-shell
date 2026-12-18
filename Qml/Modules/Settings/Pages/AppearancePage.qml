@@ -10,6 +10,8 @@ import qs.Components.Dialog.FileDialog
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../Components"
 
@@ -54,7 +56,7 @@ Item {
 
             StyledText {
                 Layout.bottomMargin: Appearance.margin.normal
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.bold: true
                 font.pixelSize: Appearance.fonts.size.extraLarge
                 text: qsTr("Appearance & Theming")
@@ -180,7 +182,7 @@ Item {
                         description: qsTr("Global multiplier for all font sizes.")
                         label: qsTr("Font Size Scale:")
 
-                        StyledSlide {
+                        StyledSlider {
                             Layout.preferredWidth: 200
                             from: 0.1
                             popupDecimals: 1
@@ -236,7 +238,7 @@ Item {
 
                 StyledText {
                     Layout.bottomMargin: Appearance.spacing.smaller
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     text: qsTr("Rendering with \"%1\"%2%3.").arg(IconFonts.activeFamily).arg(IconFonts.isLoaded(IconFonts.type) ? qsTr(" (registered)") : qsTr(" (system font)")).arg(IconFonts.isAvailable(IconFonts.type) ? "" : qsTr(" Font file not found."))
                 }
@@ -245,7 +247,7 @@ Item {
                     spacing: Appearance.spacing.normal
 
                     StyledText {
-                        color: Colours.m3Colors.m3Primary
+                        color: ColorsService.m3Colors.m3Primary
                         font.bold: true
                         font.pixelSize: Appearance.fonts.size.normal
                         text: IconFonts.activeSet.display
@@ -256,7 +258,7 @@ Item {
                         delegate: Icon {
                             required property string modelData
 
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.larger
                             icon: modelData
                             // type follows the selection, same as every other icon in the shell
@@ -275,7 +277,7 @@ Item {
                         description: qsTr("Corner radius.")
                         label: qsTr("UI Corner Roundness (Normal):")
 
-                        StyledSlide {
+                        StyledSlider {
                             Layout.preferredWidth: 200
                             from: 0
                             stepSize: 1
@@ -289,7 +291,7 @@ Item {
                         description: qsTr("Default spacing between UI elements.")
                         label: qsTr("Element Spacing (Normal):")
 
-                        StyledSlide {
+                        StyledSlider {
                             Layout.preferredWidth: 200
                             from: 0
                             stepSize: 1
@@ -303,7 +305,7 @@ Item {
                         description: qsTr("Inner padding.")
                         label: qsTr("Padding (Normal):")
 
-                        StyledSlide {
+                        StyledSlider {
                             Layout.preferredWidth: 200
                             from: 0
                             stepSize: 1
@@ -317,7 +319,7 @@ Item {
                         description: qsTr("Outer margin.")
                         label: qsTr("Margin (Normal):")
 
-                        StyledSlide {
+                        StyledSlider {
                             Layout.preferredWidth: 200
                             from: 0
                             stepSize: 1
@@ -336,7 +338,7 @@ Item {
                     description: qsTr("Multiplier for all animation durations. Higher is slower.")
                     label: qsTr("Animation Durations Scale:")
 
-                    StyledSlide {
+                    StyledSlider {
                         Layout.preferredWidth: 200
                         from: 1
                         showValuePopup: true
@@ -370,8 +372,8 @@ Item {
                     name: "",
                     index: -1
                 });
-            for (let i = 0; i < Fontlist.fontListModel.count; i++) {
-                const item = Fontlist.fontListModel.get(i);
+            for (let i = 0; i < FontListService.fontListModel.count; i++) {
+                const item = FontListService.fontListModel.get(i);
                 if (!query || item.name.toLowerCase().includes(query))
                     result.push(item);
             }
@@ -419,7 +421,7 @@ Item {
                 y: input.height + 4
                 onClosed: popupLoader.active = false
                 background: StyledRect {
-                    color: Colours.m3Colors.m3SurfaceContainerLow
+                    color: ColorsService.m3Colors.m3SurfaceContainerLow
                     radius: Appearance.rounding.large
 
                     Elevation {
@@ -438,7 +440,7 @@ Item {
                     ScrollBar.vertical: ScrollBar {
                         policy: ScrollBar.AsNeeded
                         contentItem: StyledRect {
-                            color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.38)
+                            color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.38)
                             implicitWidth: 4
                             radius: 2
                         }
@@ -458,11 +460,11 @@ Item {
                         topPadding: 0
                         width: listView.width
                         background: StyledRect {
-                            color: fontDelegate.itemActive ? Colours.m3Colors.m3TertiaryContainer : fontDelegate.highlighted ? Qt.alpha(Colours.m3Colors.m3OnSurface, 0.08) : "transparent"
+                            color: fontDelegate.itemActive ? ColorsService.m3Colors.m3TertiaryContainer : fontDelegate.highlighted ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.08) : "transparent"
                             radius: Appearance.rounding.large
                         }
                         contentItem: StyledText {
-                            color: Colours.m3Colors.m3OnSurface
+                            color: ColorsService.m3Colors.m3OnSurface
                             elide: Text.ElideRight
                             font.family: fontDelegate.itemActive || fontDelegate.highlighted ? fontDelegate.modelData.name : ""
                             font.pixelSize: Appearance.fonts.size.normal

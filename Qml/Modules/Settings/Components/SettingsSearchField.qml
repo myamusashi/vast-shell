@@ -9,8 +9,9 @@ import Vast.Translation
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 Item {
     id: root
@@ -58,13 +59,13 @@ Item {
                 envPage = desc;
         }
 
-        for (const option of HyprlandGeneralSchema.options ?? []) {
+        for (const option of GeneralSchema.options ?? []) {
             const page = byCategory[option.category];
             if (!page)
                 continue;
 
             const extraTerms = [];
-            const choices    = HyprlandGeneralSchema.choicesFor(option.path);
+            const choices    = GeneralSchema.choicesFor(option.path);
             if (choices) {
                 for (const choice of choices)
                     extraTerms.push(String(choice.label ?? ""));
@@ -86,8 +87,8 @@ Item {
                 cardKey: option.card,
                 cardTitle: option.card,
                 optionKey: option.path,
-                optionLabel: HyprlandGeneralSchema.optionLabel(option.path),
-                description: HyprlandGeneralSchema.descriptionFor(option.path),
+                optionLabel: GeneralSchema.optionLabel(option.path),
+                description: GeneralSchema.descriptionFor(option.path),
                 technicalKey: option.path,
                 extraTerms: extraTerms
             });
@@ -168,7 +169,7 @@ Item {
         }
 
         if (envPage) {
-            for (const preset of HyprlandEnvSchema.presets ?? []) {
+            for (const preset of EnvSchema.presets ?? []) {
                 dynamic.push({
                     pageIndex: envPage.pageIndex,
                     pageLabel: envPage.pageLabel,
@@ -182,7 +183,7 @@ Item {
                     optionLabel: preset.key,
                     description: preset.description ?? "",
                     technicalKey: preset.key,
-                    extraTerms: [HyprlandEnvSchema.categoryLabel(String(preset.category ?? ""))]
+                    extraTerms: [EnvSchema.categoryLabel(String(preset.category ?? ""))]
                 });
             }
         }
@@ -262,7 +263,7 @@ Item {
         spacing: Appearance.spacing.normal
 
         Icon {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.large
             icon: "search"
         }
@@ -310,10 +311,10 @@ Item {
 
         anchors.top: parent.bottom
         anchors.topMargin: Appearance.spacing.small
-        border.color: Colours.m3Colors.m3OutlineVariant
+        border.color: ColorsService.m3Colors.m3OutlineVariant
         border.width: 1
         clip: true
-        color: Colours.m3Colors.m3SurfaceContainerHigh
+        color: ColorsService.m3Colors.m3SurfaceContainerHigh
         height: Math.min(desiredHeight, root.availablePopupHeight)
         radius: Appearance.rounding.normal
         visible: root.query.length > 0 && (searchModel.count > 0 || !searchModel.indexing)
@@ -342,7 +343,7 @@ Item {
                 StyledText {
                     Layout.fillWidth: true
                     Layout.margins: Appearance.margin.normal
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     horizontalAlignment: Text.AlignHCenter
                     text: qsTr("No matching settings")
@@ -385,7 +386,7 @@ Item {
                         Layout.fillWidth: true
                         color: {
                             if (resultDelegate.index === root.selectedIndex)
-                                return Colours.m3Colors.m3SurfaceContainerHighest;
+                                return ColorsService.m3Colors.m3SurfaceContainerHighest;
                             return "transparent";
                         }
                         implicitHeight: resultRow.implicitHeight + (Appearance.margin.normal * 2)
@@ -408,7 +409,7 @@ Item {
 
                             Icon {
                                 Layout.alignment: Qt.AlignVCenter
-                                color: Colours.m3Colors.m3OnSurfaceVariant
+                                color: ColorsService.m3Colors.m3OnSurfaceVariant
                                 font.pixelSize: Appearance.fonts.size.large
                                 icon: resultDelegate.pageIcon !== "" ? resultDelegate.pageIcon : "tune"
                             }
@@ -419,29 +420,29 @@ Item {
 
                                 StyledText {
                                     Layout.fillWidth: true
-                                    color: Colours.m3Colors.m3OnSurface
+                                    color: ColorsService.m3Colors.m3OnSurface
                                     elide: Text.ElideRight
                                     font.pixelSize: Appearance.fonts.size.normal
                                     font.weight: Font.Medium
-                                    text: searchModel.highlight(resultDelegate.primaryTitle, Colours.m3Colors.m3Primary.toString())
+                                    text: searchModel.highlight(resultDelegate.primaryTitle, ColorsService.m3Colors.m3Primary.toString())
                                     textFormat: Text.RichText
                                 }
 
                                 StyledText {
                                     Layout.fillWidth: true
-                                    color: Colours.m3Colors.m3OnSurfaceVariant
+                                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                                     elide: Text.ElideRight
                                     font.pixelSize: Appearance.fonts.size.small
-                                    text: searchModel.highlight(resultDelegate.breadcrumbText, Colours.m3Colors.m3Primary.toString())
+                                    text: searchModel.highlight(resultDelegate.breadcrumbText, ColorsService.m3Colors.m3Primary.toString())
                                     textFormat: Text.RichText
                                 }
 
                                 StyledText {
                                     Layout.fillWidth: true
-                                    color: Qt.alpha(Colours.m3Colors.m3OnSurfaceVariant, 0.78)
+                                    color: Qt.alpha(ColorsService.m3Colors.m3OnSurfaceVariant, 0.78)
                                     elide: Text.ElideRight
                                     font.pixelSize: Appearance.fonts.size.small
-                                    text: searchModel.highlight(resultDelegate.snippetText, Colours.m3Colors.m3Primary.toString())
+                                    text: searchModel.highlight(resultDelegate.snippetText, ColorsService.m3Colors.m3Primary.toString())
                                     textFormat: Text.RichText
                                     visible: resultDelegate.snippetText !== ""
                                 }

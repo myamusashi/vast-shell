@@ -7,7 +7,8 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Notifications
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -27,15 +28,15 @@ ColumnLayout {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.DemiBold
-            text: Notifs.notClosed.length > 0 ? qsTr("Notifications (%1)").arg(Notifs.notClosed.length) : qsTr("Notifications")
+            text: NotificationsService.notClosed.length > 0 ? qsTr("Notifications (%1)").arg(NotificationsService.notClosed.length) : qsTr("Notifications")
         }
 
         FloatingButton {
-            color: root.hideBody ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
-            icon.color: root.hideBody ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurface
+            color: root.hideBody ? ColorsService.m3Colors.m3SecondaryContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
+            icon.color: root.hideBody ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
             icon.name: root.hideBody ? "visibility_off" : "visibility"
             size: "small"
             tooltipText: root.hideBody ? qsTr("Show notification content") : qsTr("Hide notification content")
@@ -46,26 +47,26 @@ ColumnLayout {
         }
 
         FloatingButton {
-            color: Notifs.dnd ? Colours.m3Colors.m3TertiaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
-            icon.color: Notifs.dnd ? Colours.m3Colors.m3OnTertiaryContainer : Colours.m3Colors.m3OnSurface
-            icon.name: Notifs.dnd ? "notifications_off" : "notifications_active"
+            color: NotificationsService.dnd ? ColorsService.m3Colors.m3TertiaryContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
+            icon.color: NotificationsService.dnd ? ColorsService.m3Colors.m3OnTertiaryContainer : ColorsService.m3Colors.m3OnSurface
+            icon.name: NotificationsService.dnd ? "notifications_off" : "notifications_active"
             size: "small"
-            tooltipText: Notifs.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
+            tooltipText: NotificationsService.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
             onClicked: {
-                Notifs.dnd = !Notifs.dnd;
+                NotificationsService.dnd = !NotificationsService.dnd;
                 root.interactionCompleted();
             }
         }
 
         FloatingButton {
-            color: Colours.m3Colors.m3SurfaceContainerHighest
-            enabled: Notifs.notClosed.length > 0
-            icon.color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3SurfaceContainerHighest
+            enabled: NotificationsService.notClosed.length > 0
+            icon.color: ColorsService.m3Colors.m3OnSurface
             icon.name: "clear_all"
             size: "small"
             tooltipText: qsTr("Clear all")
             onClicked: {
-                Notifs.clearAll();
+                NotificationsService.clearAll();
                 root.interactionCompleted();
             }
         }
@@ -76,9 +77,9 @@ ColumnLayout {
         Layout.fillHeight: true
         Layout.fillWidth: true
         Layout.minimumHeight: 160
-        color: Colours.m3Colors.m3SurfaceContainer
+        color: ColorsService.m3Colors.m3SurfaceContainer
         radius: Appearance.rounding.normal
-        visible: Notifs.notClosed.length === 0
+        visible: NotificationsService.notClosed.length === 0
 
         ColumnLayout {
             anchors.centerIn: parent
@@ -86,16 +87,16 @@ ColumnLayout {
 
             Icon {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.extraLarge * 1.4
-                icon: Notifs.dnd ? "notifications_off" : "notifications_none"
+                icon: NotificationsService.dnd ? "notifications_off" : "notifications_none"
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
-                text: Notifs.dnd ? qsTr("Do Not Disturb is on") : qsTr("No notifications")
+                text: NotificationsService.dnd ? qsTr("Do Not Disturb is on") : qsTr("No notifications")
             }
         }
     }
@@ -110,17 +111,17 @@ ColumnLayout {
         Layout.minimumHeight: 160
         boundsBehavior: Flickable.StopAtBounds
         clip: true
-        model: Notifs.notClosed
+        model: NotificationsService.notClosed
         spacing: Appearance.spacing.small
-        visible: Notifs.notClosed.length > 0
+        visible: NotificationsService.notClosed.length > 0
         delegate: StyledRect {
             id: notifCard
 
             required property var modelData
 
-            border.color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.4)
+            border.color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.4)
             border.width: 1
-            color: Colours.m3Colors.m3SurfaceContainer
+            color: ColorsService.m3Colors.m3SurfaceContainer
             implicitHeight: cardCol.implicitHeight + Appearance.padding.normal * 2
             radius: Appearance.rounding.normal
             width: notifList.width
@@ -143,7 +144,7 @@ ColumnLayout {
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3Primary
+                        color: ColorsService.m3Colors.m3Primary
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.small
                         font.weight: Font.DemiBold
@@ -151,14 +152,14 @@ ColumnLayout {
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.small
-                        text: FormatTimeUtils.timeAgoWithIfElse(notifCard.modelData.time)
+                        text: FormatTimeUtils.formatRelativeTime(notifCard.modelData.time)
                     }
 
                     FloatingButton {
                         color: "transparent"
-                        icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                        icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                         icon.name: "close"
                         icon.size: 16
                         implicitHeight: 24
@@ -174,7 +175,7 @@ ColumnLayout {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.Medium
@@ -185,7 +186,7 @@ ColumnLayout {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     elide: Text.ElideRight
                     font.italic: root.hideBody
                     font.pixelSize: Appearance.fonts.size.small

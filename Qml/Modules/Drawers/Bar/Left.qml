@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.DrawerComponents
-import qs.Widgets
+import qs.Components.Drawer
+import qs.Widgets.Bar
 
 RowLayout {
     id: root
@@ -14,19 +14,19 @@ RowLayout {
     property bool                  compactMode: false
     property var                   notchController: null
 
-    OsText {
+    DistroIconWidget {
         Layout.alignment: Qt.AlignVCenter
         Layout.rightMargin: 6
     }
 
-    Workspaces {
+    WorkspacesWidget {
         Layout.alignment: Qt.AlignVCenter
         monitor: root.monitor
         notchController: root.notchController
         screenBorder: root.screenBorder
     }
 
-    WorkspaceName {
+    ActiveAppWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
     }

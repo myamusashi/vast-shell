@@ -10,17 +10,18 @@ import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
 import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 WrapperRectangle {
     id: root
 
-    readonly property var  holidayEntries: Configs.generals.showHolidays && root.selectedDate ? HolidayModel.getHolidaysForDate(root.selectedDate) : []
+    readonly property var  holidayEntries: Configs.generals.showHolidays && root.selectedDate ? HolidayService.getHolidaysForDate(root.selectedDate) : []
     readonly property bool isDayEmpty: holidayEntries.length === 0 && todosForDate.length === 0
     readonly property var  todosForDate: {
-        const isoDate = TodoModel.isoDate(root.selectedDate);
-        return TodoModel.todos.filter(todo => todo && todo.date === isoDate);
+        const isoDate = TodoService.isoDate(root.selectedDate);
+        return TodoService.todos.filter(todo => todo && todo.date === isoDate);
     }
 
     property bool          addingTodo: false
@@ -28,14 +29,14 @@ WrapperRectangle {
     property var           selectedDate: new Date()
 
     function               addTodo(): void {
-        TodoModel.add(root.pendingTodoText, root.selectedDate);
+        TodoService.add(root.pendingTodoText, root.selectedDate);
         root.pendingTodoText = "";
         root.addingTodo      = false;
     }
 
     Layout.fillHeight: true
     Layout.fillWidth: true
-    color: Qt.alpha(Colours.m3Colors.m3Primary, 0.1)
+    color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.1)
     margin: Appearance.margin.normal
     radius: Appearance.rounding.normal
     onAddingTodoChanged: {
@@ -54,7 +55,7 @@ WrapperRectangle {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.large
                 text: Qt.formatDate(root.selectedDate, "d, MMMM yyyy")
@@ -87,7 +88,7 @@ WrapperRectangle {
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
                 backgroundRadius: Appearance.rounding.normal
-                icon.color: Colours.m3Colors.m3OnSurface
+                icon.color: ColorsService.m3Colors.m3OnSurface
                 icon.name: "add"
                 size: "small"
                 tooltipText: root.addingTodo ? qsTr("Save todo") : qsTr("Add todo")
@@ -118,7 +119,7 @@ WrapperRectangle {
                         readonly property string label: modelData.type ? `${modelData.name} (${modelData.type})` : modelData.name
 
                         Layout.fillWidth: true
-                        color: Colours.m3Colors.m3SurfaceContainerHigh
+                        color: ColorsService.m3Colors.m3SurfaceContainerHigh
                         implicitHeight: holidayLabel.implicitHeight + Appearance.margin.small * 2
                         radius: Appearance.rounding.small
 
@@ -127,7 +128,7 @@ WrapperRectangle {
 
                             anchors.fill: parent
                             anchors.margins: Appearance.margin.small
-                            color: Colours.m3Colors.m3OnSurface
+                            color: ColorsService.m3Colors.m3OnSurface
                             text: holidayItem.label
                             wrapMode: Text.WordWrap
                         }
@@ -142,13 +143,13 @@ WrapperRectangle {
             sourceComponent: RowLayout {
 
                 Icon {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.larger
                     icon: "calendar"
                 }
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
                     text: qsTr("No events")
                 }
@@ -185,14 +186,14 @@ WrapperRectangle {
                 Icon {
                     id: todoCheckbox
 
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
                     icon: todoRow.modelData.done ? "check_box" : "check_box_outline_blank"
 
                     MouseArea {
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: TodoModel.toggle(todoRow.modelData.id)
+                        onClicked: TodoService.toggle(todoRow.modelData.id)
                     }
 
                     Tooltip {
@@ -209,7 +210,7 @@ WrapperRectangle {
                         id: textComponent
 
                         StyledText {
-                            color: todoRow.modelData.done ? Qt.alpha(Colours.m3Colors.m3OnSurface, 0.5) : Colours.m3Colors.m3OnSurface
+                            color: todoRow.modelData.done ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.5) : ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.normal
                             text: todoRow.modelData.text
                             wrapMode: Text.WordWrap
@@ -233,7 +234,7 @@ WrapperRectangle {
                                 text: todoRow.modelData.text
                                 Keys.onEscapePressed: todoRow.editing = false
                                 onAccepted: {
-                                    TodoModel.update(todoRow.modelData.id, text);
+                                    TodoService.update(todoRow.modelData.id, text);
                                     todoRow.editing = false;
                                 }
                             }
@@ -244,7 +245,7 @@ WrapperRectangle {
                 FloatingButton {
                     Layout.alignment: Qt.AlignVCenter
                     backgroundRadius: Appearance.rounding.normal
-                    icon.color: Colours.m3Colors.m3OnSurface
+                    icon.color: ColorsService.m3Colors.m3OnSurface
                     icon.name: "edit"
                     size: "small"
                     tooltipText: qsTr("Edit todo")
@@ -254,11 +255,11 @@ WrapperRectangle {
                 FloatingButton {
                     Layout.alignment: Qt.AlignVCenter
                     backgroundRadius: Appearance.rounding.normal
-                    icon.color: Colours.m3Colors.m3OnSurface
+                    icon.color: ColorsService.m3Colors.m3OnSurface
                     icon.name: "delete"
                     size: "small"
                     tooltipText: qsTr("Delete todo")
-                    onClicked: TodoModel.remove(todoRow.modelData.id)
+                    onClicked: TodoService.remove(todoRow.modelData.id)
                 }
             }
         }

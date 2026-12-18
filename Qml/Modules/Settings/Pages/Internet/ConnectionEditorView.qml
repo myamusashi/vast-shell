@@ -10,7 +10,9 @@ import qs.Components.Dialog
 import qs.Components.Menu
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Components.Input
+import qs.Services.Notifications
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -309,8 +311,8 @@ Item {
 
             FloatingButton {
                 backgroundRadius: Appearance.rounding.normal
-                color: Colours.m3Colors.m3SurfaceContainerHigh
-                icon.color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
+                icon.color: ColorsService.m3Colors.m3OnSurface
                 icon.name: "arrow_back"
                 icon.size: Appearance.fonts.size.large * 1.3
                 implicitHeight: 36
@@ -325,7 +327,7 @@ Item {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.bold: true
                     font.pixelSize: Appearance.fonts.size.extraLarge
@@ -334,7 +336,7 @@ Item {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.small
                     text: {
@@ -536,12 +538,12 @@ Item {
                         label: qsTr("Saved secrets:")
 
                         ExtendedFloatingButton {
-                            color: Colours.m3Colors.m3SurfaceContainerHigh
-                            icon.color: Colours.m3Colors.m3OnSurface
+                            color: ColorsService.m3Colors.m3SurfaceContainerHigh
+                            icon.color: ColorsService.m3Colors.m3OnSurface
                             icon.name: "lock_open_right"
                             outlined: true
                             text: qsTr("Clear Secrets")
-                            textColor: Colours.m3Colors.m3OnSurface
+                            textColor: ColorsService.m3Colors.m3OnSurface
                             onClicked: root.clearSecretsDialogOpen = true
                         }
                     }
@@ -618,7 +620,7 @@ Item {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3Error
+            color: ColorsService.m3Colors.m3Error
             font.pixelSize: Appearance.fonts.size.small
             text: root.validationError
             visible: root.validationError.length > 0
@@ -630,11 +632,11 @@ Item {
             spacing: Appearance.spacing.small
 
             ExtendedFloatingButton {
-                color: Colours.m3Colors.m3ErrorContainer
-                icon.color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3ErrorContainer
+                icon.color: ColorsService.m3Colors.m3OnErrorContainer
                 icon.name: "delete"
                 text: qsTr("Forget")
-                textColor: Colours.m3Colors.m3OnErrorContainer
+                textColor: ColorsService.m3Colors.m3OnErrorContainer
                 onClicked: root.forgetDialogOpen = true
             }
 
@@ -643,34 +645,34 @@ Item {
             }
 
             ExtendedFloatingButton {
-                color: Colours.m3Colors.m3SurfaceContainerHigh
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 enabled: root.hasUnsavedChanges
-                icon.color: Colours.m3Colors.m3OnSurface
+                icon.color: ColorsService.m3Colors.m3OnSurface
                 icon.name: "restart_alt"
                 outlined: true
                 text: qsTr("Reset")
-                textColor: Colours.m3Colors.m3OnSurface
+                textColor: ColorsService.m3Colors.m3OnSurface
                 onClicked: root.loadActiveProfile()
             }
 
             ExtendedFloatingButton {
-                color: Colours.m3Colors.m3SecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
                 enabled: root.hasUnsavedChanges
-                icon.color: Colours.m3Colors.m3OnSecondaryContainer
+                icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
                 icon.name: "refresh"
                 text: qsTr("Save && Reconnect")
-                textColor: Colours.m3Colors.m3OnSecondaryContainer
+                textColor: ColorsService.m3Colors.m3OnSecondaryContainer
                 visible: root.network.connected
                 onClicked: root.saveProfile(true)
             }
 
             ExtendedFloatingButton {
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 enabled: root.hasUnsavedChanges
-                icon.color: Colours.m3Colors.m3OnPrimary
+                icon.color: ColorsService.m3Colors.m3OnPrimary
                 icon.name: "check"
                 text: qsTr("Save")
-                textColor: Colours.m3Colors.m3OnPrimary
+                textColor: ColorsService.m3Colors.m3OnPrimary
                 onClicked: root.saveProfile(false)
             }
         }

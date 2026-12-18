@@ -4,14 +4,14 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Base.DrawerComponents
 import qs.Components.Dialog
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
+import qs.Components.Drawer
 import qs.Services
+import qs.Services.Theme
 
 Drawer {
     id: root
@@ -44,7 +44,7 @@ Drawer {
         }
     ]
     readonly property bool hasKeyboardFocus: shown && !showConfirmDialog && GlobalStates.keyboardFocusOwner === "session"
-    readonly property bool shown: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) && GlobalStates.isSessionOpen // qmllint disable
+    readonly property bool shown: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) && GlobalStates.isSessionOpen // qmllint disable
 
     property int           currentIndex: 0
     property alias         dialog: boxConfirmation
@@ -54,18 +54,7 @@ Drawer {
     property bool          showConfirmDialog: false
 
     function               executeAction(action: string): void {
-        const cmds = {
-            "shutdown": ["shutdown", "now"],
-            "reboot": ["systemctl", "reboot"],
-            "suspend": ["systemctl", "suspend"],
-            "logout": ["hyprctl", "dispatch", "hl.dsp.exit()"],
-            "lockscreen": ["vastctl", "lock", "lock"]
-        };
-        const cmd  = cmds[action];
-        if (cmd)
-            Quickshell.execDetached({
-                command: cmd
-            });
+        SessionActionsService.executeAction(action);
     }
 
     function               requestAction(actionData): void {
@@ -141,7 +130,7 @@ Drawer {
                         Layout.maximumHeight: 76
                         Layout.preferredHeight: 70
                         Layout.preferredWidth: 60
-                        color: isHighlighted ? Qt.alpha(Colours.m3Colors.m3Secondary, 0.2) : "transparent"
+                        color: isHighlighted ? Qt.alpha(ColorsService.m3Colors.m3Secondary, 0.2) : "transparent"
                         Behavior on animProgress {
                             NAnim {
                                 duration: Appearance.animations.durations.small
@@ -164,7 +153,7 @@ Drawer {
                             id: iconDelegate
 
                             anchors.centerIn: parent
-                            color: Colours.m3Colors.m3Primary
+                            color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: Math.min(Math.round(Appearance.fonts.size.large * 3), Math.max(24, Math.round(rectDelegate.height * 0.68)))
                             icon: rectDelegate.modelData.icon
                             scale: mouseArea.pressed ? 0.95 : 1.0
@@ -172,7 +161,7 @@ Drawer {
                                 NAnim {}
                             }
 
-                            MArea {
+                            RippleMouseArea {
                                 id: mouseArea
 
                                 anchors.fill: parent

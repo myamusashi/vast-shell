@@ -3,7 +3,8 @@ import QtQuick.Layouts
 
 import qs.Core.Configs
 import qs.Components.Base
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../Components"
 
@@ -72,7 +73,7 @@ SettingsPageBase {
             label: qsTr("Weather Reload Time (s):")
 
             StyledText {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.medium
                 text: {
                     var secs = Configs.weather.reloadTime / 1000;

@@ -2,16 +2,15 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
+import qs.Components.Drawer
 import qs.Services.Bar
 
 Drawer {
     id: container
 
-    readonly property bool onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    readonly property bool onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
 
     alignment: Qt.AlignRight
     animationDuration: Appearance.animations.durations.expressiveDefaultSpatial

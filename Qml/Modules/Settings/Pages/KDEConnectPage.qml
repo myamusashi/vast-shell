@@ -7,7 +7,10 @@ import Quickshell
 import qs.Core.Configs
 import qs.Components.Base
 import qs.Components.Dialog.FileDialog
-import qs.Services
+import qs.Components.Input
+import qs.Widgets.Shared
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 import "../Components"
 
@@ -56,10 +59,10 @@ SettingsPageBase {
 
             StyledText {
                 Layout.maximumWidth: 300
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 elide: Text.ElideMiddle
                 font.pixelSize: Appearance.fonts.size.normal
-                text: KDEConnect.myDeviceId || qsTr("Not detected")
+                text: KdeConnectService.myDeviceId || qsTr("Not detected")
             }
         }
     }
@@ -72,16 +75,16 @@ SettingsPageBase {
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("No devices paired")
-                visible: KDEConnect.allDevices.length === 0
+                visible: KdeConnectService.allDevices.length === 0
             }
 
             Repeater {
                 model: ScriptModel {
                     objectProp: "id"
-                    values: KDEConnect.allDevices
+                    values: KdeConnectService.allDevices
                 }
                 delegate: KdeDeviceRow {
                     required property var modelData
@@ -105,23 +108,23 @@ SettingsPageBase {
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("No devices available")
-                visible: KDEConnect.availableDevices.length === 0
+                visible: KdeConnectService.availableDevices.length === 0
             }
 
             Repeater {
                 model: ScriptModel {
                     objectProp: "id"
-                    values: KDEConnect.availableDevices
+                    values: KdeConnectService.availableDevices
                 }
                 delegate: KdeDeviceRow {
                     required property var modelData
 
                     actionText: qsTr("Pair")
                     device: modelData
-                    onActionTriggered: KDEConnect.pair(modelData.id)
+                    onActionTriggered: KdeConnectService.pair(modelData.id)
                 }
             }
         }
@@ -133,7 +136,7 @@ SettingsPageBase {
         selectFolder: false
         onFileSelected: path => {
             if (page.deviceIdToTransfer)
-                KDEConnect.shareFile(page.deviceIdToTransfer, path.replace("file://", ""));
+                KdeConnectService.shareFile(page.deviceIdToTransfer, path.replace("file://", ""));
         }
     }
 }

@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -45,7 +45,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.35)
+        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.35)
         implicitHeight: 1
     }
 
@@ -54,7 +54,7 @@ ColumnLayout {
         spacing: Appearance.spacing.normal
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             font.weight: Font.Medium
             text: qsTr("Rule name")
@@ -81,7 +81,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3ErrorContainer
+        color: ColorsService.m3Colors.m3ErrorContainer
         implicitHeight: errorBannerRow.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
         visible: root.invalid
@@ -100,14 +100,14 @@ ColumnLayout {
 
             Icon {
                 Layout.alignment: Qt.AlignTop
-                color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.large
                 icon: "error"
             }
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.small
                 text: root.ruleProblems.join("\n")
                 wrapMode: Text.Wrap
@@ -117,7 +117,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3SurfaceContainerHigh
+        color: ColorsService.m3Colors.m3SurfaceContainerHigh
         implicitHeight: matchSectionLayout.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
 
@@ -138,15 +138,15 @@ ColumnLayout {
                 spacing: Appearance.spacing.small
 
                 StyledText {
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Match")
                 }
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3PrimaryContainer
-                    contentColor: Colours.m3Colors.m3OnPrimaryContainer
+                    backgroundColor: ColorsService.m3Colors.m3PrimaryContainer
+                    contentColor: ColorsService.m3Colors.m3OnPrimaryContainer
                     monospace: true
                     text: String(root.matchKeys.length)
                 }
@@ -160,7 +160,7 @@ ColumnLayout {
 
                     Icon {
                         anchors.centerIn: parent
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
                         icon: "info"
                     }
@@ -194,7 +194,7 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("No match properties yet. Add at least one so this rule can match.")
                 visible: root.matchKeys.length === 0
@@ -216,7 +216,7 @@ ColumnLayout {
 
                     Rectangle {
                         Layout.fillWidth: true
-                        color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.35)
+                        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.35)
                         implicitHeight: 1
                         visible: matchItemColumn.index > 0
                     }
@@ -238,7 +238,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3SurfaceContainerHigh
+        color: ColorsService.m3Colors.m3SurfaceContainerHigh
         implicitHeight: effectSectionLayout.implicitHeight + (Appearance.margin.normal * 2)
         radius: Appearance.rounding.normal
 
@@ -259,15 +259,15 @@ ColumnLayout {
                 spacing: Appearance.spacing.small
 
                 StyledText {
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Effects")
                 }
 
                 RuleSummaryChip {
-                    backgroundColor: Colours.m3Colors.m3SecondaryContainer
-                    contentColor: Colours.m3Colors.m3OnSecondaryContainer
+                    backgroundColor: ColorsService.m3Colors.m3SecondaryContainer
+                    contentColor: ColorsService.m3Colors.m3OnSecondaryContainer
                     monospace: true
                     text: String(root.effectKeys.length)
                 }
@@ -281,7 +281,7 @@ ColumnLayout {
 
                     Icon {
                         anchors.centerIn: parent
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
                         icon: "info"
                     }
@@ -316,7 +316,7 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("No effects configured yet.")
                 visible: root.effectKeys.length === 0
@@ -338,7 +338,7 @@ ColumnLayout {
 
                     Rectangle {
                         Layout.fillWidth: true
-                        color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.35)
+                        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.35)
                         implicitHeight: 1
                         visible: effectItemColumn.index > 0
                     }

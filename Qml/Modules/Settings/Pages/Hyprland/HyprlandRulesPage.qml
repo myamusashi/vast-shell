@@ -7,8 +7,9 @@ import Quickshell
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -140,12 +141,12 @@ SettingsPageBase {
 
     HyprlandNoticeCard {
         icon: "warning"
-        visible: !HyprlandSetupServices.onHyprland
+        visible: !SetupService.onHyprland
         warning: true
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: qsTr("Hyprland with Lua configuration was not detected. Rules are saved, but only Hyprland applies them.")
             wrapMode: Text.Wrap
         }
@@ -160,15 +161,15 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 text: root.overviewText
                 wrapMode: Text.Wrap
             }
 
             RuleSummaryChip {
                 Layout.alignment: Qt.AlignTop
-                backgroundColor: Colours.m3Colors.m3SurfaceContainerHigh
-                contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+                contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                 monospace: true
                 text: {
                     if (root.filterActive)
@@ -182,8 +183,8 @@ SettingsPageBase {
 
             RuleSummaryChip {
                 Layout.alignment: Qt.AlignTop
-                backgroundColor: Colours.m3Colors.m3ErrorContainer
-                contentColor: Colours.m3Colors.m3OnErrorContainer
+                backgroundColor: ColorsService.m3Colors.m3ErrorContainer
+                contentColor: ColorsService.m3Colors.m3OnErrorContainer
                 iconName: "error"
                 text: root.invalidRuleCount === 1 ? qsTr("1 invalid") : qsTr("%1 invalid").arg(root.invalidRuleCount)
                 visible: root.invalidRuleCount > 0
@@ -220,8 +221,8 @@ SettingsPageBase {
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
                 buttonEnabled: root.visibleRuleIds.length > 0
-                color: Colours.m3Colors.m3SurfaceContainerHigh
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: root.allVisibleExpanded ? "expand_less" : "expand_more"
                 size: "small"
                 tooltipText: root.allVisibleExpanded ? qsTr("Collapse all shown rules") : qsTr("Expand all shown rules")
@@ -230,7 +231,7 @@ SettingsPageBase {
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             text: root.emptyText
             visible: root.totalRuleCount === 0
         }
@@ -242,7 +243,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 text: qsTr("No rules match the current filter.")
                 wrapMode: Text.Wrap
             }
@@ -250,7 +251,7 @@ SettingsPageBase {
             ExtendedFloatingButton {
                 outlined: true
                 text: qsTr("Clear filter")
-                textColor: Colours.m3Colors.m3OnSurface
+                textColor: ColorsService.m3Colors.m3OnSurface
                 onClicked: root.clearFilters()
             }
         }
@@ -282,9 +283,9 @@ SettingsPageBase {
     footer: [
         FloatingButton {
             buttonEnabled: root.canScroll && !root.atTop
-            color: Colours.m3Colors.m3SurfaceContainerHigh
+            color: ColorsService.m3Colors.m3SurfaceContainerHigh
             disabledTooltipText: qsTr("Already at top")
-            icon.color: Colours.m3Colors.m3OnSurfaceVariant
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
             icon.name: "vertical_align_top"
             size: "small"
             tooltipPosition: Edges.Top
@@ -293,9 +294,9 @@ SettingsPageBase {
         },
         FloatingButton {
             buttonEnabled: root.canScroll && !root.atBottom
-            color: Colours.m3Colors.m3SurfaceContainerHigh
+            color: ColorsService.m3Colors.m3SurfaceContainerHigh
             disabledTooltipText: qsTr("Already at bottom")
-            icon.color: Colours.m3Colors.m3OnSurfaceVariant
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
             icon.name: "vertical_align_bottom"
             size: "small"
             tooltipPosition: Edges.Top
@@ -304,7 +305,7 @@ SettingsPageBase {
         },
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3Error
+            color: ColorsService.m3Colors.m3Error
             elide: Text.ElideRight
             text: qsTr("Fix the marked rules to apply.")
             visible: root.services.dirty && !root.services.valid
@@ -316,7 +317,7 @@ SettingsPageBase {
             enabled: root.services.dirty
             outlined: true
             text: qsTr("Revert")
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {
                 root.services.discardAll();
                 root.pruneExpandedIds();
@@ -328,10 +329,10 @@ SettingsPageBase {
             onClicked: root.services.apply()
         },
         ExtendedFloatingButton {
-            color: Colours.m3Colors.m3SecondaryContainer
+            color: ColorsService.m3Colors.m3SecondaryContainer
             icon.name: "add"
             text: qsTr("Add rule")
-            textColor: Colours.m3Colors.m3OnSecondaryContainer
+            textColor: ColorsService.m3Colors.m3OnSecondaryContainer
             onClicked: {
                 if (root.filterActive)
                     root.clearFilters();

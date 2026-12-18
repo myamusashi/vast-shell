@@ -8,8 +8,8 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -22,7 +22,7 @@ Item {
     required property string targetWorkspaceLabel
 
     readonly property bool   hasLockedWindow: root.lockedToplevel !== null
-    readonly property var    lockedEntry: DockServices.entryForToplevel(root.lockedToplevel)
+    readonly property var    lockedEntry: DockService.entryForToplevel(root.lockedToplevel)
     readonly property string lockedIconPath: Quickshell.iconPath(root.lockedEntry?.icon ?? "", "application-x-executable")
     readonly property string lockedTitle: root.lockedToplevel?.title ?? root.lockedToplevel?.lastIpcObject?.title ?? ""
     readonly property real   maxIndicatorWidth: Math.max(260, parent ? parent.width - Appearance.margin.large * 2 : 900)
@@ -30,8 +30,8 @@ Item {
     readonly property bool   showKeyboardHint: !root.hasLockedWindow && root.activeFocusZone === "grid" && root.inputMode === "keyboard"
     readonly property color  surfaceColor: {
         if (root.hasLockedWindow)
-            return Qt.alpha(Colours.m3Colors.m3SurfaceContainerHighest, 0.96);
-        return Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.9);
+            return Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHighest, 0.96);
+        return Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.9);
     }
 
     property real            indicatorOpacity: root.shouldShow ? 1.0 : 0.0
@@ -60,7 +60,7 @@ Item {
         id: indicatorSurface
 
         anchors.fill: parent
-        border.color: root.hasLockedWindow ? Colours.m3Colors.m3Tertiary : Colours.m3Colors.m3OutlineVariant
+        border.color: root.hasLockedWindow ? ColorsService.m3Colors.m3Tertiary : ColorsService.m3Colors.m3OutlineVariant
         border.width: root.hasLockedWindow ? 2 : 1
         color: root.surfaceColor
         implicitHeight: Math.max(36, activeContentRow.implicitHeight + Appearance.padding.small * 2)
@@ -93,7 +93,7 @@ Item {
 
             StyledRect {
                 Layout.alignment: Qt.AlignVCenter
-                color: Colours.m3Colors.m3TertiaryContainer
+                color: ColorsService.m3Colors.m3TertiaryContainer
                 implicitHeight: 24
                 implicitWidth: lockedBadgeRow.implicitWidth + Appearance.padding.normal * 2
                 radius: Appearance.rounding.full
@@ -107,14 +107,14 @@ Item {
 
                     Icon {
                         Layout.alignment: Qt.AlignVCenter
-                        color: Colours.m3Colors.m3OnTertiaryContainer
+                        color: ColorsService.m3Colors.m3OnTertiaryContainer
                         font.pixelSize: Appearance.fonts.size.normal
                         icon: "lock"
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignVCenter
-                        color: Colours.m3Colors.m3OnTertiaryContainer
+                        color: ColorsService.m3Colors.m3OnTertiaryContainer
                         font.pixelSize: Appearance.fonts.size.small
                         font.weight: Font.DemiBold
                         text: qsTr("Locked")
@@ -133,7 +133,7 @@ Item {
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
                 Layout.maximumWidth: 200
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 font.weight: Font.Medium
@@ -143,7 +143,7 @@ Item {
 
             Icon {
                 Layout.alignment: Qt.AlignVCenter
-                color: root.isTargetSameWorkspace ? Colours.m3Colors.m3OnSurfaceVariant : Colours.m3Colors.m3Tertiary
+                color: root.isTargetSameWorkspace ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3Tertiary
                 font.pixelSize: Appearance.fonts.size.normal
                 icon: "arrow_forward"
                 visible: root.hasLockedWindow
@@ -151,7 +151,7 @@ Item {
 
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
-                color: root.isTargetSameWorkspace ? Colours.m3Colors.m3OnSurfaceVariant : Colours.m3Colors.m3Tertiary
+                color: root.isTargetSameWorkspace ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3Tertiary
                 font.pixelSize: Appearance.fonts.size.small
                 font.weight: Font.DemiBold
                 text: root.isTargetSameWorkspace ? qsTr("Select workspace") : root.targetWorkspaceLabel
@@ -160,7 +160,7 @@ Item {
 
             StyledRect {
                 Layout.alignment: Qt.AlignVCenter
-                color: Colours.m3Colors.m3OutlineVariant
+                color: ColorsService.m3Colors.m3OutlineVariant
                 implicitHeight: 4
                 implicitWidth: 4
                 radius: 2
@@ -169,7 +169,7 @@ Item {
 
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("←/→ Pick · Enter Move · 1-9 Jump · Esc Unlock")
                 visible: root.hasLockedWindow
@@ -179,7 +179,7 @@ Item {
                 id: unlockButton
 
                 Layout.alignment: Qt.AlignVCenter
-                color: unlockArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Tertiary, 0.2) : "transparent"
+                color: unlockArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.2) : "transparent"
                 implicitHeight: 22
                 implicitWidth: 22
                 radius: Appearance.rounding.full
@@ -187,18 +187,18 @@ Item {
 
                 Icon {
                     anchors.centerIn: parent
-                    color: unlockArea.containsMouse ? Colours.m3Colors.m3Tertiary : Colours.m3Colors.m3OnSurfaceVariant
+                    color: unlockArea.containsMouse ? ColorsService.m3Colors.m3Tertiary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     icon: "close"
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: unlockArea
 
                     acceptedButtons: Qt.LeftButton
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    layerColor: Colours.m3Colors.m3Tertiary
+                    layerColor: ColorsService.m3Colors.m3Tertiary
                     layerRadius: unlockButton.radius
                     onClicked: root.unlockRequested()
                 }
@@ -212,7 +212,7 @@ Item {
 
             Icon {
                 Layout.alignment: Qt.AlignVCenter
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 font.pixelSize: Appearance.fonts.size.normal
                 icon: "lock_open_right"
                 visible: !root.hasLockedWindow
@@ -220,7 +220,7 @@ Item {
 
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Space / M Lock to move · Shift+←/→ Quick move · Enter Focus")
                 visible: !root.hasLockedWindow

@@ -6,8 +6,7 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -35,7 +34,7 @@ StyledRect {
         }
 
         Icon {
-            color: root.isSelected ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+            color: root.isSelected ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             icon: root.iconName
             type: Icon.Material
@@ -45,7 +44,7 @@ StyledRect {
             id: audioDescriptionText
 
             Layout.fillWidth: true
-            color: root.isSelected ? Colours.m3Colors.m3Primary : audioDeviceMouseArea.containsMouse ? Colours.m3Colors.m3OnSurface : Colours.m3Colors.m3OnSurface
+            color: root.isSelected ? ColorsService.m3Colors.m3Primary : audioDeviceMouseArea.containsMouse ? ColorsService.m3Colors.m3OnSurface : ColorsService.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.normal
             text: root.audioDescription
@@ -58,7 +57,7 @@ StyledRect {
         }
 
         Icon {
-            color: Colours.m3Colors.m3Primary
+            color: ColorsService.m3Colors.m3Primary
             font.pixelSize: Appearance.fonts.size.normal
             icon: "check"
             type: Icon.Material
@@ -66,7 +65,7 @@ StyledRect {
         }
     }
 
-    MArea {
+    RippleMouseArea {
         id: audioDeviceMouseArea
 
         anchors.fill: parent

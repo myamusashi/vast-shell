@@ -6,7 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../Components"
 
@@ -87,7 +88,7 @@ SettingsPageBase {
                     required property var modelData
 
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3SurfaceContainerHighest
+                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
                     implicitHeight: content.implicitHeight + Appearance.margin.large * 2
                     radius: Appearance.rounding.normal
 
@@ -108,7 +109,7 @@ SettingsPageBase {
                             spacing: Appearance.spacing.normal
 
                             StyledText {
-                                color: Colours.m3Colors.m3OnSurfaceVariant
+                                color: ColorsService.m3Colors.m3OnSurfaceVariant
                                 font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Timeout (seconds):")
                             }
@@ -135,7 +136,7 @@ SettingsPageBase {
                             spacing: Appearance.spacing.normal
 
                             StyledText {
-                                color: Colours.m3Colors.m3OnSurfaceVariant
+                                color: ColorsService.m3Colors.m3OnSurfaceVariant
                                 font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Command on Timeout:")
                             }
@@ -155,7 +156,7 @@ SettingsPageBase {
                             spacing: Appearance.spacing.normal
 
                             StyledText {
-                                color: Colours.m3Colors.m3OnSurfaceVariant
+                                color: ColorsService.m3Colors.m3OnSurfaceVariant
                                 font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Command on Resume:")
                             }
@@ -199,7 +200,7 @@ SettingsPageBase {
         ExtendedFloatingButton {
             outlined: true
             text: qsTr("Add Timeout")
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {
                 root.addTimeout();
                 root.revealItem(timeoutRepeater, timeoutRepeater.count - 1);

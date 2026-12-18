@@ -16,7 +16,7 @@ SettingsPageBase {
             description: qsTr("Maximum number of stored notifications to keep.")
             label: qsTr("Maximum Notifications:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 10
                 stepSize: 10
@@ -30,7 +30,7 @@ SettingsPageBase {
             description: qsTr("Auto-remove notifications older than this many days.")
             label: qsTr("Maximum Notification Age (Days):")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 1
                 stepSize: 1

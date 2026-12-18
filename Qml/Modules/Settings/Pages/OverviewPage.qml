@@ -73,7 +73,7 @@ SettingsPageBase {
             description: qsTr("Background dimming opacity for the overview backdrop and workspace strip (0.1 to 1.0).")
             label: qsTr("Background Dimming Alpha:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 0.1
                 popupDecimals: 1
@@ -88,7 +88,7 @@ SettingsPageBase {
             description: qsTr("Kawase blur strength applied to the overview background. Set to 0 to disable blur.")
             label: qsTr("Blur Radius:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 0
                 showValuePopup: true
@@ -103,7 +103,7 @@ SettingsPageBase {
             description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
             label: qsTr("Blur Passes:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 enabled: Configs.overview.blurRadius > 0
                 from: 1
@@ -120,7 +120,7 @@ SettingsPageBase {
             description: qsTr("Initial downsample scale for the Kawase blur (0.1 to 1.0). Lower values improve performance.")
             label: qsTr("Blur Downsample Scale:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 enabled: Configs.overview.blurRadius > 0
                 from: 0.1

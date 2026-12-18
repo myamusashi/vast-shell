@@ -6,15 +6,15 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Services.Theme
 
 import "../../Components"
 
 SettingsPageBase {
     id: root
 
-    readonly property bool categoryDirty: GeneralServices.isCategoryDirty(root.category)
+    readonly property bool categoryDirty: GeneralService.isCategoryDirty(root.category)
     readonly property var  optionGridGroups: ({
             "binds:Binds": [["allow_pin_fullscreen", "client_requested_fs_uses_layout_handler", "allow_workspace_cycles", "disable_keybind_grabbing"], ["hide_special_on_workspace_change", "ignore_group_lock", "movefocus_cycles_fullscreen", "movefocus_cycles_groupfirst", "pass_mouse_when_bound"]],
             "cursor:Cursor": [["enable_hyprcursor", "hide_on_key_press", "hide_on_tablet", "hide_on_touch"]],
@@ -33,7 +33,7 @@ SettingsPageBase {
         if (!groups)
             return [];
         const byKey = {};
-        for (const option of HyprlandGeneralSchema.optionsForCard(root.category, cardTitle))
+        for (const option of GeneralSchema.optionsForCard(root.category, cardTitle))
             byKey[option.path.substring(option.path.indexOf(".") + 1)] = option;
         const resolved = [];
         for (const group of groups) {
@@ -52,24 +52,24 @@ SettingsPageBase {
         const key    = root.category + ":" + cardTitle;
         const groups = root.optionGridGroups[key];
         if (!groups)
-            return HyprlandGeneralSchema.optionsForCard(root.category, cardTitle);
+            return GeneralSchema.optionsForCard(root.category, cardTitle);
         const grouped = {};
         for (const group of groups)
             for (const gridKey of group)
                 grouped[gridKey] = true;
-        return HyprlandGeneralSchema.optionsForCard(root.category, cardTitle).filter(option => !grouped[option.path.substring(option.path.indexOf(".") + 1)]);
+        return GeneralSchema.optionsForCard(root.category, cardTitle).filter(option => !grouped[option.path.substring(option.path.indexOf(".") + 1)]);
     }
 
     onCategoryChanged: root.revealer.target.contentY = 0
-    pageTitle: qsTr("Hyprland ") + HyprlandGeneralSchema.pageLabel(category)
+    pageTitle: qsTr("Hyprland ") + GeneralSchema.pageLabel(category)
 
     HyprlandNoticeCard {
         icon: "warning"
-        visible: !HyprlandSetupServices.onHyprland
+        visible: !SetupService.onHyprland
         warning: true
 
         StyledText {
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: qsTr("Hyprland with Lua configuration was not detected. Values are saved, but only Hyprland applies them.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
@@ -82,7 +82,7 @@ SettingsPageBase {
         warning: true
 
         StyledText {
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: qsTr("Debug options are intended for development and testing only. Do not change them in a normal configuration.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
@@ -92,9 +92,9 @@ SettingsPageBase {
     RowLayout {
         id: cardsRow
 
-        readonly property var  leftCards: cardsRow.wide ? HyprlandGeneralSchema.cardsForCategory(root.category).slice(0, Math.ceil(HyprlandGeneralSchema.cardsForCategory(root.category).length / 2)) : HyprlandGeneralSchema.cardsForCategory(root.category)
-        readonly property var  rightCards: cardsRow.wide ? HyprlandGeneralSchema.cardsForCategory(root.category).slice(Math.ceil(HyprlandGeneralSchema.cardsForCategory(root.category).length / 2)) : []
-        readonly property bool wide: (cardsRow.width >= 850 && HyprlandGeneralSchema.cardsForCategory(root.category).length >= 2)
+        readonly property var  leftCards: cardsRow.wide ? GeneralSchema.cardsForCategory(root.category).slice(0, Math.ceil(GeneralSchema.cardsForCategory(root.category).length / 2)) : GeneralSchema.cardsForCategory(root.category)
+        readonly property var  rightCards: cardsRow.wide ? GeneralSchema.cardsForCategory(root.category).slice(Math.ceil(GeneralSchema.cardsForCategory(root.category).length / 2)) : []
+        readonly property bool wide: (cardsRow.width >= 850 && GeneralSchema.cardsForCategory(root.category).length >= 2)
 
         Layout.fillWidth: true
         spacing: Appearance.spacing.large
@@ -223,13 +223,13 @@ SettingsPageBase {
             enabled: root.categoryDirty
             outlined: true
             text: qsTr("Revert")
-            textColor: Colours.m3Colors.m3OnSurface
-            onClicked: GeneralServices.revertCategory(root.category)
+            textColor: ColorsService.m3Colors.m3OnSurface
+            onClicked: GeneralService.revertCategory(root.category)
         },
         ExtendedFloatingButton {
             enabled: root.categoryDirty
             text: qsTr("Apply")
-            onClicked: GeneralServices.applyCategory(root.category)
+            onClicked: GeneralService.applyCategory(root.category)
         }
     ]
 }

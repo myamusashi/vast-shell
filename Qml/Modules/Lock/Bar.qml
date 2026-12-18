@@ -7,8 +7,9 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
 import qs.Services
+import qs.Core.Utils
+import qs.Services.Theme
 
 StyledRect {
     id: bottomWrapperRect
@@ -20,7 +21,7 @@ StyledRect {
     property alias         lockIcon: lockIcon
 
     Layout.alignment: Qt.AlignVCenter
-    border.color: showErrorMessage ? Colours.m3Colors.m3Error : Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.55)
+    border.color: showErrorMessage ? ColorsService.m3Colors.m3Error : Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.55)
     border.width: 1
     color: GlobalStates.drawerColors
     implicitHeight: Math.max(76, rowLayout.implicitHeight + Appearance.padding.normal * 2)
@@ -41,7 +42,7 @@ StyledRect {
         spacing: Appearance.spacing.normal
 
         ClippingWrapperRectangle {
-            color: Colours.m3Colors.m3PrimaryContainer
+            color: ColorsService.m3Colors.m3PrimaryContainer
             implicitHeight: 44
             implicitWidth: 44
             radius: Appearance.rounding.full
@@ -52,7 +53,7 @@ StyledRect {
 
                 Icon {
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3OnPrimaryContainer
+                    color: ColorsService.m3Colors.m3OnPrimaryContainer
                     font.pixelSize: Appearance.fonts.size.extraLarge
                     icon: "person"
                     visible: avatar.status !== Image.Ready
@@ -75,7 +76,7 @@ StyledRect {
             id: lockIcon
 
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large * 1.4
             icon: "lock"
             transformOrigin: Item.Bottom
@@ -142,14 +143,14 @@ StyledRect {
                 }
 
                 ScriptAction {
-                    script: lockIcon.color = Colours.m3Colors.m3Red
+                    script: lockIcon.color = ColorsService.m3Colors.m3Red
                 }
             }
         }
 
         StyledRect {
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3ErrorContainer
+            color: ColorsService.m3Colors.m3ErrorContainer
             implicitHeight: errorLabel.implicitHeight + 6
             implicitWidth: errorLabel.implicitWidth + Appearance.padding.normal * 2
             radius: Appearance.rounding.full
@@ -159,7 +160,7 @@ StyledRect {
                 id: errorLabel
 
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnErrorContainer
+                color: ColorsService.m3Colors.m3OnErrorContainer
                 font.bold: true
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Incorrect password")
@@ -168,17 +169,17 @@ StyledRect {
 
         StyledRect {
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3TertiaryContainer
+            color: ColorsService.m3Colors.m3TertiaryContainer
             implicitHeight: capsLabel.implicitHeight + 6
             implicitWidth: capsLabel.implicitWidth + Appearance.padding.normal * 2
             radius: Appearance.rounding.full
-            visible: KeylockState.capsLock && !bottomWrapperRect.showErrorMessage
+            visible: KeylockService.capsLock && !bottomWrapperRect.showErrorMessage
 
             StyledText {
                 id: capsLabel
 
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnTertiaryContainer
+                color: ColorsService.m3Colors.m3OnTertiaryContainer
                 font.bold: true
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("CAPS")
@@ -187,11 +188,11 @@ StyledRect {
 
         StyledText {
             Layout.alignment: Qt.AlignVCenter
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.small
             font.weight: Font.Medium
             text: bottomWrapperRect.unlockInProgress ? qsTr("Unlocking…") : qsTr("Type password to unlock")
-            visible: !bottomWrapperRect.showErrorMessage && !KeylockState.capsLock
+            visible: !bottomWrapperRect.showErrorMessage && !KeylockService.capsLock
         }
     }
 }

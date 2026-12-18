@@ -6,7 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../Components"
 
@@ -143,10 +144,10 @@ SettingsPageBase {
                     Layout.alignment: Qt.AlignRight | Qt.AlignBottom
                     Layout.preferredHeight: 40
                     Layout.preferredWidth: 240
-                    icon.color: Colours.m3Colors.m3Surface
+                    icon.color: ColorsService.m3Colors.m3Surface
                     icon.name: "delete"
                     text: qsTr("Remove title blocked")
-                    textColor: Colours.m3Colors.m3Surface
+                    textColor: ColorsService.m3Colors.m3Surface
                     onClicked: root.removeEntry(rootDelegate.index)
                 }
             }
@@ -160,7 +161,7 @@ SettingsPageBase {
         ExtendedFloatingButton {
             outlined: true
             text: qsTr("Add title blocked")
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {
                 root.addEntry();
                 root.revealItem(listView, listView.count - 1);

@@ -5,8 +5,8 @@ import QtQuick
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Services.Theme
 
 Rectangle {
     id: root
@@ -14,7 +14,7 @@ Rectangle {
     required property string modelData
 
     readonly property bool   dragActive: dragArea.pressed
-    readonly property var    rectData: MonitorServices.rectForKey(modelData)
+    readonly property var    rectData: MonitorService.rectForKey(modelData)
 
     property bool            draggable: false
     property bool            isSelected: false
@@ -27,9 +27,9 @@ Rectangle {
     signal                   dragStateChanged(bool active)
 
     function                 finalizePosition(): void {
-        const snapped = MonitorServices.snappedPosition(root.modelData, root.rectData.x, root.rectData.y, root.snapThreshold);
-        MonitorServices.setField(root.modelData, "x", snapped.x);
-        MonitorServices.setField(root.modelData, "y", snapped.y);
+        const snapped = MonitorService.snappedPosition(root.modelData, root.rectData.x, root.rectData.y, root.snapThreshold);
+        MonitorService.setField(root.modelData, "x", snapped.x);
+        MonitorService.setField(root.modelData, "y", snapped.y);
     }
 
     visible: rectData !== null
@@ -37,9 +37,9 @@ Rectangle {
     y: rectData === null ? 0 : originY + rectData.y * pxPerLogical
     width: rectData === null ? 0 : rectData.width * pxPerLogical
     height: rectData === null ? 0 : rectData.height * pxPerLogical
-    color: dragActive ? Colours.m3Colors.m3SecondaryContainer : (root.isSelected ? Colours.m3Colors.m3PrimaryContainer : Colours.m3Colors.m3SurfaceContainerHigh)
+    color: dragActive ? ColorsService.m3Colors.m3SecondaryContainer : (root.isSelected ? ColorsService.m3Colors.m3PrimaryContainer : ColorsService.m3Colors.m3SurfaceContainerHigh)
     radius: Appearance.rounding.small
-    border.color: (root.isSelected || dragActive) ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3Outline
+    border.color: (root.isSelected || dragActive) ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3Outline
     border.width: (root.isSelected || dragActive) ? 2 : 1
     onDragActiveChanged: dragStateChanged(dragActive)
     Component.onDestruction: {
@@ -54,7 +54,7 @@ Rectangle {
         width: parent.width - 8
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.small
             horizontalAlignment: Text.AlignHCenter
@@ -63,7 +63,7 @@ Rectangle {
         }
 
         StyledText {
-            color: Colours.m3Colors.m3Primary
+            color: ColorsService.m3Colors.m3Primary
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.small
             font.weight: Font.DemiBold
@@ -82,7 +82,7 @@ Rectangle {
             horizontalCenter: parent.horizontalCenter
         }
 
-        color: Colours.m3Colors.m3InverseSurface
+        color: ColorsService.m3Colors.m3InverseSurface
         implicitHeight: coordText.implicitHeight + 6
         implicitWidth: coordText.implicitWidth + 12
         radius: Appearance.rounding.small
@@ -92,7 +92,7 @@ Rectangle {
             id: coordText
 
             anchors.centerIn: parent
-            color: Colours.m3Colors.m3InverseOnSurface
+            color: ColorsService.m3Colors.m3InverseOnSurface
             font.pixelSize: Appearance.fonts.size.small
             text: root.rectData === null ? "" : `${Math.round(root.rectData.x)}x${Math.round(root.rectData.y)}`
         }
@@ -121,9 +121,9 @@ Rectangle {
                 return;
             const rawX    = (root.x + mouse.x - root.originX) / root.pxPerLogical - grabOffsetX;
             const rawY    = (root.y + mouse.y - root.originY) / root.pxPerLogical - grabOffsetY;
-            const snapped = MonitorServices.snappedPosition(root.modelData, rawX, rawY, root.snapThreshold);
-            MonitorServices.setField(root.modelData, "x", snapped.x);
-            MonitorServices.setField(root.modelData, "y", snapped.y);
+            const snapped = MonitorService.snappedPosition(root.modelData, rawX, rawY, root.snapThreshold);
+            MonitorService.setField(root.modelData, "x", snapped.x);
+            MonitorService.setField(root.modelData, "y", snapped.y);
         }
         onReleased: {
             if (root.draggable)

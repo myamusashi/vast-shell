@@ -5,10 +5,10 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
 import qs.Components.Tooltip
+import qs.Services.Audio
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -56,9 +56,9 @@ ColumnLayout {
 
                 Layout.preferredHeight: 18
                 Layout.preferredWidth: 18
-                border.color: Colours.m3Colors.m3Primary
+                border.color: ColorsService.m3Colors.m3Primary
                 border.width: 2
-                color: root.isCurrent ? Colours.m3Colors.m3Primary : "transparent"
+                color: root.isCurrent ? ColorsService.m3Colors.m3Primary : "transparent"
                 radius: width / 2
 
                 TapHandler {
@@ -82,18 +82,18 @@ ColumnLayout {
 
             Icon {
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
-                icon: Audio.getIcon(root.node)
+                icon: AudioService.getIcon(root.node)
             }
 
-            MArea {
+            RippleMouseArea {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: mouse => {
                     if (mouse.button === Qt.LeftButton)
-                        Audio.toggleMute(root.node);
+                        AudioService.toggleMute(root.node);
                 }
-                onWheel: mouse => Audio.wheelAction(mouse, root.node)
+                onWheel: mouse => AudioService.wheelAction(mouse, root.node)
             }
 
             Tooltip {
@@ -110,10 +110,10 @@ ColumnLayout {
                 id: deviceNameText
 
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.normal
-                text: Audio.nodeDisplayName(root.node)
+                text: AudioService.nodeDisplayName(root.node)
 
                 Tooltip {
                     anchorItem: deviceNameText
@@ -126,20 +126,20 @@ ColumnLayout {
                 id: percentText
 
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
-                text: VolumeUtils.toPercent(root.vol) + "% · " + root.dbText(root.vol)
+                text: AudioUtils.toPercent(root.vol) + "% · " + root.dbText(root.vol)
             }
         }
     }
 
-    StyledSlide {
+    StyledSlider {
         id: volumeSlider
 
         Layout.fillWidth: true
         Layout.preferredHeight: 36
         from: 0
-        popupValueFormat: v => VolumeUtils.toPercent(v) + "%"
+        popupValueFormat: v => AudioUtils.toPercent(v) + "%"
         stepSize: 0.01
         to: 1.5
         value: root.vol
@@ -149,7 +149,7 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: 4
-        color: Colours.m3Colors.m3SurfaceContainerHighest
+        color: ColorsService.m3Colors.m3SurfaceContainerHighest
         radius: height / 2
         visible: Configs.audio.showPeakLevels
 
@@ -157,7 +157,7 @@ ColumnLayout {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.top: parent.top
-            color: root.peak > 0.98 ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Primary
+            color: root.peak > 0.98 ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
             opacity: root.node.audio.muted ? 0.25 : 1.0
             radius: parent.radius
             width: parent.width * Math.min(root.peak, 1.0)

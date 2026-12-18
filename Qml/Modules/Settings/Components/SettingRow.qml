@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -35,9 +35,9 @@ Item {
         sourceComponent: Rectangle {
             id: flashHighlight
 
-            border.color: Colours.m3Colors.m3Primary
+            border.color: ColorsService.m3Colors.m3Primary
             border.width: 1
-            color: Qt.alpha(Colours.m3Colors.m3Primary, 0.14)
+            color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.14)
             opacity: 0
             radius: Appearance.rounding.normal
 
@@ -81,7 +81,7 @@ Item {
                 id: label
 
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
@@ -91,7 +91,7 @@ Item {
                 id: description
 
                 Layout.fillWidth: true
-                color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.5)
+                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.5)
                 font.pixelSize: Appearance.fonts.size.small
                 horizontalAlignment: Text.AlignLeft
                 visible: text !== ""

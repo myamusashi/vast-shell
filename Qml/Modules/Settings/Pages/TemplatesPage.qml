@@ -8,7 +8,8 @@ import qs.Components.Button
 import qs.Components.Dialog.FileDialog
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Services
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../Components"
 
@@ -98,7 +99,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Templates are rendered with the palette of the current wallpaper. A template named colors.conf.tmpl or colors.conf.template is rendered into colors.conf next to it.")
                 wrapMode: Text.WordWrap
@@ -106,7 +107,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3Error
+                color: ColorsService.m3Colors.m3Error
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("A rendered file replaces the file that is already there. A file you edited by hand is lost when the template is rendered again.")
                 wrapMode: Text.WordWrap
@@ -114,7 +115,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Template list: %1").arg(TemplateConfigs.configPath)
                 wrapMode: Text.WordWrap
@@ -135,7 +136,7 @@ SettingsPageBase {
                     required property string postHook
 
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3SurfaceContainerHigh
+                    color: ColorsService.m3Colors.m3SurfaceContainerHigh
                     implicitHeight: content.implicitHeight + Appearance.margin.large * 2
                     radius: Appearance.rounding.normal
 
@@ -212,7 +213,7 @@ SettingsPageBase {
                         MaterialTextField {
                             Layout.fillWidth: true
                             label: qsTr("Output")
-                            placeholderText: qsTr("Rendered into: %1").arg(TemplateServices.resolvedOutputPath({
+                            placeholderText: qsTr("Rendered into: %1").arg(TemplateRenderService.resolvedOutputPath({
                                 input: templateDelegate.input,
                                 output_path: templateDelegate.outputPath
                             }))
@@ -240,20 +241,20 @@ SettingsPageBase {
         ExtendedFloatingButton {
             icon.name: "add"
             text: qsTr("Add Template")
-            textColor: Colours.m3Colors.m3OnSurface
-            color: Colours.m3Colors.m3SecondaryContainer
+            textColor: ColorsService.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3SecondaryContainer
             onClicked: {
                 root.addTemplate();
                 root.revealItem(templateRepeater, templateRepeater.count - 1);
             }
         },
         ExtendedFloatingButton {
-            enabled: !TemplateServices.renderRunning
+            enabled: !TemplateRenderService.renderRunning
             icon.name: "refresh"
             text: qsTr("Render Now")
-            textColor: Colours.m3Colors.m3OnSurface
-            color: Colours.m3Colors.m3SecondaryContainer
-            onClicked: TemplateServices.render()
+            textColor: ColorsService.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3SecondaryContainer
+            onClicked: TemplateRenderService.render()
         }
     ]
 

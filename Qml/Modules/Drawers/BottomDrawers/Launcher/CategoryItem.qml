@@ -5,8 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -16,14 +15,14 @@ StyledRect {
     required property string label
     required property int    resultCount
 
-    readonly property color  primaryTextColor: selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurface
-    readonly property color  secondaryTextColor: selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+    readonly property color  primaryTextColor: selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
+    readonly property color  secondaryTextColor: selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
 
     property bool            selected: false
 
     signal                   categoryClicked(string categoryId)
 
-    color: root.selected ? Colours.m3Colors.m3SecondaryContainer : "transparent"
+    color: root.selected ? ColorsService.m3Colors.m3SecondaryContainer : "transparent"
     implicitHeight: Math.max(40, Math.ceil(contentRow.implicitHeight) + Appearance.padding.small * 2)
     implicitWidth: 160
     radius: Appearance.rounding.large
@@ -69,7 +68,7 @@ StyledRect {
         }
     }
 
-    MArea {
+    RippleMouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: root.categoryClicked(root.categoryId)

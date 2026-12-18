@@ -2,8 +2,8 @@ import QtQuick
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -32,9 +32,9 @@ Item {
 
     StyledRect {
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3OutlineVariant
+        border.color: ColorsService.m3Colors.m3OutlineVariant
         border.width: 1
-        color: Colours.m3Colors.m3SurfaceContainer
+        color: ColorsService.m3Colors.m3SurfaceContainer
         radius: Appearance.rounding.large
 
         Elevation {
@@ -50,14 +50,14 @@ Item {
             spacing: Appearance.spacing.normal
 
             StyledText {
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.extraLarge
                 font.weight: Font.Medium
                 text: qsTr("Caps Lock")
             }
 
             Icon {
-                color: root.capsLockOn ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3Tertiary
+                color: root.capsLockOn ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3Tertiary
                 font.pixelSize: Appearance.fonts.size.extraLarge
                 icon: root.capsLockOn ? "lock" : "lock_open_right"
             }
@@ -78,12 +78,12 @@ Item {
     Connections {
 
         function onCapsLockChanged() {
-            root.capsLockOn = KeylockState.capsLock;
+            root.capsLockOn = KeylockService.capsLock;
             root.opacity    = 1;
             root.scale      = 1;
             capslockPopupTimer.restart();
         }
 
-        target: KeylockState
+        target: KeylockService
     }
 }

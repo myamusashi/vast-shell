@@ -25,7 +25,7 @@ ListView {
     delegate: CategoryItem {
         implicitWidth: root.width
         onCategoryClicked: categoryId => root.categorySelected(categoryId)
-        selected: categoryId === LauncherServices.activeCategory
+        selected: categoryId === LauncherService.activeCategory
     }
     displaced: Transition {
 
@@ -39,7 +39,7 @@ ListView {
             to: 1
         }
     }
-    model: LauncherServices.categoriesModel
+    model: LauncherService.categoriesModel
     remove: Transition {
 
         NAnim {
@@ -52,12 +52,12 @@ ListView {
     Connections {
 
         function onActiveCategoryChanged() {
-            const index = LauncherServices.categoryIndex(LauncherServices.activeCategory);
+            const index = LauncherService.categoryIndex(LauncherService.activeCategory);
 
             if (index >= 0)
                 root.positionViewAtIndex(index, ListView.Contain);
         }
 
-        target: LauncherServices
+        target: LauncherService
     }
 }

@@ -6,13 +6,14 @@ import Quickshell
 
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
-import qs.Services as Svc
 import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Dialog.FileDialog
 import qs.Components.Tooltip
 import qs.Modules.Drawers.BottomDrawers.WallpaperSelector
+import qs.Components.Input
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 import "../Components"
 
@@ -23,16 +24,16 @@ SettingsPageBase {
         const path = Paths.currentWallpaper;
         if (path === "")
             return "";
-        if (!MediaKind.isVideo(path))
-            return "file://" + MediaKind.staticPathFor(path);
-        if (Svc.Wallpaper.thumbnailAvailability[path] !== true)
+        if (!MediaKindUtils.isVideo(path))
+            return "file://" + MediaKindUtils.staticPathFor(path);
+        if (WallpaperService.thumbnailAvailability[path] !== true)
             return "";
-        return `file://${MediaKind.videoThumbnailPathFor(path)}?v=${Svc.Wallpaper.thumbnailVersion}`;
+        return `file://${MediaKindUtils.videoThumbnailPathFor(path)}?v=${WallpaperService.thumbnailVersion}`;
     }
 
     pageTitle: qsTr("Wallpaper Engine")
     Component.onCompleted: {
-        Svc.Wallpaper.wallpaperType = MediaKind.isVideo(Paths.currentWallpaper) ? 1 : 0;
+        WallpaperService.wallpaperType = MediaKindUtils.isVideo(Paths.currentWallpaper) ? 1 : 0;
         Qt.callLater(() => wallpaperCarousel.selectCurrentWallpaper());
     }
 
@@ -45,7 +46,7 @@ SettingsPageBase {
             spacing: Appearance.spacing.normal
 
             Icon {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.large
                 icon: "search"
             }
@@ -53,10 +54,10 @@ SettingsPageBase {
             MaterialTextField {
                 Layout.fillWidth: true
                 placeholderText: qsTr("Search wallpapers…")
-                Component.onCompleted: text = Svc.WallpaperFileModels.searchQuery
+                Component.onCompleted: text = WallpaperFilesModel.searchQuery
                 onTextEdited: {
-                    Svc.WallpaperFileModels.searchQuery = text;
-                    wallpaperCarousel.currentIndex      = 0;
+                    WallpaperFilesModel.searchQuery = text;
+                    wallpaperCarousel.currentIndex  = 0;
                 }
             }
         }
@@ -72,15 +73,15 @@ SettingsPageBase {
 
         ConnectedButtonGroup {
             Layout.alignment: Qt.AlignHCenter
-            currentIndex: Svc.Wallpaper.wallpaperType
+            currentIndex: WallpaperService.wallpaperType
             model: [qsTr("Static"), qsTr("Video")]
             onClicked: index => {
-                Svc.Wallpaper.wallpaperType = index;
+                WallpaperService.wallpaperType = index;
                 Qt.callLater(() => wallpaperCarousel.selectCurrentWallpaper());
             }
         }
 
-        Carousel {
+        WallpaperCarousel {
             id: wallpaperCarousel
 
             Layout.fillWidth: true
@@ -88,9 +89,9 @@ SettingsPageBase {
             Layout.preferredHeight: 200
             applyOnClick: true
             closeDrawerOnEscape: false
-            controller: Svc.Wallpaper
-            thumbnailAvailability: Svc.Wallpaper.thumbnailAvailability
-            visibleWallpapers: Svc.Wallpaper.visibleWallpapers
+            controller: WallpaperService
+            thumbnailAvailability: WallpaperService.thumbnailAvailability
+            visibleWallpapers: WallpaperService.visibleWallpapers
         }
 
         RowLayout {
@@ -100,12 +101,12 @@ SettingsPageBase {
 
             // qmlformat off
             readonly property list<color> palettePreviewColors: [
-                Colours.m3Colors.m3Primary,
-                Colours.m3Colors.m3PrimaryContainer,
-                Colours.m3Colors.m3Secondary,
-                Colours.m3Colors.m3SecondaryContainer,
-                Colours.m3Colors.m3Tertiary,
-                Colours.m3Colors.m3TertiaryContainer,
+                ColorsService.m3Colors.m3Primary,
+                ColorsService.m3Colors.m3PrimaryContainer,
+                ColorsService.m3Colors.m3Secondary,
+                ColorsService.m3Colors.m3SecondaryContainer,
+                ColorsService.m3Colors.m3Tertiary,
+                ColorsService.m3Colors.m3TertiaryContainer,
             ]
             // qmlformat on
 
@@ -134,14 +135,14 @@ SettingsPageBase {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.small
             text: wallpaperCarousel.count > 0 ? (wallpaperCarousel.currentIndex + 1) + " / " + wallpaperCarousel.count : "0 / 0"
             visible: wallpaperCarousel.count > 0
         }
 
         StyledText {
-            color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.5)
+            color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.5)
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.small
             text: qsTr("Browse and set a new wallpaper image or video.")
@@ -150,8 +151,8 @@ SettingsPageBase {
         ExtendedFloatingButton {
             icon.name: "image"
             text: qsTr("Browse…")
-            textColor: Colours.m3Colors.m3OnSecondaryContainer
-            color: Colours.m3Colors.m3SecondaryContainer
+            textColor: ColorsService.m3Colors.m3OnSecondaryContainer
+            color: ColorsService.m3Colors.m3SecondaryContainer
             onClicked: pickWallpaperDialog.openFileDialog()
         }
     }
@@ -219,7 +220,7 @@ SettingsPageBase {
             description: qsTr("Number of wallpapers kept in the picker carousel.")
             label: qsTr("Loaded Wallpaper Count:")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 1
                 showValuePopup: true
@@ -306,7 +307,7 @@ SettingsPageBase {
             description: qsTr("Duration of the wallpaper switch animation in milliseconds.")
             label: qsTr("Transition Duration (ms):")
 
-            StyledSlide {
+            StyledSlider {
                 Layout.preferredWidth: 200
                 from: 100
                 stepSize: 50

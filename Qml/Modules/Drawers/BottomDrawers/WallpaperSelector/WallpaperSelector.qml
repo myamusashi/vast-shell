@@ -5,7 +5,7 @@ import QtQuick
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
-import qs.Services
+import qs.Services.Wallpaper
 
 Item {
     id: root
@@ -19,11 +19,11 @@ Item {
         defaultFocus: content.searchField
         owner: "wallpaperSwitcher"
 
-        Content {
+        WallpaperSelectorContent {
             id: content
 
             anchors.fill: parent
-            controller: Wallpaper
+            controller: WallpaperService
         }
     }
 }

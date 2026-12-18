@@ -7,8 +7,9 @@ import Quickshell
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Services
 import qs.Services.Hyprland
+import qs.Components.Input
+import qs.Services.Theme
 
 import "../../Components"
 
@@ -17,10 +18,10 @@ SettingsPageBase {
 
     readonly property bool allVisibleExpanded: root.visibleEntryIds.length > 0 && root.visibleEntryIds.every(entryId => root.expandedEntryIds[entryId] === true)
     readonly property bool filterActive: root.searchQuery.trim() !== "" || root.statusFilterIndex !== 0
-    readonly property int  invalidCount: EnvServices.entries.filter(entry => (EnvServices.problems[entry.id] ?? []).length > 0).length
-    readonly property var  presetPickerItems: HyprlandEnvSchema.presets.map(preset => {
-        const categoryLabel = HyprlandEnvSchema.categoryLabel(String(preset.category));
-        const alreadyAdded  = EnvServices.findEntryByKey(String(preset.key)) !== null;
+    readonly property int  invalidCount: EnvService.entries.filter(entry => (EnvService.problems[entry.id] ?? []).length > 0).length
+    readonly property var  presetPickerItems: EnvSchema.presets.map(preset => {
+        const categoryLabel = EnvSchema.categoryLabel(String(preset.category));
+        const alreadyAdded  = EnvService.findEntryByKey(String(preset.key)) !== null;
         const suffix        = alreadyAdded ? qsTr(" (added)") : "";
         return {
             item: preset,
@@ -33,7 +34,7 @@ SettingsPageBase {
             return [qsTr("All"), qsTr("Enabled"), qsTr("Disabled"), qsTr("Issues (%1)").arg(root.invalidCount)];
         return [qsTr("All"), qsTr("Enabled"), qsTr("Disabled")];
     }
-    readonly property int  totalCount: EnvServices.entries.length
+    readonly property int  totalCount: EnvService.entries.length
 
     property var           expandedEntryIds: ({})
     property string        searchQuery: ""
@@ -48,7 +49,7 @@ SettingsPageBase {
     }
 
     function               computeVisibleEntryIds(): var {
-        return EnvServices.entries.filter(entry => root.entryMatchesFilter(entry)).map(entry => entry.id);
+        return EnvService.entries.filter(entry => root.entryMatchesFilter(entry)).map(entry => entry.id);
     }
 
     function               entryMatchesFilter(entry: var): bool {
@@ -58,7 +59,7 @@ SettingsPageBase {
             return false;
         if (root.statusFilterIndex === 2 && entry.enabled !== false)
             return false;
-        if (root.statusFilterIndex === 3 && (EnvServices.problems[entry.id] ?? []).length === 0)
+        if (root.statusFilterIndex === 3 && (EnvService.problems[entry.id] ?? []).length === 0)
             return false;
 
         const query = root.searchQuery.trim().toLowerCase();
@@ -67,8 +68,8 @@ SettingsPageBase {
 
         const key      = String(entry.key ?? "");
         const value    = String(entry.value ?? "");
-        const category = HyprlandEnvSchema.categoryLabelForKey(key);
-        const preset   = HyprlandEnvSchema.presetByKey(key.trim());
+        const category = EnvSchema.categoryLabelForKey(key);
+        const preset   = EnvSchema.presetByKey(key.trim());
         const desc     = preset ? String(preset.description ?? "") : "";
 
         return key.toLowerCase().includes(query) || value.toLowerCase().includes(query) || category.toLowerCase().includes(query) || desc.toLowerCase().includes(query) || (entry.dbus === true && "dbus".includes(query));
@@ -76,7 +77,7 @@ SettingsPageBase {
 
     function               pruneExpandedIds(): void {
         const existing = {};
-        for (const entry of EnvServices.entries)
+        for (const entry of EnvService.entries)
             existing[entry.id] = true;
 
         const next = {};
@@ -130,7 +131,7 @@ SettingsPageBase {
 
     pageTitle: qsTr("Hyprland Environment")
     Component.onCompleted: {
-        HyprlandSetupServices.ensureEnvLuaFile();
+        SetupService.ensureEnvLuaFile();
         root.refreshVisibleEntryIds();
     }
     onInvalidCountChanged: {
@@ -151,17 +152,17 @@ SettingsPageBase {
                 root.refreshVisibleEntryIds();
         }
 
-        target: EnvServices
+        target: EnvService
     }
 
     HyprlandNoticeCard {
         icon: "warning"
-        visible: !HyprlandSetupServices.onHyprland
+        visible: !SetupService.onHyprland
         warning: true
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnErrorContainer
+            color: ColorsService.m3Colors.m3OnErrorContainer
             text: qsTr("Hyprland with Lua configuration was not detected. Environment variables are saved, but only Hyprland applies them.")
             wrapMode: Text.Wrap
         }
@@ -172,7 +173,7 @@ SettingsPageBase {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             text: qsTr("Values are passed to hl.env() as raw strings without quotes. Compositor startup variables (HYPRLAND_*, AQ_*) and running apps require restarting Hyprland to take full effect. If you use UWSM, the Hyprland wiki recommends ~/.config/uwsm/env instead.")
             wrapMode: Text.Wrap
         }
@@ -187,15 +188,15 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 text: qsTr("Entries apply top to bottom via hl.env(). Enable D-Bus export for variables needed by systemd user services and desktop portals.")
                 wrapMode: Text.Wrap
             }
 
             RuleSummaryChip {
                 Layout.alignment: Qt.AlignTop
-                backgroundColor: Colours.m3Colors.m3SurfaceContainerHigh
-                contentColor: Colours.m3Colors.m3OnSurfaceVariant
+                backgroundColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+                contentColor: ColorsService.m3Colors.m3OnSurfaceVariant
                 monospace: true
                 text: {
                     if (root.filterActive)
@@ -209,8 +210,8 @@ SettingsPageBase {
 
             RuleSummaryChip {
                 Layout.alignment: Qt.AlignTop
-                backgroundColor: Colours.m3Colors.m3ErrorContainer
-                contentColor: Colours.m3Colors.m3OnErrorContainer
+                backgroundColor: ColorsService.m3Colors.m3ErrorContainer
+                contentColor: ColorsService.m3Colors.m3OnErrorContainer
                 iconName: "error"
                 text: root.invalidCount === 1 ? qsTr("1 invalid") : qsTr("%1 invalid").arg(root.invalidCount)
                 visible: root.invalidCount > 0
@@ -232,8 +233,8 @@ SettingsPageBase {
                     if (root.filterActive)
                         root.clearFilters();
                     const key      = String(preset.key ?? "");
-                    const existing = EnvServices.findEntryByKey(key);
-                    const targetId = existing ? String(existing.id) : EnvServices.addPreset(key);
+                    const existing = EnvService.findEntryByKey(key);
+                    const targetId = existing ? String(existing.id) : EnvService.addPreset(key);
                     root.setEntryExpanded(targetId, true);
                     root.revealEntryById(targetId);
                 }
@@ -270,8 +271,8 @@ SettingsPageBase {
             FloatingButton {
                 Layout.alignment: Qt.AlignVCenter
                 buttonEnabled: root.visibleEntryIds.length > 0
-                color: Colours.m3Colors.m3SurfaceContainerHigh
-                icon.color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3SurfaceContainerHigh
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: root.allVisibleExpanded ? "expand_less" : "expand_more"
                 size: "small"
                 tooltipText: root.allVisibleExpanded ? qsTr("Collapse all shown variables") : qsTr("Expand all shown variables")
@@ -281,7 +282,7 @@ SettingsPageBase {
 
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             text: qsTr("No environment variables yet. Pick a preset from the Hyprland wiki above or add a custom variable below.")
             visible: root.totalCount === 0
             wrapMode: Text.Wrap
@@ -294,7 +295,7 @@ SettingsPageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 text: qsTr("No environment variables match the current filter.")
                 wrapMode: Text.Wrap
             }
@@ -302,7 +303,7 @@ SettingsPageBase {
             ExtendedFloatingButton {
                 outlined: true
                 text: qsTr("Clear filter")
-                textColor: Colours.m3Colors.m3OnSurface
+                textColor: ColorsService.m3Colors.m3OnSurface
                 onClicked: root.clearFilters()
             }
         }
@@ -316,7 +317,7 @@ SettingsPageBase {
 
                 Layout.fillWidth: true
                 entryCount: root.totalCount
-                entryOrderIndex: EnvServices.entryIndex(entryDelegate.modelData)
+                entryOrderIndex: EnvService.entryIndex(entryDelegate.modelData)
                 expanded: root.expandedEntryIds[entryDelegate.modelData] === true
                 reorderAllowed: !root.filterActive
                 onDeleted: entryId => root.setEntryExpanded(entryId, false)
@@ -332,9 +333,9 @@ SettingsPageBase {
     footer: [
         FloatingButton {
             buttonEnabled: root.canScroll && !root.atTop
-            color: Colours.m3Colors.m3SurfaceContainerHigh
+            color: ColorsService.m3Colors.m3SurfaceContainerHigh
             disabledTooltipText: qsTr("Already at top")
-            icon.color: Colours.m3Colors.m3OnSurfaceVariant
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
             icon.name: "vertical_align_top"
             size: "small"
             tooltipPosition: Edges.Top
@@ -343,9 +344,9 @@ SettingsPageBase {
         },
         FloatingButton {
             buttonEnabled: root.canScroll && !root.atBottom
-            color: Colours.m3Colors.m3SurfaceContainerHigh
+            color: ColorsService.m3Colors.m3SurfaceContainerHigh
             disabledTooltipText: qsTr("Already at bottom")
-            icon.color: Colours.m3Colors.m3OnSurfaceVariant
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
             icon.name: "vertical_align_bottom"
             size: "small"
             tooltipPosition: Edges.Top
@@ -354,38 +355,38 @@ SettingsPageBase {
         },
         StyledText {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3Error
+            color: ColorsService.m3Colors.m3Error
             elide: Text.ElideRight
             text: qsTr("Fix the marked variables to apply.")
-            visible: EnvServices.dirty && !EnvServices.valid
+            visible: EnvService.dirty && !EnvService.valid
         },
         Item {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
-            enabled: EnvServices.dirty
+            enabled: EnvService.dirty
             outlined: true
             text: qsTr("Revert")
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {
-                EnvServices.discardAll();
+                EnvService.discardAll();
                 root.pruneExpandedIds();
             }
         },
         ExtendedFloatingButton {
-            enabled: EnvServices.dirty && EnvServices.valid
+            enabled: EnvService.dirty && EnvService.valid
             text: qsTr("Apply")
-            onClicked: EnvServices.apply()
+            onClicked: EnvService.apply()
         },
         ExtendedFloatingButton {
-            color: Colours.m3Colors.m3SecondaryContainer
+            color: ColorsService.m3Colors.m3SecondaryContainer
             icon.name: "add"
             text: qsTr("Add variable")
-            textColor: Colours.m3Colors.m3OnSecondaryContainer
+            textColor: ColorsService.m3Colors.m3OnSecondaryContainer
             onClicked: {
                 if (root.filterActive)
                     root.clearFilters();
-                const createdId = EnvServices.addCustomEntry();
+                const createdId = EnvService.addCustomEntry();
                 root.setEntryExpanded(createdId, true);
                 root.revealEntryById(createdId);
             }

@@ -8,37 +8,38 @@ import Quickshell.Widgets
 
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
 import qs.Components.Base
 import qs.Components.Button
 import qs.Services
-import qs.Widgets
+import qs.Widgets.Shared
+import qs.Core.Utils
+import qs.Services.Theme
 
 Item {
     id: root
 
-    readonly property color  dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onPrimary ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
-    readonly property color  dynOnSurface: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onSurface ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
-    readonly property color  dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onSurfaceVariant ? trackArtColors.onSurfaceVariant : Colours.m3Colors.m3OnSurfaceVariant
-    readonly property color  dynOutline: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.outline ? trackArtColors.outline : Colours.m3Colors.m3Outline
-    readonly property color  dynPrimary: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.primary ? trackArtColors.primary : Colours.m3Colors.m3Primary
-    readonly property color  dynSurface: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.surface ? trackArtColors.surface : Colours.m3Colors.m3Surface
-    readonly property color  dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.surfaceVariant ? trackArtColors.surfaceVariant : Colours.m3Colors.m3SurfaceVariant
-    readonly property bool   hasMultiplePlayers: Players.players.length > 1
-    readonly property bool   isPlaying: Players.active?.playbackState === MprisPlaybackState.Playing
-    readonly property string playerLabel: Players.active?.identity || qsTr("Media")
-    readonly property string trackArtUrl: TrackArt.cachedPath.startsWith("/") ? "file://" + TrackArt.cachedPath : TrackArt.cachedPath
+    readonly property color  dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onPrimary ? trackArtColors.onPrimary : ColorsService.m3Colors.m3OnPrimary
+    readonly property color  dynOnSurface: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onSurface ? trackArtColors.onSurface : ColorsService.m3Colors.m3OnSurface
+    readonly property color  dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.onSurfaceVariant ? trackArtColors.onSurfaceVariant : ColorsService.m3Colors.m3OnSurfaceVariant
+    readonly property color  dynOutline: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.outline ? trackArtColors.outline : ColorsService.m3Colors.m3Outline
+    readonly property color  dynPrimary: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.primary ? trackArtColors.primary : ColorsService.m3Colors.m3Primary
+    readonly property color  dynSurface: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.surface ? trackArtColors.surface : ColorsService.m3Colors.m3Surface
+    readonly property color  dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover && trackArtColors.surfaceVariant ? trackArtColors.surfaceVariant : ColorsService.m3Colors.m3SurfaceVariant
+    readonly property bool   hasMultiplePlayers: PlayersService.players.length > 1
+    readonly property bool   isPlaying: PlayersService.active?.playbackState === MprisPlaybackState.Playing
+    readonly property string playerLabel: PlayersService.active?.identity || qsTr("Media")
+    readonly property string trackArtUrl: TrackArtService.cachedPath.startsWith("/") ? "file://" + TrackArtService.cachedPath : TrackArtService.cachedPath
 
     property bool            expanded: false
     property alias           mediaLayout: mediaColumnLayout
-    property var             trackArtColors: TrackArt.colors
+    property var             trackArtColors: TrackArtService.colors
 
     signal                   interactionCompleted
 
     function                 cyclePlayer() {
-        if (Players.players.length <= 1)
+        if (PlayersService.players.length <= 1)
             return;
-        Players.manualIndex = (Players.index + 1) % Players.players.length;
+        PlayersService.manualIndex = (PlayersService.index + 1) % PlayersService.players.length;
         interactionCompleted();
     }
 
@@ -47,10 +48,10 @@ Item {
     focus: false
     implicitHeight: mediaCard.implicitHeight
     implicitWidth: 420
-    visible: Players.active !== null
+    visible: PlayersService.active !== null
     onExpandedChanged: {
         if (expanded)
-            Lyrics.syncPlayback();
+            LyricsService.syncPlayback();
     }
 
     // Expanded Lyrics & Extended Controls drawer anchored directly above mediaCard
@@ -137,42 +138,42 @@ Item {
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.small
                     font.weight: Font.Medium
-                    text: root.hasMultiplePlayers ? `${root.playerLabel} (${Players.index + 1}/${Players.players.length})` : root.playerLabel
+                    text: root.hasMultiplePlayers ? `${root.playerLabel} (${PlayersService.index + 1}/${PlayersService.players.length})` : root.playerLabel
                 }
 
                 FloatingButton {
                     color: "transparent"
-                    enabled: Players.active?.shuffleSupported ?? false
-                    icon.color: Players.active?.shuffle ? root.dynPrimary : root.dynOutline
-                    icon.name: Players.active?.shuffle ? "shuffle_on" : "shuffle"
+                    enabled: PlayersService.active?.shuffleSupported ?? false
+                    icon.color: PlayersService.active?.shuffle ? root.dynPrimary : root.dynOutline
+                    icon.name: PlayersService.active?.shuffle ? "shuffle_on" : "shuffle"
                     size: "small"
                     tooltipText: qsTr("Shuffle")
                     onClicked: {
-                        if (Players.active)
-                            Players.active.shuffle = !Players.active.shuffle;
+                        if (PlayersService.active)
+                            PlayersService.active.shuffle = !PlayersService.active.shuffle;
                         root.interactionCompleted();
                     }
                 }
 
                 FloatingButton {
                     color: "transparent"
-                    enabled: Players.active?.loopSupported ?? false
-                    icon.color: Players.active?.loopState !== MprisLoopState.None ? root.dynPrimary : root.dynOutline
-                    icon.name: Players.active?.loopState === MprisLoopState.Playlist ? "repeat_on" : Players.active?.loopState === MprisLoopState.Track ? "repeat_one_on" : "repeat"
+                    enabled: PlayersService.active?.loopSupported ?? false
+                    icon.color: PlayersService.active?.loopState !== MprisLoopState.None ? root.dynPrimary : root.dynOutline
+                    icon.name: PlayersService.active?.loopState === MprisLoopState.Playlist ? "repeat_on" : PlayersService.active?.loopState === MprisLoopState.Track ? "repeat_one_on" : "repeat"
                     size: "small"
                     tooltipText: qsTr("Repeat")
                     onClicked: {
-                        if (!Players.active)
+                        if (!PlayersService.active)
                             return;
-                        switch (Players.active.loopState) {
+                        switch (PlayersService.active.loopState) {
                         case MprisLoopState.None:
-                            Players.active.loopState = MprisLoopState.Playlist;
+                            PlayersService.active.loopState = MprisLoopState.Playlist;
                             break;
                         case MprisLoopState.Playlist:
-                            Players.active.loopState = MprisLoopState.Track;
+                            PlayersService.active.loopState = MprisLoopState.Track;
                             break;
                         case MprisLoopState.Track:
-                            Players.active.loopState = MprisLoopState.None;
+                            PlayersService.active.loopState = MprisLoopState.None;
                             break;
                         }
                         root.interactionCompleted();
@@ -201,7 +202,7 @@ Item {
                 inactiveFontSize: Appearance.fonts.size.small
                 raised: false
                 spacing: 4
-                visible: Lyrics.lines.length > 0
+                visible: LyricsService.lines.length > 0
             }
 
             StyledText {
@@ -211,7 +212,7 @@ Item {
                 color: root.dynOnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("No synced lyrics available")
-                visible: Lyrics.lines.length === 0
+                visible: LyricsService.lines.length === 0
             }
         }
     }
@@ -314,7 +315,7 @@ Item {
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         font.weight: Font.DemiBold
-                        text: Players.active?.trackTitle ?? qsTr("Unknown Track")
+                        text: PlayersService.active?.trackTitle ?? qsTr("Unknown Track")
                     }
 
                     RowLayout {
@@ -326,13 +327,13 @@ Item {
                             color: root.dynOnSurfaceVariant
                             elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.small
-                            text: Players.active?.trackArtist ?? ""
+                            text: PlayersService.active?.trackArtist ?? ""
                         }
 
                         StyledText {
                             color: root.dynOnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.small
-                            text: Players.active && Players.active.length > 0 ? `${FormatTimeUtils.formatDuration(Players.boundedPosition(Players.active))} / ${FormatTimeUtils.formatDuration(Players.active.length)}` : ""
+                            text: PlayersService.active && PlayersService.active.length > 0 ? `${FormatTimeUtils.formatDuration(PlayersService.boundedPosition(PlayersService.active))} / ${FormatTimeUtils.formatDuration(PlayersService.active.length)}` : ""
                             visible: text !== ""
                         }
                     }
@@ -350,7 +351,7 @@ Item {
                         size: "small"
                         tooltipText: qsTr("Previous track")
                         onClicked: {
-                            Players.active?.previous();
+                            PlayersService.active?.previous();
                             root.interactionCompleted();
                         }
                     }
@@ -366,7 +367,7 @@ Item {
                         size: "regular"
                         tooltipText: root.isPlaying ? qsTr("Pause") : qsTr("Play")
                         onClicked: {
-                            Players.active?.togglePlaying();
+                            PlayersService.active?.togglePlaying();
                             root.interactionCompleted();
                         }
                     }
@@ -380,7 +381,7 @@ Item {
                         size: "small"
                         tooltipText: qsTr("Next track")
                         onClicked: {
-                            Players.active?.next();
+                            PlayersService.active?.next();
                             root.interactionCompleted();
                         }
                     }
@@ -407,16 +408,16 @@ Item {
                 enableWave: root.isPlaying
                 implicitHeight: 20
                 inactiveColor: Qt.alpha(root.dynOnSurfaceVariant, 0.35)
-                value: Players.active === null ? 0 : Players.active.length > 0 ? Players.boundedPosition(Players.active) / Players.active.length : 0
+                value: PlayersService.active === null ? 0 : PlayersService.active.length > 0 ? PlayersService.boundedPosition(PlayersService.active) / PlayersService.active.length : 0
                 onMoved: {
-                    if (Players.active)
-                        Players.active.position = value * Players.active.length;
+                    if (PlayersService.active)
+                        PlayersService.active.position = value * PlayersService.active.length;
                     root.interactionCompleted();
                 }
 
                 FrameAnimation {
                     running: root.isPlaying
-                    onTriggered: Players.active?.positionChanged()
+                    onTriggered: PlayersService.active?.positionChanged()
                 }
             }
         }

@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Rectangle {
     id: root
@@ -22,7 +22,7 @@ Rectangle {
     }
 
     Layout.fillWidth: true
-    color: Colours.m3Colors.m3SurfaceContainerLow
+    color: ColorsService.m3Colors.m3SurfaceContainerLow
     implicitHeight: layout.implicitHeight + (Appearance.margin.large * 2)
     radius: Appearance.rounding.large
 
@@ -41,7 +41,7 @@ Rectangle {
         sourceComponent: Rectangle {
             id: flashBorder
 
-            border.color: Colours.m3Colors.m3Primary
+            border.color: ColorsService.m3Colors.m3Primary
             border.width: 2
             color: "transparent"
             opacity: 0
@@ -89,7 +89,7 @@ Rectangle {
         StyledText {
             id: titleText
 
-            color: Colours.m3Colors.m3Primary
+            color: ColorsService.m3Colors.m3Primary
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.DemiBold
             visible: root.showTitle && text !== ""

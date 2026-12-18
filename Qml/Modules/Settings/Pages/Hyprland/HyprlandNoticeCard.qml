@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Components.Base
+import qs.Services.Theme
 
 Rectangle {
     id: root
@@ -15,7 +15,7 @@ Rectangle {
     property bool          warning: false
 
     Layout.fillWidth: true
-    color: warning ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3SurfaceContainerHighest
+    color: warning ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
     implicitHeight: noticeLayout.implicitHeight + (Appearance.margin.normal * 2)
     radius: Appearance.rounding.normal
 
@@ -33,7 +33,7 @@ Rectangle {
 
         Icon {
             Layout.alignment: Qt.AlignTop
-            color: root.warning ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnSurfaceVariant
+            color: root.warning ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSurfaceVariant
             icon: root.icon
         }
 
