@@ -9,8 +9,26 @@ import qs.Services
 Item {
     id: dots
 
+    property var notchController: null
+
+    function     syncAnchor(): void {
+        if (dots.notchController)
+            dots.notchController.setPanelAnchorX("notificationCenter", dots.notchController.centerXOf(dots));
+    }
+
     implicitHeight: parent ? parent.height : 22
     implicitWidth: 22
+    Component.onCompleted: Qt.callLater(dots.syncAnchor)
+
+    Connections {
+
+        function onIsNotificationCenterOpenChanged(): void {
+            if (GlobalStates.isNotificationCenterOpen)
+                dots.syncAnchor();
+        }
+
+        target: GlobalStates
+    }
 
     Dots {
         id: root
@@ -23,7 +41,7 @@ Item {
 
         Icon {
             color: {
-                if (root.notificationCount > 0 && root.notificationCount !== null && root.isDndEnable !== true)
+                if (GlobalStates.isNotificationCenterOpen || (root.notificationCount > 0 && root.notificationCount !== null && root.isDndEnable !== true))
                     Colours.m3Colors.m3Primary;
                 else if (root.isDndEnable)
                     Colours.m3Colors.m3OnSurface;
@@ -43,6 +61,18 @@ Item {
         }
     }
 
+    HoverHandler {
+        enabled: dots.notchController !== null
+        onHoveredChanged: {
+            if (!dots.notchController)
+                return;
+            if (hovered)
+                dots.notchController.enterNotificationCenter(dots.notchController.centerXOf(dots));
+            else
+                dots.notchController.leaveTrigger("notificationCenter");
+        }
+    }
+
     MArea {
         id: mouseArea
 
@@ -50,11 +80,15 @@ Item {
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
         layerColor: "transparent"
-        onClicked: GlobalStates.isNotificationCenterOpen = !GlobalStates.isNotificationCenterOpen
+        onClicked: {
+            dots.syncAnchor();
+            GlobalStates.isNotificationCenterOpen = !GlobalStates.isNotificationCenterOpen;
+        }
     }
 
     Tooltip {
         anchorItem: dots
+        enabled: dots.notchController === null
         text: {
             if (root.isDndEnable)
                 return root.notificationCount > 0 ? qsTr("Do Not Disturb · %n notification(s)", "", root.notificationCount) : qsTr("Do Not Disturb");

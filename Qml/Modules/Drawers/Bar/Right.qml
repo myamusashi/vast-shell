@@ -14,17 +14,24 @@ RowLayout {
     required property ShellScreen  monitor
     required property ScreenBorder screenBorder
 
+    property bool                  compactMode: false
+    property var                   notchController: null
+
     Wid.Clock {
         Layout.alignment: Qt.AlignVCenter
+        compactMode: root.compactMode
+        notchController: root.notchController
     }
 
     Wid.NotificationDots {
         Layout.alignment: Qt.AlignVCenter
+        notchController: root.notchController
     }
 
     Wid.Tray {
         Layout.alignment: Qt.AlignVCenter
         monitor: root.monitor
+        notchController: root.notchController
         screenBorder: root.screenBorder
     }
 
@@ -40,6 +47,7 @@ RowLayout {
 
     Wid.Sound {
         Layout.alignment: Qt.AlignVCenter
+        compactMode: root.compactMode
     }
 
     Wid.Privacy {

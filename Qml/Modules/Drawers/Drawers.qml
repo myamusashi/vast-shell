@@ -8,6 +8,7 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
 import qs.Services
+import qs.Services.Bar
 
 import "Clipboard"
 import "Dashboard"
@@ -29,8 +30,9 @@ Variants {
 
         required property ShellScreen modelData
 
-        readonly property bool        barOpen: FocusedMonitor.isOnFocusedMonitor(modelData.name) && GlobalStates.isBarOpen
+        readonly property bool        barOpen: barAutoHide.barEffectiveOpen
         readonly property bool        dockVisible: FocusedMonitor.isOnFocusedMonitor(modelData.name) && Configs.dock.enabled
+        readonly property bool        isFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(modelData.name)
         readonly property bool        isKeyboardFocusMonitor: modelData.name === FocusedMonitor.targetMonitorName
         readonly property bool        needFocusKeyboard: {
             if (GlobalStates.keyboardFocusOwner === "inlineReply") {
@@ -123,6 +125,15 @@ Variants {
             }
         }
 
+        BarAutoHideState {
+            id: barAutoHide
+
+            barHovered: bar.pointerHovered || topNotch.pointerHovered
+            keepOpen: GlobalStates.isDashboardOpen || GlobalStates.isNotificationCenterOpen || topNotch.panelExpanded || Object.keys(screenBorder.externalShadowCutouts).length > 0
+            monitor: panelWindow.modelData
+            onFocusedMonitor: panelWindow.isFocusedMonitor
+        }
+
         ScreenBorder {
             id: screenBorder
 
@@ -130,9 +141,11 @@ Variants {
             dockHeight: panelWindow.dockVisible ? Configs.dock.dockHeight : 0
             color: GlobalStates.drawerColors
             enableOuterBorder: GlobalStates.isLockscreenOpen ? 0 : Configs.generals.enableOuterBorder
-            isBarOpen: GlobalStates.isBarOpen
+            isAutoHideBar: Configs.bar.autoHideBar
+            isBarOpen: panelWindow.barOpen
+            isCompactNotch: Configs.bar.compactNotch
             isDockVisible: panelWindow.dockVisible
-            isFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(panelWindow.modelData.name)
+            isFocusedMonitor: panelWindow.isFocusedMonitor
             outerBorderSize: Configs.generals.outerBorderSize
             window: panelWindow.modelData
             visible: !GlobalStates.isLockscreenOpen
@@ -172,6 +185,27 @@ Variants {
 
             Notifications {
                 id: notificationsDrawer
+            }
+
+            NotificationCenter {
+                id: notificationCenterDrawer
+            }
+
+            BarHoverSensor {
+                id: barHoverSensor
+
+                notchWidth: topNotch.lastBarWidth
+                onFocusedMonitor: panelWindow.isFocusedMonitor
+                onSensorHoveredChanged: hovered => barAutoHide.setSensorHovered(hovered)
+            }
+
+            TopNotch {
+                id: topNotch
+
+                barHeight: Configs.bar.barHeight
+                barOpen: panelWindow.barOpen
+                border: screenBorder
+                monitor: panelWindow.modelData
             }
 
             Weathers {

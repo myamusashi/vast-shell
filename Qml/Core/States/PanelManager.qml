@@ -93,6 +93,14 @@ Scope {
             easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
     }
+    onIsDashboardOpenChanged: {
+        if (root.isDashboardOpen && root.isNotificationCenterOpen)
+            root.isNotificationCenterOpen = false;
+    }
+    onIsNotificationCenterOpenChanged: {
+        if (root.isNotificationCenterOpen && root.isDashboardOpen)
+            root.isDashboardOpen = false;
+    }
 
     Connections {
 

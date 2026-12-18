@@ -60,6 +60,23 @@ Singleton {
         });
     }
 
+    function                            isToplevelFloating(toplevel: var): bool {
+        return toplevel?.lastIpcObject?.floating === true;
+    }
+
+    function                            isToplevelFullscreen(toplevel: var): bool {
+        if (!toplevel)
+            return false;
+        const ipcFs = toplevel.lastIpcObject?.fullscreen;
+        return toplevel.wayland?.fullscreen === true || (ipcFs !== undefined && ipcFs !== null && ipcFs !== 0 && ipcFs !== false);
+    }
+
+    function                            isToplevelMaximizedOrFullscreen(toplevel: var): bool {
+        if (!toplevel)
+            return false;
+        return root.isToplevelFullscreen(toplevel) || toplevel.wayland?.maximized === true;
+    }
+
     function                            monitorFor(screen: ShellScreen): HyprlandMonitor {
         return Hyprland.monitorFor(screen);
     }
@@ -79,6 +96,13 @@ Singleton {
         const map                = Object.assign({}, root.lastFocusedToplevel);
         map[ws]                  = tl.address;
         root.lastFocusedToplevel = map;
+    }
+
+    function                            workspaceHasTilingOrMaximizedToplevel(screen: ShellScreen): bool {
+        const mon  = screen ? root.monitorFor(screen) : root.focusedMonitor;
+        const key  = mon?.activeWorkspace ? root.workspaceAddress(mon.activeWorkspace) : root.activeWsAddress;
+        const list = root.toplevelsByWorkspace[key] ?? [];
+        return list.some(toplevel => !root.isToplevelFloating(toplevel) || root.isToplevelMaximizedOrFullscreen(toplevel));
     }
 
     // Hyprland IPC also lists unmapped/hidden clients (Steam helpers, FreeRDP RAIL windows)

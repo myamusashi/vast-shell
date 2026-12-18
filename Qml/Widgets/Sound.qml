@@ -16,12 +16,23 @@ StyledRect {
 
     readonly property PwNode audioNode: Pipewire.defaultAudioSink
 
+    property bool            compactMode: false
+
     color: "transparent"
     implicitHeight: parent.height
     implicitWidth: container.width + Appearance.padding.small
     radius: 6
     Behavior on implicitWidth {
+        enabled: !root.compactMode
+
         NAnim {}
+    }
+
+    TextMetrics {
+        id: maxVolumeMetrics
+
+        font: volumeLabel.font
+        text: "100%"
     }
 
     Dots {
@@ -38,9 +49,13 @@ StyledRect {
         }
 
         StyledText {
+            id: volumeLabel
+
             Layout.alignment: Qt.AlignVCenter
+            Layout.minimumWidth: root.compactMode ? Math.ceil(maxVolumeMetrics.advanceWidth) : 0
             color: Colours.m3Colors.m3OnBackground
             font.pixelSize: Appearance.fonts.size.small
+            horizontalAlignment: root.compactMode ? Text.AlignRight : Text.AlignLeft
             text: (root.audioNode.audio.volume * 100).toFixed(0) + "%"
         }
     }

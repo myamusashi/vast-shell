@@ -21,7 +21,7 @@ StyledRect {
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
     readonly property real         horizontalPadding: Appearance.padding.small
     readonly property real         shadowPadding: root.screenBorder.shadowPadding
-    readonly property real         slotSize: 20
+    readonly property real         slotSize: Math.min(20, Math.max(16, (parent ? parent.height : 24) - 4))
 
     property var                   activeMenu: null
     property int                   hoveredIndex: -1
@@ -30,6 +30,7 @@ StyledRect {
     property bool                  menuMapped: false
     property bool                  menuShowing: false
     property real                  menuX: 0
+    property var                   notchController: null
 
     function                       closeMenu(): void {
         closeT.stop();
@@ -60,6 +61,14 @@ StyledRect {
     }
 
     function                       openMenuFor(item: var, iconItem: Item): void {
+        if (root.notchController) {
+            if (!item || !item.hasMenu) {
+                root.notchController.leaveTrigger("tray");
+                return;
+            }
+            root.notchController.enterTray(item.menu, root.notchController.centerXOf(iconItem));
+            return;
+        }
         closeT.stop();
         hideT.stop();
         if (!item || !item.hasMenu) {
@@ -75,13 +84,17 @@ StyledRect {
     }
 
     function                       scheduleClose(): void {
+        if (root.notchController) {
+            root.notchController.leaveTrigger("tray");
+            return;
+        }
         if (!root.menuShowing || root.iconHovered || root.menuHovered)
             return;
         closeT.restart();
     }
 
     color: "transparent"
-    implicitHeight: 24
+    implicitHeight: Math.min(24, parent ? parent.height : 24)
     implicitWidth: visible ? systemTrayRow.width + horizontalPadding * 2 : 0
     radius: 6
     visible: SystemTray.items.values.length > 0

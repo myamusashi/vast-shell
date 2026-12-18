@@ -11,6 +11,8 @@ WrapperItem {
 
     required property ScreenBorder border
 
+    readonly property bool         pointerHovered: rootHoverHandler.hovered
+
     property real                  barHeight: border.barHeight
     property bool                  open: false
 
@@ -25,8 +27,16 @@ WrapperItem {
         top: parent.top
     }
 
+    HoverHandler {
+        id: rootHoverHandler
+
+        enabled: !Configs.bar.compactNotch && (root.open || root.height > 0)
+    }
+
     Loader {
-        active: root.open
+        id: barLoader
+
+        active: (root.open || root.height > (root.border.enableOuterBorder ? root.border.outerBorderSize : 0)) && !Configs.bar.compactNotch
         asynchronous: false
         height: root.barHeight
         sourceComponent: Item {

@@ -12,6 +12,7 @@ Item {
 
     required property var notif
 
+    property bool         centered: false
     property alias        contentLayout: contentLayout
     property alias        iconLayout: iconLayout
     property bool         isPopup: false
@@ -142,7 +143,7 @@ Item {
 
         anchors {
             fill: parent
-            leftMargin: 10
+            leftMargin: root.centered ? 0 : 10
         }
 
         HoverHandler {

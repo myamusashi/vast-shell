@@ -48,8 +48,9 @@ Switching `icons.type` applies without a restart. **Settings → Appearance → 
 | Key | Default | Description |
 |---|---|---|
 | `alwaysOpenBar` | `true` | Keep the bar always visible. |
-| `barHeight` | `40` | Bar height in px. |
-| `compact` | `false` | Use the compact bar. |
+| `autoHideBar` | `false` | Auto-close the top bar when a window is present on the active workspace and reveal it on top-edge hover (does not reserve top screen space). |
+| `barHeight` | `30` | Bar height in px. |
+| `compactNotch` | `false` | Use the centered iPhone-style notch for the top bar and host top drawers/previews inside it. |
 | `visibleWorkspace` | `5` | Number of workspaces shown. |
 | `workspacesIndicator` | `"dot"` | `dot` (flat) or `interactive` (pill with window icon and hover preview). |
 

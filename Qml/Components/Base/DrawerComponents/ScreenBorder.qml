@@ -52,7 +52,9 @@ Item {
     property bool                enableOuterBorder: false
     property var                 externalShadowCutouts: ({})
     property alias               innerRadius: frame.innerRadius
+    property alias               isAutoHideBar: frame.isAutoHideBar
     property bool                isBarOpen: false
+    property alias               isCompactNotch: frame.isCompactNotch
     property bool                isDockVisible: false
     property alias               leftThickness: frame.leftThickness
     property real                outerBorderSize: 0

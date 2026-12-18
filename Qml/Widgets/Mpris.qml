@@ -30,13 +30,15 @@ StyledRect {
     readonly property bool         positionActive: visible && displayedLyric !== ""
     readonly property real         positionMs: Lyrics.positionMs
 
+    property bool                  compactMode: false
     property string                displayedLyric: ""
+    property var                   notchController: null
     property real                  previewTargetX: 0
     property bool                  triggerHovered: false
 
     color: "transparent"
     implicitHeight: parent.height
-    implicitWidth: rowButton.implicitWidth + (artistText.visible ? Appearance.spacing.small + artistText.width : 0)
+    implicitWidth: rowButton.x + rowButton.implicitWidth + (artistText.visible ? Appearance.spacing.small + artistText.width : 0)
     Component.onCompleted: {
         displayedLyric = liveLyric;
         Lyrics.setPositionConsumerActive(mprisRoot, positionActive);
@@ -62,16 +64,27 @@ StyledRect {
     }
     onPositionActiveChanged: Lyrics.setPositionConsumerActive(mprisRoot, positionActive)
     onWidthChanged: {
-        if (mprisRoot.triggerHovered)
+        if (mprisRoot.notchController)
+            mprisRoot.notchController.updateMprisAnchorX(mprisRoot.notchController.centerXOf(mprisRoot));
+        else if (mprisRoot.triggerHovered)
             mprisRoot.previewTargetX = mprisRoot.mapToItem(null, mprisRoot.width / 2, 0).x; // qmllint disable
     }
     onXChanged: {
-        if (mprisRoot.triggerHovered)
+        if (mprisRoot.notchController)
+            mprisRoot.notchController.updateMprisAnchorX(mprisRoot.notchController.centerXOf(mprisRoot));
+        else if (mprisRoot.triggerHovered)
             mprisRoot.previewTargetX = mprisRoot.mapToItem(null, mprisRoot.width / 2, 0).x; // qmllint disable
     }
 
     HoverHandler {
         onHoveredChanged: {
+            if (mprisRoot.notchController) {
+                if (hovered)
+                    mprisRoot.notchController.enterMpris(mprisRoot.notchController.centerXOf(mprisRoot));
+                else
+                    mprisRoot.notchController.leaveTrigger("mpris");
+                return;
+            }
             if (hovered)
                 mprisRoot.previewTargetX = mprisRoot.mapToItem(null, mprisRoot.width / 2, 0).x; // qmllint disable
             mprisRoot.triggerHovered = hovered;
@@ -82,7 +95,7 @@ StyledRect {
         monitor: mprisRoot.monitor
         screenBorder: mprisRoot.screenBorder
         targetX: mprisRoot.previewTargetX
-        triggerHovered: mprisRoot.triggerHovered
+        triggerHovered: !mprisRoot.notchController && mprisRoot.triggerHovered
     }
 
     FontMetrics {
@@ -94,21 +107,17 @@ StyledRect {
     Item {
         id: lyricsBox
 
-        readonly property int maxLyricsWidth: Math.min(260, Math.max(80, Math.floor((mprisRoot.monitor ? mprisRoot.monitor.width : 1280) * 0.18)))
+        readonly property int maxLyricsWidth: mprisRoot.compactMode ? Math.min(160, Math.max(70, Math.floor((mprisRoot.monitor ? mprisRoot.monitor.width : 1280) * 0.12))) : Math.min(260, Math.max(80, Math.floor((mprisRoot.monitor ? mprisRoot.monitor.width : 1280) * 0.18)))
 
-        anchors {
-            right: rowButton.left
-            rightMargin: Appearance.spacing.small
-            verticalCenter: rowButton.verticalCenter
-        }
-
+        anchors.verticalCenter: rowButton.verticalCenter
         clip: true
         height: 20
         visible: mprisRoot.displayedLyric !== ""
         width: mprisRoot.displayedLyric !== "" ? Math.min(maxLyricsWidth, Math.ceil(lyricsMetrics.advanceWidth(mprisRoot.displayedLyric)) + Appearance.padding.small) : 0
+        x: mprisRoot.compactMode ? 0 : -(width + Appearance.spacing.small)
         Behavior on width {
             NAnim {
-                duration: Appearance.animations.durations.small
+                duration: mprisRoot.compactMode ? Appearance.animations.durations.normal : Appearance.animations.durations.small
             }
         }
 
@@ -183,11 +192,8 @@ StyledRect {
     RowButton {
         id: rowButton
 
-        anchors {
-            left: parent.left
-            verticalCenter: parent.verticalCenter
-        }
-
+        anchors.verticalCenter: parent.verticalCenter
+        x: mprisRoot.compactMode && lyricsBox.visible ? lyricsBox.width + Appearance.spacing.small : 0
         contentColor: Colours.m3Colors.m3OnSecondaryContainer
         containerColor: Colours.m3Colors.m3SecondaryContainer
         model: [
@@ -214,6 +220,12 @@ StyledRect {
         }
     }
 
+    FontMetrics {
+        id: artistMetrics
+
+        font: artistText.font
+    }
+
     StyledText {
         id: artistText
 
@@ -229,7 +241,14 @@ StyledRect {
         font.weight: Font.DemiBold
         text: Players.active?.trackArtist ?? ""
         visible: text !== ""
-        width: Math.min(implicitWidth, 160)
+        width: visible ? Math.min(Math.ceil(artistMetrics.advanceWidth(text)), mprisRoot.compactMode ? 120 : 160) : 0
+        Behavior on width {
+            enabled: mprisRoot.compactMode
+
+            NAnim {
+                duration: Appearance.animations.durations.normal
+            }
+        }
 
         Tooltip {
             anchorItem: artistText

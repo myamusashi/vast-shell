@@ -23,6 +23,26 @@ SettingsPageBase {
         }
 
         SettingRow {
+            description: qsTr("Automatically close the top bar when a window is open on the workspace and reveal it on top-edge hover. Does not reserve screen space.")
+            label: qsTr("Auto-Hide Bar:")
+
+            StyledSwitch {
+                checked: Configs.bar.autoHideBar
+                onCheckedChanged: Configs.bar.autoHideBar = checked
+            }
+        }
+
+        SettingRow {
+            description: qsTr("Use a centered iPhone-style notch for the top bar and host drawers and previews inside it.")
+            label: qsTr("Compact Notch Style:")
+
+            StyledSwitch {
+                checked: Configs.bar.compactNotch
+                onCheckedChanged: Configs.bar.compactNotch = checked
+            }
+        }
+
+        SettingRow {
             description: qsTr("Height of the top bar in pixels.")
             label: qsTr("Bar Height:")
 

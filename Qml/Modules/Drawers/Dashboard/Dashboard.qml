@@ -1,18 +1,12 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 
 import qs.Components.Base.DrawerComponents
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Services
-
-import "Calendar/"
-import "Date/"
-import "Events/"
-import "WeatherSummary/"
+import qs.Services.Bar
 
 Drawer {
     id: container
@@ -24,13 +18,13 @@ Drawer {
     animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
     color: GlobalStates.drawerColors
     cornerRadius: Appearance.rounding.normal
-    depth: Math.round(Math.min(500, Math.max(Math.min(360, Math.max(0, parentHoleHeight - filletRadius - 12)), parentHoleHeight - filletRadius - 12)))
+    depth: BarPanelSizing.dashboardHeight(parentHoleHeight - filletRadius - 12)
     edge: Qt.TopEdge
     filletRadius: 40
-    length: Math.round(Math.max(Math.min(620, Math.max(0, parentHoleWidth - filletRadius)), Math.min(820, parentHoleWidth * 0.45)))
-    open: onFocusedMonitor && GlobalStates.isDashboardOpen
+    length: BarPanelSizing.dashboardWidth(parentHoleWidth, parentHoleWidth - filletRadius)
+    open: !Configs.bar.compactNotch && onFocusedMonitor && GlobalStates.isDashboardOpen
     onOpenChanged: {
-        if (!open) {
+        if (!open && !Configs.bar.compactNotch) {
             GlobalStates.isEditTodoListOpen = false;
             GlobalStates.isAddTodoListOpen  = false;
         }
@@ -39,63 +33,21 @@ Drawer {
     Loader {
         id: contentLoader
 
-        active: container.onFocusedMonitor && (container.open || container.visible)
+        active: !Configs.bar.compactNotch && container.onFocusedMonitor && (container.open || container.visible)
         anchors.fill: parent
         asynchronous: true
         onActiveChanged: {
             if (!active)
                 GlobalStates.requestGc();
         }
-        sourceComponent: RowLayout {
+        sourceComponent: DashboardContent {
 
             anchors {
                 fill: parent
                 margins: Appearance.margin.normal
             }
 
-            spacing: Appearance.spacing.large
-
-            ColumnLayout {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                spacing: Appearance.spacing.large
-
-                DateHeader {}
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 1
-                    color: Colours.m3Colors.m3OutlineVariant
-                }
-
-                WeatherSummary {}
-            }
-
-            Rectangle {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 1
-                color: Colours.m3Colors.m3OutlineVariant
-            }
-
-            ColumnLayout {
-                Layout.fillHeight: true
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                spacing: Appearance.spacing.large
-
-                Calendar {
-                    id: calendar
-
-                    Layout.fillHeight: false
-                    Layout.fillWidth: true
-                    compact: container.depth < 450
-                }
-
-                Events {
-                    selectedDate: calendar.selectedDate
-                }
-            }
+            compactCalendar: container.depth < 450
         }
     }
 }

@@ -47,6 +47,7 @@ StyledRect {
 
     property real                  containerHeight: 22
     property real                  containerWidth: 44
+    property var                   notchController: null
     // Screen x of the hovered dot's left edge. The bar window is anchored to
     // the screen's top-left, so the dot's scene position is its screen position.
     property real                  previewDotX: 0
@@ -78,9 +79,13 @@ StyledRect {
 
     implicitHeight: 22
     implicitWidth: container.implicitWidth
+    onPreviewToplevelsChanged: {
+        if (root.notchController && root.shownWorkspace > 0)
+            root.notchController.updateWorkspaceToplevels(root.shownWorkspace, root.previewToplevels);
+    }
 
     WorkspacePreview {
-        dotHovered: root.previewWorkspace > 0
+        dotHovered: !root.notchController && root.previewWorkspace > 0
         dotX: root.previewDotX
         monitor: root.monitor
         screenBorder: root.screenBorder
@@ -147,11 +152,16 @@ StyledRect {
                 HoverHandler {
                     onHoveredChanged: {
                         if (hovered) {
-                            root.previewDotX      = delegateRoot.mapToItem(null, 0, 0).x; // qmllint disable
                             root.shownWorkspace   = delegateRoot.workspaceId;
                             root.previewWorkspace = delegateRoot.workspaceId;
+                            if (root.notchController)
+                                root.notchController.enterWorkspace(delegateRoot.workspaceId, root.previewToplevels, root.notchController.centerXOf(delegateRoot));
+                            else
+                                root.previewDotX = delegateRoot.mapToItem(null, 0, 0).x; // qmllint disable
                         } else if (root.previewWorkspace === delegateRoot.workspaceId) {
                             root.previewWorkspace = 0;
+                            if (root.notchController)
+                                root.notchController.leaveTrigger("workspace");
                         }
                     }
                 }

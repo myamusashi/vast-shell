@@ -56,7 +56,9 @@
 	},
 	"bar": {
 		"alwaysOpenBar": true,
+		"autoHideBar": false,
 		"barHeight": 30,
+		"compactNotch": false,
 		"visibleWorkspace": 5
 	},
 	"captureScreenVideo": {

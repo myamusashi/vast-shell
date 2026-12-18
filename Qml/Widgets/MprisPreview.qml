@@ -1,20 +1,17 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Services.Mpris
 import Quickshell.Wayland
-import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Components.Base.DrawerComponents
-import qs.Components.Button
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
 import qs.Services
+import qs.Services.Bar
 
 Scope {
     id: root
@@ -25,17 +22,8 @@ Scope {
     required property bool         triggerHovered
 
     readonly property real         barBottom: Math.round(root.screenBorder.topThickness)
-    readonly property real         boardHeight: Math.min(root.maxBoardHeight - root.shadowPadding, root.lyricsVisible ? 268 : 180)
-    readonly property real         boardWidth: Math.min(336, Math.max(240, Math.floor((root.monitor ? root.monitor.width : 1280) - 96)))
-    readonly property color        dynOnPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onPrimary : Colours.m3Colors.m3OnPrimary
-    readonly property color        dynOnSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : Colours.m3Colors.m3OnSurface
-    readonly property color        dynOnSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurfaceVariant : Colours.m3Colors.m3OnSurfaceVariant
-    readonly property color        dynOutline: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.outline : Colours.m3Colors.m3Outline
-    readonly property color        dynPrimary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.primary : Colours.m3Colors.m3Primary
-    readonly property color        dynSurface: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surface : Colours.m3Colors.m3Surface
-    readonly property color        dynSurfaceVariant: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.surfaceVariant : Colours.m3Colors.m3SurfaceVariant
-    readonly property color        dynTertiary: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.tertiary : Colours.m3Colors.m3Tertiary
-    readonly property bool         lyricsVisible: Lyrics.lines.length > 0
+    readonly property real         boardHeight: BarPanelSizing.mprisPreviewHeight(root.maxBoardHeight - root.shadowPadding)
+    readonly property real         boardWidth: BarPanelSizing.mprisPreviewWidth((root.monitor ? root.monitor.width : 1280) - 96)
     readonly property real         maxBoardHeight: {
         const screenHeight = root.monitor ? root.monitor.height : 720;
         const maxAvailable = Math.max(180 + root.shadowPadding, Math.floor(screenHeight - root.barBottom - GlobalStates.reservedBottomSpace - 24));
@@ -47,7 +35,6 @@ Scope {
     property bool                  grace: false
     property bool                  mapped: false
     property bool                  pointerInside: false
-    property var                   trackArtColors: TrackArt.colors
 
     onShowingChanged: {
         if (root.showing) {
@@ -217,226 +204,11 @@ Scope {
                     Loader {
                         active: root.showing || root.mapped || board.visible
                         anchors.fill: parent
-                        sourceComponent: Item {
+                        sourceComponent: MprisPreviewContent {
+                            active: root.showing
+                            bottomCornerRadius: board.cornerRadius
                             height: root.boardHeight
                             width: root.boardWidth
-
-                            ClippingRectangle {
-                                anchors.fill: parent
-                                bottomLeftRadius: board.cornerRadius
-                                bottomRightRadius: board.cornerRadius
-                                color: "transparent"
-                                topLeftRadius: 0
-                                topRightRadius: 0
-                                visible: TrackArt.cachedPath !== ""
-
-                                Image {
-                                    anchors.fill: parent
-                                    asynchronous: true
-                                    cache: false
-                                    fillMode: Image.PreserveAspectCrop
-                                    source: TrackArt.cachedPath.startsWith("/") ? "file://" + TrackArt.cachedPath : TrackArt.cachedPath
-                                    sourceSize: Qt.size(360, 280)
-                                }
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    color: GlobalStates.drawerColors
-                                    opacity: 0.7
-                                }
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    gradient: Gradient {
-
-                                        GradientStop {
-                                            color: GlobalStates.drawerColors
-                                            position: 0.0
-                                        }
-
-                                        GradientStop {
-                                            color: "transparent"
-                                            position: 0.55
-                                        }
-                                    }
-                                }
-                            }
-
-                            ColumnLayout {
-                                id: popupLayout
-
-                                spacing: Appearance.spacing.small
-                                Component.onCompleted: Lyrics.syncPlayback()
-
-                                anchors {
-                                    fill: parent
-                                    margins: Appearance.margin.normal
-                                }
-
-                                RowLayout {
-                                    Layout.fillWidth: true
-                                    spacing: Appearance.spacing.normal
-
-                                    ClippingWrapperRectangle {
-                                        color: "transparent"
-                                        implicitHeight: 48
-                                        implicitWidth: 48
-                                        radius: Appearance.rounding.normal
-
-                                        Item {
-                                            implicitHeight: 48
-                                            implicitWidth: 48
-
-                                            Icon {
-                                                anchors.centerIn: parent
-                                                color: root.dynOnSurface
-                                                font.pixelSize: Appearance.fonts.size.extraLarge
-                                                icon: "music_note"
-                                                visible: TrackArt.cachedPath === ""
-                                            }
-
-                                            Image {
-                                                anchors.fill: parent
-                                                asynchronous: true
-                                                cache: false
-                                                fillMode: Image.PreserveAspectCrop
-                                                source: TrackArt.cachedPath.startsWith("/") ? "file://" + TrackArt.cachedPath : TrackArt.cachedPath
-                                                sourceSize: Qt.size(96, 96)
-                                                visible: TrackArt.cachedPath !== ""
-                                            }
-                                        }
-                                    }
-
-                                    ColumnLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 0
-
-                                        StyledText {
-                                            Layout.fillWidth: true
-                                            color: root.dynOnSurface
-                                            elide: Text.ElideRight
-                                            font.pixelSize: Appearance.fonts.size.normal
-                                            font.weight: Font.DemiBold
-                                            text: Players.active?.trackTitle ?? ""
-                                        }
-
-                                        StyledText {
-                                            Layout.fillWidth: true
-                                            color: root.dynOnSurfaceVariant
-                                            elide: Text.ElideRight
-                                            font.pixelSize: Appearance.fonts.size.small
-                                            text: Players.active?.trackArtist ?? ""
-                                        }
-                                    }
-                                }
-
-                                Wavy {
-                                    Layout.fillWidth: true
-                                    active: root.showing
-                                    activeColor: root.dynPrimary
-                                    enableWave: Players.active?.playbackState === MprisPlaybackState.Playing
-                                    implicitHeight: 24
-                                    inactiveColor: root.dynSurfaceVariant
-                                    value: Players.active === null ? 0 : Players.active.length > 0 ? Players.boundedPosition(Players.active) / Players.active.length : 0
-                                    onMoved: Players.active ? Players.active.position = value * Players.active.length : {}
-
-                                    FrameAnimation {
-                                        running: root.showing && Players.active?.playbackState === MprisPlaybackState.Playing
-                                        onTriggered: Players.active.positionChanged()
-                                    }
-                                }
-
-                                LyricsView {
-                                    Layout.fillWidth: true
-                                    Layout.preferredHeight: 60
-                                    active: root.showing && root.lyricsVisible
-                                    activeColor: Colours.m3Colors.m3OnBackground
-                                    activeFontSize: Appearance.fonts.size.normal
-                                    horizontalAlignment: Text.AlignHCenter
-                                    inactiveColor: Qt.alpha(Colours.m3Colors.m3OnBackground, 0.45)
-                                    inactiveFontSize: Appearance.fonts.size.small
-                                    raised: false
-                                    spacing: 4
-                                    visible: root.lyricsVisible
-                                }
-
-                                RowLayout {
-                                    Layout.alignment: Qt.AlignCenter
-                                    spacing: Appearance.spacing.small
-
-                                    FloatingButton {
-                                        backgroundRadius: Appearance.rounding.normal
-                                        color: "transparent"
-                                        enabled: Players.active?.shuffleSupported ?? false
-                                        icon.color: Players.active?.shuffle ? root.dynPrimary : root.dynOutline
-                                        icon.name: Players.active?.shuffle ? "shuffle_on" : "shuffle"
-                                        implicitHeight: 24
-                                        implicitWidth: 24
-                                        onClicked: {
-                                            if (Players.active)
-                                                Players.active.shuffle = !Players.active.shuffle;
-                                        }
-                                    }
-
-                                    FloatingButton {
-                                        backgroundRadius: Appearance.rounding.normal
-                                        color: "transparent"
-                                        icon.color: root.dynOnSurface
-                                        icon.name: "skip_previous"
-                                        icon.size: Appearance.fonts.size.extraLarge
-                                        implicitHeight: 32
-                                        implicitWidth: 32
-                                        onClicked: Players.active?.previous()
-                                    }
-
-                                    FloatingButton {
-                                        backgroundRadius: Appearance.rounding.normal
-                                        color: "transparent"
-                                        icon.color: root.dynOnSurface
-                                        icon.name: Players.active?.playbackState === MprisPlaybackState.Playing ? "pause_circle" : "play_circle"
-                                        icon.size: Appearance.fonts.size.extraLarge
-                                        implicitHeight: 32
-                                        implicitWidth: 32
-                                        onClicked: Players.active?.togglePlaying()
-                                    }
-
-                                    FloatingButton {
-                                        backgroundRadius: Appearance.rounding.normal
-                                        color: "transparent"
-                                        icon.color: root.dynOnSurface
-                                        icon.name: "skip_next"
-                                        icon.size: Appearance.fonts.size.extraLarge
-                                        implicitHeight: 32
-                                        implicitWidth: 32
-                                        onClicked: Players.active?.next()
-                                    }
-
-                                    FloatingButton {
-                                        backgroundRadius: Appearance.rounding.normal
-                                        color: "transparent"
-                                        enabled: Players.active?.loopSupported ?? false
-                                        icon.color: Players.active?.loopState !== MprisLoopState.None ? root.dynPrimary : root.dynOutline
-                                        icon.name: Players.active?.loopState === MprisLoopState.Playlist ? "repeat_on" : Players.active?.loopState === MprisLoopState.Track ? "repeat_one_on" : "repeat"
-                                        implicitHeight: 24
-                                        implicitWidth: 24
-                                        onClicked: {
-                                            if (!Players.active)
-                                                return;
-                                            switch (Players.active.loopState) {
-                                            case MprisLoopState.None:
-                                                Players.active.loopState = MprisLoopState.Playlist;
-                                                break;
-                                            case MprisLoopState.Playlist:
-                                                Players.active.loopState = MprisLoopState.Track;
-                                                break;
-                                            case MprisLoopState.Track:
-                                                Players.active.loopState = MprisLoopState.None;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
                         }
                     }
                 }

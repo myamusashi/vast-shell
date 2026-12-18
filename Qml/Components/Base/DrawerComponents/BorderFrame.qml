@@ -54,7 +54,9 @@ Item {
     property real                 dockHeight: 0
     property bool                 enableOuterBorder: false
     property real                 innerRadius: 24
+    property bool                 isAutoHideBar: false
     property bool                 isBarOpen: false
+    property bool                 isCompactNotch: false
     property var                  leftCutouts: []
     property real                 leftThickness: exclusiveLeft.zone
     property real                 outerBorderSize: 0
@@ -64,7 +66,13 @@ Item {
     property color                shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, Configs.generals.screenBorderShadow.enabled ? Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.opacity)) : 0)
     property real                 shadowSolidity: Math.max(0, Math.min(1, Configs.generals.screenBorderShadow.solidity))
     property var                  topCutouts: []
-    property real                 topThickness: exclusiveTop.zone
+    property real                 topThickness: {
+        if (root.isCompactNotch)
+            return root.borderSize;
+        if (root.isAutoHideBar)
+            return root.isBarOpen && root.isFocusedMonitor ? (root.borderSize + root.barHeight) : root.borderSize;
+        return exclusiveTop.zone;
+    }
 
     function                      packCutouts(list: var, offset: int): vector4d {
         const first  = list && list.length > offset ? list[offset] : null;
@@ -98,7 +106,13 @@ Item {
             property alias zone: exclusiveTop.exclusiveZone
 
             anchors.top: true
-            exclusiveZone: Math.round(!root.isBarOpen ? root.outerBorderSize : (root.isFocusedMonitor ? root.outerBorderSize + root.barHeight : root.borderSize))
+            exclusiveZone: {
+                if (root.isAutoHideBar)
+                    return Math.round(root.borderSize);
+                if (root.isCompactNotch)
+                    return Math.round(root.isBarOpen && root.isFocusedMonitor ? (root.borderSize + root.barHeight) : root.borderSize);
+                return Math.round(!root.isBarOpen ? root.outerBorderSize : (root.isFocusedMonitor ? root.outerBorderSize + root.barHeight : root.borderSize));
+            }
             name: "top"
         }
 

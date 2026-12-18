@@ -67,10 +67,6 @@ Drawer {
                         {
                             icon: "speaker",
                             label: qsTr("Volume")
-                        },
-                        {
-                            icon: "notifications",
-                            label: qsTr("Notifications")
                         }
                     ]
                     onClicked: selectedIndex => root.saveIndex = selectedIndex
@@ -98,15 +94,6 @@ Drawer {
                     content: Component {
 
                         VolumeSettings {}
-                    }
-                }
-
-                SettingsPage {
-                    currentIndex: root.saveIndex
-                    pageIndex: 2
-                    content: Component {
-
-                        Notifications {}
                     }
                 }
             }

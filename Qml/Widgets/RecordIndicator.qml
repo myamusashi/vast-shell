@@ -11,10 +11,19 @@ import qs.Services.CaptureScreenVideo
 StyledRect {
     id: root
 
+    property bool compactMode: false
+
     Layout.alignment: Qt.AlignCenter
     color: "transparent"
     implicitWidth: row.width
     visible: CaptureScreenVideo.isRecording
+
+    TextMetrics {
+        id: maxDurationMetrics
+
+        font: durationLabel.font
+        text: "00:00"
+    }
 
     RowLayout {
         id: row
@@ -98,9 +107,13 @@ StyledRect {
         }
 
         StyledText {
+            id: durationLabel
+
+            Layout.minimumWidth: root.compactMode ? Math.ceil(maxDurationMetrics.advanceWidth) : 0
             color: Colours.m3Colors.m3OnBackground
             font.bold: true
             font.pixelSize: Appearance.fonts.size.small
+            horizontalAlignment: root.compactMode ? Text.AlignRight : Text.AlignLeft
             text: FormatTimeUtils.formatDuration(CaptureScreenVideo.recordingElapsedSeconds)
         }
     }

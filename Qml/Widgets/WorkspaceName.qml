@@ -15,11 +15,15 @@ StyledRect {
     readonly property Toplevel activeWindow: ToplevelManager.activeToplevel
     readonly property int      activeWorkspaceId: Hypr.activeWsId
     readonly property string   liveWindowName: activeWindow?.activated ? (activeWindow?.appId ?? "desktop") : "desktop"
+    readonly property real     targetWidth: Math.min(root.compactMode ? 160 : 180, Math.ceil(windowNameMetrics.advanceWidth(root.displayedText)) + Appearance.padding.small * 2)
 
     property string            activeWindowName: "desktop"
+    property real              compactAnimatedWidth: targetWidth
+    property bool              compactMode: false
     property string            displayedText: "DESKTOP"
     property bool              initialized: false
     property int               lastWorkspaceId: 1
+    property real              normalAnimatedWidth: targetWidth
     property string            previousText: "DESKTOP"
     property int               scrollDirection: 1
 
@@ -42,9 +46,19 @@ StyledRect {
     clip: true
     color: Colours.m3Colors.m3SurfaceContainer
     implicitHeight: 22
-    implicitWidth: Math.min(180, Math.ceil(windowNameMetrics.advanceWidth(root.displayedText)) + Appearance.padding.small * 2)
+    implicitWidth: root.compactMode ? Math.round(root.compactAnimatedWidth) : root.normalAnimatedWidth
     radius: 6
-    Behavior on implicitWidth {
+    Behavior on compactAnimatedWidth {
+        enabled: root.compactMode && root.initialized
+
+        NAnim {
+            duration: Appearance.animations.durations.normal
+            easing.bezierCurve: Appearance.animations.curves.emphasized
+        }
+    }
+    Behavior on normalAnimatedWidth {
+        enabled: !root.compactMode
+
         SpringAnimation {
             damping: 0.45
             epsilon: 0.25
