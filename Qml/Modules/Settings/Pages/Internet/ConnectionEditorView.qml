@@ -110,6 +110,8 @@ Item {
     property int              meteredMode: 0
     property var              originalState: null
     property string           passwordText: ""
+    property bool             pendingReconnectAfterDisconnect: false
+    property bool             pendingReconnectAfterSave: false
     property int              selectedProfileIndex: 0
     property bool             supportsPsk: false
     property string           validationError: ""
@@ -195,30 +197,33 @@ Item {
             return;
         }
 
-        const patch = NetworkSettingsUtils.buildWritePatch(root.originalState, editedState, root.isWireless);
-        if (Object.keys(patch).length === 0) {
+        if (NetworkSettingsUtils.statesEqual(root.originalState, editedState, root.isWireless)) {
             root.hasUnsavedChanges = false;
             return;
         }
 
-        root.activeSettings.write(patch);
-        root.passwordText      = "";
-        root.originalState     = root.currentFormState();
-        root.validationError   = "";
-        root.hasUnsavedChanges = false;
+        if (!NetworkSettingsUtils.writePatch(root.activeSettings, root.originalState, editedState, root.isWireless))
+            return;
 
-        if (reconnectAfterSave && root.network) {
-            root.network.connectWithSettings(root.activeSettings);
+        root.passwordText                    = "";
+        root.originalState                   = root.currentFormState();
+        root.validationError                 = "";
+        root.hasUnsavedChanges               = false;
+        root.pendingReconnectAfterSave       = reconnectAfterSave && root.network !== null;
+        root.pendingReconnectAfterDisconnect = false;
+
+        if (reconnectAfterSave && root.network)
             ToastService.show(qsTr("Saved and reconnecting \"%1\".").arg(root.connectionName), qsTr("Network"), "wifi", 3000);
-        } else {
+        else
             ToastService.show(qsTr("Saved connection \"%1\".").arg(root.connectionName), qsTr("Network"), "wifi", 3000);
-        }
     }
 
     Layout.fillHeight: true
     Layout.fillWidth: true
     Component.onCompleted: root.loadActiveProfile()
     onActiveSettingsChanged: {
+        root.pendingReconnectAfterSave       = false;
+        root.pendingReconnectAfterDisconnect = false;
         if (!root.activeSettings)
             root.backRequested();
         else
@@ -241,6 +246,15 @@ Item {
                 root.selectedProfileIndex = 0;
         }
 
+        function onStateChanged(): void {
+            if (!root.pendingReconnectAfterDisconnect)
+                return;
+            if (root.network.state === ConnectionState.Disconnected && root.activeSettings) {
+                root.pendingReconnectAfterDisconnect = false;
+                root.network.connectWithSettings(root.activeSettings);
+            }
+        }
+
         enabled: root.network !== null
         target: root.network
     }
@@ -250,6 +264,17 @@ Item {
         function onSettingsChanged(): void {
             if (!root.hasUnsavedChanges)
                 root.loadActiveProfile();
+            if (!root.pendingReconnectAfterSave)
+                return;
+            root.pendingReconnectAfterSave = false;
+            if (!root.network || !root.activeSettings)
+                return;
+            if (root.network.connected) {
+                root.pendingReconnectAfterDisconnect = true;
+                root.network.disconnect();
+            } else {
+                root.network.connectWithSettings(root.activeSettings);
+            }
         }
 
         enabled: root.activeSettings !== null

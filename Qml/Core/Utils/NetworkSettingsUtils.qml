@@ -88,4 +88,8 @@ Singleton {
             error: result.valid ? "" : root.formatValidationError(result)
         };
     }
+
+    function writePatch(nmSettings, originalState, editedState, wirelessMode): bool {
+        return NetworkSettingsCodec.writePatch(nmSettings, originalState ?? {}, editedState ?? {}, wirelessMode);
+    }
 }

@@ -1,10 +1,12 @@
 #include "NetworkSettingsCodec.hpp"
 
 #include <qlist.h>
+#include <qmetaobject.h>
 #include <qmetatype.h>
 #include <qregularexpression.h>
 #include <qstringview.h>
 
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cmath>
@@ -483,14 +485,16 @@ namespace vast {
                     const QVariantMap entry = entryVar.toMap();
                     addressData.append(QVariantMap{
                         {QStringLiteral("address"), entry.value(QStringLiteral("address")).toString().trimmed()},
-                        {QStringLiteral("prefix"), entry.value(QStringLiteral("prefix")).toString().trimmed().toInt()},
+                        {QStringLiteral("prefix"), static_cast<quint32>(entry.value(QStringLiteral("prefix")).toString().trimmed().toUInt())},
                     });
                 }
                 patch.insert(QStringLiteral("address-data"), addressData);
                 patch.insert(QStringLiteral("addresses"), jsonNull());
             }
-            if (methodChanged || gatewayChanged)
+            if (methodChanged || gatewayChanged) {
                 patch.insert(QStringLiteral("gateway"), editedGateway.isEmpty() ? jsonNull() : QVariant(editedGateway));
+                patch.insert(QStringLiteral("addresses"), jsonNull());
+            }
         } else if (originalMethod == u"manual") {
             patch.insert(QStringLiteral("address-data"), jsonNull());
             patch.insert(QStringLiteral("addresses"), jsonNull());
@@ -519,8 +523,17 @@ namespace vast {
 
         const QStringList originalSearchList = parseCsvList(originalConfig.value(QStringLiteral("dnsSearchText")).toString());
         const QStringList editedSearchList   = disabledOrIgnore ? QStringList{} : parseCsvList(editedConfig.value(QStringLiteral("dnsSearchText")).toString());
-        if (originalSearchList != editedSearchList || (methodChanged && disabledOrIgnore))
-            patch.insert(QStringLiteral("dns-search"), editedSearchList.isEmpty() ? jsonNull() : QVariant(editedSearchList));
+        if (originalSearchList != editedSearchList || (methodChanged && disabledOrIgnore)) {
+            if (editedSearchList.isEmpty()) {
+                patch.insert(QStringLiteral("dns-search"), jsonNull());
+            } else {
+                QVariantList searchEntries;
+                searchEntries.reserve(editedSearchList.size());
+                for (const QString& domain : editedSearchList)
+                    searchEntries.append(domain);
+                patch.insert(QStringLiteral("dns-search"), searchEntries);
+            }
+        }
 
         const bool supportsAutoDns = editedMethod == u"auto" || editedMethod == u"dhcp";
         const bool editedIgnoreDns = supportsAutoDns && editedConfig.value(QStringLiteral("ignoreAutoDns")).toBool();
@@ -563,7 +576,7 @@ namespace vast {
         const int editedMetered   = editedConn.value(QStringLiteral("metered")).toInt();
         const int originalMetered = origConn.value(QStringLiteral("metered")).toInt();
         if (editedMetered != originalMetered)
-            connectionPatch.insert(QStringLiteral("metered"), editedMetered);
+            connectionPatch.insert(QStringLiteral("metered"), static_cast<quint32>(std::max(0, editedMetered)));
 
         const QString editedInterface   = editedConn.value(QStringLiteral("interfaceName")).toString().trimmed();
         const QString originalInterface = origConn.value(QStringLiteral("interfaceName")).toString().trimmed();
@@ -609,8 +622,8 @@ namespace vast {
             const QString editedMtuText   = editedEth.value(QStringLiteral("mtu")).toString().trimmed();
             const QString originalMtuText = origEth.value(QStringLiteral("mtu")).toString().trimmed();
             if (editedMtuText != originalMtuText) {
-                const int parsedMtu = editedMtuText.isEmpty() ? 0 : editedMtuText.toInt();
-                ethernetPatch.insert(QStringLiteral("mtu"), parsedMtu > 0 ? QVariant(parsedMtu) : jsonNull());
+                const uint parsedMtu = editedMtuText.isEmpty() ? 0U : editedMtuText.toUInt();
+                ethernetPatch.insert(QStringLiteral("mtu"), parsedMtu > 0U ? QVariant::fromValue(static_cast<quint32>(parsedMtu)) : jsonNull());
             }
 
             const QString editedMac = editedEth.value(QStringLiteral("clonedMacAddress")).toString();
@@ -630,6 +643,20 @@ namespace vast {
             patch.insert(QStringLiteral("ipv6"), ipv6Patch);
 
         return patch;
+    }
+
+    bool CNetworkSettingsCodec::writePatch(QObject* nmSettings, const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) const {
+        if (nmSettings == nullptr)
+            return false;
+
+        const QVariantMap patch = buildWritePatch(originalState, editedState, wirelessMode);
+        if (patch.isEmpty())
+            return false;
+
+        // Invoke NMSettings::write(QVariantMap) directly from C++ so unsigned 32-bit
+        // values (e.g. address-data[*].prefix, connection.metered, ethernet.mtu) do not
+        // round-trip through QJSEngine and lose their D-Bus 'u' (uint32) type.
+        return QMetaObject::invokeMethod(nmSettings, "write", Qt::DirectConnection, Q_ARG(QVariantMap, patch));
     }
 
     bool CNetworkSettingsCodec::statesEqual(const QVariantMap& firstState, const QVariantMap& secondState, bool wirelessMode) const {

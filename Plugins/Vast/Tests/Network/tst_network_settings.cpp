@@ -13,6 +13,21 @@
 
 using namespace vast;
 
+class CMockNmSettings final : public QObject {
+    Q_OBJECT
+
+  public:
+    explicit CMockNmSettings(QObject* parent = nullptr) : QObject(parent) {}
+
+    Q_INVOKABLE void write(const QVariantMap& settings) {
+        ++mWriteCount;
+        mLastPatch = settings;
+    }
+
+    int         mWriteCount = 0;
+    QVariantMap mLastPatch;
+};
+
 class tst_NetworkSettings final : public QObject {
     Q_OBJECT
 
@@ -22,6 +37,7 @@ class tst_NetworkSettings final : public QObject {
     void testParseCsvList();
     void testReadFormStateAndRoundTrip();
     void testBuildWritePatchAndNullSemantics();
+    void testManualIpv4AndWritePatchPreservesUint32Types();
     void testValidateFormState();
 };
 
@@ -168,6 +184,91 @@ void tst_NetworkSettings::testBuildWritePatchAndNullSemantics() {
     const QJSValue jsPatch = engine.toScriptValue(ipv4Patch);
     QVERIFY(jsPatch.property(QStringLiteral("gateway")).isNull());
     QVERIFY(!jsPatch.property(QStringLiteral("gateway")).isUndefined());
+}
+
+void tst_NetworkSettings::testManualIpv4AndWritePatchPreservesUint32Types() {
+    CNetworkSettingsCodec codec;
+    const QVariantMap     original = codec.readFormState(
+        QVariantMap{
+                {QStringLiteral("connection"), QVariantMap{{QStringLiteral("id"), QStringLiteral("HomeWiFi")}}},
+                {QStringLiteral("ipv4"), QVariantMap{{QStringLiteral("method"), QStringLiteral("auto")}}},
+                {QStringLiteral("ipv6"), QVariantMap{{QStringLiteral("method"), QStringLiteral("auto")}}},
+        },
+        {}, {}, false);
+
+    QVariantMap edited = original;
+
+    QVariantMap conn = edited.value(QStringLiteral("connection")).toMap();
+    conn.insert(QStringLiteral("metered"), 1);
+    edited.insert(QStringLiteral("connection"), conn);
+
+    QVariantMap eth = edited.value(QStringLiteral("ethernet")).toMap();
+    eth.insert(QStringLiteral("mtu"), QStringLiteral("1492"));
+    edited.insert(QStringLiteral("ethernet"), eth);
+
+    QVariantMap ipv4 = edited.value(QStringLiteral("ipv4")).toMap();
+    ipv4.insert(QStringLiteral("method"), QStringLiteral("manual"));
+    ipv4.insert(QStringLiteral("addresses"),
+                QVariantList{QVariantMap{{QStringLiteral("address"), QStringLiteral("192.168.1.50")}, {QStringLiteral("prefix"), QStringLiteral("24")}}});
+    ipv4.insert(QStringLiteral("gateway"), QStringLiteral("192.168.1.1"));
+    ipv4.insert(QStringLiteral("dnsSearchText"), QStringLiteral("home.arpa, local"));
+    edited.insert(QStringLiteral("ipv4"), ipv4);
+
+    QVariantMap ipv6 = edited.value(QStringLiteral("ipv6")).toMap();
+    ipv6.insert(QStringLiteral("method"), QStringLiteral("manual"));
+    ipv6.insert(QStringLiteral("addresses"),
+                QVariantList{QVariantMap{{QStringLiteral("address"), QStringLiteral("2001:db8::50")}, {QStringLiteral("prefix"), QStringLiteral("64")}}});
+    edited.insert(QStringLiteral("ipv6"), ipv6);
+
+    // Invoke writePatch via QJSEngine to simulate QML calling NetworkSettingsCodec.writePatch(...)
+    QJSEngine       engine;
+    CMockNmSettings mockSettings;
+    QJSValue        jsCodec    = engine.newQObject(&codec);
+    QJSValue        jsSettings = engine.newQObject(&mockSettings);
+    QJSEngine::setObjectOwnership(&codec, QJSEngine::CppOwnership);
+    QJSEngine::setObjectOwnership(&mockSettings, QJSEngine::CppOwnership);
+
+    const QJSValue writeFn = jsCodec.property(QStringLiteral("writePatch"));
+    const QJSValue written = writeFn.callWithInstance(jsCodec, {jsSettings, engine.toScriptValue(original), engine.toScriptValue(edited), false});
+    QVERIFY(!written.isError());
+    QVERIFY(written.toBool());
+    QCOMPARE(mockSettings.mWriteCount, 1);
+
+    const QVariantMap& patch = mockSettings.mLastPatch;
+
+    const QVariantMap  ipv4Patch = patch.value(QStringLiteral("ipv4")).toMap();
+    QCOMPARE(ipv4Patch.value(QStringLiteral("method")).toString(), QStringLiteral("manual"));
+    QCOMPARE(ipv4Patch.value(QStringLiteral("gateway")).toString(), QStringLiteral("192.168.1.1"));
+    QVERIFY(ipv4Patch.value(QStringLiteral("addresses")).isNull());
+    QCOMPARE(ipv4Patch.value(QStringLiteral("dns-search")).typeId(), QMetaType::QVariantList);
+
+    const QVariantList v4AddrData = ipv4Patch.value(QStringLiteral("address-data")).toList();
+    QCOMPARE(v4AddrData.size(), 1);
+    const QVariantMap v4Entry = v4AddrData.first().toMap();
+    QCOMPARE(v4Entry.value(QStringLiteral("address")).toString(), QStringLiteral("192.168.1.50"));
+    QCOMPARE(v4Entry.value(QStringLiteral("prefix")).typeId(), QMetaType::UInt);
+    QCOMPARE(v4Entry.value(QStringLiteral("prefix")).toUInt(), 24U);
+
+    const QVariantMap  ipv6Patch  = patch.value(QStringLiteral("ipv6")).toMap();
+    const QVariantList v6AddrData = ipv6Patch.value(QStringLiteral("address-data")).toList();
+    QCOMPARE(v6AddrData.size(), 1);
+    const QVariantMap v6Entry = v6AddrData.first().toMap();
+    QCOMPARE(v6Entry.value(QStringLiteral("address")).toString(), QStringLiteral("2001:db8::50"));
+    QCOMPARE(v6Entry.value(QStringLiteral("prefix")).typeId(), QMetaType::UInt);
+    QCOMPARE(v6Entry.value(QStringLiteral("prefix")).toUInt(), 64U);
+
+    const QVariantMap connPatch = patch.value(QStringLiteral("connection")).toMap();
+    QCOMPARE(connPatch.value(QStringLiteral("metered")).typeId(), QMetaType::UInt);
+    QCOMPARE(connPatch.value(QStringLiteral("metered")).toUInt(), 1U);
+
+    const QVariantMap ethPatch = patch.value(QStringLiteral("802-3-ethernet")).toMap();
+    QCOMPARE(ethPatch.value(QStringLiteral("mtu")).typeId(), QMetaType::UInt);
+    QCOMPARE(ethPatch.value(QStringLiteral("mtu")).toUInt(), 1492U);
+
+    // No-op when unchanged or null target
+    QVERIFY(!codec.writePatch(&mockSettings, original, original, false));
+    QVERIFY(!codec.writePatch(nullptr, original, edited, false));
+    QCOMPARE(mockSettings.mWriteCount, 1);
 }
 
 void tst_NetworkSettings::testValidateFormState() {

@@ -37,6 +37,7 @@ namespace vast {
         [[nodiscard]] Q_INVOKABLE QVariantMap readFormState(const QVariantMap& rawSettings, const QString& fallbackId, const QString& fallbackUuid, bool wirelessMode) const;
         [[nodiscard]] Q_INVOKABLE QVariantMap buildIpPatch(const QVariantMap& originalConfig, const QVariantMap& editedConfig, bool ipv6Mode) const;
         [[nodiscard]] Q_INVOKABLE QVariantMap buildWritePatch(const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) const;
+        [[nodiscard]] Q_INVOKABLE bool        writePatch(QObject* nmSettings, const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) const;
         [[nodiscard]] Q_INVOKABLE bool        statesEqual(const QVariantMap& firstState, const QVariantMap& secondState, bool wirelessMode) const;
         [[nodiscard]] Q_INVOKABLE QVariantMap validateFormState(const QVariantMap& state, bool wirelessMode) const;
         [[nodiscard]] Q_INVOKABLE QVariantMap validateIpSection(const QVariantMap& config, bool ipv6Mode) const;
