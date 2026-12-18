@@ -26,7 +26,7 @@ Singleton {
     readonly property var               toplevels: Hyprland.toplevels
     readonly property var               toplevelsByWorkspace: {
         const acc = {};
-        for (const tl of root.toplevels.values ?? root.toplevels) {
+        for (const tl of liveToplevels()) {
             const ws = toplevelWorkspaceAddress(tl);
             if (acc[ws] === undefined)
                 acc[ws] = [];
@@ -79,6 +79,23 @@ Singleton {
         const map                = Object.assign({}, root.lastFocusedToplevel);
         map[ws]                  = tl.address;
         root.lastFocusedToplevel = map;
+    }
+
+    // Hyprland IPC also lists unmapped/hidden clients (Steam helpers, FreeRDP RAIL windows)
+    // that have no wayland handle, so they can't be previewed or closed.
+    function                            isLiveToplevel(toplevel: var): bool {
+        if (!toplevel || !toplevel.wayland)
+            return false;
+        const ipc = toplevel.lastIpcObject;
+        if (!ipc)
+            return false;
+        if (ipc.mapped === false || ipc.hidden === true)
+            return false;
+        return (ipc.class ?? "") !== "" || (ipc.title ?? "") !== "";
+    }
+
+    function                            liveToplevels(): var {
+        return [...(root.toplevels.values ?? root.toplevels ?? [])].filter(isLiveToplevel);
     }
 
     function                            toplevelWorkspaceAddress(tl: var): string {

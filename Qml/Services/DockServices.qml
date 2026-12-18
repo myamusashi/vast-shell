@@ -49,7 +49,7 @@ Singleton {
     readonly property var    pinnedIds: (Configs.dock.pinnedApps ?? []).slice()
     readonly property var    runningEntryIds: {
         const ids    = [];
-        const values = Hypr.toplevels.values ?? Hypr.toplevels;
+        const values = Hypr.liveToplevels();
         for (const tl of values) {
             const entry = entryForToplevel(tl);
             if (entry && !ids.includes(entry.id))
@@ -58,7 +58,7 @@ Singleton {
         return ids;
     }
     readonly property var    scopedToplevels: {
-        const list = Configs.dock.showAllWorkspaces ? (Hypr.toplevels.values ?? Hypr.toplevels ?? []) : (Hypr.toplevelsByWorkspace[Hypr.activeWsAddress] ?? []);
+        const list = Configs.dock.showAllWorkspaces ? Hypr.liveToplevels() : (Hypr.toplevelsByWorkspace[Hypr.activeWsAddress] ?? []);
 
         return [...list].sort((a, b) => windowAddressKey(a) - windowAddressKey(b));
     }
@@ -84,7 +84,7 @@ Singleton {
             }
         }
         if (!Configs.dock.showAllWorkspaces) {
-            for (const toplevel of (Hypr.toplevels.values ?? Hypr.toplevels)) {
+            for (const toplevel of Hypr.liveToplevels()) {
                 if (entryForToplevel(toplevel)?.id === entry.id) {
                     focusToplevel(toplevel);
                     return;
@@ -95,7 +95,7 @@ Singleton {
     }
 
     function                 closeAllWindows(entryId: string): void {
-        for (const toplevel of (Hypr.toplevels.values ?? Hypr.toplevels)) {
+        for (const toplevel of Hypr.liveToplevels()) {
             if (entryForToplevel(toplevel)?.id === entryId)
                 toplevel?.wayland?.close();
         }
