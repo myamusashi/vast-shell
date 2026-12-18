@@ -5,28 +5,29 @@ import Quickshell
 import Quickshell.Io
 
 import qs.Core.Utils
-import qs.Services
+import qs.Greeter
+import qs.Services.Theme
 
 Scope {
     id: root
 
     // Contrast-safe semantic color tokens for Greeter surfaces & wallpaper overlays
-    readonly property color cardBackground: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.94)
-    readonly property color cardBorder: Qt.alpha(Colours.m3Colors.m3Outline, 0.45)
-    readonly property color errorBackground: Colours.m3Colors.m3ErrorContainer
-    readonly property color errorText: Colours.m3Colors.m3OnErrorContainer
-    readonly property color infoBackground: Colours.m3Colors.m3SecondaryContainer
-    readonly property color infoText: Colours.m3Colors.m3OnSecondaryContainer
-    readonly property color inputBackground: Colours.m3Colors.m3SurfaceContainerHighest
-    readonly property color inputBorder: Qt.alpha(Colours.m3Colors.m3Outline, 0.55)
+    readonly property color cardBackground: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.94)
+    readonly property color cardBorder: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.45)
+    readonly property color errorBackground: ColorsService.m3Colors.m3ErrorContainer
+    readonly property color errorText: ColorsService.m3Colors.m3OnErrorContainer
+    readonly property color infoBackground: ColorsService.m3Colors.m3SecondaryContainer
+    readonly property color infoText: ColorsService.m3Colors.m3OnSecondaryContainer
+    readonly property color inputBackground: ColorsService.m3Colors.m3SurfaceContainerHighest
+    readonly property color inputBorder: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.55)
     readonly property color overlaySubtext: Qt.rgba(1, 1, 1, 0.82)
     readonly property color overlayText: "#F5F5F5"
-    readonly property color pillBackground: Qt.alpha(Colours.m3Colors.m3SurfaceContainerHigh, 0.88)
-    readonly property color pillBorder: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.65)
+    readonly property color pillBackground: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.88)
+    readonly property color pillBorder: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.65)
     readonly property color scrimBottom: Qt.rgba(0, 0, 0, 0.62)
     readonly property color scrimTop: Qt.rgba(0, 0, 0, 0.46)
-    readonly property color warningBackground: Colours.m3Colors.m3TertiaryContainer
-    readonly property color warningText: Colours.m3Colors.m3OnTertiaryContainer
+    readonly property color warningBackground: ColorsService.m3Colors.m3TertiaryContainer
+    readonly property color warningText: ColorsService.m3Colors.m3OnTertiaryContainer
 
     property var            dynamicPalette: ({})
     property var            fallbackPalette: ({})
@@ -35,11 +36,11 @@ Scope {
 
     function                applyActivePalette() {
         if (systemColorsLoaded && hasEntries(systemPalette))
-            Colours.overridePalette = systemPalette;
+            ColorsService.overridePalette = systemPalette;
         else if (hasEntries(dynamicPalette))
-            Colours.overridePalette = dynamicPalette;
+            ColorsService.overridePalette = dynamicPalette;
         else if (hasEntries(fallbackPalette))
-            Colours.overridePalette = fallbackPalette;
+            ColorsService.overridePalette = fallbackPalette;
     }
 
     function                hasEntries(palette) {

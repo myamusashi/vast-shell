@@ -7,7 +7,9 @@ import Quickshell.Widgets
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Greeter
+import qs.Components.Input
+import qs.Services.Theme
 
 Item {
     id: root
@@ -102,15 +104,15 @@ Item {
 
             StyledRect {
                 anchors.fill: parent
-                border.color: Qt.alpha(Colours.m3Colors.m3Primary, 0.5)
+                border.color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.5)
                 border.width: 2
-                color: Colours.m3Colors.m3PrimaryContainer
+                color: ColorsService.m3Colors.m3PrimaryContainer
                 radius: Appearance.rounding.full
             }
 
             StyledText {
                 anchors.centerIn: parent
-                color: Colours.m3Colors.m3OnPrimaryContainer
+                color: ColorsService.m3Colors.m3OnPrimaryContainer
                 font.pixelSize: root.scaled(Appearance.fonts.size.extraLarge * 1.25)
                 font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
@@ -151,7 +153,7 @@ Item {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: root.scaled(Appearance.fonts.size.extraLarge * 0.85)
             font.weight: Font.DemiBold
             text: root.auth.currentUser
@@ -189,7 +191,7 @@ Item {
         StyledRect {
             Layout.fillWidth: true
             Layout.preferredHeight: root.inputHeight
-            border.color: passwordInput.isFocused ? Colours.m3Colors.m3Primary : root.greeterColors.inputBorder
+            border.color: passwordInput.isFocused ? ColorsService.m3Colors.m3Primary : root.greeterColors.inputBorder
             border.width: passwordInput.isFocused ? 2 : 1
             color: root.greeterColors.inputBackground
             radius: Math.round(height / 2)
@@ -264,19 +266,19 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: root.loginButtonHeight
             backgroundRadius: Math.round(root.loginButtonHeight * 0.36)
-            color: Colours.m3Colors.m3Primary
+            color: ColorsService.m3Colors.m3Primary
             enabled: !root.auth.unlockInProgress
-            icon.color: Colours.m3Colors.m3OnPrimary
+            icon.color: ColorsService.m3Colors.m3OnPrimary
             icon.name: root.auth.unlockInProgress ? "progress_activity" : "login"
             icon.size: Math.max(15, Math.round(root.loginButtonHeight * 0.42))
             paddingBottom: Math.round(root.loginButtonHeight * 0.18)
             paddingLeft: Math.round(root.loginButtonHeight * 0.36)
             paddingRight: Math.round(root.loginButtonHeight * 0.48)
             paddingTop: Math.round(root.loginButtonHeight * 0.18)
-            rippleColor: Colours.m3Colors.m3OnPrimary
+            rippleColor: ColorsService.m3Colors.m3OnPrimary
             spacing: Math.round(root.loginButtonHeight * 0.18)
             text: root.auth.unlockInProgress ? qsTr("Signing in…") : qsTr("Sign in")
-            textColor: Colours.m3Colors.m3OnPrimary
+            textColor: ColorsService.m3Colors.m3OnPrimary
             textSize: Math.max(12, Math.round(root.loginButtonHeight * 0.33))
             onClicked: root.auth.tryUnlock()
         }
@@ -296,8 +298,8 @@ Item {
                     readonly property bool   isCurrent: modelData === root.auth.currentUser
 
                     backgroundRadius: Math.round(root.userButtonHeight * 0.42)
-                    color: isCurrent ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+                    color: isCurrent ? ColorsService.m3Colors.m3SecondaryContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
+                    icon.color: isCurrent ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
                     icon.name: "account_circle"
                     icon.size: Math.max(13, Math.round(root.userButtonHeight * 0.45))
                     implicitHeight: root.userButtonHeight
@@ -307,7 +309,7 @@ Item {
                     paddingTop: Math.round(root.userButtonHeight * 0.16)
                     spacing: Math.round(root.userButtonHeight * 0.18)
                     text: modelData
-                    textColor: isCurrent ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+                    textColor: isCurrent ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
                     textSize: Math.max(11, Math.round(root.userButtonHeight * 0.36))
                     onClicked: {
                         root.auth.switchUser(modelData);

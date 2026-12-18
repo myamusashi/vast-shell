@@ -5,12 +5,14 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtMultimedia
-import Vast.Utils
+import Vast.Color
 
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Greeter
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 WlSessionLockSurface {
     id: root
@@ -79,7 +81,7 @@ WlSessionLockSurface {
     function                        refreshVideoColorSource() {
         if (!root.useVideoWallpaper || root.greeterColors.systemColorsLoaded)
             return;
-        ThumbnailQueue.generate(root.wallpaperPath, GreeterWallpaper.thumbnailFor(root.wallpaperPath), (path, thumbnailPath) => {
+        ThumbnailQueueService.generate(root.wallpaperPath, GreeterWallpaper.thumbnailFor(root.wallpaperPath), (path, thumbnailPath) => {
             if (path !== root.wallpaperPath)
                 return;
             if (thumbnailPath !== "")
@@ -144,7 +146,7 @@ WlSessionLockSurface {
 
     ColorMaterial {
         darkMode: Configs.colors.isDarkMode
-        scheme: Colours.schemeEnum(Configs.colors.scheme)
+        scheme: ColorsService.schemeEnum(Configs.colors.scheme)
         source: root.greeterColors.systemColorsLoaded ? "" : root.colorSource
         onColorsChanged: {
             if (ready)
@@ -181,7 +183,7 @@ WlSessionLockSurface {
 
             Rectangle {
                 anchors.fill: parent
-                color: Colours.m3Colors.m3Surface
+                color: ColorsService.m3Colors.m3Surface
             }
 
             Image {

@@ -10,50 +10,11 @@ Singleton {
 
     readonly property bool hasContent: current !== null || overlay !== null
 
-    property int           _nextId: 1
     property bool          closing: false
     property var           current: null
+    property int           nextRequestId: 1
     property var           overlay: null
     property var           queue: []
-
-    function               _expireBase(): void {
-        if (root.current === null || root.closing)
-            return;
-        root.promoteOrClose();
-    }
-
-    function               _expireOverlay(): void {
-        if (root.overlay === null || root.closing)
-            return;
-        if (root.current !== null) {
-            // Finite override ends; the infinite base resumes untouched.
-            root.overlay = null;
-            return;
-        }
-        root.overlay = null;
-        root.promoteOrClose();
-    }
-
-    function               _finishClose(): void {
-        closeTimer.stop();
-        baseTimer.stop();
-        overlayTimer.stop();
-        root.current = null;
-        root.overlay = null;
-        root.closing = false;
-        // A queued request that arrived mid-close promotes immediately so
-        // the shell stays alive and shows it without tearing down.
-        if (root.queue.length > 0) {
-            var pending  = root.queue.slice();
-            var next     = pending.shift();
-            root.queue   = pending;
-            root.current = next;
-            if (!next.infinite) {
-                baseTimer.interval = next.durationMs;
-                baseTimer.restart();
-            }
-        }
-    }
 
     function               beginClose(): void {
         if (root.closing || (root.current === null && root.overlay === null))
@@ -108,6 +69,45 @@ Singleton {
         promoteOrClose();
     }
 
+    function               expireBase(): void {
+        if (root.current === null || root.closing)
+            return;
+        root.promoteOrClose();
+    }
+
+    function               expireOverlay(): void {
+        if (root.overlay === null || root.closing)
+            return;
+        if (root.current !== null) {
+            // Finite override ends; the infinite base resumes untouched.
+            root.overlay = null;
+            return;
+        }
+        root.overlay = null;
+        root.promoteOrClose();
+    }
+
+    function               finishClose(): void {
+        closeTimer.stop();
+        baseTimer.stop();
+        overlayTimer.stop();
+        root.current = null;
+        root.overlay = null;
+        root.closing = false;
+        // A queued request that arrived mid-close promotes immediately so
+        // the shell stays alive and shows it without tearing down.
+        if (root.queue.length > 0) {
+            var pending  = root.queue.slice();
+            var next     = pending.shift();
+            root.queue   = pending;
+            root.current = next;
+            if (!next.infinite) {
+                baseTimer.interval = next.durationMs;
+                baseTimer.restart();
+            }
+        }
+    }
+
     function               finishDismissedOverlay(): void {
         if (root.queue.length > 0) {
             var pending  = root.queue.slice();
@@ -151,7 +151,7 @@ Singleton {
         if (isNaN(durationMs) || durationMs < 0)
             durationMs = 0;
         var req = {
-            id: root._nextId++,
+            id: root.nextRequestId++,
             content: content,
             durationMs: durationMs,
             infinite: !(durationMs > 0)
@@ -192,20 +192,20 @@ Singleton {
         id: baseTimer
 
         repeat: false
-        onTriggered: root._expireBase()
+        onTriggered: root.expireBase()
     }
 
     Timer {
         id: overlayTimer
 
         repeat: false
-        onTriggered: root._expireOverlay()
+        onTriggered: root.expireOverlay()
     }
 
     Timer {
         id: closeTimer
 
         interval: Appearance.animations.durations.expressiveDefaultSpatial + 300
-        onTriggered: root._finishClose()
+        onTriggered: root.finishClose()
     }
 }

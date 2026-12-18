@@ -5,8 +5,8 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Greetd
 
-import qs.Services
 import qs.Core.Utils
+import qs.Components.Input
 
 Scope {
     id: root

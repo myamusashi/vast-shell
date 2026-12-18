@@ -3,11 +3,13 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Vast.Utils
+import Vast.Color
 
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Greeter
+import qs.Services.Theme
+import qs.Services.Wallpaper
 
 Singleton {
     id: root
@@ -51,7 +53,7 @@ Singleton {
         if (!greeterConfig.useVideoWallpaper || videoPath === "" || lastRegenTarget === videoPath)
             return;
         lastRegenTarget = videoPath;
-        ThumbnailQueue.generate(videoPath, thumbnailCachePathFor(videoPath), (path, thumbnailPath) => {
+        ThumbnailQueueService.generate(videoPath, thumbnailCachePathFor(videoPath), (path, thumbnailPath) => {
             if (thumbnailPath === "")
                 root.lastRegenTarget = "";
             root.thumbnailVersion++;
@@ -84,7 +86,7 @@ Singleton {
         if (nextUseVideo) {
             const videoPath     = greeterConfig.videoWallpaper;
             const thumbnailPath = thumbnailCachePathFor(videoPath);
-            ThumbnailQueue.generate(videoPath, thumbnailPath, (sourceVideo, generatedThumbnail) => {
+            ThumbnailQueueService.generate(videoPath, thumbnailPath, (sourceVideo, generatedThumbnail) => {
                 if (generatedThumbnail !== "")
                     root.thumbnailVersion++;
                 root.beginOperation({
@@ -147,7 +149,7 @@ Singleton {
             videoWallpaper: targetPath
         };
 
-        ThumbnailQueue.generate(cleanPath, thumbnailPath, (sourceVideo, generatedThumbnail) => {
+        ThumbnailQueueService.generate(cleanPath, thumbnailPath, (sourceVideo, generatedThumbnail) => {
             if (generatedThumbnail !== "")
                 root.thumbnailVersion++;
             root.beginOperation({
@@ -168,7 +170,7 @@ Singleton {
         id: colorGenerator
 
         darkMode: Configs.colors.isDarkMode
-        scheme: Colours.schemeEnum(Configs.colors.scheme)
+        scheme: ColorsService.schemeEnum(Configs.colors.scheme)
         source: ""
         onErrorChanged: {
             if (error === "" || !root.pendingOperation)

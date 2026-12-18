@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Greeter
+import qs.Services.Theme
 
 Item {
     id: root
@@ -59,7 +59,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(Colours.m3Colors.m3Scrim, 0.5)
+        color: Qt.alpha(ColorsService.m3Colors.m3Scrim, 0.5)
     }
 
     MouseArea {
@@ -119,14 +119,14 @@ Item {
                 spacing: root.scaled(Appearance.spacing.small)
 
                 StyledRect {
-                    color: root.destructive ? Colours.m3Colors.m3ErrorContainer : Colours.m3Colors.m3PrimaryContainer
+                    color: root.destructive ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3PrimaryContainer
                     implicitHeight: root.scaled(36)
                     implicitWidth: root.scaled(36)
                     radius: Appearance.rounding.full
 
                     Icon {
                         anchors.centerIn: parent
-                        color: root.destructive ? Colours.m3Colors.m3OnErrorContainer : Colours.m3Colors.m3OnPrimaryContainer
+                        color: root.destructive ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnPrimaryContainer
                         font.pixelSize: root.scaled(Appearance.fonts.size.large * 1.15)
                         icon: root.actionIcon
                     }
@@ -134,7 +134,7 @@ Item {
 
                 StyledText {
                     Layout.fillWidth: true
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: root.scaled(Appearance.fonts.size.larger)
                     font.weight: Font.DemiBold
                     text: root.title
@@ -145,12 +145,12 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 1
-                color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.5)
+                color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.5)
             }
 
             StyledText {
                 Layout.fillWidth: true
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: root.scaled(Appearance.fonts.size.normal)
                 text: root.bodyText
                 wrapMode: Text.WordWrap
@@ -166,14 +166,14 @@ Item {
 
                     activeFocusOnTab: true
                     backgroundRadius: Math.round(root.buttonHeight * 0.38)
-                    color: Colours.m3Colors.m3SurfaceContainerHighest
+                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
                     implicitHeight: root.buttonHeight
                     paddingBottom: Math.round(root.buttonHeight * 0.18)
                     paddingLeft: Math.round(root.buttonHeight * 0.48)
                     paddingRight: Math.round(root.buttonHeight * 0.48)
                     paddingTop: Math.round(root.buttonHeight * 0.18)
                     text: root.cancelText
-                    textColor: Colours.m3Colors.m3OnSurface
+                    textColor: ColorsService.m3Colors.m3OnSurface
                     textSize: Math.max(12, Math.round(root.buttonHeight * 0.35))
                     KeyNavigation.right: confirmButton
                     KeyNavigation.tab: confirmButton
@@ -189,15 +189,15 @@ Item {
 
                     activeFocusOnTab: true
                     backgroundRadius: Math.round(root.buttonHeight * 0.38)
-                    color: root.destructive ? Colours.m3Colors.m3Error : Colours.m3Colors.m3Primary
+                    color: root.destructive ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
                     implicitHeight: root.buttonHeight
                     paddingBottom: Math.round(root.buttonHeight * 0.18)
                     paddingLeft: Math.round(root.buttonHeight * 0.48)
                     paddingRight: Math.round(root.buttonHeight * 0.48)
                     paddingTop: Math.round(root.buttonHeight * 0.18)
-                    rippleColor: root.destructive ? Colours.m3Colors.m3OnError : Colours.m3Colors.m3OnPrimary
+                    rippleColor: root.destructive ? ColorsService.m3Colors.m3OnError : ColorsService.m3Colors.m3OnPrimary
                     text: root.confirmText
-                    textColor: root.destructive ? Colours.m3Colors.m3OnError : Colours.m3Colors.m3OnPrimary
+                    textColor: root.destructive ? ColorsService.m3Colors.m3OnError : ColorsService.m3Colors.m3OnPrimary
                     textSize: Math.max(12, Math.round(root.buttonHeight * 0.35))
                     KeyNavigation.backtab: cancelButton
                     KeyNavigation.left: cancelButton

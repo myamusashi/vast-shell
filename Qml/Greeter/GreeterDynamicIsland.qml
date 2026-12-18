@@ -11,8 +11,10 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Core.Utils
+import qs.Greeter
 import qs.Services
-import qs.Widgets as W
+import qs.Widgets.Bar
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -23,7 +25,7 @@ StyledRect {
     required property int           screenWidth
     required property real          uiScale
 
-    readonly property int           activeBrightnessValue: selectedDisplay ? selectedDisplay.brightness : Brightness.value
+    readonly property int           activeBrightnessValue: selectedDisplay ? selectedDisplay.brightness : BrightnessService.value
     readonly property int           availableWidth: Math.max(1, screenWidth - scaled(Appearance.margin.large * 3))
     readonly property bool          batteryAvailable: UPower.displayDevice.ready && UPower.displayDevice.isLaptopBattery
     readonly property bool          batteryCharging: UPower.displayDevice.state === UPowerDeviceState.Charging
@@ -33,7 +35,7 @@ StyledRect {
             display: qsTr("All"),
             value: ""
         },
-        ...Brightness.displays.map(displayItem => ({
+        ...BrightnessService.displays.map(displayItem => ({
                     display: displayItem.isInternal ? qsTr("Internal") : String(displayItem.name).split(" ")[0],
                     value: displayItem.id
                 }))] : []
@@ -43,7 +45,7 @@ StyledRect {
     readonly property bool          ethernetConnected: (wiredDevice?.state ?? ConnectionState.Disconnected) === ConnectionState.Connected
     readonly property int           expandedHeight: headerContainer.implicitHeight + dashboardBody.implicitHeight + scaled(Appearance.padding.normal) * 2 + scaled(Appearance.spacing.smaller)
     readonly property int           expandedWidth: Math.min(availableWidth, Math.max(collapsedWidth, Math.round(Math.min(screenWidth, screenHeight) * 0.52)))
-    readonly property bool          multiDisplay: Brightness.displays.length > 1
+    readonly property bool          multiDisplay: BrightnessService.displays.length > 1
     readonly property string        networkIcon: {
         if (ethernetConnected)
             return "settings_ethernet";
@@ -58,7 +60,7 @@ StyledRect {
             return connectedWifi.name || qsTr("Wi-Fi");
         return qsTr("Offline");
     }
-    readonly property var           selectedDisplay: Brightness.displays.find(displayItem => displayItem.id === brightnessTargetId) ?? null
+    readonly property var           selectedDisplay: BrightnessService.displays.find(displayItem => displayItem.id === brightnessTargetId) ?? null
     readonly property WifiDevice    wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi) ?? null
     readonly property WiredDevice   wiredDevice: Networking.devices.values.find(device => device.type === DeviceType.Wired) ?? null
 
@@ -95,7 +97,7 @@ StyledRect {
     }
 
     activeFocusOnTab: false
-    border.color: expanded ? Qt.alpha(Colours.m3Colors.m3Primary, 0.55) : greeterColors.pillBorder
+    border.color: expanded ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.55) : greeterColors.pillBorder
     border.width: 1
     clip: true
     color: greeterColors.pillBackground
@@ -156,11 +158,11 @@ StyledRect {
     Connections {
 
         function onDisplaysChanged() {
-            if (root.brightnessTargetId !== "" && !Brightness.displays.some(displayItem => displayItem.id === root.brightnessTargetId))
+            if (root.brightnessTargetId !== "" && !BrightnessService.displays.some(displayItem => displayItem.id === root.brightnessTargetId))
                 root.brightnessTargetId = "";
         }
 
-        target: Brightness
+        target: BrightnessService
     }
 
     Timer {
@@ -217,14 +219,14 @@ StyledRect {
                 spacing: root.scaled(Appearance.spacing.smaller * 0.6)
 
                 Icon {
-                    color: (root.ethernetConnected || root.connectedWifi) ? Colours.m3Colors.m3Primary : Colours.m3Colors.m3OnSurfaceVariant
+                    color: (root.ethernetConnected || root.connectedWifi) ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: root.scaled(Appearance.fonts.size.large)
                     icon: root.networkIcon
                 }
 
                 StyledText {
                     Layout.maximumWidth: root.scaled(110)
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.pixelSize: root.scaled(Appearance.fonts.size.small)
                     font.weight: Font.Medium
@@ -238,7 +240,7 @@ StyledRect {
                 implicitHeight: capsHeaderRow.implicitHeight + root.scaled(4)
                 implicitWidth: capsHeaderRow.implicitWidth + root.scaled(Appearance.padding.small) * 2
                 radius: Appearance.rounding.full
-                visible: KeylockState.capsLock
+                visible: KeylockService.capsLock
 
                 RowLayout {
                     id: capsHeaderRow
@@ -263,17 +265,17 @@ StyledRect {
 
             // Num Lock subtle badge
             StyledRect {
-                color: Colours.m3Colors.m3SecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
                 implicitHeight: numHeaderText.implicitHeight + root.scaled(4)
                 implicitWidth: numHeaderText.implicitWidth + root.scaled(Appearance.padding.small) * 2
                 radius: Appearance.rounding.full
-                visible: KeylockState.numLock
+                visible: KeylockService.numLock
 
                 StyledText {
                     id: numHeaderText
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3OnSecondaryContainer
+                    color: ColorsService.m3Colors.m3OnSecondaryContainer
                     font.pixelSize: root.scaled(Appearance.fonts.size.small)
                     font.weight: Font.DemiBold
                     text: qsTr("NUM")
@@ -283,7 +285,7 @@ StyledRect {
             Rectangle {
                 Layout.preferredHeight: root.scaled(14)
                 Layout.preferredWidth: 1
-                color: Colours.m3Colors.m3OutlineVariant
+                color: ColorsService.m3Colors.m3OutlineVariant
             }
 
             // Center Clock & Date (matching Lockscreen Clock)
@@ -292,7 +294,7 @@ StyledRect {
 
                 StyledText {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: root.scaled(Appearance.fonts.size.normal)
                     font.weight: Font.Medium
                     text: Qt.formatDateTime(Time.date, "ddd, d MMM")
@@ -302,12 +304,12 @@ StyledRect {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredHeight: root.scaled(12)
                     Layout.preferredWidth: 1
-                    color: Colours.m3Colors.m3OutlineVariant
+                    color: ColorsService.m3Colors.m3OutlineVariant
                 }
 
                 StyledText {
                     Layout.alignment: Qt.AlignVCenter
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: root.scaled(Appearance.fonts.size.larger)
                     font.weight: Font.DemiBold
                     renderType: Text.NativeRendering
@@ -318,10 +320,10 @@ StyledRect {
             Rectangle {
                 Layout.preferredHeight: root.scaled(14)
                 Layout.preferredWidth: 1
-                color: Colours.m3Colors.m3OutlineVariant
+                color: ColorsService.m3Colors.m3OutlineVariant
             }
 
-            W.Battery {
+            BatteryWidget {
                 heightBattery: root.scaled(18)
                 showTooltip: false
                 visible: root.batteryAvailable
@@ -356,7 +358,7 @@ StyledRect {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.5)
+            color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.5)
         }
 
         // Top row: Date/Host/Battery on left, Power controls at top-right
@@ -369,7 +371,7 @@ StyledRect {
                 spacing: root.scaled(2)
 
                 StyledText {
-                    color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: root.scaled(Appearance.fonts.size.large)
                     font.weight: Font.DemiBold
                     text: Qt.formatDateTime(Time.date, "dddd, d MMMM")
@@ -383,20 +385,20 @@ StyledRect {
                         visible: root.hostname !== ""
 
                         Icon {
-                            color: Colours.m3Colors.m3Primary
+                            color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: root.scaled(Appearance.fonts.size.normal)
                             icon: "computer"
                         }
 
                         StyledText {
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: root.scaled(Appearance.fonts.size.small)
                             text: root.hostname
                         }
                     }
 
                     StyledText {
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: root.scaled(Appearance.fonts.size.small)
                         text: root.batteryCharging ? qsTr("%1% · Charging").arg(root.batteryPercent) : `${root.batteryPercent}%`
                         visible: root.batteryAvailable
@@ -413,8 +415,8 @@ StyledRect {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
                     backgroundRadius: root.scaled(12)
-                    color: Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
+                    icon.color: ColorsService.m3Colors.m3OnSurface
                     icon.name: "bedtime"
                     icon.size: root.scaled(18)
                     size: "regular"
@@ -427,8 +429,8 @@ StyledRect {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
                     backgroundRadius: root.scaled(12)
-                    color: Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
+                    icon.color: ColorsService.m3Colors.m3OnSurface
                     icon.name: "restart_alt"
                     icon.size: root.scaled(18)
                     size: "regular"
@@ -441,8 +443,8 @@ StyledRect {
                     Layout.preferredHeight: root.scaled(36)
                     Layout.preferredWidth: root.scaled(36)
                     backgroundRadius: root.scaled(12)
-                    color: Colours.m3Colors.m3SurfaceContainerHighest
-                    icon.color: Colours.m3Colors.m3OnSurface
+                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
+                    icon.color: ColorsService.m3Colors.m3OnSurface
                     icon.name: "power_settings_new"
                     icon.size: root.scaled(18)
                     size: "regular"
@@ -456,10 +458,10 @@ StyledRect {
         // Brightness Controls Card
         StyledRect {
             Layout.fillWidth: true
-            color: Colours.m3Colors.m3SurfaceContainer
+            color: ColorsService.m3Colors.m3SurfaceContainer
             implicitHeight: brightnessColumn.implicitHeight + root.scaled(Appearance.padding.normal) * 2
             radius: root.scaled(Appearance.rounding.normal)
-            visible: Brightness.available
+            visible: BrightnessService.available
 
             ColumnLayout {
                 id: brightnessColumn
@@ -487,14 +489,14 @@ StyledRect {
                             readonly property bool selected: root.brightnessTargetId === modelData.value
 
                             backgroundRadius: Appearance.rounding.full
-                            color: selected ? Colours.m3Colors.m3SecondaryContainer : Colours.m3Colors.m3SurfaceContainerHighest
+                            color: selected ? ColorsService.m3Colors.m3SecondaryContainer : ColorsService.m3Colors.m3SurfaceContainerHighest
                             implicitHeight: root.scaled(28)
                             paddingBottom: root.scaled(4)
                             paddingLeft: root.scaled(12)
                             paddingRight: root.scaled(12)
                             paddingTop: root.scaled(4)
                             text: modelData.display
-                            textColor: selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+                            textColor: selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
                             textSize: root.scaled(Appearance.fonts.size.small)
                             onClicked: {
                                 root.brightnessTargetId = modelData.value;
@@ -510,12 +512,12 @@ StyledRect {
                     spacing: root.scaled(Appearance.spacing.small)
 
                     Icon {
-                        color: Colours.m3Colors.m3Primary
+                        color: ColorsService.m3Colors.m3Primary
                         font.pixelSize: root.scaled(Appearance.fonts.size.large)
                         icon: root.activeBrightnessValue <= 30 ? "brightness_low" : (root.activeBrightnessValue <= 70 ? "brightness_medium" : "brightness_high")
                     }
 
-                    StyledSlide {
+                    StyledSlider {
                         id: brightnessSlider
 
                         Layout.fillWidth: true
@@ -523,17 +525,17 @@ StyledRect {
                         focus: false
                         from: 5
                         showValuePopup: false
-                        to: Brightness.maxValue || 100
-                        valueHeight: root.scaled(StyledSlide.ContainerSize.S)
+                        to: BrightnessService.maxValue || 100
+                        valueHeight: root.scaled(StyledSlider.ContainerSize.S)
                         Component.onCompleted: value = root.activeBrightnessValue
                         onMoved: {
                             const rounded = Math.round(value);
                             if (root.multiDisplay && root.brightnessTargetId === "")
-                                Brightness.setBrightnessAll(rounded);
+                                BrightnessService.setBrightnessAll(rounded);
                             else if (root.brightnessTargetId !== "")
-                                Brightness.setBrightnessForDisplay(root.brightnessTargetId, rounded);
+                                BrightnessService.setBrightnessForDisplay(root.brightnessTargetId, rounded);
                             else
-                                Brightness.setBrightness(rounded);
+                                BrightnessService.setBrightness(rounded);
                         }
                         onPressedChanged: {
                             root.sliderDragging = pressed;
@@ -544,7 +546,7 @@ StyledRect {
 
                     StyledText {
                         Layout.preferredWidth: root.scaled(36)
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: root.scaled(Appearance.fonts.size.small)
                         horizontalAlignment: Text.AlignRight
                         text: `${Math.round(brightnessSlider.pressed ? brightnessSlider.value : root.activeBrightnessValue)}%`
