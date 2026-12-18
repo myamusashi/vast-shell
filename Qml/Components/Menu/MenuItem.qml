@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -30,7 +30,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         anchors.rightMargin: root.horizontalInset
-        color: Colours.m3Colors.m3SecondaryContainer
+        color: ColorsService.m3Colors.m3SecondaryContainer
         radius: root.itemRadius
         visible: root.selected
     }
@@ -47,7 +47,7 @@ Item {
             active: root.leadingIcon !== ""
             visible: active
             sourceComponent: Icon {
-                color: root.selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurfaceVariant
+                color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
                 icon: root.leadingIcon
             }
@@ -57,7 +57,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true
             Layout.minimumWidth: 0
-            color: root.selected ? Colours.m3Colors.m3OnSecondaryContainer : Colours.m3Colors.m3OnSurface
+            color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.family: Fonts.sans
             font.letterSpacing: 0.15
@@ -73,7 +73,7 @@ Item {
             Layout.minimumWidth: Math.max(12, Math.round(20 * root.menuScale))
             Layout.preferredHeight: Math.max(12, Math.round(20 * root.menuScale))
             Layout.preferredWidth: Math.max(12, Math.round(20 * root.menuScale))
-            color: Colours.m3Colors.m3OnSecondaryContainer
+            color: ColorsService.m3Colors.m3OnSecondaryContainer
             font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
             icon: "check"
             visible: root.selected
@@ -84,7 +84,7 @@ Item {
             active: root.trailingText !== ""
             visible: active
             sourceComponent: Text {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.family: Fonts.sans
                 font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.normal * root.menuScale))
                 text: root.trailingText
@@ -106,7 +106,7 @@ Item {
                     id: badgeText
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3Error
+                    color: ColorsService.m3Colors.m3Error
                     font.pixelSize: Math.max(9, Math.round(Appearance.fonts.size.small * root.menuScale))
                     font.weight: Font.Medium
                     text: root.disabledLabel
@@ -115,7 +115,7 @@ Item {
         }
     }
 
-    MArea {
+    RippleMouseArea {
         enabled: root.enabled
         layerRadius: root.itemRadius
         preventStealing: true

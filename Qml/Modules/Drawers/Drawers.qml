@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
-import qs.Components.Base.DrawerComponents
+import qs.Components.Drawer
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils

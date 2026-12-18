@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import M3Shapes
 
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -22,12 +22,12 @@ Item {
     }
 
     property bool          contained: true
-    property color         containedIndicatorColor: Colours.m3Colors.m3OnPrimaryContainer
-    property color         containerColor: Colours.m3Colors.m3PrimaryContainer
+    property color         containedIndicatorColor: ColorsService.m3Colors.m3OnPrimaryContainer
+    property color         containerColor: ColorsService.m3Colors.m3PrimaryContainer
     property real          dampingRatio: 0.6
     property real          globalRotation: 0
     property real          globalRotationDuration: 4666
-    property color         indicatorColor: Colours.m3Colors.m3Primary
+    property color         indicatorColor: ColorsService.m3Colors.m3Primary
     property real          lastFrameMs: 0
     property real          morphInterval: 650
     property real          morphRotation: 0

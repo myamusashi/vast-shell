@@ -6,8 +6,8 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 Item {
     id: root
@@ -29,7 +29,7 @@ Item {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.DemiBold
             text: qsTr("Send to %1?").arg(root.island.selectedDevice?.name ?? "")
@@ -56,7 +56,7 @@ Item {
                     delegate: StyledText {
                         required property var modelData
 
-                        color: Colours.m3Colors.m3OnSurfaceVariant
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         elide: Text.ElideMiddle
                         font.pixelSize: Appearance.fonts.size.small
                         horizontalAlignment: Text.AlignHCenter
@@ -72,7 +72,7 @@ Item {
             spacing: Appearance.spacing.normal
 
             Rectangle {
-                color: cancelMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Error, 0.12) : "transparent"
+                color: cancelMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Error, 0.12) : "transparent"
                 implicitHeight: 32
                 implicitWidth: Math.max(80, cancelLabel.implicitWidth + 32)
                 radius: Appearance.rounding.small
@@ -81,13 +81,13 @@ Item {
                     id: cancelLabel
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3Error
+                    color: ColorsService.m3Colors.m3Error
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Cancel")
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: cancelMouseArea
 
                     anchors.fill: parent
@@ -98,7 +98,7 @@ Item {
             }
 
             Rectangle {
-                color: sendMouseArea.containsMouse ? Qt.alpha(Colours.m3Colors.m3Primary, 0.12) : "transparent"
+                color: sendMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.12) : "transparent"
                 implicitHeight: 32
                 implicitWidth: Math.max(80, sendLabel.implicitWidth + 32)
                 radius: Appearance.rounding.small
@@ -107,13 +107,13 @@ Item {
                     id: sendLabel
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3Primary
+                    color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.normal
                     font.weight: Font.DemiBold
                     text: qsTr("Send")
                 }
 
-                MArea {
+                RippleMouseArea {
                     id: sendMouseArea
 
                     anchors.fill: parent

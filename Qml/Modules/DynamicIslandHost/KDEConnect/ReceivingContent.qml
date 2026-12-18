@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Feedback
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -37,10 +37,10 @@ Item {
 
         CircleWaveProgress {
             Layout.alignment: Qt.AlignLeft
-            activeColor: Colours.m3Colors.m3Primary
+            activeColor: ColorsService.m3Colors.m3Primary
             implicitHeight: root.indicatorSize
             implicitWidth: root.indicatorSize
-            inactiveColor: Colours.m3Colors.m3OnSurfaceVariant
+            inactiveColor: ColorsService.m3Colors.m3OnSurfaceVariant
             progress: root.island.percent / 100
         }
 
@@ -48,7 +48,7 @@ Item {
             Layout.preferredWidth: root.statusWidth
             wrapMode: Text.Wrap
             maximumLineCount: 3
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.normal
             text: root.statusText

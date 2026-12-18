@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
-import qs.Services
+import qs.Services.Notifications
 
 Scope {
     id: root
@@ -19,13 +19,13 @@ Scope {
 
     function              announce(before, after) {
         if (after.pairing && !before.pairing)
-            StatusNotifications.notify("bluetooth_searching", qsTr("Pairing with %1").arg(after.name), "", "primary");
+            StatusNotificationsService.notify("bluetooth_searching", qsTr("Pairing with %1").arg(after.name), "", "primary");
         else if (after.paired && !before.paired)
-            StatusNotifications.notify("bluetooth", qsTr("%1 paired").arg(after.name), "", "success");
+            StatusNotificationsService.notify("bluetooth", qsTr("%1 paired").arg(after.name), "", "success");
         else if (after.connected && !before.connected)
-            StatusNotifications.notify("bluetooth_connected", qsTr("Bluetooth connected"), after.name, "success");
+            StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), after.name, "success");
         else if (!after.connected && before.connected)
-            StatusNotifications.notify("bluetooth_disabled", qsTr("Bluetooth disconnected"), after.name, "error");
+            StatusNotificationsService.notify("bluetooth_disabled", qsTr("Bluetooth disconnected"), after.name, "error");
     }
 
     function              buildSnapshot() {
@@ -63,7 +63,7 @@ Scope {
             const before = previous[address];
             if (before === undefined) {
                 if (next[address].connected)
-                    StatusNotifications.notify("bluetooth_connected", qsTr("Bluetooth connected"), next[address].name, "success");
+                    StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), next[address].name, "success");
                 continue;
             }
             root.announce(before, next[address]);
@@ -72,7 +72,7 @@ Scope {
         for (const address of Object.keys(previous)) {
             if (next[address] !== undefined || !previous[address].connected)
                 continue;
-            StatusNotifications.notify("bluetooth_disabled", qsTr("Bluetooth disconnected"), previous[address].name, "error");
+            StatusNotificationsService.notify("bluetooth_disabled", qsTr("Bluetooth disconnected"), previous[address].name, "error");
         }
     }
 

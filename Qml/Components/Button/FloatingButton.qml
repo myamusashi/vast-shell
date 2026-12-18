@@ -8,8 +8,7 @@ import AnotherRipple
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -23,7 +22,7 @@ Item {
 
     property alias          backgroundRadius: background.radius
     property bool           buttonEnabled: true
-    property color          color: Colours.m3Colors.m3PrimaryContainer
+    property color          color: ColorsService.m3Colors.m3PrimaryContainer
     property string         disabledTooltipText: ""
     property bool           hovered: hoverHandler.hovered
     property IconComponent  icon: IconComponent {}
@@ -124,14 +123,14 @@ Item {
 
         SimpleRipple {
             anchors.fill: parent
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             visible: root.isInteractive
             onStop: rePaint()
         }
 
         ParticleRipple {
             anchors.fill: parent
-            color: Colours.m3Colors.m3OutlineVariant
+            color: ColorsService.m3Colors.m3OutlineVariant
             opacity: 0.5
             particleCount: 2
             visible: root.isInteractive
@@ -152,7 +151,7 @@ Item {
         id: focusRing
 
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3Primary
+        border.color: ColorsService.m3Colors.m3Primary
         border.width: 2
         color: "transparent"
         opacity: 0
@@ -202,7 +201,7 @@ Item {
     }
 
     component IconComponent: QtObject {
-        property color  color: Colours.m3Colors.m3OnPrimaryContainer
+        property color  color: ColorsService.m3Colors.m3OnPrimaryContainer
         property string name: ""
         property int    size: root.actionButtonIconSize
     }

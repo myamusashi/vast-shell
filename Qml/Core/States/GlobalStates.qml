@@ -5,20 +5,22 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
-import Quickshell.Wayland
 import Vast.Translation
 
 import qs.Core.Configs
-import qs.Core.Utils
 import qs.Services
+import qs.Core.Utils
+import qs.Services.Notifications
+import qs.Services.Theme
 
 Singleton {
     id: root
 
     readonly property string currentLanguage: TranslationManager.currentLanguage
-    readonly property color  drawerColors: Configs.generals.transparent ? Qt.alpha(Colours.m3Colors.m3Background, Configs.generals.alpha) : Colours.m3Colors.m3Background
+    readonly property color  drawerColors: Configs.generals.transparent ? Qt.alpha(ColorsService.m3Colors.m3Background, Configs.generals.alpha) : ColorsService.m3Colors.m3Background
     readonly property bool   hasInlineReply: inlineReplyOwner !== null
     readonly property bool   hasKeyboardFocusOwner: keyboardFocus.hasOwner
+    readonly property bool   idleEnabled: IdleService.enabled
     readonly property bool   isCapsLockOSDVisible: osd.isActive("capslock")
     readonly property bool   isNumLockOSDVisible: osd.isActive("numlock")
     readonly property bool   isShellKeyboardGrabActive: isLauncherOpen || isSessionOpen || isWallpaperSwitcherOpen || (Configs.clipboard.enabled && isClipboardOpen) || hasInlineReply || isAddTodoListOpen || isEditTodoListOpen || isOverviewOpen
@@ -30,7 +32,6 @@ Singleton {
     property bool            isAddTodoListOpen: false
     property bool            isBarDropHovered: false
     property bool            isBarOpen: Configs.bar.alwaysOpenBar
-    property alias           isCapsLockOSDShow: root.isCapsLockOSDVisible
     property alias           isClipboardOpen: panel.isClipboardOpen
     property alias           isDashboardOpen: panel.isDashboardOpen
     property bool            isDragAndDropActive: false
@@ -39,7 +40,6 @@ Singleton {
     property bool            isLockscreenOpen: false // qmllint disable
     property alias           isMediaPlayerOpen: panel.isMediaPlayerOpen
     property alias           isNotificationCenterOpen: panel.isNotificationCenterOpen
-    property alias           isNumLockOSDShow: root.isNumLockOSDVisible
     property alias           isOverviewOpen: panel.isOverviewOpen
     property alias           isQuickSettingsOpen: panel.isQuickSettingsOpen
     property alias           isRecordingPanelOpen: panel.isRecordingPanelOpen
@@ -47,7 +47,6 @@ Singleton {
     property bool            isSelectionOpen: false
     property alias           isSessionOpen: panel.isSessionOpen // qmllint disable
     property alias           isSettingsOpen: panel.isSettingsOpen // qmllint disable
-    property alias           isVolumeOSDShow: root.isVolumeOSDVisible
     property alias           isWallpaperSwitcherOpen: panel.isWallpaperSwitcherOpen
     property alias           isWeatherPanelOpen: panel.isWeatherPanelOpen
     property bool            isWifiScannerOpen: true
@@ -143,7 +142,7 @@ Singleton {
         id: keyboardFocus
     }
 
-    OSDManager {
+    OsdManager {
         id: osd
     }
 
@@ -210,23 +209,6 @@ Singleton {
         }
     }
 
-    IpcHandler {
-
-        function off(): void {
-            Configs.idle.enabled = false;
-        }
-
-        function on(): void {
-            Configs.idle.enabled = true;
-        }
-
-        function status(): bool {
-            return Configs.idle.enabled;
-        }
-
-        target: "idle"
-    }
-
     Connections {
 
         function onCapsLockChanged() {
@@ -237,39 +219,7 @@ Singleton {
             root.showOSD("numlock");
         }
 
-        target: KeylockState
-    }
-
-    Instantiator {
-        model: Configs.idle.timeouts
-        delegate: IdleMonitor {
-            required property var    modelData
-
-            readonly property string onResume: modelData["on-resume"] ?? ""
-            readonly property string onTimeout: modelData["on-timeout"] ?? ""
-            readonly property int    timeoutMonitor: modelData.timeoutMonitor ?? 60
-
-            property bool            fired: false
-
-            enabled: Configs.idle.enabled
-            respectInhibitors: true
-            timeout: timeoutMonitor
-            onIsIdleChanged: {
-                if (isIdle && !fired) {
-                    fired = true;
-                    if (onTimeout)
-                        Quickshell.execDetached({
-                            command: ["sh", "-c", onTimeout]
-                        });
-                } else if (!isIdle && fired) {
-                    fired = false;
-                    if (onResume)
-                        Quickshell.execDetached({
-                            command: ["sh", "-c", onResume]
-                        });
-                }
-            }
-        }
+        target: KeylockService
     }
 
     component PanelController: QtObject {

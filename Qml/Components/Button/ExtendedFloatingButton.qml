@@ -3,12 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import AnotherRipple
-import Vast.Utils
+import Vast.Color
 
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
+import qs.Services.Theme
 
 Item {
     id: root
@@ -17,7 +16,7 @@ Item {
     readonly property bool  keyboardFocused: activeFocus
 
     property alias          backgroundRadius: background.radius
-    property color          color: Colours.m3Colors.m3Primary
+    property color          color: ColorsService.m3Colors.m3Primary
     property bool           hovered: hoverHandler.hovered
     property IconComponent  icon: IconComponent {}
     property bool           keyboardFocusable: true
@@ -27,10 +26,10 @@ Item {
     property int            paddingRight: 24
     property int            paddingTop: 10
     property bool           pressed: tapHandler.pressed
-    property color          rippleColor: Colours.m3Colors.m3OnPrimary
+    property color          rippleColor: ColorsService.m3Colors.m3OnPrimary
     property int            spacing: 8
     property string         text: ""
-    property color          textColor: Colours.m3Colors.m3OnPrimary
+    property color          textColor: ColorsService.m3Colors.m3OnPrimary
     property int            textSize: Appearance.fonts.size.normal
 
     signal                  clicked
@@ -113,7 +112,7 @@ Item {
         id: background
 
         anchors.fill: parent
-        border.color: root.outlined ? Qt.alpha(Colours.m3Colors.m3OnSurface, root.enabled ? 1.0 : 0.38) : "transparent"
+        border.color: root.outlined ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, root.enabled ? 1.0 : 0.38) : "transparent"
         border.width: root.outlined ? 1 : 0
         color: root.outlined ? "transparent" : root.backgroundColor
         radius: Appearance.rounding.normal
@@ -121,7 +120,7 @@ Item {
 
         SimpleRipple {
             anchors.fill: parent
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             xClipRadius: background.radius
             yClipRadius: background.radius
             onStop: rePaint()
@@ -141,7 +140,7 @@ Item {
         id: focusRing
 
         anchors.fill: parent
-        border.color: Colours.m3Colors.m3Primary
+        border.color: ColorsService.m3Colors.m3Primary
         border.width: 2
         color: "transparent"
         opacity: 0
@@ -157,7 +156,7 @@ Item {
         id: focusHighlight
 
         anchors.fill: parent
-        color: Qt.alpha(Colours.m3Colors.m3Primary, 0.18)
+        color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.18)
         opacity: 0
         radius: background.radius
         Behavior on opacity {
@@ -279,7 +278,7 @@ Item {
     }
 
     component IconComponent: QtObject {
-        property color  color: Colours.m3Colors.m3OnSurface
+        property color  color: ColorsService.m3Colors.m3OnSurface
         property string name: ""
         property int    size: Appearance.fonts.size.large * 1.2
     }

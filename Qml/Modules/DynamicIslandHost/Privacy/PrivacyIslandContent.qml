@@ -9,6 +9,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
+import qs.Services.Theme
 
 RowLayout {
     id: root
@@ -20,10 +21,10 @@ RowLayout {
 
     readonly property list<string> kindAppNames: {
         if (kind === "audioIn")
-            return PrivacyServices.audioInAppNames;
+            return PrivacyService.audioInAppNames;
         if (kind === "audioOut")
-            return PrivacyServices.audioOutAppNames;
-        return PrivacyServices.screenshareAppNames;
+            return PrivacyService.audioOutAppNames;
+        return PrivacyService.screenshareAppNames;
     }
     readonly property string       kindIcon: kind === "audioIn" ? "mic" : kind === "audioOut" ? "volume_up" : "videocam"
     readonly property string       kindLabel: kind === "audioIn" ? qsTr("Mic is on") : kind === "audioOut" ? qsTr("Speaker is on") : qsTr("Screen share is on")
@@ -40,7 +41,7 @@ RowLayout {
     MaterialShape {
         Layout.alignment: Qt.AlignVCenter
         animationDuration: 0
-        color: Colours.m3Colors.m3Error
+        color: ColorsService.m3Colors.m3Error
         implicitHeight: 10
         implicitWidth: 10
         shape: MaterialShape.Circle
@@ -48,7 +49,7 @@ RowLayout {
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
-        color: Colours.m3Colors.m3OnSurface
+        color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
         icon: root.kindIcon
         type: Icon.Material
@@ -56,7 +57,7 @@ RowLayout {
 
     StyledText {
         Layout.alignment: Qt.AlignVCenter
-        color: Colours.m3Colors.m3OnSurface
+        color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
         text: root.kindLabel
     }
@@ -80,7 +81,7 @@ RowLayout {
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
                 Layout.maximumWidth: 160
-                color: Colours.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.normal
                 text: parent.modelData

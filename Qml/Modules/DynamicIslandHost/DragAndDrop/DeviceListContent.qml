@@ -7,8 +7,8 @@ import QtQuick.Layouts
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 Item {
     id: root
@@ -16,13 +16,13 @@ Item {
     required property bool active
     required property var  island
 
-    readonly property int  deviceCount: KDEConnect.availableDevices.length
+    readonly property int  deviceCount: KdeConnectService.availableDevices.length
     readonly property real maxContentHeight: FileListMetrics.clampHeight(deviceCount, rowHeight, 4, 200)
     readonly property real rowHeight: 36
     readonly property real visibleHeight: maxContentHeight
 
     function               computeActiveWidth() {
-        return FileListMetrics.computeActiveWidth(KDEConnect.availableDevices, device => {
+        return FileListMetrics.computeActiveWidth(KdeConnectService.availableDevices, device => {
             deviceMetrics.text = device.name;
             return deviceMetrics.width;
         }, 180, 104, 250);
@@ -45,7 +45,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             active: root.active && root.deviceCount === 0
             sourceComponent: StyledText {
-                color: Colours.m3Colors.m3OnSurfaceVariant
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("No devices available")
             }
@@ -77,18 +77,18 @@ Item {
                 width: deviceFlickable.width
 
                 Repeater {
-                    model: KDEConnect.availableDevices
+                    model: KdeConnectService.availableDevices
 
                     ExtendedFloatingButton {
                         required property var modelData
 
                         Layout.fillWidth: true
                         color: "transparent"
-                        icon.color: Colours.m3Colors.m3Primary
+                        icon.color: ColorsService.m3Colors.m3Primary
                         icon.name: "smartphone"
                         implicitHeight: root.rowHeight - 12   // or keep 24
                         text: modelData.name
-                        textColor: Colours.m3Colors.m3Primary
+                        textColor: ColorsService.m3Colors.m3Primary
                         onClicked: {
                             root.island.selectedDevice = modelData;
                             root.island.goToConfirmation();
@@ -108,12 +108,12 @@ Item {
             Layout.alignment: Qt.AlignRight
             Layout.bottomMargin: Appearance.margin.normal
             Layout.rightMargin: Appearance.margin.normal
-            color: Qt.alpha(Colours.m3Colors.m3Primary, 0.12)
-            icon.color: Colours.m3Colors.m3Primary
+            color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.12)
+            icon.color: ColorsService.m3Colors.m3Primary
             icon.name: "arrow_back_ios_new"
             implicitHeight: 24
             text: qsTr("Back")
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: root.island.goBack()
         }
     }

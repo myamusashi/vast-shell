@@ -19,49 +19,17 @@ Singleton {
     }
 
     function              convertTo12Hour(time24) {
-        if (!time24)
+        const parsed = parse12Hour(time24);
+        if (!parsed)
             return "";
-
-        const timeStr = time24.includes(" ") ? time24.split(" ")[1] : time24;
-
-        const parts   = timeStr.split(":");
-        if (parts.length < 2)
-            return timeStr;
-
-        let hours     = parseInt(parts[0]);
-        const minutes = parts[1];
-
-        const period  = hours >= 12 ? qsTr("PM") : qsTr("AM");
-
-        if (hours === 0)
-            hours = 12;
-        else if (hours > 12)
-            hours = hours - 12;
-
-        return hours + ":" + minutes + " " + period;
+        return parsed.raw !== undefined ? parsed.raw : `${parsed.hours}:${parsed.minutes} ${parsed.period}`;
     }
 
     function              convertTo12HourCompact(time24) {
-        if (!time24)
+        const parsed = parse12Hour(time24);
+        if (!parsed)
             return "";
-
-        const timeStr = time24.includes(" ") ? time24.split(" ")[1] : time24;
-
-        const parts   = timeStr.split(":");
-        if (parts.length < 2)
-            return timeStr;
-
-        let hours     = parseInt(parts[0]);
-        const minutes = parts[1];
-
-        const period  = hours >= 12 ? qsTr("PM") : qsTr("AM");
-
-        if (hours === 0)
-            hours = 12;
-        else if (hours > 12)
-            hours = hours - 12;
-
-        return hours + period;
+        return parsed.raw !== undefined ? parsed.raw : `${parsed.hours}${parsed.period}`;
     }
 
     function              formatBattery(seconds) {
@@ -119,6 +87,28 @@ Singleton {
         return Qt.formatDateTime(date, "yyyy-MM-dd hh:mm");
     }
 
+    function              formatRelativeTime(timestamp) {
+        const date    = new Date(timestamp);
+        const seconds = Math.floor((new Date() - date) / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const hours   = Math.floor(minutes / 60);
+        const days    = Math.floor(hours / 24);
+
+        if (seconds < 60) {
+            if (seconds < 5)
+                return qsTr("just now");
+
+            return qsTr("%1 seconds ago").arg(seconds);
+        } else if (minutes < 60)
+            return minutes === 1 ? qsTr("1 minute ago") : qsTr("%1 minutes ago").arg(minutes);
+        else if (hours < 24)
+            return hours === 1 ? qsTr("1 hour ago") : qsTr("%1 hours ago").arg(hours);
+        else if (days < 30)
+            return days === 1 ? qsTr("1 day ago") : qsTr("%1 days ago").arg(days);
+        else
+            return date.toLocaleString();
+    }
+
     function              formatSize(bytes) {
         if (!(bytes >= 0))
             return "";
@@ -166,7 +156,7 @@ Singleton {
 
     function              formatTimestampRelative(timestamp) {
         const date = new Date(timestamp);
-        return timeAgoWithIfElse(date);
+        return formatRelativeTime(date);
     }
 
     function              formatTimestampShort(timestamp) {
@@ -195,25 +185,25 @@ Singleton {
         return `${day} ${month} ${year}, ${hours}:${minutes} ${period}`;
     }
 
-    function              timeAgoWithIfElse(timestamp) {
-        const date    = new Date(timestamp);
-        const seconds = Math.floor((new Date() - date) / 1000);
-        const minutes = Math.floor(seconds / 60);
-        const hours   = Math.floor(minutes / 60);
-        const days    = Math.floor(hours / 24);
-
-        if (seconds < 60) {
-            if (seconds < 5)
-                return qsTr("just now");
-
-            return qsTr("%1 seconds ago").arg(seconds);
-        } else if (minutes < 60)
-            return minutes === 1 ? qsTr("1 minute ago") : qsTr("%1 minutes ago").arg(minutes);
-        else if (hours < 24)
-            return hours === 1 ? qsTr("1 hour ago") : qsTr("%1 hours ago").arg(hours);
-        else if (days < 30)
-            return days === 1 ? qsTr("1 day ago") : qsTr("%1 days ago").arg(days);
-        else
-            return date.toLocaleString();
+    function              parse12Hour(time24) {
+        if (!time24)
+            return null;
+        const timeStr = time24.includes(" ") ? time24.split(" ")[1] : time24;
+        const parts   = timeStr.split(":");
+        if (parts.length < 2)
+            return {
+                raw: timeStr
+            };
+        let hours    = parseInt(parts[0]);
+        const period = hours >= 12 ? qsTr("PM") : qsTr("AM");
+        if (hours === 0)
+            hours = 12;
+        else if (hours > 12)
+            hours -= 12;
+        return {
+            hours: hours,
+            minutes: parts[1],
+            period: period
+        };
     }
 }

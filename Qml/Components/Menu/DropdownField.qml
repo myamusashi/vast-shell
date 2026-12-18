@@ -4,10 +4,9 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Components.Base
-import qs.Components.Menu
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -46,13 +45,13 @@ Item {
         id: fieldSurface
 
         anchors.fill: parent
-        border.color: Qt.alpha(Colours.m3Colors.m3Outline, 0.5)
+        border.color: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.5)
         border.width: 1
-        color: Colours.m3Colors.m3Surface
+        color: ColorsService.m3Colors.m3Surface
         radius: Appearance.rounding.normal
     }
 
-    MArea {
+    RippleMouseArea {
         layerRadius: Appearance.rounding.large
         onClicked: {
             if (dropdownMenu.opened)
@@ -71,7 +70,7 @@ Item {
             StyledText {
                 Layout.alignment: Qt.AlignVCenter
                 Layout.fillWidth: true
-                color: root.currentIndex < 0 ? Colours.m3Colors.m3OnSurfaceVariant : Colours.m3Colors.m3OnSurface
+                color: root.currentIndex < 0 ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.normal
                 font.weight: Font.Medium
@@ -90,7 +89,7 @@ Item {
 
                 Icon {
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.extraLarge
                     horizontalAlignment: Text.AlignHCenter
                     icon: "keyboard_arrow_down"

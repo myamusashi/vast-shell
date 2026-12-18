@@ -4,12 +4,12 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Services
+import qs.Services.KdeConnect
 
 Item {
     id: root
 
-    property real islandRadius: DragAndDropServices.currentState > DragAndDropServices.State.Dragging ? Appearance.rounding.normal : Appearance.rounding.full
+    property real islandRadius: DragAndDropService.currentState > DragAndDropService.State.Dragging ? Appearance.rounding.normal : Appearance.rounding.full
 
     anchors.fill: parent
     implicitHeight: {
@@ -26,25 +26,25 @@ Item {
 
         anchors.fill: parent
         onDropped: drop => {
-            if (DragAndDropServices.currentState !== DragAndDropServices.State.Dragging)
+            if (DragAndDropService.currentState !== DragAndDropService.State.Dragging)
                 return;
             var incoming = [];
             for (var i = 0; i < drop.urls.length; i++)
                 incoming.push(String(drop.urls[i]).replace("file://", ""));
-            DragAndDropServices.droppedFiles = DragAndDropServices.droppedFiles.concat(incoming);
-            DragAndDropServices.currentState = DragAndDropServices.State.FilesDropped;
+            DragAndDropService.droppedFiles = DragAndDropService.droppedFiles.concat(incoming);
+            DragAndDropService.currentState = DragAndDropService.State.FilesDropped;
         }
         onEntered: drag => {
-            if (drag.hasUrls && (DragAndDropServices.currentState === DragAndDropServices.State.Idle || DragAndDropServices.currentState === DragAndDropServices.State.FilesDropped))
-                DragAndDropServices.currentState = DragAndDropServices.State.Dragging;
+            if (drag.hasUrls && (DragAndDropService.currentState === DragAndDropService.State.Idle || DragAndDropService.currentState === DragAndDropService.State.FilesDropped))
+                DragAndDropService.currentState = DragAndDropService.State.Dragging;
         }
         onExited: {
-            if (DragAndDropServices.currentState === DragAndDropServices.State.Dragging)
-                DragAndDropServices.currentState = DragAndDropServices.droppedFiles.length > 0 ? DragAndDropServices.State.FilesDropped : DragAndDropServices.State.Idle;
+            if (DragAndDropService.currentState === DragAndDropService.State.Dragging)
+                DragAndDropService.currentState = DragAndDropService.droppedFiles.length > 0 ? DragAndDropService.State.FilesDropped : DragAndDropService.State.Idle;
         }
         onPositionChanged: drag => {
-            if (!drag.hasUrls && DragAndDropServices.currentState === DragAndDropServices.State.Dragging)
-                DragAndDropServices.currentState = DragAndDropServices.droppedFiles.length > 0 ? DragAndDropServices.State.FilesDropped : DragAndDropServices.State.Idle;
+            if (!drag.hasUrls && DragAndDropService.currentState === DragAndDropService.State.Dragging)
+                DragAndDropService.currentState = DragAndDropService.droppedFiles.length > 0 ? DragAndDropService.State.FilesDropped : DragAndDropService.State.Idle;
         }
     }
 
@@ -53,19 +53,19 @@ Item {
 
         anchors.fill: parent
         currentIndex: {
-            switch (DragAndDropServices.currentState) {
-            case DragAndDropServices.State.Idle:
-            case DragAndDropServices.State.Dragging:
+            switch (DragAndDropService.currentState) {
+            case DragAndDropService.State.Idle:
+            case DragAndDropService.State.Dragging:
                 return 0;
-            case DragAndDropServices.State.FilesDropped:
+            case DragAndDropService.State.FilesDropped:
                 return 1;
-            case DragAndDropServices.State.SelectingDevice:
+            case DragAndDropService.State.SelectingDevice:
                 return 2;
-            case DragAndDropServices.State.ConfirmDevice:
+            case DragAndDropService.State.ConfirmDevice:
                 return 3;
-            case DragAndDropServices.State.Transferring:
+            case DragAndDropService.State.Transferring:
                 return 4;
-            case DragAndDropServices.State.Completed:
+            case DragAndDropService.State.Completed:
                 return 5;
             default:
                 return 0;
@@ -73,32 +73,32 @@ Item {
         }
 
         DraggingContent {
-            active: DragAndDropServices.isDragging
+            active: DragAndDropService.isDragging
         }
 
         FilesDroppedContent {
-            active: DragAndDropServices.isFilesDropped
-            island: DragAndDropServices
+            active: DragAndDropService.isFilesDropped
+            island: DragAndDropService
         }
 
         DeviceListContent {
-            active: DragAndDropServices.isSelectingDevice
-            island: DragAndDropServices
+            active: DragAndDropService.isSelectingDevice
+            island: DragAndDropService
         }
 
         ConfirmDeviceContent {
-            active: DragAndDropServices.isConfirmDevice
-            island: DragAndDropServices
+            active: DragAndDropService.isConfirmDevice
+            island: DragAndDropService
         }
 
         ProgressContent {
-            active: DragAndDropServices.isTransferring
-            island: DragAndDropServices
+            active: DragAndDropService.isTransferring
+            island: DragAndDropService
         }
 
         DoneContent {
-            active: DragAndDropServices.isCompleted
-            island: DragAndDropServices
+            active: DragAndDropService.isCompleted
+            island: DragAndDropService
         }
     }
 }

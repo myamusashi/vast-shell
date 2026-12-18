@@ -3,10 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
+import qs.Components.Base
 import qs.Core.Utils
-import qs.Services
-
-import "../Base"
+import qs.Services.Theme
 
 StyledRect {
     id: root
@@ -20,7 +19,7 @@ StyledRect {
     property real          barWidth: root.width * 0.35
     property alias         condition: root.visible
     property alias         cornerRadius: background.radius
-    property color         indicatorColor: Colours.m3Colors.m3Primary
+    property color         indicatorColor: ColorsService.m3Colors.m3Primary
     property alias         trackColor: background.color
     property real          waveAmplitude: 0
     property real          waveAnimationPhase: 0
@@ -35,7 +34,7 @@ StyledRect {
         id: background
 
         anchors.fill: parent
-        color: Colours.m3Colors.m3SurfaceContainerHighest
+        color: ColorsService.m3Colors.m3SurfaceContainerHighest
         radius: 2
     }
 

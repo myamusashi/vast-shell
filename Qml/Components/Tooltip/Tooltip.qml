@@ -7,7 +7,7 @@ import Quickshell.Wayland
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Scope {
     id: root
@@ -222,7 +222,7 @@ Scope {
                 readonly property real effectiveMaxWidth: root.maxWidth
 
                 anchors.fill: parent
-                color: Colours.m3Colors.m3InverseSurface
+                color: ColorsService.m3Colors.m3InverseSurface
                 implicitHeight: Math.ceil(Math.max(24, label.implicitHeight + 8))
                 implicitWidth: Math.ceil(Math.min(effectiveMaxWidth, Math.max(40, label.implicitWidth + 16)))
                 opacity: root.shown && tooltipWindow.appeared ? 1 : 0
@@ -242,7 +242,7 @@ Scope {
                     id: label
 
                     anchors.centerIn: parent
-                    color: Colours.m3Colors.m3InverseOnSurface
+                    color: ColorsService.m3Colors.m3InverseOnSurface
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.fonts.size.small
                     maximumLineCount: 1

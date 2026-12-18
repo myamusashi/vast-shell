@@ -6,25 +6,24 @@ import QtQuick.Layouts
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 GridLayout {
     id: connectedGrid
 
     property bool  checkable: false
-    property color checkedColor: Colours.m3Colors.m3SecondaryContainer
+    property color checkedColor: ColorsService.m3Colors.m3SecondaryContainer
     property int   checkedIndex: -1
-    property color checkedTextColor: Colours.m3Colors.m3OnSecondaryContainer
-    property color hoverColor: Qt.alpha(Colours.m3Colors.m3SecondaryContainer, 0.45)
+    property color checkedTextColor: ColorsService.m3Colors.m3OnSecondaryContainer
+    property color hoverColor: Qt.alpha(ColorsService.m3Colors.m3SecondaryContainer, 0.45)
     property int   iconType: Icon.Weather
-    property color idleColor: Colours.m3Colors.m3SurfaceContainerHigh
+    property color idleColor: ColorsService.m3Colors.m3SurfaceContainerHigh
     property real  innerRadius: 4
     property bool  interactive: true
     property var   model: []
     property real  outerRadius: 28
-    property color pressedColor: Qt.alpha(Colours.m3Colors.m3SecondaryContainer, 0.6)
-    property color textColor: Colours.m3Colors.m3OnSurfaceVariant
+    property color pressedColor: Qt.alpha(ColorsService.m3Colors.m3SecondaryContainer, 0.6)
+    property color textColor: ColorsService.m3Colors.m3OnSurfaceVariant
 
     signal         buttonClicked(int buttonIndex)
 

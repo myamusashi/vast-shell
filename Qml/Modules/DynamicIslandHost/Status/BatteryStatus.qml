@@ -5,12 +5,13 @@ import Quickshell
 import Quickshell.Services.UPower
 
 import qs.Services
+import qs.Services.Notifications
 
 Scope {
     id: root
 
     // Reference Battery so the singleton initializes at startup and monitors criticalLevel.
-    readonly property bool      charging: Battery.charging
+    readonly property bool      charging: BatteryService.charging
     readonly property var       device: UPower.displayDevice
     readonly property int       deviceState: root.device ? root.device.state : UPowerDeviceState.Unknown
     readonly property list<int> lowThresholds: [20, 10, 5]
@@ -30,7 +31,7 @@ Scope {
         if (root.levelCrossed(root.percentage) < 0)
             return;
 
-        StatusNotifications.notify("battery_alert", qsTr("Battery low"), root.percentage + "%", "error");
+        StatusNotificationsService.notify("battery_alert", qsTr("Battery low"), root.percentage + "%", "error");
     }
 
     function                    handleState(previous, next) {
@@ -40,13 +41,13 @@ Scope {
             return;
 
         if (next === UPowerDeviceState.FullyCharged) {
-            StatusNotifications.notify("battery_full", qsTr("Battery full"), root.percentage + "%", "success");
+            StatusNotificationsService.notify("battery_full", qsTr("Battery full"), root.percentage + "%", "success");
             return;
         }
         if (root.isPlugged(next) && !root.isPlugged(previous)) {
-            StatusNotifications.notify("bolt", qsTr("Charging started"), root.percentage + "%", "success");
+            StatusNotificationsService.notify("bolt", qsTr("Charging started"), root.percentage + "%", "success");
         } else if (!root.isPlugged(next) && root.isPlugged(previous)) {
-            StatusNotifications.notify("power", qsTr("Charging stopped"), root.percentage + "%", "primary");
+            StatusNotificationsService.notify("power", qsTr("Charging stopped"), root.percentage + "%", "primary");
         }
     }
 

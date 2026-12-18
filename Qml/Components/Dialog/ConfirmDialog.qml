@@ -4,7 +4,7 @@ import QtQuick
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 DialogBox {
     id: root
@@ -20,7 +20,7 @@ DialogBox {
     body: Component {
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.normal
             text: root.bodyText
             wrapMode: Text.WordWrap
@@ -29,7 +29,7 @@ DialogBox {
     header: Component {
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.DemiBold
             text: root.title

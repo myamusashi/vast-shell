@@ -2,9 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
 import qs.Components.Base
+import qs.Services.Theme
 
 ColumnLayout {
     id: root
@@ -22,7 +21,7 @@ ColumnLayout {
         Icon {
             id: iconItem
 
-            color: Colours.m3Colors.m3Green
+            color: ColorsService.m3Colors.m3Green
             font.pixelSize: Appearance.fonts.size.large * 1.5
             icon: ""
         }
@@ -30,7 +29,7 @@ ColumnLayout {
         StyledText {
             id: textItem
 
-            color: Colours.m3Colors.m3Green
+            color: ColorsService.m3Colors.m3Green
             font.pixelSize: Appearance.fonts.size.large * 1.2
             text: ""
         }
@@ -42,7 +41,7 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Colours.m3Colors.m3Green
+        color: ColorsService.m3Colors.m3Green
         implicitHeight: 1
     }
 }

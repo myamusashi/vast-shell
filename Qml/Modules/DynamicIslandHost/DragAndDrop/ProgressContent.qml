@@ -7,7 +7,8 @@ import qs.Components.Feedback
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 Item {
     id: root
@@ -19,7 +20,7 @@ Item {
     readonly property int    indicatorSize: 36
     readonly property string statusText: {
         if (root.island.watchingTransfer)
-            return qsTr("%1% of %2").arg(root.island.maxPercent).arg(KDEConnectTransfer.sizeText);
+            return qsTr("%1% of %2").arg(root.island.maxPercent).arg(KdeConnectTransferTracker.sizeText);
         return handedCount < root.island.totalCount ? qsTr("Sending %1 of %2…").arg(handedCount).arg(root.island.totalCount) : qsTr("Transferring…");
     }
     readonly property int    statusWidth: Math.max(sendingMetrics.width, transferringMetrics.width)
@@ -59,17 +60,17 @@ Item {
 
         CircleWaveProgress {
             Layout.alignment: Qt.AlignLeft
-            activeColor: Colours.m3Colors.m3Primary
+            activeColor: ColorsService.m3Colors.m3Primary
             implicitHeight: root.indicatorSize
             implicitWidth: root.indicatorSize
-            inactiveColor: Colours.m3Colors.m3OnSurfaceVariant
+            inactiveColor: ColorsService.m3Colors.m3OnSurfaceVariant
             progress: root.island.maxPercent / 100
             visible: root.island.watchingTransfer
         }
 
         StyledText {
             Layout.preferredWidth: root.statusWidth
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             elide: Text.ElideRight
             font.pixelSize: Appearance.fonts.size.normal
             text: root.statusText
@@ -81,12 +82,12 @@ Item {
 
         ExtendedFloatingButton {
             Layout.preferredWidth: implicitWidth
-            color: Qt.alpha(Colours.m3Colors.m3Error, 0.12)
+            color: Qt.alpha(ColorsService.m3Colors.m3Error, 0.12)
             enabled: !root.island.watchingTransfer
             implicitHeight: 28
             opacity: root.island.watchingTransfer ? 0 : 1
             text: qsTr("Stop sending")
-            textColor: Colours.m3Colors.m3Error
+            textColor: ColorsService.m3Colors.m3Error
             Behavior on opacity {
                 NAnim {
                     duration: Appearance.animations.durations.small

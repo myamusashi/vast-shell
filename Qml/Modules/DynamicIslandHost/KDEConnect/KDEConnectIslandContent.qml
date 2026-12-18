@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Services
+import qs.Services.KdeConnect
 
 Item {
     id: root
@@ -25,16 +25,16 @@ Item {
         id: stackLayout
 
         anchors.fill: parent
-        currentIndex: KDEConnectReceive.isReceiving ? 0 : 1
+        currentIndex: KdeConnectReceiveService.isReceiving ? 0 : 1
 
         ReceivingContent {
-            active: KDEConnectReceive.isReceiving
-            island: KDEConnectReceive
+            active: KdeConnectReceiveService.isReceiving
+            island: KdeConnectReceiveService
         }
 
         ReceivedContent {
-            active: KDEConnectReceive.isReceived
-            island: KDEConnectReceive
+            active: KdeConnectReceiveService.isReceived
+            island: KdeConnectReceiveService
         }
     }
 }

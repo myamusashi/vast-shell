@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Switch {
     id: root
@@ -36,13 +36,13 @@ Switch {
             when: !root.checked && !root.down
 
             PropertyChanges {
-                border.color: Colours.m3Colors.m3Outline
-                color: Colours.m3Colors.m3SurfaceContainerHighest
+                border.color: ColorsService.m3Colors.m3Outline
+                color: ColorsService.m3Colors.m3SurfaceContainerHighest
                 target: track
             }
 
             PropertyChanges {
-                color: Colours.m3Colors.m3Outline
+                color: ColorsService.m3Colors.m3Outline
                 height: 16
                 target: handle
                 width: 16
@@ -55,12 +55,12 @@ Switch {
 
             PropertyChanges {
                 border.color: "transparent"
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 target: track
             }
 
             PropertyChanges {
-                color: Colours.m3Colors.m3OnPrimary
+                color: ColorsService.m3Colors.m3OnPrimary
                 height: 24
                 target: handle
                 width: 28
@@ -72,13 +72,13 @@ Switch {
             when: root.down && !root.checked
 
             PropertyChanges {
-                border.color: Colours.m3Colors.m3Outline
-                color: Colours.m3Colors.m3SurfaceContainerHighest
+                border.color: ColorsService.m3Colors.m3Outline
+                color: ColorsService.m3Colors.m3SurfaceContainerHighest
                 target: track
             }
 
             PropertyChanges {
-                color: Colours.m3Colors.m3Outline
+                color: ColorsService.m3Colors.m3Outline
                 height: 28
                 target: handle
                 width: 28
@@ -91,12 +91,12 @@ Switch {
 
             PropertyChanges {
                 border.color: "transparent"
-                color: Colours.m3Colors.m3Primary
+                color: ColorsService.m3Colors.m3Primary
                 target: track
             }
 
             PropertyChanges {
-                color: Colours.m3Colors.m3OnPrimary
+                color: ColorsService.m3Colors.m3OnPrimary
                 height: 28
                 target: handle
                 width: 28

@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
-import qs.Services
+import qs.Services.Notifications
 
 Scope {
     id: root
@@ -29,7 +29,7 @@ Scope {
         if (root.wifiName !== "") {
             root.awaitingSsid = false;
             ssidTimer.stop();
-            StatusNotifications.notify("wifi", qsTr("WiFi connected"), root.wifiName, "success");
+            StatusNotificationsService.notify("wifi", qsTr("WiFi connected"), root.wifiName, "success");
             return;
         }
         if (root.awaitingSsid)
@@ -55,15 +55,15 @@ Scope {
             } else {
                 root.awaitingSsid = false;
                 ssidTimer.stop();
-                StatusNotifications.notify("wifi_off", qsTr("WiFi disconnected"), "", "error");
+                StatusNotificationsService.notify("wifi_off", qsTr("WiFi disconnected"), "", "error");
             }
         }
         if (root.isEthernetConnected !== root.ethernetWasConnected) {
             root.ethernetWasConnected = root.isEthernetConnected;
             if (root.isEthernetConnected)
-                StatusNotifications.notify("lan", qsTr("Ethernet connected"), "", "success");
+                StatusNotificationsService.notify("lan", qsTr("Ethernet connected"), "", "success");
             else
-                StatusNotifications.notify("settings_ethernet", qsTr("Ethernet disconnected"), "", "error");
+                StatusNotificationsService.notify("settings_ethernet", qsTr("Ethernet disconnected"), "", "error");
         }
     }
 
@@ -88,7 +88,7 @@ Scope {
                 root.announceWifi();
                 return;
             }
-            StatusNotifications.notify("wifi", qsTr("WiFi connected"), "", "success");
+            StatusNotificationsService.notify("wifi", qsTr("WiFi connected"), "", "success");
         }
     }
 

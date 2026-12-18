@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -33,7 +33,7 @@ Item {
 
                     property int          stagger: index * 90
 
-                    color: Colours.m3Colors.m3Green
+                    color: ColorsService.m3Colors.m3Green
                     height: 8
                     radius: width / 2
                     width: 8
@@ -58,7 +58,7 @@ Item {
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurface
+            color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.normal
             text: qsTr("Drop files here")
         }

@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 import qs.Core.Configs
-import qs.Core.Utils // qmllint disable
+import qs.Core.Utils
 
 Singleton {
     id: root

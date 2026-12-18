@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell.Widgets
 
 import qs.Core.Configs
-import qs.Components.Base.DrawerComponents
+import qs.Components.Drawer
 
 WrapperItem {
     id: root

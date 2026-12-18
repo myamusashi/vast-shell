@@ -6,15 +6,15 @@ import Quickshell
 import QtCore
 import Qt.labs.folderlistmodel
 import Vast.Search
-import Vast.Utils
+import Vast.Portal
 
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Components.Base
 import qs.Components.Tooltip
-import qs.Services
-
-import "components"
+import qs.Components.Dialog.FileDialog.Components
+import qs.Components.Input
+import qs.Services.Theme
 
 Scope {
     id: root
@@ -188,7 +188,7 @@ Scope {
                     clearSearch();
             }
 
-            color: Colours.m3Colors.m3Surface
+            color: ColorsService.m3Colors.m3Surface
             implicitHeight: 520
             implicitWidth: 800
             minimumSize: Qt.size(560, 400)
@@ -285,7 +285,7 @@ Scope {
 
                     Layout.fillWidth: true
                     clip: true
-                    color: Colours.m3Colors.m3SurfaceContainer
+                    color: ColorsService.m3Colors.m3SurfaceContainer
                     implicitHeight: root.searchVisible ? 52 : 0
                     visible: root.searchVisible
                     Behavior on implicitHeight {
@@ -298,7 +298,7 @@ Scope {
                         anchors.rightMargin: Appearance.margin.normal
 
                         Icon {
-                            color: Colours.m3Colors.m3OnSurfaceVariant
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.medium
                             icon: "search"
                         }
@@ -364,7 +364,7 @@ Scope {
 
                         Layout.fillHeight: true
                         Layout.preferredWidth: 200
-                        color: Colours.m3Colors.m3SurfaceContainerHigh
+                        color: ColorsService.m3Colors.m3SurfaceContainerHigh
                         visible: fileListView.hasSelection && !fileListView.currentIsFolder && imageFileSelected
 
                         ColumnLayout {
@@ -374,7 +374,7 @@ Scope {
 
                             StyledText {
                                 Layout.alignment: Qt.AlignHCenter
-                                color: Colours.m3Colors.m3OnSurface
+                                color: ColorsService.m3Colors.m3OnSurface
                                 font.bold: true
                                 font.pixelSize: Appearance.fonts.size.normal
                                 text: qsTr("Preview")
@@ -403,7 +403,7 @@ Scope {
                                     id: previewFileName
 
                                     Layout.fillWidth: true
-                                    color: Colours.m3Colors.m3OnSurface
+                                    color: ColorsService.m3Colors.m3OnSurface
                                     elide: Text.ElideRight
                                     font.pixelSize: Appearance.fonts.size.small
                                     text: previewPanel.fileName
@@ -416,13 +416,13 @@ Scope {
                                 }
 
                                 StyledText {
-                                    color: Colours.m3Colors.m3OnSurfaceVariant
+                                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                                     font.pixelSize: Appearance.fonts.size.small
                                     text: FormatTimeUtils.formatSize(previewPanel.fileSize)
                                 }
 
                                 StyledText {
-                                    color: Colours.m3Colors.m3OnSurfaceVariant
+                                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                                     font.pixelSize: Appearance.fonts.size.small
                                     text: previewPanel.fileModifiedText
                                 }

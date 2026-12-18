@@ -6,7 +6,8 @@ import QtQuick.Layouts
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 Item {
     id: root
@@ -17,21 +18,21 @@ Item {
     readonly property real   contentHeight: 44
     readonly property string detailText: {
         switch (outcome) {
-        case DragAndDropServices.Outcome.Sent:
+        case DragAndDropService.Outcome.Sent:
             return "";
-        case DragAndDropServices.Outcome.Partial:
+        case DragAndDropService.Outcome.Partial:
             return qsTr("%1 not sent").arg(root.islandService.notSentCount);
-        case DragAndDropServices.Outcome.Cancelled:
+        case DragAndDropService.Outcome.Cancelled:
             return qsTr("nothing was sent");
-        case DragAndDropServices.Outcome.Interrupted:
+        case DragAndDropService.Outcome.Interrupted:
             return qsTr("the device stopped responding");
         default:
             switch (failure) {
-            case DragAndDropServices.Failure.Unreachable:
+            case DragAndDropService.Failure.Unreachable:
                 return qsTr("%1 is unreachable").arg(root.deviceName);
-            case DragAndDropServices.Failure.Missing:
+            case DragAndDropService.Failure.Missing:
                 return qsTr("some files are no longer available");
-            case DragAndDropServices.Failure.Unreadable:
+            case DragAndDropService.Failure.Unreadable:
                 return qsTr("some files could not be read");
             default:
                 return qsTr("transfer failed");
@@ -42,13 +43,13 @@ Item {
     readonly property int    failure: root.islandService.failure
     readonly property string headlineText: {
         switch (outcome) {
-        case DragAndDropServices.Outcome.Sent:
+        case DragAndDropService.Outcome.Sent:
             return qsTr("Handed to %1").arg(root.deviceName);
-        case DragAndDropServices.Outcome.Partial:
+        case DragAndDropService.Outcome.Partial:
             return qsTr("Handed %1 of %2 to %3").arg(root.islandService.sentCount).arg(root.islandService.totalCount).arg(root.deviceName);
-        case DragAndDropServices.Outcome.Cancelled:
+        case DragAndDropService.Outcome.Cancelled:
             return qsTr("Stopped");
-        case DragAndDropServices.Outcome.Interrupted:
+        case DragAndDropService.Outcome.Interrupted:
             return qsTr("Transfer ended at %1%").arg(root.islandService.maxPercent);
         default:
             return qsTr("Couldn't send to %1").arg(root.deviceName);
@@ -58,25 +59,25 @@ Item {
     readonly property int    outcome: root.islandService.outcome
     readonly property color  outcomeColor: {
         switch (outcome) {
-        case DragAndDropServices.Outcome.Sent:
-            return Colours.m3Colors.m3Green;
-        case DragAndDropServices.Outcome.Partial:
-            return Colours.m3Colors.m3Tertiary;
-        case DragAndDropServices.Outcome.Interrupted:
-            return Colours.m3Colors.m3Tertiary;
+        case DragAndDropService.Outcome.Sent:
+            return ColorsService.m3Colors.m3Green;
+        case DragAndDropService.Outcome.Partial:
+            return ColorsService.m3Colors.m3Tertiary;
+        case DragAndDropService.Outcome.Interrupted:
+            return ColorsService.m3Colors.m3Tertiary;
         default:
-            return Colours.m3Colors.m3Error;
+            return ColorsService.m3Colors.m3Error;
         }
     }
     readonly property string outcomeIcon: {
         switch (outcome) {
-        case DragAndDropServices.Outcome.Sent:
+        case DragAndDropService.Outcome.Sent:
             return "check_circle";
-        case DragAndDropServices.Outcome.Partial:
+        case DragAndDropService.Outcome.Partial:
             return "warning";
-        case DragAndDropServices.Outcome.Cancelled:
+        case DragAndDropService.Outcome.Cancelled:
             return "cancel";
-        case DragAndDropServices.Outcome.Interrupted:
+        case DragAndDropService.Outcome.Interrupted:
             return "warning";
         default:
             return "error";
@@ -99,12 +100,12 @@ Item {
             icon.name: root.outcomeIcon
             icon.size: Appearance.fonts.size.extraLarge
             text: root.headlineText
-            textColor: Colours.m3Colors.m3OnSurface
+            textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {}
         }
 
         StyledText {
-            color: Colours.m3Colors.m3OnSurfaceVariant
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.small
             text: root.detailText
             visible: root.detailText !== ""

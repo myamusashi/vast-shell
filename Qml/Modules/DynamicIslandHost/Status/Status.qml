@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
-import qs.Components.Feedback
-import qs.Services
+import qs.Modules.DynamicIslandHost
+import qs.Services.Notifications
 
 Scope {
     id: root
@@ -24,10 +24,10 @@ Scope {
     IslandHost {
         content: islandContent
         propertyName: "islandContent"
-        service: StatusNotifications
+        service: StatusNotificationsService
     }
 
     // Observers run before IslandHost binds the content, so anything they
     // queued at startup is promoted once the binding is live.
-    Component.onCompleted: StatusNotifications.promoteIfIdle()
+    Component.onCompleted: StatusNotificationsService.promoteIfIdle()
 }

@@ -5,7 +5,7 @@ import QtQuick
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -13,8 +13,8 @@ Item {
     readonly property real radius: Math.max(0, Math.min(width, height) * 0.5 - strokeHalfWidth - waveAmplitude - padding)
     readonly property real strokeHalfWidth: strokeWidth * 0.5
 
-    property color         activeColor: Colours.m3Colors.m3Primary
-    property color         inactiveColor: Colours.m3Colors.m3OnSurfaceVariant
+    property color         activeColor: ColorsService.m3Colors.m3Primary
+    property color         inactiveColor: ColorsService.m3Colors.m3OnSurfaceVariant
     property real          padding: 2.0
     property real          progress: 0.0
     property real          strokeWidth: 3.0

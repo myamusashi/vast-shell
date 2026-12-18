@@ -2,10 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
+import qs.Components.Base
 import qs.Core.Utils
-import qs.Services
-
-import "../Base"
+import qs.Services.Theme
 
 Item {
     id: root
@@ -28,7 +27,7 @@ Item {
 
     property alias         animation: progressAnimation
     property alias         animationDuration: progressAnimation.duration
-    property color         borderColor: Colours.m3Colors.m3Primary
+    property color         borderColor: ColorsService.m3Colors.m3Primary
     property real          borderWidth: 2.0
     property real          progress: 1.0
     property real          radius: source?.radius ?? 0

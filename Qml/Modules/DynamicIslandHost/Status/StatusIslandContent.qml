@@ -6,25 +6,25 @@ import M3Shapes
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Notifications
+import qs.Services.Theme
 
 RowLayout {
     id: root
 
-    readonly property var   notification: StatusNotifications.notification
+    readonly property var   notification: StatusNotificationsService.notification
     readonly property color toneColor: root.toneColorFor(root.notification.tone)
 
     property real           islandRadius: Appearance.rounding.full
 
     function                toneColorFor(tone) {
         if (tone === "error")
-            return Colours.m3Colors.m3Error;
+            return ColorsService.m3Colors.m3Error;
         if (tone === "success")
-            return Colours.m3Colors.m3Green;
+            return ColorsService.m3Colors.m3Green;
         if (tone === "primary")
-            return Colours.m3Colors.m3Primary;
-        return Colours.m3Colors.m3OnSurface;
+            return ColorsService.m3Colors.m3Primary;
+        return ColorsService.m3Colors.m3OnSurface;
     }
 
     implicitHeight: childrenRect.height + Appearance.spacing.normal
@@ -55,7 +55,7 @@ RowLayout {
 
     StyledText {
         Layout.alignment: Qt.AlignVCenter
-        color: Colours.m3Colors.m3OnSurface
+        color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
         text: root.notification.title ?? ""
     }
@@ -63,7 +63,7 @@ RowLayout {
     StyledText {
         Layout.alignment: Qt.AlignVCenter
         Layout.maximumWidth: 200
-        color: Colours.m3Colors.m3OnSurfaceVariant
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.normal
         text: root.notification.subtitle ?? ""

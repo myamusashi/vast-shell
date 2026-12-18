@@ -5,7 +5,7 @@ import QtQuick.Controls
 
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Slider {
     id: slider
@@ -15,10 +15,10 @@ Slider {
     readonly property int  stepCount: slider.pressed ? Math.ceil(width / 2.0) : Math.ceil(width / 0.6)
 
     property bool          active: true
-    property color         activeColor: Colours.m3Colors.m3Primary
+    property color         activeColor: ColorsService.m3Colors.m3Primary
     property real          effectiveWaveRamp: slider.waveRamp
     property bool          enableWave: true
-    property color         inactiveColor: Colours.m3Colors.m3SecondaryContainer
+    property color         inactiveColor: ColorsService.m3Colors.m3SecondaryContainer
     property int           separatorWidth: 8
 
     // Wavy

@@ -3,14 +3,14 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
-import qs.Components.Feedback
 import qs.Core.States
-import qs.Services
+import qs.Modules.DynamicIslandHost
+import qs.Services.KdeConnect
 
 Scope {
     Component.onCompleted: {
         if (GlobalStates.isDragAndDropActive)
-            DragAndDropServices.openIsland();
+            DragAndDropService.openIsland();
     }
 
     Component {
@@ -22,16 +22,16 @@ Scope {
     IslandHost {
         content: islandContent
         propertyName: "islandContent"
-        service: DragAndDropServices
+        service: DragAndDropService
     }
 
     Connections {
 
         function onIslandContentChanged(): void {
             if (GlobalStates.isDragAndDropActive)
-                DragAndDropServices.openIsland();
+                DragAndDropService.openIsland();
         }
 
-        target: DragAndDropServices
+        target: DragAndDropService
     }
 }

@@ -6,8 +6,8 @@ import QtQuick.Controls
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.KdeConnect
+import qs.Services.Theme
 
 Item {
     id: root
@@ -24,7 +24,7 @@ Item {
     implicitWidth: FileListMetrics.clampWidth(fileNameMaxWidth + 80, 220, Number.POSITIVE_INFINITY)
 
     StyledText {
-        color: Colours.m3Colors.m3OnSurface
+        color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
         font.weight: Font.DemiBold
         text: qsTr("%1 file(s)").arg(root.fileCount)
@@ -69,7 +69,7 @@ Item {
                 delegate: StyledText {
                     required property var modelData
 
-                    color: Colours.m3Colors.m3OnSurfaceVariant
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
                     elide: Text.ElideMiddle
                     font.pixelSize: Appearance.fonts.size.small
                     horizontalAlignment: Text.AlignHCenter
@@ -84,7 +84,7 @@ Item {
         color: "transparent"
         implicitHeight: 28
         text: qsTr("Next")
-        textColor: Colours.m3Colors.m3Primary
+        textColor: ColorsService.m3Colors.m3Primary
         visible: root.active
         onClicked: root.island.goToDeviceSelection()
 

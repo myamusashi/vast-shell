@@ -5,8 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -23,11 +22,11 @@ Item {
     property bool          fillWidth: false
     property var           model: []
     property var           reportedSegmentWidths: []
-    property color         selectedColor: Colours.m3Colors.m3SecondaryContainer
-    property color         selectedContentColor: Colours.m3Colors.m3OnSecondaryContainer
+    property color         selectedColor: ColorsService.m3Colors.m3SecondaryContainer
+    property color         selectedContentColor: ColorsService.m3Colors.m3OnSecondaryContainer
     property int           textSize: Appearance.fonts.size.normal
-    property color         unselectedColor: Colours.m3Colors.m3SurfaceContainerHigh
-    property color         unselectedContentColor: Colours.m3Colors.m3OnSurfaceVariant
+    property color         unselectedColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+    property color         unselectedContentColor: ColorsService.m3Colors.m3OnSurfaceVariant
 
     signal                 clicked(int index)
 
@@ -151,7 +150,7 @@ Item {
             id: focusRing
 
             anchors.fill: parent
-            border.color: Colours.m3Colors.m3Primary
+            border.color: ColorsService.m3Colors.m3Primary
             border.width: 2
             bottomLeftRadius: segmentBackground.bottomLeftRadius
             bottomRightRadius: segmentBackground.bottomRightRadius

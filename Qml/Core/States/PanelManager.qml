@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
-import qs.Components.Base
 import qs.Core.Configs
 
 Scope {
@@ -88,9 +87,10 @@ Scope {
     }
 
     Behavior on reservedBottomSpace {
-        NAnim {
+        NumberAnimation {
             duration: Appearance.animations.durations.expressiveDefaultSpatial
             easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+            easing.type: Easing.BezierSpline
         }
     }
     onIsDashboardOpenChanged: {

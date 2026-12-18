@@ -6,7 +6,7 @@ import Quickshell.Io
 import Vast.Translation
 
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Notifications
 
 Singleton {
     id: root
@@ -69,7 +69,7 @@ Singleton {
             property DockConfig               dock: DockConfig {}
             property GeneralConfig            generals: GeneralConfig {}
             property IdleConfig               idle: IdleConfig {}
-            property KDEConnectConfig         kdeConnect: KDEConnectConfig {}
+            property KdeConnectConfig         kdeConnect: KdeConnectConfig {}
             property LocalizationConfig       language: LocalizationConfig {}
             property LockscreenConfig         lockscreen: LockscreenConfig {}
             property MediaPlayerConfig        mediaPlayer: MediaPlayerConfig {}

@@ -1,0 +1,305 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import M3Shapes
+
+import qs.Components.Base
+import qs.Components.Tooltip
+import qs.Core.Configs
+import qs.Services.Theme
+
+Item {
+    id: root
+
+    readonly property real  contentScale: height > 0 ? Math.max(0.6, Math.min(1.6, height / 44)) : 1.0
+    readonly property int   dotStep: Math.max(12, Math.round(24 * contentScale))
+    readonly property bool  hasSelection: textInputField.selectionStart !== textInputField.selectionEnd
+    readonly property bool  hasText: textInputField.text.length > 0
+    readonly property alias isFocused: textInputField.activeFocus
+    readonly property bool  isUnlocked: root.pam ? root.pam.isUnlock : false
+    readonly property bool  selectedAll: textInputField.selectionStart === 0 && textInputField.selectionEnd === textInputField.text.length && textInputField.text.length > 0
+    readonly property int   selectionEnd: textInputField.selectionEnd
+    readonly property int   selectionStart: textInputField.selectionStart
+    readonly property var   shapeList: [MaterialShape.Clover4Leaf, MaterialShape.Arrow, MaterialShape.Pill, MaterialShape.SoftBurst, MaterialShape.Diamond, MaterialShape.ClamShell, MaterialShape.Pentagon]
+    readonly property bool  showFailure: root.pam ? root.pam.showFailure : false
+    readonly property bool  unlockInProgress: root.pam ? root.pam.unlockInProgress : false
+
+    property bool           autoFocus: true
+    property int            fontSize: Math.max(10, Math.round(Appearance.fonts.size.large * contentScale))
+    property int            horizontalMargin: Math.max(8, Math.round(Appearance.margin.large * contentScale))
+    property bool           keyboardFocusable: true
+    property var            pam: null
+    property bool           passwordMode: false
+    property string         placeholderText: ""
+    property alias          text: textInputField.text
+    property alias          toggleButtonVisible: visibilityToggleButton.visible
+    property int            toggleIconSize: Math.max(14, Math.round(Appearance.fonts.size.large * 1.5 * contentScale))
+
+    signal                  accepted
+    signal                  editingFinished
+    signal                  keyPressed(var event)
+
+    function                forceActiveFocus() {
+        textInputField.forceActiveFocus();
+    }
+
+    function                requestKeyboardFocus() {
+        textInputField.forceActiveFocus();
+    }
+
+    implicitHeight: 44
+    implicitWidth: 240
+
+    TextInput {
+        id: textInputField
+
+        clip: true
+        echoMode: TextInput.Password
+        enabled: !root.unlockInProgress
+        height: 0
+        inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+        passwordMaskDelay: 0
+        text: (root.pam && root.pam.isUnlock) ? root.pam.currentText : ""
+        width: 0
+        Component.onCompleted: {
+            if (root.autoFocus)
+                forceActiveFocus();
+        }
+        Keys.onEscapePressed: event => {
+            root.keyPressed(event);
+            if (event.accepted)
+                return;
+
+            if (root.hasSelection) {
+                textInputField.cursorPosition = textInputField.selectionEnd;
+                textInputField.deselect();
+                event.accepted = true;
+            }
+        }
+        Keys.onPressed: event => {
+            // Let consumers (e.g. the clipboard vim keybinds) intercept and
+            // accept the key before it becomes text input.
+            root.keyPressed(event);
+            if (event.accepted)
+                return;
+
+            if (event.key === Qt.Key_A && (event.modifiers & Qt.ControlModifier)) {
+                textInputField.selectAll();
+                event.accepted = true;
+            }
+        }
+        Keys.onReturnPressed: event => {
+            if (root.pam && text.length > 0)
+                root.pam.tryUnlock();
+            root.accepted();
+            event.accepted = true;
+        }
+        onTextChanged: {
+            if (root.pam)
+                root.pam.currentText = text;
+
+            const len = text.length;
+            while (dotsListModel.count < len)
+                dotsListModel.append({});
+            if (dotsListModel.count > len)
+                dotsListModel.remove(len, dotsListModel.count - len);
+        }
+    }
+
+    Connections {
+
+        function onCurrentTextChanged() {
+            if (textInputField.text !== root.pam.currentText)
+                textInputField.text = root.pam.currentText;
+        }
+
+        enabled: root.pam !== null
+        target: root.pam
+    }
+
+    ListModel {
+        id: dotsListModel
+    }
+
+    Rectangle {
+        id: background
+
+        anchors.fill: parent
+        color: ColorsService.m3Colors.m3SurfaceVariant
+        opacity: 0.4
+        radius: height / 2
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "transparent"
+        opacity: root.isFocused ? 1 : 0
+        radius: height / 2
+        Behavior on opacity {
+            NAnim {
+                duration: Appearance.animations.durations.small
+            }
+        }
+
+        border {
+            color: root.showFailure ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
+            width: root.isFocused ? 2 : 0
+        }
+    }
+
+    Loader {
+        active: !root.hasText
+        sourceComponent: placeHolderComponent
+
+        anchors {
+            left: parent.left
+            leftMargin: root.horizontalMargin
+            right: parent.right
+            rightMargin: visibilityToggleButton.width + Math.max(6, Math.round(Appearance.margin.normal * root.contentScale)) + root.horizontalMargin
+            verticalCenter: parent.verticalCenter
+        }
+    }
+
+    Component {
+        id: placeHolderComponent
+
+        StyledText {
+            color: root.showFailure ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurfaceVariant
+            elide: Text.ElideRight
+            font.pixelSize: root.fontSize
+            text: root.placeholderText !== "" ? root.placeholderText : (root.pam ? (root.showFailure ? qsTr("Password invalid") : qsTr("Enter password")) : "")
+        }
+    }
+
+    Loader {
+        id: passwordModeLoader
+
+        active: root.passwordMode
+        anchors.fill: parent
+        sourceComponent: passwordModeComponent
+    }
+
+    Component {
+        id: passwordModeComponent
+
+        PasswordInput {
+            contentScale: root.contentScale
+            dotsModel: dotsListModel
+            hasSelection: root.hasSelection
+            horizontalMargin: root.horizontalMargin
+            isFocused: root.isFocused
+            isUnlocked: root.isUnlocked
+            passwordInput: textInputField
+            selectionEnd: root.selectionEnd
+            selectionStart: root.selectionStart
+            toggleButton: visibilityToggleButton
+            unlockInProgress: root.unlockInProgress
+        }
+    }
+
+    Loader {
+        id: visibleModeLoader
+
+        active: !root.passwordMode && (root.hasText || root.isFocused)
+        anchors.fill: parent
+        sourceComponent: visibleModeComponent
+    }
+
+    Component {
+        id: visibleModeComponent
+
+        VisibleInput {
+            contentScale: root.contentScale
+            fontSize: root.fontSize
+            hasSelection: root.hasSelection
+            horizontalMargin: root.horizontalMargin
+            isFocused: root.isFocused
+            passwordInput: textInputField
+            selectionEnd: root.selectionEnd
+            selectionStart: root.selectionStart
+            toggleButton: visibilityToggleButton
+            unlockInProgress: root.unlockInProgress
+        }
+    }
+
+    Item {
+        id: visibilityToggleButton
+
+        implicitHeight: Math.max(20, Math.round(32 * root.contentScale))
+        implicitWidth: Math.max(20, Math.round(32 * root.contentScale))
+        z: 1
+
+        anchors {
+            right: parent.right
+            rightMargin: Math.max(6, Math.round(Appearance.margin.normal * root.contentScale))
+            verticalCenter: parent.verticalCenter
+        }
+
+        Icon {
+            anchors.centerIn: parent
+            color: ColorsService.m3Colors.m3Primary
+            font.pixelSize: root.toggleIconSize
+            icon: "visibility_off"
+            opacity: root.passwordMode ? 1.0 : 0.0
+            scale: root.passwordMode ? 1.0 : 0.5
+            Behavior on opacity {
+                NAnim {
+                    duration: Appearance.animations.durations.expressiveDefaultSpatial
+                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                }
+            }
+            Behavior on scale {
+                NAnim {
+                    duration: Appearance.animations.durations.expressiveDefaultSpatial
+                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                }
+            }
+        }
+
+        Icon {
+            anchors.centerIn: parent
+            color: ColorsService.m3Colors.m3Secondary
+            font.pixelSize: root.toggleIconSize
+            icon: "visibility"
+            opacity: root.passwordMode ? 0.0 : 1.0
+            scale: root.passwordMode ? 0.5 : 1.0
+            Behavior on opacity {
+                NAnim {
+                    duration: Appearance.animations.durations.expressiveDefaultSpatial
+                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                }
+            }
+            Behavior on scale {
+                NAnim {
+                    duration: Appearance.animations.durations.expressiveDefaultSpatial
+                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                }
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            z: 1
+            onClicked: {
+                if (root.toggleButtonVisible) {
+                    root.passwordMode = !root.passwordMode;
+                    textInputField.forceActiveFocus();
+                }
+            }
+        }
+
+        Tooltip {
+            anchorItem: visibilityToggleButton
+            enabled: root.toggleButtonVisible
+            text: root.passwordMode ? qsTr("Show password") : qsTr("Hide password")
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        propagateComposedEvents: true
+        z: 0
+        onClicked: textInputField.forceActiveFocus()
+    }
+}

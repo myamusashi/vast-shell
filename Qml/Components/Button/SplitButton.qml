@@ -8,7 +8,7 @@ import qs.Components.Base
 import qs.Components.Menu
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -26,8 +26,8 @@ Item {
     readonly property int      segmentCount: ModelAdapter.countOf(model)
     readonly property int      segmentHeight: 40
 
-    property color             containerColor: Colours.m3Colors.m3SecondaryContainer
-    property color             contentColor: Colours.m3Colors.m3OnSecondaryContainer
+    property color             containerColor: ColorsService.m3Colors.m3SecondaryContainer
+    property color             contentColor: ColorsService.m3Colors.m3OnSecondaryContainer
     property int               currentIndex: -1
     property var               disabledLabel: modelData => ""
     property bool              fillWidth: false
@@ -166,7 +166,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            border.color: Colours.m3Colors.m3Primary
+            border.color: ColorsService.m3Colors.m3Primary
             border.width: 2
             bottomLeftRadius: mainSegment.bottomLeftRadius
             bottomRightRadius: mainSegment.bottomRightRadius
@@ -288,7 +288,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            border.color: Colours.m3Colors.m3Primary
+            border.color: ColorsService.m3Colors.m3Primary
             border.width: 2
             bottomLeftRadius: menuSegment.bottomLeftRadius
             bottomRightRadius: menuSegment.bottomRightRadius
@@ -330,12 +330,12 @@ Item {
     }
 
     component IconComponent: QtObject {
-        property color  color: Colours.m3Colors.m3OnSecondaryContainer
+        property color  color: ColorsService.m3Colors.m3OnSecondaryContainer
         property string name: ""
         property int    size: Appearance.fonts.size.large * 1.2
     }
     component MenuIconComponent: QtObject {
-        property color  color: Colours.m3Colors.m3OnSecondaryContainer
+        property color  color: ColorsService.m3Colors.m3OnSecondaryContainer
         property string name: "keyboard_arrow_down"
         property int    size: Appearance.fonts.size.large * 1.2
     }

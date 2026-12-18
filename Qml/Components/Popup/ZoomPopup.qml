@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 import qs.Core.Configs
-import qs.Services
 import qs.Components.Base
+import qs.Services.Theme
 
 WrapperRectangle {
     id: root
@@ -40,11 +40,11 @@ WrapperRectangle {
     }
 
     border {
-        color: Colours.m3Colors.m3Outline
+        color: ColorsService.m3Colors.m3Outline
         width: 1
     }
 
-    color: Colours.m3Colors.m3SurfaceContainer
+    color: ColorsService.m3Colors.m3SurfaceContainer
     enabled: root.isVisible
     implicitHeight: Math.round(Math.min((header.visible ? header.implicitHeight + bodyColumn.spacing : 0) + (root.enableScroll ? scrollLoader.implicitHeight : staticLoader.implicitHeight) + root.contentMargin * 2, (hostItem ? hostItem.height : 0) * 0.85))
     implicitWidth: hostItem ? Math.round(Math.min(Math.max(0, hostItem.width - 16), Math.max(Math.min(280, Math.max(0, hostItem.width - 16)), hostItem.width * 0.85))) : 0

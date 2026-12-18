@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
-import qs.Components.Feedback
 import qs.Core.Configs
 import qs.Services
+import qs.Modules.DynamicIslandHost
 
 Scope {
     id: root
@@ -39,18 +39,18 @@ Scope {
     IslandHost {
         content: root.isPrivacyNodesEnabled ? screenshareContent : null
         propertyName: root.isPrivacyNodesEnabled ? "screenshareContent" : ""
-        service: root.isPrivacyNodesEnabled ? PrivacyServices : null
+        service: root.isPrivacyNodesEnabled ? PrivacyService : null
     }
 
     IslandHost {
         content: root.isPrivacyNodesEnabled ? audioInContent : null
         propertyName: root.isPrivacyNodesEnabled ? "audioInContent" : ""
-        service: root.isPrivacyNodesEnabled ? PrivacyServices : null
+        service: root.isPrivacyNodesEnabled ? PrivacyService : null
     }
 
     IslandHost {
         content: root.isPrivacyNodesEnabled ? audioOutContent : null
         propertyName: root.isPrivacyNodesEnabled ? "audioOutContent" : ""
-        service: root.isPrivacyNodesEnabled ? PrivacyServices : null
+        service: root.isPrivacyNodesEnabled ? PrivacyService : null
     }
 }

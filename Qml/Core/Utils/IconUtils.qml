@@ -105,6 +105,18 @@ Singleton {
         return root.fallbackSource;
     }
 
+    function                 iconForToplevel(toplevel: var): string {
+        const windowClass = toplevel?.lastIpcObject?.class ?? toplevel?.class;
+        if (!windowClass)
+            return "";
+
+        const entry = DesktopEntries.heuristicLookup(windowClass);
+        if (!entry?.icon)
+            return "";
+
+        return Quickshell.iconPath(entry.icon, true);
+    }
+
     function                 iconSource(value: string): string {
         if (!value)
             return root.fallbackSource;

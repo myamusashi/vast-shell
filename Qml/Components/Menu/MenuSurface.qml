@@ -6,7 +6,7 @@ import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -35,7 +35,7 @@ Item {
 
         anchors.fill: parent
         clip: true
-        color: Colours.m3Colors.m3SurfaceContainer
+        color: ColorsService.m3Colors.m3SurfaceContainer
         radius: Math.max(4, Math.round(Appearance.rounding.small * root.menuScale))
 
         Flickable {
@@ -51,7 +51,7 @@ Item {
                 policy: root.showScrollBar ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
                 visible: root.showScrollBar
                 contentItem: StyledRect {
-                    color: Qt.alpha(Colours.m3Colors.m3OnSurface, 0.38)
+                    color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.38)
                     implicitWidth: 4
                     radius: 2
                 }

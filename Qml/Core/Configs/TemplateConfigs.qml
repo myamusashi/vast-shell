@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 import qs.Core.Utils
-import qs.Services
+import qs.Services.Notifications
 
 Singleton {
     id: root

@@ -1,6 +1,6 @@
 import QtQuick
 
-import qs.Services
+import qs.Services.Theme
 
 // credit: https://github.com/caelestia-dots/shell/blob/main/components/effects/Elevation.qml
 Item {
@@ -30,7 +30,7 @@ Item {
         boxHeight: root.height
         boxWidth: root.width
         offsetY: Math.round(root.elevationDp / 2)
-        shadowColor: Qt.alpha(Colours.m3Colors.m3Shadow, 0.7)
+        shadowColor: Qt.alpha(ColorsService.m3Colors.m3Shadow, 0.7)
         spread: -root.elevationDp * 0.3 + (root.elevationDp * 0.1) ** 2
         visible: shadowColor.a > 0 && boxWidth > 0 && boxHeight > 0 && (blur > 0 || spread > 0 || offsetX !== 0 || offsetY !== 0)
     }
