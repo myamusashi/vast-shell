@@ -9,7 +9,7 @@ import qs.Services
 Singleton {
     id: root
 
-    readonly property bool mprisLyricsVisible: Lyrics.lines.length > 0
+    readonly property bool mprisLyricsVisible: LyricsService.lines.length > 0
     readonly property real mprisPreferredHeight: root.mprisLyricsVisible ? 268 : 180
     readonly property real trayMenuMaxHeight: 500
     readonly property real trayMenuWidth: 280

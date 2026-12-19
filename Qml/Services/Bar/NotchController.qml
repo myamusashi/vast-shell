@@ -6,6 +6,7 @@ import Quickshell
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
+import qs.Services.Notifications
 
 Scope {
     id: root
@@ -15,7 +16,7 @@ Scope {
     readonly property string activePanel: {
         if (!Configs.bar.compactNotch || !root.onFocusedMonitor)
             return "";
-        const hasPopups = Notifs.popups.length > 0;
+        const hasPopups = NotificationsService.popups.length > 0;
         if (GlobalStates.hasInlineReply && hasPopups)
             return "notifications";
         if (GlobalStates.isNotificationCenterOpen)
@@ -66,7 +67,7 @@ Scope {
         if (panelName === "tray")
             return root.trayMenu !== null;
         if (panelName === "mpris")
-            return Players.active !== null;
+            return PlayersService.active !== null;
         if (panelName === "workspace")
             return root.workspaceToplevels !== null && root.workspaceToplevels.length > 0;
         return false;
@@ -95,7 +96,7 @@ Scope {
     }
 
     function                 enterMpris(anchorX: real): void {
-        if (!root.hoverAllowed() || Players.active === null)
+        if (!root.hoverAllowed() || PlayersService.active === null)
             return;
         root.activateHoverPanel("mpris", anchorX);
     }
@@ -181,7 +182,7 @@ Scope {
                 root.resetTodoEditing();
             root.displayedPanel = root.activePanel;
             if (root.activePanel === "mpris")
-                Lyrics.syncPlayback();
+                LyricsService.syncPlayback();
         } else {
             panelHideTimer.restart();
         }

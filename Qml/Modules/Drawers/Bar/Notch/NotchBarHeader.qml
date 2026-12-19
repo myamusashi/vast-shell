@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.Core.Configs
-import qs.Services
+import qs.Services.Theme
 
 Item {
     id: root
@@ -37,7 +37,7 @@ Item {
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
-            color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.45)
+            color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
             height: Math.max(10, Math.round(root.barHeight * 0.45))
             width: 1
         }
@@ -50,7 +50,7 @@ Item {
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
-            color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.45)
+            color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
             height: Math.max(10, Math.round(root.barHeight * 0.45))
             width: 1
         }

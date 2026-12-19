@@ -7,7 +7,6 @@ import qs.Components.Drawer
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Services.Bar
 import qs.Modules.Drawers.Bar
 import qs.Modules.Drawers.BottomDrawers
 import qs.Modules.Drawers.CaptureScreen
@@ -18,6 +17,7 @@ import qs.Modules.Drawers.Osd
 import qs.Modules.Drawers.QuickSettings
 import qs.Modules.Drawers.Session
 import qs.Modules.Drawers.Weather
+import qs.Services.Bar
 
 Variants {
     model: Quickshell.screens

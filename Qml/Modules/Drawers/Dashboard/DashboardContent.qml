@@ -4,12 +4,11 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Services
-
-import "Calendar/"
-import "Date/"
-import "Events/"
-import "WeatherSummary/"
+import qs.Modules.Drawers.Dashboard.Calendar
+import qs.Modules.Drawers.Dashboard.Date
+import qs.Modules.Drawers.Dashboard.Events
+import qs.Modules.Drawers.Dashboard.WeatherSummary
+import qs.Services.Theme
 
 RowLayout {
     id: root
@@ -29,7 +28,7 @@ RowLayout {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Colours.m3Colors.m3OutlineVariant
+            color: ColorsService.m3Colors.m3OutlineVariant
         }
 
         WeatherSummary {}
@@ -38,7 +37,7 @@ RowLayout {
     Rectangle {
         Layout.fillHeight: true
         Layout.preferredWidth: 1
-        color: Colours.m3Colors.m3OutlineVariant
+        color: ColorsService.m3Colors.m3OutlineVariant
     }
 
     ColumnLayout {

@@ -7,10 +7,9 @@ import qs.Components.Base
 import qs.Components.Drawer
 import qs.Core.Configs
 import qs.Core.States
-import qs.Core.Utils
 import qs.Modules.Drawers.Bar.Notch
-import qs.Services
 import qs.Services.Bar
+import qs.Services.Theme
 
 Item {
     id: root
@@ -48,7 +47,7 @@ Item {
     readonly property bool         hasBarShape: root.snappedBarDepth > 0 && notchMetrics.barWidth > 0
     readonly property bool         hasPanelShape: root.snappedPanelDepth > 0 && root.snappedPanelWidth > 0
     readonly property list<Item>   maskItems: [barMask, panelMask]
-    readonly property bool         onFocusedMonitor: FocusedMonitor.isOnFocusedMonitor(root.monitor.name)
+    readonly property bool         onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(root.monitor.name)
     readonly property real         panelCornerRadius: Math.min(notchMetrics.cornerRadius, root.snappedPanelWidth * 0.5, root.snappedPanelDepth * 0.5)
     readonly property bool         panelExpanded: stateController.isExpanded
     readonly property real         parentHoleHeight: parent?.holeHeight ?? (parent ? parent.height : 0) // qmllint disable missing-property
@@ -304,7 +303,7 @@ Item {
         readonly property real overlapLeft: Math.max(notchMetrics.barLeft, root.snappedPanelLeft)
         readonly property real overlapRight: Math.min(notchMetrics.barRight, root.snappedPanelLeft + root.snappedPanelWidth)
 
-        color: Qt.alpha(Colours.m3Colors.m3OutlineVariant, 0.45)
+        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
         height: 1
         opacity: root.barVisible && stateController.isExpanded && width > 0 ? 1 : 0
         visible: opacity > 0

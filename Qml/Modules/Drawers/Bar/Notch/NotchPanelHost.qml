@@ -3,12 +3,13 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.Components.Base
-import qs.Components.Menu
 import qs.Core.Configs
 import qs.Modules.Drawers.Dashboard
 import qs.Modules.Drawers.Notifications
 import qs.Services.Bar
-import qs.Widgets
+import qs.Widgets.Bar.Mpris
+import qs.Widgets.Bar.Tray
+import qs.Widgets.Bar.Workspace
 
 Item {
     id: root

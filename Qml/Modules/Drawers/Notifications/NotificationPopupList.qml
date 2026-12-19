@@ -4,9 +4,8 @@ import QtQuick
 import Quickshell
 
 import qs.Core.Configs
-import qs.Services
-
-import "Components"
+import qs.Modules.Drawers.Notifications.Components
+import qs.Services.Notifications
 
 ListView {
     id: root
@@ -17,7 +16,7 @@ ListView {
     cacheBuffer: Math.max(0, height)
     clip: true
     spacing: Appearance.spacing.small
-    delegate: Wrapper {
+    delegate: NotificationWrapper {
         required property int index
         required property var modelData
 
@@ -26,6 +25,6 @@ ListView {
         notif: modelData
     }
     model: ScriptModel {
-        values: [...Notifs.popups]
+        values: [...NotificationsService.popups]
     }
 }

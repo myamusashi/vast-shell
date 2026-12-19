@@ -4,6 +4,7 @@ import Quickshell
 
 import qs.Components.Drawer
 import qs.Widgets.Bar
+import qs.Widgets.Bar.Workspace
 
 RowLayout {
     id: root

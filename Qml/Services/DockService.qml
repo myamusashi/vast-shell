@@ -124,11 +124,11 @@ Singleton {
     }
 
     function                 isToplevelFloating(toplevel: var): bool {
-        return Hypr.isToplevelFloating(toplevel);
+        return HyprlandService.isToplevelFloating(toplevel);
     }
 
     function                 isToplevelFullscreen(toplevel: var): bool {
-        return Hypr.isToplevelFullscreen(toplevel);
+        return HyprlandService.isToplevelFullscreen(toplevel);
     }
 
     function                 launchEntry(entry: var): void {

@@ -1,20 +1,20 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
 import Quickshell.Widgets
 
-import qs.Core.Configs
-import qs.Core.States
 import qs.Components.Base
 import qs.Components.Tooltip
+import qs.Core.Configs
 import qs.Modules.Drawers.Notifications.Components
 import qs.Services.Notifications
 import qs.Services.Theme
 
 StyledRect {
+    id: centerRoot
+
     property alias loader: loader
 
     color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainer, 0.4)

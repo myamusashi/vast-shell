@@ -5,7 +5,7 @@ import Quickshell
 
 import qs.Core.Configs
 import qs.Core.States
-import qs.Services
+import qs.Services.Hyprland
 
 Scope {
     id: root
@@ -23,7 +23,7 @@ Scope {
             return GlobalStates.isBarOpen;
         return !root.hasToplevels || root.hovered || root.grace || root.keepOpen;
     }
-    readonly property bool        hasToplevels: Hypr.workspaceHasTilingOrMaximizedToplevel(root.monitor)
+    readonly property bool        hasToplevels: HyprlandService.workspaceHasTilingOrMaximizedToplevel(root.monitor)
     readonly property bool        hovered: root.sensorHovered || root.barHovered
 
     property bool                 grace: false
