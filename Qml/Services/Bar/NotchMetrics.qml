@@ -56,6 +56,8 @@ Scope {
             return BarPanelSizing.notificationPopupHeight(root.notifContentHeight, root.maxPanelHeight, Appearance.margin.normal * 2, 80);
         if (panelName === "mpris")
             return BarPanelSizing.mprisPreviewHeight(root.maxPanelHeight);
+        if (panelName === "record")
+            return BarPanelSizing.recordPreviewHeight(root.maxPanelHeight);
         if (panelName === "workspace")
             return Math.round(Math.min(root.maxPanelHeight, root.workspaceBoardHeight));
         return 0;
@@ -95,6 +97,8 @@ Scope {
             return BarPanelSizing.notificationPopupWidth(root.parentHoleWidth, root.maxNotchWidth);
         if (panelName === "mpris")
             return BarPanelSizing.mprisPreviewWidth(root.maxNotchWidth);
+        if (panelName === "record")
+            return BarPanelSizing.recordPreviewWidth(root.maxNotchWidth);
         if (panelName === "workspace")
             return Math.min(root.maxNotchWidth, root.workspaceBoardWidth);
         return 0;

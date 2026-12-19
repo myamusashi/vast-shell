@@ -22,6 +22,7 @@ Singleton {
     readonly property string videoDir: Quickshell.env("HOME") + "/Videos/Shell"
     readonly property string videoStateFile: "/tmp/gpu-screen-recorder.video"
 
+    property var             activeTarget: null
     property string          audioCodec: ""
     property string          audioDevice: ""
     property string          audioDeviceDescription: ""
@@ -100,6 +101,32 @@ Singleton {
         });
     }
 
+    function                 parseGeometryTarget(geometry) {
+        const match = /^(\d+)x(\d+)\+(-?\d+)\+(-?\d+)$/.exec(String(geometry ?? "").trim());
+        if (!match)
+            return null;
+        const width   = parseInt(match[1], 10);
+        const height  = parseInt(match[2], 10);
+        const globalX = parseInt(match[3], 10);
+        const globalY = parseInt(match[4], 10);
+        const screens = Quickshell.screens ?? [];
+        const centerX = globalX + width * 0.5;
+        const centerY = globalY + height * 0.5;
+        let matched   = screens.find(screen => centerX >= screen.x && centerX < screen.x + screen.width && centerY >= screen.y && centerY < screen.y + screen.height) ?? null;
+        if (!matched && screens.length > 0)
+            matched = screens[0];
+        if (!matched)
+            return null;
+        return {
+            kind: "region",
+            outputName: matched.name,
+            regionX: Math.max(0, Math.round(globalX - matched.x)),
+            regionY: Math.max(0, Math.round(globalY - matched.y)),
+            regionWidth: Math.min(matched.width, width),
+            regionHeight: Math.min(matched.height, height)
+        };
+    }
+
     function                 rebuild() {
         const m   = AudioDevicesWatcher.devices;
         const arr = [];
@@ -115,6 +142,10 @@ Singleton {
             return;
         }
         startRecording(geometry);
+    }
+
+    function                 setActiveTarget(target) {
+        root.activeTarget = target ?? null;
     }
 
     function                 sinks() {
@@ -144,6 +175,7 @@ Singleton {
 
         const path        = Utils.videoPath(videoDir);
         currentOutputFile = path;
+        activeTarget      = geometry ? parseGeometryTarget(geometry) : null;
 
         const args        = Utils.buildGpuScreenRecorderArgs(cfg, geometry);
         args.push("-o", path);
@@ -223,6 +255,7 @@ Singleton {
             waitingForFile          = true;
             filePollTimer.start();
         } else {
+            activeTarget   = null;
             isPaused       = false;
             waitingForFile = false;
             filePollTimer.stop();

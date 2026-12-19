@@ -1,6 +1,7 @@
 {
     lib,
     makeWrapper,
+    runCommand,
     stdenv,
     gnugrep,
     findutils,
@@ -23,6 +24,13 @@
 }: let
     app2unit = callPackage ./packages/app2unit.nix {};
     vastPlugin = callPackage ./plugins/vastPlugin.nix {};
+    vast-share-picker = runCommand "vast-share-picker-${version}" {
+        nativeBuildInputs = [makeWrapper];
+    } ''
+        install -Dm755 ${vastPlugin}/bin/vast-share-picker $out/libexec/vast-share-picker
+        makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
+            --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+    '';
     vastctl = callPackage ./packages/vastctl.nix {};
     quickshell = callPackage ./packages/quickshell.nix {};
     m3Shapes-pkgs = m3Shapes.packages.${stdenv.hostPlatform.system}.default;
@@ -97,6 +105,10 @@
 
             install -Dm755 ${app2unit}/bin/app2unit $out/bin/app2unit
 
+            install -Dm755 ${vastPlugin}/bin/vast-share-picker $out/libexec/vast-share-picker
+            makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+
             cp -r ${vastctl}/share/bash-completion $out/share/ 2>/dev/null || true
             cp -r ${vastctl}/share/fish $out/share/ 2>/dev/null || true
             cp -r ${vastctl}/share/zsh $out/share/ 2>/dev/null || true
@@ -164,6 +176,7 @@ in {
     inherit
         vastctl
         vastPlugin
+        vast-share-picker
         app2unit
         runtimeDeps
         ;

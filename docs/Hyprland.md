@@ -64,6 +64,21 @@ The three Lua files are created once, when you first open a Hyprland settings pa
 - **Raw values:** Hyprland treats values as raw strings; do not wrap values in quotes.
 - **Restart & UWSM:** compositor-startup variables (`HYPRLAND_*`, `AQ_*`) and already-running apps require restarting Hyprland to take full effect. If you launch Hyprland with UWSM, prefer `~/.config/uwsm/env` and `~/.config/uwsm/env-hyprland` as recommended by the Hyprland Wiki.
 
+## ScreenCast Share Picker (`xdph.conf`)
+
+vast-shell includes `vast-share-picker`, a custom picker binary for `xdg-desktop-portal-hyprland` that opens a centered modal with live `ScreencopyView` previews for **Monitor**, **Workspace**, **Window**, and **Region** targets (used by `gpu-screen-recorder -w portal`, OBS, browsers, and other ScreenCast clients).
+
+Enable it in `~/.config/hypr/xdph.conf`:
+
+```ini
+screencopy {
+    custom_picker_binary = vast-share-picker
+}
+```
+
+- **Workspace sharing** requires `xdg-desktop-portal-hyprland` 1.5.0 or newer; on older versions the Workspace tab is disabled automatically while Monitor, Window, and Region continue to work.
+- **Fallback:** if `vast-shell` is not running when a ScreenCast request arrives, `vast-share-picker` falls back to `hyprland-share-picker`.
+
 ## Not in the UI
 
 - Keybinds, animations and curves, workspace rules, permissions, gestures and autostart.

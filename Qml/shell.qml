@@ -20,6 +20,7 @@ import qs.Modules.DynamicIslandHost.Status
 import qs.Modules.Lock
 import qs.Modules.Overview
 import qs.Modules.Polkit
+import qs.Modules.SharePicker
 import qs.Modules.Wallpaper
 import qs.Modules.Settings
 import qs.Modules.DynamicIslandHost
@@ -32,6 +33,8 @@ ShellRoot {
     WallpaperLayer {}
 
     Polkit {}
+
+    SharePicker {}
 
     PairingDialog {}
 

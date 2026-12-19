@@ -116,6 +116,7 @@
         "tst_kdeconnectshare",
         "tst_kdeconnectreceive",
         "tst_filechooser",
+        "tst_sharepicker",
         "tst_network_settings",
         "tst_sanitizer"
       ]
@@ -160,6 +161,7 @@
         "tst_kdeconnectshare",
         "tst_kdeconnectreceive",
         "tst_filechooser",
+        "tst_sharepicker",
         "tst_network_settings",
         "tst_sanitizer",
         "tst_sanitizer_probe"

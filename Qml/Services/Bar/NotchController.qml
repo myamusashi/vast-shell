@@ -6,6 +6,7 @@ import Quickshell
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
+import qs.Services.Capture
 import qs.Services.Notifications
 
 Scope {
@@ -68,6 +69,8 @@ Scope {
             return root.trayMenu !== null;
         if (panelName === "mpris")
             return PlayersService.active !== null;
+        if (panelName === "record")
+            return ScreenRecorderService.isRecording;
         if (panelName === "workspace")
             return root.workspaceToplevels !== null && root.workspaceToplevels.length > 0;
         return false;
@@ -105,6 +108,12 @@ Scope {
         if (!root.hoverAllowed())
             return;
         root.activateHoverPanel("notificationCenter", anchorX);
+    }
+
+    function                 enterRecord(anchorX: real): void {
+        if (!root.hoverAllowed() || !ScreenRecorderService.isRecording)
+            return;
+        root.activateHoverPanel("record", anchorX);
     }
 
     function                 enterTray(menu: var, anchorX: real): void {
@@ -168,6 +177,11 @@ Scope {
     function                 updateMprisAnchorX(anchorX: real): void {
         if (root.activeHoverPanel === "mpris")
             root.setPanelAnchorX("mpris", anchorX);
+    }
+
+    function                 updateRecordAnchorX(anchorX: real): void {
+        if (root.activeHoverPanel === "record")
+            root.setPanelAnchorX("record", anchorX);
     }
 
     function                 updateWorkspaceToplevels(id: int, toplevels: var): void {

@@ -35,6 +35,7 @@ Singleton {
             "brightness_6": "sun",
             "calendar_month": "calendar-dots",
             "cancel": "x",
+            "cast": "screencast",
             "category": "squares-four",
             "check": "check",
             "check_box": "check-square",
@@ -50,10 +51,12 @@ Singleton {
             "computer": "desktop-tower",
             "content_copy": "copy",
             "content_paste": "clipboard",
+            "crop": "crop",
             "dashboard": "squares-four",
             "data_object": "brackets-curly",
             "delete": "trash",
             "description": "file-text",
+            "desktop_access_disabled": "prohibit",
             "desktop_windows": "desktop",
             "discover_tune": "magic-wand",
             "dock_to_bottom": "tabs",
@@ -191,10 +194,13 @@ Singleton {
             "waves": "waves",
             "wb_sunny": "sun",
             "wb_twilight": "sun-horizon",
+            "web_asset": "app-window",
+            "web_asset_off": "prohibit",
             "wifi": "wifi-high",
             "wifi_add": "plugs-connected",
             "wifi_off": "wifi-slash",
-            "window": "terminal-window"
+            "window": "terminal-window",
+            "workspaces": "squares-four"
         })
 
     function              phosphorName(iconName: string): string {

@@ -4,6 +4,7 @@
 #   tst_kdeconnectshare    KdeConnectShare: shareUrls handoff over a private bus
 #   tst_kdeconnectreceive  KdeConnectReceive: shareReceived hooks over a private bus
 #   tst_filechooser        FileChooser: XDG Desktop Portal over a private bus
+#   tst_sharepicker        SharePicker: XDPH protocol parser + D-Bus picker over a private bus
 
 add_executable(tst_colorutils
     tst_colorutils.cpp
@@ -77,7 +78,20 @@ target_link_libraries(tst_filechooser PRIVATE
     vast-portal
 )
 
-foreach(target IN ITEMS tst_colorutils tst_paletteanimator tst_bluetoothagent tst_kdeconnectshare tst_kdeconnectreceive tst_filechooser)
+add_executable(tst_sharepicker
+    tst_sharepicker.cpp
+)
+
+target_link_libraries(tst_sharepicker PRIVATE
+    Qt6::Core
+    Qt6::DBus
+    Qt6::Qml
+    Qt6::Test
+    vast-portal
+    vast-portal-protocol
+)
+
+foreach(target IN ITEMS tst_colorutils tst_paletteanimator tst_bluetoothagent tst_kdeconnectshare tst_kdeconnectreceive tst_filechooser tst_sharepicker)
     vast_pch(${target})
     add_test(NAME ${target} COMMAND ${target} ${VAST_TEST_ARGS})
 endforeach()

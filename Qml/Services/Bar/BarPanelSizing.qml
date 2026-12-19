@@ -11,6 +11,7 @@ Singleton {
 
     readonly property bool mprisLyricsVisible: LyricsService.lines.length > 0
     readonly property real mprisPreferredHeight: root.mprisLyricsVisible ? 268 : 180
+    readonly property real recordPreferredHeight: 236
     readonly property real trayMenuMaxHeight: 500
     readonly property real trayMenuWidth: 280
 
@@ -51,6 +52,15 @@ Singleton {
     function               notificationPopupWidth(holeWidth: real, maxWidth: real): real {
         const clamped = Math.max(0, maxWidth);
         return Math.round(Math.min(380, Math.min(clamped, Math.max(Math.min(300, clamped), holeWidth * 0.24))));
+    }
+
+    function               recordPreviewHeight(maxHeight: real): real {
+        return Math.round(Math.min(Math.max(0, maxHeight), root.recordPreferredHeight));
+    }
+
+    function               recordPreviewWidth(maxWidth: real): real {
+        const clamped = Math.max(0, maxWidth);
+        return Math.min(336, Math.max(Math.min(240, clamped), Math.floor(clamped)));
     }
 
     function               trayMenuHeight(contentHeight: real, maxHeight: real, minFallback: real): real {

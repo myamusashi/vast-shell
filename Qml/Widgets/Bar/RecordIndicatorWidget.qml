@@ -1,22 +1,67 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 
 import qs.Components.Base
-import qs.Components.Tooltip
+import qs.Components.Drawer
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services.Capture
 import qs.Services.Theme
+import qs.Widgets.Bar.Record
 
 StyledRect {
     id: root
 
-    property bool compactMode: false
+    required property ShellScreen  monitor
+    required property ScreenBorder screenBorder
 
-    Layout.alignment: Qt.AlignCenter
+    property bool                  compactMode: false
+    property var                   notchController: null
+    property real                  previewTargetX: 0
+    property bool                  triggerHovered: false
+
+    Layout.alignment: Qt.AlignVCenter
     color: "transparent"
-    implicitWidth: row.width
+    implicitHeight: parent ? parent.height : row.implicitHeight
+    implicitWidth: row.implicitWidth
     visible: ScreenRecorderService.isRecording
+    onWidthChanged: {
+        if (root.notchController)
+            root.notchController.updateRecordAnchorX(root.notchController.centerXOf(root));
+        else if (root.triggerHovered)
+            root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
+    }
+    onXChanged: {
+        if (root.notchController)
+            root.notchController.updateRecordAnchorX(root.notchController.centerXOf(root));
+        else if (root.triggerHovered)
+            root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
+    }
+
+    HoverHandler {
+        onHoveredChanged: {
+            if (root.notchController) {
+                if (hovered)
+                    root.notchController.enterRecord(root.notchController.centerXOf(root));
+                else
+                    root.notchController.leaveTrigger("record");
+                return;
+            }
+            if (hovered)
+                root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
+            root.triggerHovered = hovered;
+        }
+    }
+
+    RecordPreview {
+        monitor: root.monitor
+        screenBorder: root.screenBorder
+        targetX: root.previewTargetX
+        triggerHovered: !root.notchController && root.triggerHovered
+    }
 
     TextMetrics {
         id: maxDurationMetrics
@@ -115,15 +160,6 @@ StyledRect {
             font.pixelSize: Appearance.fonts.size.small
             horizontalAlignment: root.compactMode ? Text.AlignRight : Text.AlignLeft
             text: FormatTimeUtils.formatDuration(ScreenRecorderService.recordingElapsedSeconds)
-        }
-    }
-
-    Tooltip {
-        anchorItem: root
-        text: {
-            const elapsed = FormatTimeUtils.formatDuration(ScreenRecorderService.recordingElapsedSeconds);
-            const state   = ScreenRecorderService.isPaused ? qsTr(" (Paused)") : "";
-            return qsTr("Click icon to stop recording · %1%2").arg(elapsed).arg(state);
         }
     }
 }

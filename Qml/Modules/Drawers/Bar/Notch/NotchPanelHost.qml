@@ -8,6 +8,7 @@ import qs.Modules.Drawers.Dashboard
 import qs.Modules.Drawers.Notifications
 import qs.Services.Bar
 import qs.Widgets.Bar.Mpris
+import qs.Widgets.Bar.Record
 import qs.Widgets.Bar.Tray
 import qs.Widgets.Bar.Workspace
 
@@ -26,7 +27,7 @@ Item {
     readonly property real workspaceBoardWidth: workspaceState.boardWidth
 
     opacity: root.controller.isExpanded ? 1 : 0
-    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || workspaceSlot.visible
+    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || recordSlot.visible || workspaceSlot.visible
     Behavior on opacity {
         NAnim {
             duration: Appearance.animations.durations.small
@@ -136,6 +137,19 @@ Item {
         slotWidth: root.metrics.panelWidthFor("mpris")
         sourceComponent: MprisPreviewContent {
             active: root.controller.activePanel === "mpris"
+            anchors.fill: parent
+            bottomCornerRadius: root.activeCornerRadius
+        }
+    }
+
+    NotchPanelSlot {
+        id: recordSlot
+
+        isCurrent: root.controller.displayedPanel === "record"
+        slotHeight: root.metrics.panelHeightFor("record")
+        slotWidth: root.metrics.panelWidthFor("record")
+        sourceComponent: RecordPreviewContent {
+            active: root.controller.activePanel === "record"
             anchors.fill: parent
             bottomCornerRadius: root.activeCornerRadius
         }

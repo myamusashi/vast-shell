@@ -88,6 +88,15 @@ in
                 echo "Patching $so_file"
                 patchelf --set-rpath "$(dirname "$so_file"):$VAST_DIR/lib:$DEPS" "$so_file"
             done
+
+            if [ -f "$out/bin/vast-share-picker" ]; then
+                PICKER_DEPS="${lib.makeLibraryPath [
+                    qt6.qtbase
+                    clangStdenv.cc.cc.lib
+                ]}"
+                echo "Patching $out/bin/vast-share-picker"
+                patchelf --set-rpath "$PICKER_DEPS" "$out/bin/vast-share-picker"
+            fi
         '';
 
         meta = with lib; {
