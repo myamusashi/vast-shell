@@ -138,8 +138,9 @@ namespace vast {
             const FuzzyMatcher::CachedText* generic = fields.genericName.raw.isEmpty() ? nullptr : &fields.genericName.text;
             const FuzzyMatcher::CachedText* comment = fields.comment.raw.isEmpty() ? nullptr : &fields.comment.text;
 
-            const double                    base = FuzzyMatcher::multiFieldScoreUtf8(encodedWords, queryChars, fields.name.text, generic, comment);
-            if (base < mAppThreshold * static_cast<double>(queryChars))
+            const double                    minAppScore = mAppThreshold * static_cast<double>(queryChars);
+            const double                    base        = FuzzyMatcher::multiFieldScoreUtf8(encodedWords, queryChars, fields.name.text, generic, comment, 0.7, 0.5, minAppScore);
+            if (base < minAppScore)
                 continue;
 
             const double recency    = mHistory->recencyScore(appId);
@@ -231,8 +232,9 @@ namespace vast {
                     relUtf8 = normRel.toUtf8();
                 }
 
-                const double baseScore = FuzzyMatcher::multiWordScoreUtf8(encodedWords, {.normalized = normRel, .utf8 = relUtf8});
-                if (baseScore >= thresholdPerChar * static_cast<double>(queryChars))
+                const double minFileScore = thresholdPerChar * static_cast<double>(queryChars);
+                const double baseScore    = FuzzyMatcher::multiWordScoreUtf8(encodedWords, {.normalized = normRel, .utf8 = relUtf8}, minFileScore);
+                if (baseScore >= minFileScore)
                     hits.append({.score = baseScore, .variant = v, .path = relPath});
             }
 

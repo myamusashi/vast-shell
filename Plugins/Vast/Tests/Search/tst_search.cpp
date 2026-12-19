@@ -156,7 +156,7 @@ class TestSearch : public QObject {
     void appSearchRecencyBreaksScoreTies();
     void appSearchIsDeterministic();
     void appSearchToleratesDroppedCharacter();
-    void editDistanceFallbackStaysBelowAppThreshold();
+    void appSearchSurfacesStrongSingleEditTypos();
     void appCacheInvalidatesOnRename();
     void appCacheEvictsRemovedApps();
 
@@ -370,20 +370,29 @@ void TestSearch::appSearchToleratesDroppedCharacter() {
     QCOMPARE(result.first().value<QObject*>(), firefox.data());
 }
 
-// The edit-distance fallback scores at most K_TYPO_FALLBACK_WEIGHT (0.5),
-// while the floor is 0.45 per query character -- 3.15 here -- so a
-// non-subsequence typo is never listed.
-void TestSearch::editDistanceFallbackStaysBelowAppThreshold() {
-    const QString query = QStringLiteral("firefoz");
-    const double  score = vast::FuzzyMatcher::fuzzyScore(query, QStringLiteral("firefox"));
-    const double  floor = 0.45 * static_cast<double>(query.length());
+// Strong single-edit typos (substitution or OSA transposition) clear
+// appThreshold while ranking strictly below organic subsequence matches, and
+// multi-edit noise stays filtered out.
+void TestSearch::appSearchSurfacesStrongSingleEditTypos() {
+    std::unique_ptr<vast::SearchEngine> engine(vast::SearchEngine::create(nullptr, nullptr));
+    QScopedPointer<AppEntry>            firefox(new AppEntry(QStringLiteral("f.desktop"), QStringLiteral("Firefox"), {}, {}));
+    QScopedPointer<AppEntry>            other(new AppEntry(QStringLiteral("o.desktop"), QStringLiteral("Thunderbird"), {}, {}));
+    const QVariantList                  apps{QVariant::fromValue(other.data()), QVariant::fromValue(firefox.data())};
 
-    QVERIFY(!vast::fzy::hasMatch(query, QStringLiteral("firefox")));
-    QVERIFY2(score > 0.3 && score < 0.5,
-             qPrintable(QStringLiteral("edit-distance score is %1; the typo-fallback weight has been retuned and this "
-                                       "test should be revisited")
-                            .arg(score)));
-    QVERIFY2(score < floor, "a non-subsequence typo must stay below the app threshold");
+    for (const QString& typoQuery : {QStringLiteral("firefoz"), QStringLiteral("firfeox")}) {
+        QVERIFY(!vast::fzy::hasMatch(typoQuery, QStringLiteral("firefox")));
+        const QVariantList result = engine->searchApps(apps, typoQuery);
+        QVERIFY2(!result.isEmpty(), qPrintable(QStringLiteral("single-edit typo '%1' must find Firefox").arg(typoQuery)));
+        QCOMPARE(result.first().value<QObject*>(), firefox.data());
+
+        const double typoScore    = vast::FuzzyMatcher::fuzzyScore(typoQuery, QStringLiteral("firefox"));
+        const double organicScore = vast::FuzzyMatcher::fuzzyScore(QStringLiteral("firfox"), QStringLiteral("firefox"));
+        QVERIFY2(typoScore < organicScore, "typo fallback must rank below an organic subsequence match");
+    }
+
+    // Two-edit noise on a 7-char query stays filtered below appThreshold.
+    const QVariantList noisy = engine->searchApps(apps, QStringLiteral("firezzz"));
+    QVERIFY2(noisy.isEmpty(), "multi-edit typo noise must stay below appThreshold");
 }
 
 void TestSearch::appSearchIsDeterministic() {

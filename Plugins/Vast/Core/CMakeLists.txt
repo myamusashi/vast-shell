@@ -1,4 +1,6 @@
 qt_add_library(vast-core SHARED
+    EditDistance.hpp
+    EditDistance.cpp
     FuzzyCore.hpp
     FuzzyCore.cpp
     FuzzyMatcher.hpp

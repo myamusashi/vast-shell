@@ -41,6 +41,7 @@
 #include "../../Clipboard/ClipboardDatabase.hpp"
 #include "../../Clipboard/ClipboardEntry.hpp"
 #include "../../Clipboard/ClipboardManager.hpp"
+#include "../../Core/EditDistance.hpp"
 #include "../../Core/FuzzyCore.hpp"
 #include "../../Core/FuzzyMatcher.hpp"
 #include "../../ImageCache/ImageCache.hpp"
@@ -363,6 +364,22 @@ void TestSanitizer::parserAndFormatterBoundaryStress() {
     (void)vast::FuzzyMatcher::fuzzyScore(QStringLiteral("kitten"), QStringLiteral("sitting"));
     (void)vast::FuzzyMatcher::fuzzyScore(QString{}, hugeHaystack.left(64));
     (void)vast::FuzzyMatcher::highlightedHtml(QStringLiteral("<b>test & café</b>"), QStringLiteral("caf"), QStringLiteral("#fff"));
+    (void)vast::FuzzyMatcher::highlightedHtml(QStringLiteral("Mozilla Firefox"), QStringLiteral("firfeox"), QStringLiteral("#fff"));
+
+    // vast::edit boundary stress (empty, Unicode, 64-char bit-parallel edge, >64-char banded fallback, huge haystack).
+    const QString pat64    = QStringLiteral("abcdefgh").repeated(8);
+    const QString pat80    = QStringLiteral("abcdefghij").repeated(8);
+    const auto    masks64  = vast::edit::SPatternMasks::build(pat64);
+    const auto    masks80  = vast::edit::SPatternMasks::build(pat80);
+    const auto    masksUni = vast::edit::SPatternMasks::build(QStringLiteral("日本語 café"));
+    (void)vast::edit::boundedOsa(QString(), hugeHaystack, 3);
+    (void)vast::edit::cachedOsa(masks64, pat64, hugeHaystack.left(64), 4);
+    (void)vast::edit::cachedOsa(masks80, pat80, hugeHaystack.left(80), 4);
+    const auto subHit = vast::edit::cachedSubstringOsa(masksUni, QStringLiteral("日本語 café"), QStringLiteral("prefix 日本語 cafe suffix"), 2);
+    if (subHit.matched)
+        (void)vast::edit::alignSubstringMatch(QStringLiteral("日本語 café"), QStringLiteral("prefix 日本語 cafe suffix"), subHit.endPos, subHit.distance);
+    (void)vast::edit::lcsLength(pat80, hugeHaystack.left(128));
+    (void)vast::edit::cachedIndelRatio(masks64, pat64, hugeHaystack.left(64));
 
     // LrcParser: malformed YAML, extreme timestamps, plain text.
     const auto badYaml = vast::LrcParser::parseLyricsfile(QStringLiteral("::::\n\t[unterminated"), -5.0);

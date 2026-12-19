@@ -1,5 +1,6 @@
 #include "SettingsSearchIndex.hpp"
 
+#include "../Core/EditDistance.hpp"
 #include "../Core/FuzzyCore.hpp"
 #include "../Core/FuzzyMatcher.hpp"
 #include "SettingsQmlScanner.hpp"
@@ -39,9 +40,10 @@ namespace vast {
         constexpr double K_FZY_WORD_FLOOR    = 0.65;
 
         struct QueryToken {
-            QString    text;
-            QByteArray utf8;
-            qsizetype  charCount = 0;
+            QString             text;
+            QByteArray          utf8;
+            qsizetype           charCount = 0;
+            edit::SPatternMasks masks{};
         };
 
         QString translateText(const QString& context, const QString& sourceText) {
@@ -52,17 +54,14 @@ namespace vast {
             return QCoreApplication::translate(ctxUtf8.constData(), srcUtf8.constData());
         }
 
-        int boundedLevenshtein(const QString& a, const QString& b, int maxDist) {
-            return FuzzyMatcher::boundedLevenshtein(a, b, maxDist);
-        }
-
         // Returns a normalized [0.0, 1.0] score for one query token against one
         // SearchField. `allowFullFzy` enables full-field fzy subsequence matching
         // for concise fields (label/card/page/key) while restricting long
         // descriptions to per-word subsequence matching to prevent scattered
-        // false positives.
+        // false positives. `minRawScore` enables monotonic stage pruning when
+        // another higher-weighted field has already scored better.
         double scoreTokenAgainstField(const QueryToken& tok, const QString& fieldNorm, const QByteArray& fieldUtf8, const QStringList& fieldWords,
-                                      const std::vector<QByteArray>& fieldWordsUtf8, bool allowFullFzy) {
+                                      const std::vector<QByteArray>& fieldWordsUtf8, bool allowFullFzy, double minRawScore) {
             if (fieldNorm.isEmpty() || tok.text.isEmpty())
                 return 0.0;
 
@@ -71,7 +70,7 @@ namespace vast {
 
             double best = 0.0;
 
-            // 1. Exact word & word-prefix match
+            // 1. Exact word & word-prefix match (max 0.96)
             for (qsizetype i = 0; i < fieldWords.size(); ++i) {
                 const QString& w = fieldWords.at(i);
                 if (w == tok.text) {
@@ -87,8 +86,8 @@ namespace vast {
             if (best >= 0.80)
                 return best;
 
-            // 2. Contiguous substring match
-            if (fieldNorm.contains(tok.text)) {
+            // 2. Contiguous substring match (max 0.74)
+            if (minRawScore < 0.74 && fieldNorm.contains(tok.text)) {
                 const double coverage  = std::min(1.0, static_cast<double>(tok.charCount) / static_cast<double>(fieldNorm.size()));
                 const double candidate = 0.68 + (0.06 * coverage);
                 best                   = std::max(best, candidate);
@@ -96,15 +95,15 @@ namespace vast {
             if (best > 0.0)
                 return best;
 
-            // 3. Fzy subsequence match
-            if (allowFullFzy && tok.charCount >= 2 && fieldUtf8.size() <= fzy::K_MATCH_MAX_LEN) {
+            // 3. Fzy subsequence match (max 0.72 concise / 0.62 word)
+            if (allowFullFzy && minRawScore < 0.72 && tok.charCount >= 2 && fieldUtf8.size() <= fzy::K_MATCH_MAX_LEN) {
                 const fzy::ScoreOutcome outcome = fzy::scoredMatchUtf8(tok.utf8, tok.charCount, fieldUtf8);
                 if (outcome.matched && outcome.score >= static_cast<double>(tok.charCount) * K_FZY_CONCISE_FLOOR) {
                     const double ratio     = std::clamp(outcome.score / (2.0 * static_cast<double>(tok.charCount)), 0.0, 1.0);
                     const double candidate = 0.45 + (0.27 * ratio);
                     best                   = std::max(best, candidate);
                 }
-            } else if (!allowFullFzy && tok.charCount >= 3) {
+            } else if (!allowFullFzy && minRawScore < 0.62 && tok.charCount >= 3) {
                 for (const QByteArray& wUtf8 : fieldWordsUtf8) {
                     if (wUtf8.size() < tok.utf8.size() || wUtf8.size() > fzy::K_MATCH_MAX_LEN)
                         continue;
@@ -119,13 +118,13 @@ namespace vast {
             if (best > 0.0)
                 return best;
 
-            // 4. Per-word Levenshtein typo fallback
-            if (tok.charCount >= 3) {
+            // 4. Per-word bit-parallel OSA typo fallback (max 0.56)
+            if (minRawScore < 0.56 && tok.charCount >= 3) {
                 const int maxDist = (tok.charCount <= 5) ? 1 : 2;
                 for (const QString& w : fieldWords) {
                     if (w.size() < 3)
                         continue;
-                    const int dist = boundedLevenshtein(tok.text, w, maxDist);
+                    const int dist = edit::cachedOsa(tok.masks, tok.text, w, maxDist);
                     if (dist <= maxDist) {
                         const double maxLen    = static_cast<double>(std::max(tok.charCount, w.size()));
                         const double candidate = 0.42 + (0.14 * (1.0 - static_cast<double>(dist) / maxLen));
@@ -345,7 +344,7 @@ namespace vast {
             if (seenTokens.contains(w))
                 continue;
             seenTokens.insert(w);
-            tokens.push_back({.text = w, .utf8 = w.toUtf8(), .charCount = w.size()});
+            tokens.push_back({.text = w, .utf8 = w.toUtf8(), .charCount = w.size(), .masks = edit::SPatternMasks::build(w)});
         }
 
         struct ScoredCandidate {
@@ -364,8 +363,9 @@ namespace vast {
             // Upper-bound prune: even a perfect 1.0 cannot beat current best.
             if (weight <= bestScore)
                 return;
-            const double rawScore = scoreTokenAgainstField(tok, field.normalized, field.utf8, field.words, field.wordsUtf8, allowFullFzy);
-            const double weighted = rawScore * weight;
+            const double minRawScore = bestScore / weight;
+            const double rawScore    = scoreTokenAgainstField(tok, field.normalized, field.utf8, field.words, field.wordsUtf8, allowFullFzy, minRawScore);
+            const double weighted    = rawScore * weight;
             if (weighted > bestScore) {
                 bestScore  = weighted;
                 bestReason = reason;
@@ -545,15 +545,51 @@ namespace vast {
                 continue;
             }
 
-            // Fallback: fzy optimal-alignment positions for subsequence token
+            // Fallback 1: fzy optimal-alignment positions for subsequence token.
+            // If fzy only matched by jumping across a wide gap (e.g. "wallpapre"
+            // grabbing the trailing 'e' of "& Style"), prefer a tight 1-edit
+            // contiguous OSA match when one exists.
+            bool matchedToken = false;
             if (tok.size() >= 2 && normText.size() <= fzy::K_MATCH_MAX_LEN) {
                 const fzy::MatchResult res = fzy::matchPositions(tok, normText);
-                if (res.matched && res.score >= static_cast<double>(tok.size()) * K_FZY_CONCISE_FLOOR) {
-                    for (const int pos : res.positions) {
+                if (res.matched && res.score >= static_cast<double>(tok.size()) * K_FZY_CONCISE_FLOOR && !res.positions.empty()) {
+                    const qsizetype fzySpan = static_cast<qsizetype>(res.positions.back() - res.positions.front() + 1);
+                    if (tok.size() >= 4 && fzySpan > tok.size() + 2) {
+                        const int                   maxDist = (tok.size() <= 5) ? 1 : 2;
+                        const edit::SSubstringMatch tight   = edit::substringOsa(tok, normText, maxDist);
+                        if (tight.matched) {
+                            const std::vector<int> positions = edit::alignSubstringMatch(tok, normText, tight.endPos, tight.distance);
+                            for (const int pos : positions) {
+                                if (pos >= 0 && static_cast<size_t>(pos) < origIndices.size())
+                                    highlighted.at(static_cast<size_t>(origIndices.at(static_cast<size_t>(pos)))) = true;
+                            }
+                            anyHit       = anyHit || !positions.empty();
+                            matchedToken = !positions.empty();
+                        }
+                    }
+
+                    if (!matchedToken) {
+                        for (const int pos : res.positions) {
+                            if (pos >= 0 && static_cast<size_t>(pos) < origIndices.size())
+                                highlighted.at(static_cast<size_t>(origIndices.at(static_cast<size_t>(pos)))) = true;
+                        }
+                        anyHit       = true;
+                        matchedToken = true;
+                    }
+                }
+            }
+
+            // Fallback 2: typo-aware semi-global OSA alignment (e.g. "walpapre" -> "Wallpaper")
+            if (!matchedToken && tok.size() >= 3) {
+                const int                   maxDist = (tok.size() <= 5) ? 1 : 2;
+                const edit::SSubstringMatch sub     = edit::substringOsa(tok, normText, maxDist);
+                if (sub.matched) {
+                    const std::vector<int> positions = edit::alignSubstringMatch(tok, normText, sub.endPos, sub.distance);
+                    for (const int pos : positions) {
                         if (pos >= 0 && static_cast<size_t>(pos) < origIndices.size())
                             highlighted.at(static_cast<size_t>(origIndices.at(static_cast<size_t>(pos)))) = true;
                     }
-                    anyHit = true;
+                    anyHit = anyHit || !positions.empty();
                 }
             }
         }

@@ -389,18 +389,30 @@ class TestSettingsSearch : public QObject {
         QCOMPARE(osdHits.front().optionLabel, QStringLiteral("OSD Timer"));
         QVERIFY2(osdHits.size() <= 3, qPrintable(QStringLiteral("Too many noisy hits for 'osd': %1").arg(osdHits.size())));
 
-        // 8. Typo tolerance: "blutooth", "walpaper", "notificaton"
+        // 8. Typo tolerance (substitutions, deletions, and OSA transpositions):
         const auto btHits = index.search(QStringLiteral("blutooth"), 5);
         QVERIFY(!btHits.empty());
         QCOMPARE(btHits.front().pageIndex, 16);
+
+        const auto btSwapHits = index.search(QStringLiteral("bluetooh"), 5);
+        QVERIFY(!btSwapHits.empty());
+        QCOMPARE(btSwapHits.front().pageIndex, 16);
 
         const auto wpHits = index.search(QStringLiteral("walpaper"), 5);
         QVERIFY(!wpHits.empty());
         QCOMPARE(wpHits.front().pageIndex, 3);
 
+        const auto wpSwapHits = index.search(QStringLiteral("walpapre"), 5);
+        QVERIFY(!wpSwapHits.empty());
+        QCOMPARE(wpSwapHits.front().pageIndex, 3);
+
         const auto notifHits = index.search(QStringLiteral("notificaton"), 5);
         QVERIFY(!notifHits.empty());
         QCOMPARE(notifHits.front().pageIndex, 7);
+
+        const auto notifSwapHits = index.search(QStringLiteral("notificaiton"), 5);
+        QVERIFY(!notifSwapHits.empty());
+        QCOMPARE(notifSwapHits.front().pageIndex, 7);
     }
 
     void dualLanguageRetranslate() {
@@ -446,6 +458,16 @@ class TestSettingsSearch : public QObject {
         QVERIFY(html.contains(QStringLiteral("<span style=\"color:#ff00aa;font-weight:600;\">Blur</span>")));
         QVERIFY(html.contains(QStringLiteral("&amp;")));
         QVERIFY(html.contains(QStringLiteral("&lt;Alpha&gt;")));
+
+        // Transposition typo highlights the full aligned word cleanly.
+        const QString swapHtml = vast::SettingsSearchIndex::highlightHtml(QStringLiteral("Wallpaper & Style"), QStringLiteral("wallpapre"), QStringLiteral("#ff00aa"));
+        QVERIFY(swapHtml.contains(QStringLiteral("<span style=\"color:#ff00aa;font-weight:600;\">Wallpaper</span>")));
+        QVERIFY(swapHtml.contains(QStringLiteral("&amp; Style")));
+
+        // 2-edit typo (dropped 'l' + swap 'er') still highlights matched letters.
+        const QString typoHtml = vast::SettingsSearchIndex::highlightHtml(QStringLiteral("Wallpaper & Style"), QStringLiteral("walpapre"), QStringLiteral("#ff00aa"));
+        QVERIFY(typoHtml.contains(QStringLiteral("<span style=\"color:#ff00aa;font-weight:600;\">")));
+        QVERIFY(typoHtml.contains(QStringLiteral("paper</span>")));
     }
 
     void asyncModelLifecycleAndSignals() {
