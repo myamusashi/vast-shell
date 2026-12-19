@@ -109,6 +109,7 @@
                 --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix PATH : ${lib.makeBinPath (runtimeDeps ++ [app2unit])} \
+                --suffix PATH : ${lib.makeBinPath [qt6.qtdeclarative]} \
                 --suffix PATH : /run/current-system/sw/bin \
 
             makeWrapper ${quickshell}/bin/quickshell \

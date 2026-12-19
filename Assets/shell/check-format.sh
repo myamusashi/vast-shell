@@ -11,9 +11,19 @@ cd "${ROOT}" || exit 1
 status=0
 
 CLANG_FORMAT="${CLANG_FORMAT:-clang-format}"
-QMLFORMAT_RS=qmlformat-rs
-echo "qmlformat-rs command: ${QMLFORMAT_RS}"
+scratch=$(mktemp -d)
+trap 'rm -rf "${scratch}"' EXIT
 
+VASTCTL="${VASTCTL:-}"
+if [ -z "${VASTCTL}" ]; then
+    echo "Building vastctl..."
+    if ! (cd "${ROOT}/vastctl" && CGO_ENABLED=0 go build -o "${scratch}/vastctl" .); then
+        echo "vastctl build failed"
+        exit 1
+    fi
+    VASTCTL="${scratch}/vastctl"
+fi
+echo "vastctl command: ${VASTCTL}"
 
 mapfile -t cpp_files < <(find Plugins/Vast -type f \( -name '*.cpp' -o -name '*.hpp' \) | sort)
 
@@ -34,28 +44,10 @@ mapfile -t qml_files < <(
         fi
 )
 
-echo "::group::qmlformat-rs (${#qml_files[@]} files, ${#excluded[@]} excluded)"
-
-scratch=$(mktemp -d)
-trap 'rm -rf "${scratch}"' EXIT
-
-qml_status=0
-for file in "${qml_files[@]}"; do
-    if "${QMLFORMAT_RS}" "${file}" 2>"${scratch}/err" | diff -q "${file}" - >/dev/null 2>&1; then
-        continue
-    fi
-    if [ "${PIPESTATUS[0]}" -ne 0 ] || [ -s "${scratch}/err" ]; then
-        echo "${file}: qmlformat-rs failed"
-        sed 's/^/    /' "${scratch}/err"
-    else
-        echo "${file}: not formatted"
-    fi
-    qml_status=1
-done
-
-if [ "${qml_status}" -ne 0 ]; then
-    echo "qmlformat-rs: the files above are not formatted. Run 'qmlformat-rs -i' on them."
-    echo "If qmlformat-rs cannot parse a file at all, add it to Assets/shell/qmlformat-ignore.txt with a reason."
+echo "::group::vastctl fmt (${#qml_files[@]} files, ${#excluded[@]} excluded)"
+if [ "${#qml_files[@]}" -gt 0 ] && ! "${VASTCTL}" fmt --check "${qml_files[@]}"; then
+    echo "vastctl fmt: the files above are not formatted. Run 'vastctl fmt -i' on them."
+    echo "If vastctl fmt cannot parse a file at all, add it to Assets/shell/qmlformat-ignore.txt with a reason."
     status=1
 fi
 echo "::endgroup::"

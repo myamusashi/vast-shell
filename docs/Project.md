@@ -79,7 +79,7 @@ wallpaper path
 |---|---|
 | `ci-test.yml` | C++ tests (`ctest`) and Go tests for `vastctl`. See [Testing](Testing.md). |
 | `ci-lint.yml` | clazy and clang-tidy over `Plugins/Vast`, and `qmllint` over `Qml/`. |
-| `ci-format.yml` | `clang-format` over `Plugins/Vast` and `qmlformat` over `Qml/`. |
+| `ci-format.yml` | `clang-format` over `Plugins/Vast` and `vastctl fmt` over `Qml/`. |
 | `ci-archinstall.yml` | `archInstall.sh` end to end. |
 | `ci-nix-build.yml` | `nix build .` |
 | `ci-cachix.yml` | Builds and pushes the binary cache. |

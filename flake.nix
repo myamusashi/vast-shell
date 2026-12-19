@@ -11,10 +11,6 @@
             url = "github:soramanew/m3shapes";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        qmlformat-rs = {
-            url = "git+https://git.myamusashi.cc/myamusashi/qmlformat-rs";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
     };
 
     outputs = {
@@ -22,7 +18,6 @@
         nixpkgs,
         m3Shapes,
         another-ripple,
-        qmlformat-rs,
     }: let
         version = "0.1.0";
         revision =
@@ -103,7 +98,6 @@
             in {
                 default = import ./shell.nix {
                     inherit pkgs;
-                    qmlformat-rs = qmlformat-rs.packages.${system}.default;
                 };
             }
         );

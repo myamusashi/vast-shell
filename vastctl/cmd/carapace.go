@@ -40,6 +40,15 @@ func init() {
 		"icon": carapace.ActionFiles(),
 	})
 
+	carapace.Gen(fmtCmd).FlagCompletion(carapace.ActionMap{
+		"align-config":   carapace.ActionFiles(".toml"),
+		"files":          carapace.ActionFiles(),
+		"newline":        carapace.ActionValues("native", "macos", "unix", "windows"),
+		"semicolon-rule": carapace.ActionValues("always", "essential"),
+		"settings":       carapace.ActionFiles(".ini"),
+	})
+	carapace.Gen(fmtCmd).PositionalAnyCompletion(carapace.ActionFiles(".qml"))
+
 	carapace.Gen(volumeSystemSetCmd).PositionalCompletion(
 		carapace.ActionValues(percentValues...),
 	)

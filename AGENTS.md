@@ -33,7 +33,7 @@ NEVER AND EVER SMOKE TEST THE QML
 
 ## QML style
 
-- ALWAYS format `.qmlformat-rs.toml` (`qmlformat-rs`); AND ALWAYS run LINTING with `Assets/shell/qmllint_qs.sh` EVERYTIME YOU FINISHED THE CODE. 
+- ALWAYS format with `.qmlformat.toml` (`vastctl fmt -i`); AND ALWAYS run LINTING with `Assets/shell/qmllint_qs.sh` EVERYTIME YOU FINISHED THE CODE.
 - Imports: `qs.<path_from_Qml_directory_root>` unless the target is in the same directory.
 - IDs: `camelCase`, descriptive (`root`, `rect`, `mouseArea` OK as defaults).
 - Local properties: `camelCase`, descriptive, NO abbreviations AND underscores.

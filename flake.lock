@@ -56,32 +56,11 @@
         "type": "github"
       }
     },
-    "qmlformat-rs": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795266808,
-        "narHash": "sha256-Q0cxImdrIiuRa+KhY/sgHiGtUtTDwr864rplpQ9NOD4=",
-        "ref": "refs/heads/master",
-        "rev": "f609d60e40ccde16fc6ca82cb13847dae50abcab",
-        "revCount": 31,
-        "type": "git",
-        "url": "https://git.myamusashi.cc/myamusashi/qmlformat-rs"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.myamusashi.cc/myamusashi/qmlformat-rs"
-      }
-    },
     "root": {
       "inputs": {
         "another-ripple": "another-ripple",
         "m3Shapes": "m3Shapes",
-        "nixpkgs": "nixpkgs",
-        "qmlformat-rs": "qmlformat-rs"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

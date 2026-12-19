@@ -72,7 +72,7 @@ func TestCarapaceDispatcherKnowsTheCommandTree(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	for _, want := range []string{"wallpaper", "brightness", "dragAndDrop", "hypr", "toast"} {
+	for _, want := range []string{"wallpaper", "brightness", "dragAndDrop", "fmt", "hypr", "toast"} {
 		if !strings.Contains(res.cmdOut, want) {
 			t.Errorf("the completion does not offer the %q command", want)
 		}

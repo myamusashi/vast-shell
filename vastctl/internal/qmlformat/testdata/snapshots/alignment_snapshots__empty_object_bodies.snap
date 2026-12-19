@@ -1,0 +1,7 @@
+---
+source: tests/alignment_snapshots.rs
+expression: output
+---
+import QtQuick
+
+Item {}
