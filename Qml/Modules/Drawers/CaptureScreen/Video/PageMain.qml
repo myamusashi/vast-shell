@@ -15,7 +15,6 @@ StyledRect {
     id: root
 
     property string audioLabel: qsTr("No Audio")
-    property int    sourceMode: 0
 
     signal          openAudio
     signal          openHistory
@@ -66,105 +65,6 @@ StyledRect {
 
             spacing: Appearance.spacing.small
             width: flickable.width
-
-            StyledRect {
-                Layout.fillWidth: true
-                Layout.preferredHeight: innerColumn.implicitHeight + Appearance.margin.small * 2
-                color: ColorsService.m3Colors.m3SurfaceContainerHighest
-                radius: Appearance.rounding.small
-
-                ColumnLayout {
-                    id: innerColumn
-
-                    spacing: Appearance.spacing.small
-
-                    anchors {
-                        fill: parent
-                        margins: Appearance.margin.small
-                    }
-
-                    StyledText {
-                        color: ColorsService.m3Colors.m3OnSurfaceVariant
-                        font.pixelSize: Appearance.fonts.size.normal
-                        font.weight: Font.DemiBold
-                        text: qsTr("Source")
-                    }
-
-                    RowLayout {
-                        spacing: Appearance.spacing.small
-
-                        Repeater {
-                            model: [
-                                {
-                                    name: qsTr("Portal"),
-                                    icon: "desktop_windows"
-                                },
-                                {
-                                    name: qsTr("Region"),
-                                    icon: "select"
-                                }
-                            ]
-                            delegate: StyledRect {
-                                id: mainDelegate
-
-                                required property int index
-                                required property var modelData
-
-                                Layout.fillWidth: true
-                                Layout.preferredWidth: 0
-                                Layout.margins: Appearance.margin.small
-                                Layout.preferredHeight: Math.max(45, Math.ceil(tileColumn.implicitHeight) + Appearance.padding.normal)
-                                border.color: index === root.sourceMode ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.4) : "transparent"
-                                border.width: 1
-                                color: index === root.sourceMode ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2) : (sourceButtonMouseArea.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
-                                radius: Appearance.rounding.small
-
-                                ColumnLayout {
-                                    id: tileColumn
-
-                                    anchors {
-                                        left: parent.left
-                                        leftMargin: Appearance.margin.small
-                                        right: parent.right
-                                        rightMargin: Appearance.margin.small
-                                        verticalCenter: parent.verticalCenter
-                                    }
-
-                                    spacing: Appearance.padding.small
-
-                                    Icon {
-                                        Layout.alignment: Qt.AlignHCenter
-                                        color: mainDelegate.index === root.sourceMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
-                                        font.pixelSize: Appearance.fonts.size.large
-                                        icon: mainDelegate.modelData.icon
-                                        type: Icon.Material
-                                    }
-
-                                    StyledText {
-                                        Layout.alignment: Qt.AlignHCenter
-                                        Layout.fillWidth: true
-                                        color: mainDelegate.index === root.sourceMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
-                                        elide: Text.ElideRight
-                                        font.pixelSize: Appearance.fonts.size.normal
-                                        font.weight: mainDelegate.index === root.sourceMode ? Font.DemiBold : Font.Normal
-                                        horizontalAlignment: Text.AlignHCenter
-                                        text: mainDelegate.modelData.name
-                                    }
-                                }
-
-                                RippleMouseArea {
-                                    id: sourceButtonMouseArea
-
-                                    anchors.fill: parent
-                                    cursorShape: Qt.PointingHandCursor
-                                    hoverEnabled: true
-                                    onClicked: root.sourceMode = mainDelegate.index
-                                }
-                            }
-                        }
-                    }
-                }
-            }
 
             StyledRect {
                 Layout.fillWidth: true
@@ -420,16 +320,8 @@ StyledRect {
                                 if (ScreenRecorderService.isRecording) {
                                     ScreenRecorderService.stopRecording();
                                 } else {
-                                    switch (root.sourceMode) {
-                                    case 0:
-                                        ScreenRecorderService.startRecording("");
-                                        GlobalStates.isRecordingPanelOpen = false;
-                                        break;
-                                    case 1:
-                                        GlobalStates.isRecordingPanelOpen = false;
-                                        ScreenCaptureService.openRegionSelector();
-                                        break;
-                                    }
+                                    ScreenRecorderService.startRecording("");
+                                    GlobalStates.isRecordingPanelOpen = false;
                                 }
                             }
                         }
