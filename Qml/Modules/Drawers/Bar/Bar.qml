@@ -11,7 +11,7 @@ WrapperItem {
 
     required property ScreenBorder border
 
-    readonly property bool         pointerHovered: rootHoverHandler.hovered
+    readonly property bool         pointerHovered: rootHoverHandler.hovered || (barLoader.item ? barLoader.item.dragHovered : false) // qmllint disable missing-property
 
     property real                  barHeight: border.barHeight
     property bool                  open: false
@@ -42,7 +42,17 @@ WrapperItem {
         sourceComponent: Item {
             id: barContent
 
+            readonly property bool dragHovered: barDropArea.containsDrag
+
             anchors.fill: parent
+
+            DropArea {
+                id: barDropArea
+
+                anchors.fill: parent
+                enabled: !Configs.bar.compactNotch && (root.open || root.height > 0)
+                z: -1
+            }
 
             Item {
                 id: leftClip

@@ -28,6 +28,7 @@ Singleton {
     property alias           activeDrawer: panel.activeDrawer
     property var             inlineReplyOwner: null
     property bool            isAddTodoListOpen: false
+    property bool            isBarDropHovered: false
     property bool            isBarOpen: Configs.bar.alwaysOpenBar
     property alias           isCapsLockOSDShow: root.isCapsLockOSDVisible
     property alias           isClipboardOpen: panel.isClipboardOpen

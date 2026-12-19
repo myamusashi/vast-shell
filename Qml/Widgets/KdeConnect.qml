@@ -19,6 +19,10 @@ StyledRect {
     implicitHeight: parent.height
     implicitWidth: kdeIcon.width + Appearance.padding.small * 2
     radius: 6
+    Component.onDestruction: {
+        if (dropArea.containsDrag)
+            GlobalStates.isBarDropHovered = false;
+    }
     Behavior on color {
         CAnim {
             duration: Appearance.animations.durations.small
@@ -39,7 +43,10 @@ StyledRect {
     }
 
     DropArea {
+        id: dropArea
+
         anchors.fill: parent
+        onContainsDragChanged: GlobalStates.isBarDropHovered = containsDrag
         onDropped: drop => {
             root.dragHover = false;
             if (!drop.hasUrls)

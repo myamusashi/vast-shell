@@ -55,7 +55,7 @@ Item {
     readonly property real         parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
     readonly property real         parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
     readonly property real         parentTopInset: parent?.topInset ?? 0 // qmllint disable missing-property
-    readonly property bool         pointerHovered: barHoverHandler.hovered || stateController.bodyHovered || stateController.triggerHovered
+    readonly property bool         pointerHovered: barHoverHandler.hovered || barDropArea.containsDrag || stateController.bodyHovered || stateController.triggerHovered
     readonly property real         shadowExtent: (root.shadowBlur > 0 && root.shadowColor.a > 0) ? root.shadowBlur : 0
     readonly property real         shadowGuardPadding: 2
     readonly property real         shadowQuadExtent: root.shadowExtent > 0 ? Math.ceil(root.shadowExtent) + root.shadowGuardPadding : 0
@@ -338,6 +338,14 @@ Item {
             maxPanelWidth: notchMetrics.maxNotchWidth
             metrics: notchMetrics
         }
+    }
+
+    DropArea {
+        id: barDropArea
+
+        anchors.fill: parent
+        enabled: root.visible
+        z: -1
     }
 
     HoverHandler {

@@ -11,6 +11,7 @@ Item {
     required property bool       onFocusedMonitor
 
     readonly property list<Item> blurMaskItems: []
+    readonly property bool       isHovered: root.visible && (hoverHandler.hovered || dropArea.containsDrag)
     readonly property real       parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
     readonly property real       parentLeftInset: parent?.leftInset ?? 0 // qmllint disable missing-property
     readonly property real       parentTopInset: parent?.topInset ?? 0 // qmllint disable missing-property
@@ -25,9 +26,18 @@ Item {
     x: Configs.bar.compactNotch ? Math.round(root.parentLeftInset + (root.parentHoleWidth - width) / 2) : Math.round(root.parentLeftInset)
     y: 0
     z: -1
+    onIsHoveredChanged: root.sensorHoveredChanged(root.isHovered)
 
     HoverHandler {
+        id: hoverHandler
+
         enabled: root.visible
-        onHoveredChanged: root.sensorHoveredChanged(hovered)
+    }
+
+    DropArea {
+        id: dropArea
+
+        anchors.fill: parent
+        enabled: root.visible
     }
 }

@@ -128,7 +128,7 @@ Variants {
         BarAutoHideState {
             id: barAutoHide
 
-            barHovered: bar.pointerHovered || topNotch.pointerHovered
+            barHovered: bar.pointerHovered || topNotch.pointerHovered || GlobalStates.isBarDropHovered
             keepOpen: GlobalStates.isDashboardOpen || GlobalStates.isNotificationCenterOpen || topNotch.panelExpanded || Object.keys(screenBorder.externalShadowCutouts).length > 0
             monitor: panelWindow.modelData
             onFocusedMonitor: panelWindow.isFocusedMonitor
