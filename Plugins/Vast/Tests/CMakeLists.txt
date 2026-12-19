@@ -10,6 +10,7 @@ endif()
 set(VAST_TEST_SUBDIRS
     Audio
     Brightness
+    Capture
     Clipboard
     ImageCache
     Jobs

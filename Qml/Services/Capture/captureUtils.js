@@ -25,15 +25,6 @@ function videoPath(videoDir) {
     return videoDir + "/" + generateTimestamp() + ".mp4";
 }
 
-function intersectRect(a, b) {
-    var x = Math.max(a.x, b.x);
-    var y = Math.max(a.y, b.y);
-    var x2 = Math.min(a.x + a.width, b.x + b.width);
-    var y2 = Math.min(a.y + a.height, b.y + b.height);
-    if (x2 <= x || y2 <= y) return null;
-    return { x: x, y: y, width: x2 - x, height: y2 - y };
-}
-
 function totalBounds(screens) {
     var minX = Infinity, minY = Infinity;
     var maxX = -Infinity, maxY = -Infinity;
@@ -51,39 +42,6 @@ function totalBounds(screens) {
     // Origin of the virtual desktop bounding box — screens left of / above the
     // primary output produce negative coordinates that callers must normalize by.
     return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
-}
-
-function buildSelectionSlices(screens, selectionRect) {
-    const slices = [];
-    if (!screens || !selectionRect || selectionRect.width < 1 || selectionRect.height < 1)
-        return slices;
-    for (let i = 0; i < screens.length; i++) {
-        const screen = screens[i];
-        const hit = intersectRect(selectionRect, {
-            x: screen.x,
-            y: screen.y,
-            width: screen.width,
-            height: screen.height
-        });
-        if (!hit)
-            continue;
-        const localLeft = Math.max(0, Math.min(screen.width - 1, Math.round(hit.x - screen.x)));
-        const localTop = Math.max(0, Math.min(screen.height - 1, Math.round(hit.y - screen.y)));
-        const localRight = Math.max(localLeft + 1, Math.min(screen.width, Math.round(hit.x + hit.width - screen.x)));
-        const localBottom = Math.max(localTop + 1, Math.min(screen.height, Math.round(hit.y + hit.height - screen.y)));
-        slices.push({
-            screen: screen,
-            localX: localLeft,
-            localY: localTop,
-            localWidth: localRight - localLeft,
-            localHeight: localBottom - localTop,
-            outputX: Math.round(hit.x - selectionRect.x),
-            outputY: Math.round(hit.y - selectionRect.y),
-            outputWidth: Math.max(1, Math.round(hit.width)),
-            outputHeight: Math.max(1, Math.round(hit.height))
-        });
-    }
-    return slices;
 }
 
 function buildAllOutputSlices(screens) {

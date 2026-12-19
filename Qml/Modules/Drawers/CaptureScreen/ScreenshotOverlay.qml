@@ -10,6 +10,7 @@ import qs.Core.States
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Components.Base
+import qs.Modules.Drawers.CaptureScreen.Selection
 import qs.Services.Capture
 import qs.Services.Hyprland
 import qs.Services.Theme
@@ -31,16 +32,7 @@ Scope {
     property int             multiCaptureWidth: 0
     property string          pendingAction: "save+copy"
     property int             pendingCaptureCount: 0
-    property string          pendingSelectionAction: "save+copy"
-    property real            pendingSelectionEndX: 0
-    property real            pendingSelectionEndY: 0
     property string          pendingWindowAction: "save+copy"
-    property bool            selectionDragging: false
-    property real            selectionEndX: 0
-    property real            selectionEndY: 0
-    property bool            selectionOpen: false
-    property real            selectionStartX: 0
-    property real            selectionStartY: 0
     property bool            windowPickerOpen: false
 
     signal                   notify(string summary, string body, string urgency, string icon, string app, var actions)
@@ -50,7 +42,7 @@ Scope {
             if (callback)
                 callback("");
             else
-                root.notify("Screenshot Failed", "No screens found.", "critical", "dialog-error", "Screenshot");
+                root.notifyFailed(qsTr("No screens found."));
             return;
         }
 
@@ -71,42 +63,6 @@ Scope {
         root.pendingCaptureCount = slices.length;
         root.isMultiCapturing    = true;
         multiCaptureWatchdog.restart();
-    }
-
-    function                 captureSelectedRegion() {
-        const selectionRect = {
-            x: Math.min(root.selectionStartX, root.selectionEndX),
-            y: Math.min(root.selectionStartY, root.selectionEndY),
-            width: Math.abs(root.selectionEndX - root.selectionStartX),
-            height: Math.abs(root.selectionEndY - root.selectionStartY)
-        };
-        const slices        = Utils.buildSelectionSlices(Quickshell.screens, selectionRect);
-        const action        = root.pendingSelectionAction || "save+copy";
-        root.selectionOpen  = false;
-
-        if (slices.length === 0) {
-            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
-            return;
-        }
-
-        delayTimer.interval  = 100;
-        delayTimer.pendingFn = () => {
-            if (slices.length === 1) {
-                const slice                  = slices[0];
-                root.pendingAction           = action;
-                captureLoader.targetToplevel = null;
-                captureLoader.targetScreen   = slice.screen;
-                captureLoader.targetX        = 0;
-                captureLoader.targetY        = 0;
-                captureLoader.targetWidth    = slice.screen.width;
-                captureLoader.targetHeight   = slice.screen.height;
-                captureLoader.cropRect       = Qt.rect(slice.localX, slice.localY, slice.localWidth, slice.localHeight);
-                captureLoader.active         = true;
-                return;
-            }
-            root.beginMultiCapture(slices, selectionRect.width, selectionRect.height, action, null);
-        };
-        delayTimer.running   = true;
     }
 
     function                 copyToClipboard(img) {
@@ -130,7 +86,7 @@ Scope {
             if (callback)
                 callback("");
             else
-                root.notify("Screenshot Failed", "No screens captured.", "critical", "dialog-error", "Screenshot");
+                root.notifyFailed(qsTr("No screens captured."));
             return;
         }
 
@@ -148,8 +104,12 @@ Scope {
         callback(names);
     }
 
+    function                 notifyFailed(reason): void {
+        notify(qsTr("Screenshot Failed"), reason, "critical", "dialog-error", qsTr("Screenshot"));
+    }
+
     function                 notifySaved(path): void {
-        notify("Screenshot Saved", path, "normal", path, "Screenshot", [
+        notify(qsTr("Screenshot Saved"), path, "normal", path, qsTr("Screenshot"), [
             {
                 "id": "open",
                 "label": qsTr("Open Image")
@@ -167,7 +127,7 @@ Scope {
         const resolvedAction = action || "save+copy";
 
         if (Quickshell.screens.length === 0) {
-            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
+            root.notifyFailed(qsTr("No screen found."));
             return;
         }
 
@@ -190,7 +150,7 @@ Scope {
         root.pendingAction   = action || "save+copy";
         const screen         = Quickshell.screens.find(s => s.name === target) ?? Quickshell.screens[0];
         if (!screen) {
-            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
+            root.notifyFailed(qsTr("No screen found."));
             return;
         }
         captureLoader.targetToplevel = null;
@@ -208,25 +168,26 @@ Scope {
     }
 
     function                 screenshotSelection(action) {
-        if (GlobalStates.isSelectionOpen || root.selectionOpen)
+        if (GlobalStates.isSelectionOpen || regionSelector.isOpen)
             return;
         delayTimer.running   = false;
         delayTimer.pendingFn = null;
 
         if (Quickshell.screens.length === 0) {
-            root.notify("Screenshot Failed", "No screen found.", "critical", "dialog-error", "Screenshot");
+            root.notifyFailed(qsTr("No screen found."));
             return;
         }
 
-        root.pendingSelectionAction = action || "save+copy";
-        root.selectionStartX        = 0;
-        root.selectionStartY        = 0;
-        root.selectionEndX          = 0;
-        root.selectionEndY          = 0;
-        root.pendingSelectionEndX   = 0;
-        root.pendingSelectionEndY   = 0;
-        root.selectionDragging      = false;
-        root.selectionOpen          = true;
+        const resolvedAction = action || "save+copy";
+        if (GlobalStates.isRecordingPanelOpen) {
+            GlobalStates.isRecordingPanelOpen = false;
+            delayTimer.interval               = Appearance.animations.durations.expressiveDefaultSpatial + 50;
+            delayTimer.pendingFn              = () => regionSelector.open(resolvedAction);
+            delayTimer.running                = true;
+            return;
+        }
+
+        regionSelector.open(resolvedAction);
     }
 
     function                 screenshotWindow(action) {
@@ -241,7 +202,7 @@ Scope {
         id: saver
 
         screenshotDir: root.screenshotDir
-        onFailed: reason => root.notify("Screenshot Failed", reason, "critical", "dialog-error", "Screenshot")
+        onFailed: reason => root.notifyFailed(reason)
         onSaved: path => root.notifySaved(path)
     }
 
@@ -270,7 +231,7 @@ Scope {
                         grabRetryTimer.restart();
                     } else {
                         captureWatchdog.stop();
-                        root.notify("Screenshot Failed", "Capture timed out, please try again.", "critical", "dialog-error", "Screenshot");
+                        root.notifyFailed(qsTr("Capture timed out, please try again."));
                         captureLoader.active = false;
                     }
                     return;
@@ -332,7 +293,7 @@ Scope {
                         return;
                     captureWindow.done   = true;
                     captureLoader.active = false;
-                    root.notify("Screenshot Failed", "Capture timed out, please try again.", "critical", "dialog-error", "Screenshot");
+                    root.notifyFailed(qsTr("Capture timed out, please try again."));
                 }
             }
 
@@ -378,10 +339,17 @@ Scope {
         }
     }
 
-    Binding {
-        property: "isScreenshotSelectionOpen"
-        target: GlobalStates
-        value: root.selectionOpen
+    RegionSelectionOverlay {
+        id: regionSelector
+
+        screenshotDir: root.screenshotDir
+        onExported: (path, action) => {
+            if (action === "save" || action === "save+copy")
+                root.notifySaved(path);
+            if (action === "copy" || action === "save+copy")
+                saver.copyFile(path, action === "copy");
+        }
+        onFailed: reason => root.notifyFailed(reason)
     }
 
     Timer {
@@ -495,131 +463,6 @@ Scope {
                         multiCaptureWindow.multiDone = true;
                         multiCaptureWindow.multiDoGrab();
                     }
-                }
-            }
-        }
-    }
-
-    FrameAnimation {
-        id: selectionDragSync
-
-        running: root.selectionDragging
-        onTriggered: {
-            if (root.selectionEndX !== root.pendingSelectionEndX)
-                root.selectionEndX = root.pendingSelectionEndX;
-            if (root.selectionEndY !== root.pendingSelectionEndY)
-                root.selectionEndY = root.pendingSelectionEndY;
-        }
-    }
-
-    Variants {
-        id: selectionOverlay
-
-        model: root.selectionOpen ? Quickshell.screens : []
-        delegate: PanelWindow {
-            id: selectionWindow
-
-            required property ShellScreen modelData
-
-            readonly property bool        hasSelectionOnScreen: root.selectionDragging && localRight > localLeft && localBottom > localTop
-            readonly property real        localBottom: Math.min(height, Math.max(root.selectionStartY, root.selectionEndY) - offsetY)
-            readonly property real        localLeft: Math.max(0, Math.min(root.selectionStartX, root.selectionEndX) - offsetX)
-            readonly property real        localRight: Math.min(width, Math.max(root.selectionStartX, root.selectionEndX) - offsetX)
-            readonly property real        localTop: Math.max(0, Math.min(root.selectionStartY, root.selectionEndY) - offsetY)
-            readonly property real        offsetX: modelData.x
-            readonly property real        offsetY: modelData.y
-
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: LayerNamespaces.screenshotOverlay
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            screen: modelData
-            visible: true
-
-            anchors {
-                bottom: true
-                left: true
-                right: true
-                top: true
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                color: Qt.alpha(ColorsService.m3Colors.m3Background, 0.5)
-            }
-
-            Rectangle {
-                border.color: ColorsService.m3Colors.m3OnSurface
-                border.width: 2
-                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.2)
-                height: selectionWindow.hasSelectionOnScreen ? selectionWindow.localBottom - selectionWindow.localTop : 0
-                visible: selectionWindow.hasSelectionOnScreen
-                width: selectionWindow.hasSelectionOnScreen ? selectionWindow.localRight - selectionWindow.localLeft : 0
-                x: selectionWindow.hasSelectionOnScreen ? selectionWindow.localLeft : 0
-                y: selectionWindow.hasSelectionOnScreen ? selectionWindow.localTop : 0
-            }
-
-            Item {
-                id: focusCatcher
-
-                anchors.fill: parent
-                focus: root.selectionOpen
-                Component.onCompleted: forceActiveFocus()
-                Keys.onEscapePressed: root.selectionOpen = false
-            }
-
-            Timer {
-                id: overlayWatchdog
-
-                interval: 30000
-                repeat: false
-                running: root.selectionOpen
-                onTriggered: {
-                    root.selectionOpen = false;
-                }
-            }
-
-            MouseArea {
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                anchors.fill: parent
-                cursorShape: Qt.CrossCursor
-                onPositionChanged: e => {
-                    if (root.selectionDragging) {
-                        root.pendingSelectionEndX = Math.round(e.x + selectionWindow.offsetX);
-                        root.pendingSelectionEndY = Math.round(e.y + selectionWindow.offsetY);
-                    }
-                }
-                onPressed: e => {
-                    if (e.button === Qt.RightButton) {
-                        root.selectionOpen = false;
-                        return;
-                    }
-                    const startX              = Math.round(e.x + selectionWindow.offsetX);
-                    const startY              = Math.round(e.y + selectionWindow.offsetY);
-                    root.selectionStartX      = startX;
-                    root.selectionStartY      = startY;
-                    root.selectionEndX        = startX;
-                    root.selectionEndY        = startY;
-                    root.pendingSelectionEndX = startX;
-                    root.pendingSelectionEndY = startY;
-                    root.selectionDragging    = true;
-                }
-                onReleased: e => {
-                    if (!root.selectionDragging)
-                        return;
-                    root.selectionDragging = false;
-                    root.selectionEndX     = Math.round(e.x + selectionWindow.offsetX);
-                    root.selectionEndY     = Math.round(e.y + selectionWindow.offsetY);
-
-                    const selectionWidth   = Math.abs(root.selectionEndX - root.selectionStartX);
-                    const selectionHeight  = Math.abs(root.selectionEndY - root.selectionStartY);
-                    if (selectionWidth < 5 || selectionHeight < 5) {
-                        root.selectionOpen = false;
-                        return;
-                    }
-
-                    root.captureSelectedRegion();
                 }
             }
         }

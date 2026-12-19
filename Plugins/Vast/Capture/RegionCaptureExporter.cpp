@@ -1,0 +1,232 @@
+#include "RegionCaptureExporter.hpp"
+
+#include <algorithm>
+#include <cmath>
+
+#include <qdir.h>
+#include <qfileinfo.h>
+#include <qimagewriter.h>
+#include <qmetaobject.h>
+#include <qpainter.h>
+#include <qpointer.h>
+#include <qquickitemgrabresult.h>
+#include <qthreadpool.h>
+
+namespace vast::capture {
+
+    namespace {
+        constexpr int K_PNG_COMPRESSION = 3;
+
+        QRect         computePhysicalCrop(const QRect& hit, const QRect& screenRect, int imageWidth, int imageHeight) {
+            const double scaleX = static_cast<double>(imageWidth) / static_cast<double>(screenRect.width());
+            const double scaleY = static_cast<double>(imageHeight) / static_cast<double>(screenRect.height());
+
+            const int    left   = std::clamp(static_cast<int>(std::lround(static_cast<double>(hit.x() - screenRect.x()) * scaleX)), 0, imageWidth - 1);
+            const int    top    = std::clamp(static_cast<int>(std::lround(static_cast<double>(hit.y() - screenRect.y()) * scaleY)), 0, imageHeight - 1);
+            const int    right  = std::clamp(static_cast<int>(std::lround(static_cast<double>(hit.x() + hit.width() - screenRect.x()) * scaleX)), left + 1, imageWidth);
+            const int    bottom = std::clamp(static_cast<int>(std::lround(static_cast<double>(hit.y() + hit.height() - screenRect.y()) * scaleY)), top + 1, imageHeight);
+
+            return QRect(left, top, right - left, bottom - top);
+        }
+    } // namespace
+
+    CRegionCaptureExporter::CRegionCaptureExporter(QObject* parent) : QObject(parent) {}
+
+    QImage CRegionCaptureExporter::compositeRegion(const QList<SGrabbedSlice>& slices, const QRect& selectionLogicalRect) {
+        if (slices.isEmpty() || selectionLogicalRect.width() <= 0 || selectionLogicalRect.height() <= 0)
+            return {};
+
+        struct SValidSlice {
+            const SGrabbedSlice* slice = nullptr;
+            QRect                hit;
+            double               scaleX = 1.0;
+            double               scaleY = 1.0;
+        };
+
+        QList<SValidSlice> valid;
+        valid.reserve(slices.size());
+        double maxScale = 1.0;
+
+        for (const SGrabbedSlice& slice : slices) {
+            if (slice.image.isNull() || slice.image.width() <= 0 || slice.image.height() <= 0)
+                continue;
+            if (slice.screenLogicalRect.width() <= 0 || slice.screenLogicalRect.height() <= 0)
+                continue;
+
+            const QRect hit = selectionLogicalRect.intersected(slice.screenLogicalRect);
+            if (hit.isEmpty())
+                continue;
+
+            const double scaleX = static_cast<double>(slice.image.width()) / static_cast<double>(slice.screenLogicalRect.width());
+            const double scaleY = static_cast<double>(slice.image.height()) / static_cast<double>(slice.screenLogicalRect.height());
+            maxScale            = std::max({maxScale, scaleX, scaleY});
+
+            valid.push_back(SValidSlice{
+                .slice  = &slice,
+                .hit    = hit,
+                .scaleX = scaleX,
+                .scaleY = scaleY,
+            });
+        }
+
+        if (valid.isEmpty())
+            return {};
+
+        // Fast path: selection lies completely inside a single monitor -> bit-exact native crop.
+        if (valid.size() == 1 && valid.first().hit == selectionLogicalRect) {
+            const SValidSlice& entry = valid.first();
+            const QRect        crop  = computePhysicalCrop(entry.hit, entry.slice->screenLogicalRect, entry.slice->image.width(), entry.slice->image.height());
+            return entry.slice->image.copy(crop);
+        }
+
+        const int canvasWidth  = std::max(1, static_cast<int>(std::lround(static_cast<double>(selectionLogicalRect.width()) * maxScale)));
+        const int canvasHeight = std::max(1, static_cast<int>(std::lround(static_cast<double>(selectionLogicalRect.height()) * maxScale)));
+
+        QImage    canvas(canvasWidth, canvasHeight, QImage::Format_ARGB32_Premultiplied);
+        canvas.fill(Qt::transparent);
+
+        QPainter painter(&canvas);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+
+        for (const SValidSlice& entry : valid) {
+            const QRect  srcCrop = computePhysicalCrop(entry.hit, entry.slice->screenLogicalRect, entry.slice->image.width(), entry.slice->image.height());
+            const QImage cropped = entry.slice->image.copy(srcCrop);
+
+            // Boundary rounding guarantees adjacent monitors meet with zero 1px gap or overlap.
+            const int dstLeft = std::clamp(static_cast<int>(std::lround(static_cast<double>(entry.hit.x() - selectionLogicalRect.x()) * maxScale)), 0, canvasWidth - 1);
+            const int dstTop  = std::clamp(static_cast<int>(std::lround(static_cast<double>(entry.hit.y() - selectionLogicalRect.y()) * maxScale)), 0, canvasHeight - 1);
+            const int dstRight =
+                std::clamp(static_cast<int>(std::lround(static_cast<double>(entry.hit.x() + entry.hit.width() - selectionLogicalRect.x()) * maxScale)), dstLeft + 1, canvasWidth);
+            const int dstBottom =
+                std::clamp(static_cast<int>(std::lround(static_cast<double>(entry.hit.y() + entry.hit.height() - selectionLogicalRect.y()) * maxScale)), dstTop + 1, canvasHeight);
+
+            painter.drawImage(QRect(dstLeft, dstTop, dstRight - dstLeft, dstBottom - dstTop), cropped);
+        }
+
+        painter.end();
+        return canvas;
+    }
+
+    bool CRegionCaptureExporter::writePng(const QImage& image, const QString& outputPath, QString* errorMessage) {
+        if (image.isNull() || outputPath.isEmpty()) {
+            if (errorMessage != nullptr)
+                *errorMessage = QStringLiteral("Invalid image or empty output path.");
+            return false;
+        }
+
+        const QFileInfo info(outputPath);
+        QDir            dir = info.dir();
+        if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
+            if (errorMessage != nullptr)
+                *errorMessage = QStringLiteral("Failed to create output directory: %1").arg(dir.absolutePath());
+            return false;
+        }
+
+        QImageWriter writer(outputPath, "png");
+        writer.setCompression(K_PNG_COMPRESSION);
+        if (!writer.write(image)) {
+            if (errorMessage != nullptr)
+                *errorMessage = QStringLiteral("Failed to write PNG: %1").arg(writer.errorString());
+            return false;
+        }
+
+        return true;
+    }
+
+    void CRegionCaptureExporter::beginBatch(int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QString& outputPath, const QString& action) {
+        mSlices.clear();
+        mSelectionRect = QRect(selectionX, selectionY, selectionWidth, selectionHeight);
+        mOutputPath    = outputPath;
+        mAction        = action.isEmpty() ? QStringLiteral("save+copy") : action;
+        mBatchActive   = true;
+    }
+
+    bool CRegionCaptureExporter::addGrabResult(QObject* grabResult, int screenX, int screenY, int screenWidth, int screenHeight) {
+        if (!mBatchActive || grabResult == nullptr || screenWidth <= 0 || screenHeight <= 0)
+            return false;
+
+        const auto* result = qobject_cast<QQuickItemGrabResult*>(grabResult);
+        if (result == nullptr)
+            return false;
+
+        const QImage img = result->image();
+        if (img.isNull())
+            return false;
+
+        mSlices.push_back(SGrabbedSlice{
+            .image             = img,
+            .screenLogicalRect = QRect(screenX, screenY, screenWidth, screenHeight),
+        });
+        return true;
+    }
+
+    void CRegionCaptureExporter::finalizeBatch() {
+        if (!mBatchActive) {
+            Q_EMIT failed(QStringLiteral("No active capture batch."));
+            return;
+        }
+
+        mBatchActive            = false;
+        const auto    slices    = std::move(mSlices);
+        const QRect   selection = mSelectionRect;
+        const QString outPath   = mOutputPath;
+        const QString action    = mAction;
+
+        mSlices.clear();
+        mSelectionRect = {};
+        mOutputPath.clear();
+        mAction.clear();
+
+        if (slices.isEmpty() || selection.width() <= 0 || selection.height() <= 0) {
+            Q_EMIT failed(QStringLiteral("No screens captured."));
+            return;
+        }
+
+        setExporting(true);
+        QPointer<CRegionCaptureExporter> self(this);
+
+        QThreadPool::globalInstance()->start([self, slices, selection, outPath, action]() {
+            const QImage composited = compositeRegion(slices, selection);
+            QString      errorMsg;
+            bool         ok = false;
+            if (composited.isNull())
+                errorMsg = QStringLiteral("Failed to composite captured region.");
+            else
+                ok = writePng(composited, outPath, &errorMsg);
+
+            auto* receiver = self.data();
+            if (receiver == nullptr)
+                return;
+
+            QMetaObject::invokeMethod(
+                receiver,
+                [self, ok, outPath, action, errorMsg]() {
+                    auto* target = self.data();
+                    if (target == nullptr)
+                        return;
+                    target->setExporting(false);
+                    if (ok)
+                        Q_EMIT target->exported(outPath, action);
+                    else
+                        Q_EMIT target->failed(errorMsg);
+                },
+                Qt::QueuedConnection);
+        });
+    }
+
+    void CRegionCaptureExporter::cancelBatch() {
+        mBatchActive = false;
+        mSlices.clear();
+        mSelectionRect = {};
+        mOutputPath.clear();
+        mAction.clear();
+    }
+
+    void CRegionCaptureExporter::setExporting(bool value) {
+        if (mExporting == value)
+            return;
+        mExporting = value;
+        Q_EMIT exportingChanged();
+    }
+
+} // namespace vast::capture

@@ -23,7 +23,7 @@ Scope {
             if (onCompletedCallback)
                 onCompletedCallback("");
             else
-                failed("No screens captured.");
+                failed(qsTr("No screens captured."));
             return;
         }
 
@@ -44,10 +44,13 @@ Scope {
         });
     }
 
-    function        copyFile(path) {
+    function        copyFile(path, removeAfter) {
         if (!path)
             return;
-        copyQueue.push(path);
+        copyQueue.push({
+            path: path,
+            removeAfter: Boolean(removeAfter)
+        });
         startNextCopy();
     }
 
@@ -63,7 +66,7 @@ Scope {
 
     function        saveResult(result, action) {
         if (!result || !result.saveToFile) {
-            failed("Invalid grab result");
+            failed(qsTr("Invalid grab result"));
             return;
         }
 
@@ -88,7 +91,7 @@ Scope {
         }
 
         if (!result.saveToFile(outputPath)) {
-            failed("Failed to save screenshot to " + outputPath);
+            failed(qsTr("Failed to save screenshot to %1").arg(outputPath));
             return;
         }
 
@@ -102,8 +105,10 @@ Scope {
     function        startNextCopy() {
         if (wlCopy.running || copyQueue.length === 0)
             return;
-        activeCopyPath = copyQueue.shift();
-        wlCopy.command = ["sh", "-c", 'wl-copy --type image/png < "$1"', "sh", activeCopyPath];
+        const entry    = copyQueue.shift();
+        activeCopyPath = entry.path;
+        const script   = entry.removeAfter ? 'wl-copy --type image/png < "$1"; status=$?; rm -f "$1"; exit $status' : 'wl-copy --type image/png < "$1"';
+        wlCopy.command = ["sh", "-c", script, "sh", activeCopyPath];
         wlCopy.running = true;
     }
 
@@ -160,7 +165,7 @@ Scope {
                     if (job.callback)
                         job.callback("");
                     else
-                        root.failed("Failed to encode screenshot to " + job.outputPath);
+                        root.failed(qsTr("Failed to encode screenshot to %1").arg(job.outputPath));
                 }
             }
             root.startNextEncode();
@@ -179,7 +184,7 @@ Scope {
             if (code === 0)
                 root.copied();
             else
-                root.failed("wl-copy exited with code " + code);
+                root.failed(qsTr("wl-copy exited with code %1").arg(code));
             root.startNextCopy();
         }
     }
