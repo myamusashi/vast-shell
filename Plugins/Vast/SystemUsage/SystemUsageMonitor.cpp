@@ -84,7 +84,12 @@ namespace vast {
         });
 
         mTimer->setInterval(2000);
-        connect(mTimer, &QTimer::timeout, this, &SystemUsageMonitor::sampleNow);
+        connect(mTimer, &QTimer::timeout, this, [this]() {
+            if (mRunning)
+                sampleNow();
+            else if (mSummaryRunning)
+                sampleSummaryAsync();
+        });
     }
 
     void SystemUsageMonitor::detectGpuNameFromLspciAsync() {
@@ -122,15 +127,52 @@ namespace vast {
         mRunning = running;
         Q_EMIT runningChanged();
 
-        if (mRunning) {
+        if (mRunning)
             mLastSampleTime.start();
+        else
+            mPreviousNetCounters.clear();
+        updateSampling();
+    }
+
+    bool SystemUsageMonitor::isSummaryRunning() const noexcept {
+        return mSummaryRunning;
+    }
+
+    void SystemUsageMonitor::setSummaryRunning(bool running) {
+        if (mSummaryRunning == running)
+            return;
+
+        mSummaryRunning = running;
+        Q_EMIT summaryRunningChanged();
+        if (!mRunning)
+            updateSampling();
+    }
+
+    void SystemUsageMonitor::updateSampling() {
+        if (mRunning) {
             sampleNow();
-            mTimer->start();
+        } else if (mSummaryRunning) {
+            sampleSummaryAsync();
         } else {
             mTimer->stop();
-            mPreviousCpuStat = sysusage::CpuStatSnapshot{};
-            mPreviousNetCounters.clear();
+            ++mSummaryGeneration;
+            mPreviousCpuStat = {};
+            setCpuUsageReady(false);
+            return;
         }
+        mTimer->start();
+    }
+
+    bool SystemUsageMonitor::isCpuUsageReady() const noexcept {
+        return mCpuUsageReady;
+    }
+
+    void SystemUsageMonitor::setCpuUsageReady(bool ready) {
+        if (mCpuUsageReady == ready)
+            return;
+
+        mCpuUsageReady = ready;
+        Q_EMIT cpuUsageReadyChanged();
     }
 
     void SystemUsageMonitor::setWiredInterface(const QString& iface) {
@@ -195,8 +237,10 @@ namespace vast {
     void SystemUsageMonitor::sampleNow() {
         const double elapsedSeconds = mLastSampleTime.isValid() ? static_cast<double>(mLastSampleTime.restart()) / 1000.0 : 2.0;
 
-        sampleCpu();
-        sampleMemory();
+        // Do not apply an older background snapshot after a full refresh.
+        ++mSummaryGeneration;
+        applyCpuSnapshot(sysusage::parseCpuStat(readFileTrimmed(QStringLiteral("/proc/stat"))), true);
+        applyMemorySnapshot(sysusage::parseMemInfo(readFileTrimmed(QStringLiteral("/proc/meminfo"))));
         sampleUptime();
         sampleSensors();
         sampleNetwork(elapsedSeconds);
@@ -207,14 +251,41 @@ namespace vast {
         }
     }
 
-    void SystemUsageMonitor::sampleCpu() {
-        const QByteArray statContent = readFileTrimmed(QStringLiteral("/proc/stat"));
-        if (statContent.isEmpty())
+    void SystemUsageMonitor::sampleSummaryAsync() {
+        if (mSummaryInFlight)
             return;
 
-        const auto currentStat = sysusage::parseCpuStat(statContent);
-        if (!currentStat.valid)
+        mSummaryInFlight = true;
+        const QPointer<SystemUsageMonitor> self(this);
+        JobExecutor::instance().post([self, generation = mSummaryGeneration]() {
+            auto       cpu    = sysusage::parseCpuStat(readFileTrimmed(QStringLiteral("/proc/stat")));
+            const auto memory = sysusage::parseMemInfo(readFileTrimmed(QStringLiteral("/proc/meminfo")));
+            auto*      app    = QCoreApplication::instance();
+            if (!app)
+                return;
+
+            QMetaObject::invokeMethod(
+                app,
+                [self, generation, cpu = std::move(cpu), memory]() mutable {
+                    auto* monitor = self.data();
+                    if (!monitor)
+                        return;
+                    monitor->mSummaryInFlight = false;
+                    if (monitor->mRunning || !monitor->mSummaryRunning || generation != monitor->mSummaryGeneration)
+                        return;
+                    monitor->applyCpuSnapshot(std::move(cpu), false);
+                    monitor->applyMemorySnapshot(memory);
+                },
+                Qt::QueuedConnection);
+        });
+    }
+
+    void SystemUsageMonitor::applyCpuSnapshot(sysusage::CpuStatSnapshot currentStat, bool includeCoreDetails) {
+        if (!currentStat.valid) {
+            mPreviousCpuStat = {};
+            setCpuUsageReady(false);
             return;
+        }
 
         if (mPreviousCpuStat.valid) {
             const int percent = sysusage::computeCpuUsagePercent(mPreviousCpuStat.aggregate, currentStat.aggregate);
@@ -222,6 +293,12 @@ namespace vast {
                 mCpuPerc = percent;
                 Q_EMIT cpuPercChanged();
             }
+            setCpuUsageReady(true);
+        }
+
+        if (!includeCoreDetails) {
+            mPreviousCpuStat = std::move(currentStat);
+            return;
         }
 
         // Sample per-core frequencies and usage; driven by /proc/stat so no-cpufreq systems still list cores
@@ -255,15 +332,10 @@ namespace vast {
         }
 
         mCpuCoresModel->updateCores(coreEntries);
-        mPreviousCpuStat = currentStat;
+        mPreviousCpuStat = std::move(currentStat);
     }
 
-    void SystemUsageMonitor::sampleMemory() {
-        const QByteArray meminfoContent = readFileTrimmed(QStringLiteral("/proc/meminfo"));
-        if (meminfoContent.isEmpty())
-            return;
-
-        const auto mem = sysusage::parseMemInfo(meminfoContent);
+    void SystemUsageMonitor::applyMemorySnapshot(const sysusage::MemInfoSnapshot& mem) {
         if (!mem.valid)
             return;
 

@@ -71,6 +71,8 @@ Scope {
             return PlayersService.active !== null;
         if (panelName === "record")
             return ScreenRecorderService.isRecording;
+        if (panelName === "systemUsage")
+            return !GlobalStates.isSystemMonitorOpen;
         if (panelName === "workspace")
             return root.workspaceToplevels !== null && root.workspaceToplevels.length > 0;
         return false;
@@ -114,6 +116,12 @@ Scope {
         if (!root.hoverAllowed() || !ScreenRecorderService.isRecording)
             return;
         root.activateHoverPanel("record", anchorX);
+    }
+
+    function                 enterSystemUsage(anchorX: real): void {
+        if (!root.hoverAllowed() || !root.canShowHoverPanel("systemUsage"))
+            return;
+        root.activateHoverPanel("systemUsage", anchorX);
     }
 
     function                 enterTray(menu: var, anchorX: real): void {

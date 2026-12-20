@@ -58,6 +58,8 @@ Scope {
             return BarPanelSizing.mprisPreviewHeight(root.maxPanelHeight);
         if (panelName === "record")
             return BarPanelSizing.recordPreviewHeight(root.maxPanelHeight);
+        if (panelName === "systemUsage")
+            return BarPanelSizing.systemUsagePreviewHeight(root.maxPanelHeight);
         if (panelName === "workspace")
             return Math.round(Math.min(root.maxPanelHeight, root.workspaceBoardHeight));
         return 0;
@@ -99,6 +101,8 @@ Scope {
             return BarPanelSizing.mprisPreviewWidth(root.maxNotchWidth);
         if (panelName === "record")
             return BarPanelSizing.recordPreviewWidth(root.maxNotchWidth);
+        if (panelName === "systemUsage")
+            return BarPanelSizing.systemUsagePreviewWidth(root.maxNotchWidth);
         if (panelName === "workspace")
             return Math.min(root.maxNotchWidth, root.workspaceBoardWidth);
         return 0;

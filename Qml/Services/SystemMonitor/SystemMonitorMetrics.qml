@@ -10,6 +10,7 @@ Singleton {
     id: root
 
     readonly property int    appsTabIndex: 5
+    readonly property string cpuUsageText: SystemUsageService.cpuUsageReady ? qsTr("%1%").arg(SystemUsageService.cpuPerc) : "—"
     readonly property string headerSubtitle: {
         const parts = [qsTr("CPU %1%").arg(SystemUsageService.cpuPerc), qsTr("RAM %1%").arg(root.memoryPercent)];
         if (SystemUsageService.uptimeFormatted !== "")
@@ -17,6 +18,7 @@ Singleton {
         return parts.join(" · ");
     }
     readonly property int    memoryPercent: SystemUsageService.memTotal > 0 ? Math.round((SystemUsageService.memUsed / SystemUsageService.memTotal) * 100) : 0
+    readonly property string memoryUsageText: SystemUsageService.memTotal > 0 ? qsTr("%1%").arg(root.memoryPercent) : "—"
     readonly property var    navigationSections: [
         {
             label: qsTr("Resources"),

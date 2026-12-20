@@ -31,6 +31,7 @@ namespace vast {
         QML_SINGLETON
 
         Q_PROPERTY(bool running READ isRunning WRITE setRunning NOTIFY runningChanged)
+        Q_PROPERTY(bool summaryRunning READ isSummaryRunning WRITE setSummaryRunning NOTIFY summaryRunningChanged)
 
         // System / Hardware Info
         Q_PROPERTY(QString archDesign READ archDesign CONSTANT)
@@ -54,6 +55,7 @@ namespace vast {
 
         // CPU & Memory
         Q_PROPERTY(int cpuPerc READ cpuPerc NOTIFY cpuPercChanged)
+        Q_PROPERTY(bool cpuUsageReady READ isCpuUsageReady NOTIFY cpuUsageReadyChanged)
         Q_PROPERTY(vast::CpuCoresModel* cpuCores READ cpuCores CONSTANT)
         Q_PROPERTY(quint64 memTotal READ memTotal NOTIFY memTotalChanged)
         Q_PROPERTY(quint64 memUsed READ memUsed NOTIFY memUsedChanged)
@@ -107,6 +109,9 @@ namespace vast {
             return mRunning;
         }
         void                         setRunning(bool running);
+        [[nodiscard]] bool           isSummaryRunning() const noexcept;
+        void                         setSummaryRunning(bool running);
+        [[nodiscard]] bool           isCpuUsageReady() const noexcept;
 
         [[nodiscard]] const QString& archDesign() const noexcept {
             return mArchDesign;
@@ -278,6 +283,8 @@ namespace vast {
 
       Q_SIGNALS:
         void runningChanged();
+        void summaryRunningChanged();
+        void cpuUsageReadyChanged();
         void gpuNameChanged();
         void batteryTechnologiesChanged();
         void batteryHealthChanged();
@@ -312,6 +319,10 @@ namespace vast {
 
       private:
         bool          mRunning{false};
+        bool          mSummaryRunning{false};
+        bool          mSummaryInFlight{false};
+        bool          mCpuUsageReady{false};
+        quint64       mSummaryGeneration{0};
         QTimer*       mTimer{nullptr};
         QElapsedTimer mLastStorageSample;
         QElapsedTimer mLastWirelessSample;
@@ -383,8 +394,11 @@ namespace vast {
         void         initializeStaticInfo();
         void         detectGpuNameFromLspciAsync();
         void         applyGpuName(const QString& name);
-        void         sampleCpu();
-        void         sampleMemory();
+        void         updateSampling();
+        void         sampleSummaryAsync();
+        void         setCpuUsageReady(bool ready);
+        void         applyCpuSnapshot(sysusage::CpuStatSnapshot currentStat, bool includeCoreDetails);
+        void         applyMemorySnapshot(const sysusage::MemInfoSnapshot& mem);
         void         sampleUptime();
         void         updateTemperature(std::optional<double> reading, double& cachedValue, void (SystemUsageMonitor::*changedSignal)());
         void         sampleSensors();

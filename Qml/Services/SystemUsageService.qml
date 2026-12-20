@@ -32,6 +32,8 @@ Singleton {
     readonly property string wiredInterface: ethernetDevice?.name ?? ""
     readonly property int    wiredLinkSpeed: ethernetDevice?.linkSpeed ?? 0
 
+    property int             summaryConsumerCount: 0
+
     // Hardware & OS Info
     readonly property string archDesign: SystemUsageMonitor.archDesign
     readonly property string batteryTechnologies: SystemUsageMonitor.batteryTechnologies
@@ -50,6 +52,7 @@ Singleton {
     // CPU & Memory
     readonly property var    cpuCores: SystemUsageMonitor.cpuCores
     readonly property int    cpuPerc: SystemUsageMonitor.cpuPerc
+    readonly property bool   cpuUsageReady: SystemUsageMonitor.cpuUsageReady
     readonly property real   memTotal: SystemUsageMonitor.memTotal
     readonly property real   memUsed: SystemUsageMonitor.memUsed
     readonly property real   memUsedGiB: SystemUsageMonitor.memUsedGiB
@@ -114,6 +117,12 @@ Singleton {
         target: SystemUsageMonitor
         property: "running"
         value: GlobalStates.isSettingsOpen || GlobalStates.isSystemMonitorOpen
+    }
+
+    Binding {
+        target: SystemUsageMonitor
+        property: "summaryRunning"
+        value: root.summaryConsumerCount > 0
     }
 
     Binding {

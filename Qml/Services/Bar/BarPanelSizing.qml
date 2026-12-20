@@ -63,6 +63,14 @@ Singleton {
         return Math.min(336, Math.max(Math.min(240, clamped), Math.floor(clamped)));
     }
 
+    function               systemUsagePreviewHeight(maxHeight: real): real {
+        return Math.round(Math.min(Math.max(0, maxHeight), 160));
+    }
+
+    function               systemUsagePreviewWidth(maxWidth: real): real {
+        return Math.round(Math.min(Math.max(0, maxWidth), 280));
+    }
+
     function               trayMenuHeight(contentHeight: real, maxHeight: real, minFallback: real): real {
         const clamped  = Math.max(0, maxHeight);
         const measured = Math.ceil(contentHeight);

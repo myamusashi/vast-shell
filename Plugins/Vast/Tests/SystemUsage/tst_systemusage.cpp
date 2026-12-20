@@ -194,6 +194,7 @@ class tst_SystemUsage : public QObject {
     void testMemInfo64BitOverflow();
     void testCpuStatJiffiesOverflow();
     void testCpuJiffiesCompletenessAndReset();
+    void testSummarySnapshots();
     void testParseFrequencyMHzValues();
     void testCoreFrequencyPathsNumericOrdering();
     void testNonContiguousCpuCores();
@@ -359,6 +360,31 @@ void tst_SystemUsage::testCpuJiffiesCompletenessAndReset() {
 
     // Zero delta: curr == prev
     QCOMPARE(computeCpuUsagePercent(prev, prev), 0);
+}
+
+void tst_SystemUsage::testSummarySnapshots() {
+    QTemporaryDir sysRoot;
+    QVERIFY(sysRoot.isValid());
+    SystemUsageMonitor monitor(nullptr, QStringLiteral("/nonexistent/netdev"), QStringLiteral("/nonexistent/lspci"), sysRoot.path());
+
+    monitor.applyCpuSnapshot(parseCpuStat("cpu 100 0 0 100 0 0 0 0\ncpu0 100 0 0 100 0 0 0 0\n"), false);
+    QVERIFY(!monitor.isCpuUsageReady());
+    monitor.applyCpuSnapshot(parseCpuStat("cpu 100 0 0 200 0 0 0 0\ncpu0 100 0 0 200 0 0 0 0\n"), false);
+    QVERIFY(monitor.isCpuUsageReady());
+    QCOMPARE(monitor.cpuPerc(), 0);
+    QCOMPARE(monitor.cpuCores()->rowCount(), 0);
+
+    monitor.applyCpuSnapshot(parseCpuStat("cpu 150 0 0 250 0 0 0 0\ncpu0 150 0 0 250 0 0 0 0\n"), true);
+    QCOMPARE(monitor.cpuPerc(), 50);
+    QCOMPARE(monitor.cpuCores()->rowCount(), 1);
+    monitor.applyCpuSnapshot({}, false);
+    QVERIFY(!monitor.isCpuUsageReady());
+
+    monitor.applyMemorySnapshot(parseMemInfo(""));
+    QCOMPARE(monitor.memTotal(), quint64{0});
+    monitor.applyMemorySnapshot(parseMemInfo("MemTotal: 4096 kB\nMemAvailable: 3072 kB\n"));
+    QCOMPARE(monitor.memTotal(), quint64{4096});
+    QCOMPARE(monitor.memUsed(), quint64{1024});
 }
 
 void tst_SystemUsage::testParseFrequencyMHzValues() {

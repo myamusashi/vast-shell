@@ -29,6 +29,13 @@ RowLayout {
         notchController: root.notchController
     }
 
+    SystemUsageWidget {
+        Layout.alignment: Qt.AlignVCenter
+        monitor: root.monitor
+        notchController: root.notchController
+        screenBorder: root.screenBorder
+    }
+
     TrayWidget {
         Layout.alignment: Qt.AlignVCenter
         monitor: root.monitor
