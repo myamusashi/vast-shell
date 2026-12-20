@@ -9,12 +9,13 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
-import qs.Components.Drawer
 import qs.Services
 import qs.Services.Theme
 
-Drawer {
+Item {
     id: root
+
+    required property bool opened
 
     readonly property var  actions: [
         {
@@ -43,19 +44,14 @@ Drawer {
             "action": "lockscreen"
         }
     ]
-    readonly property bool hasKeyboardFocus: shown && !showConfirmDialog && GlobalStates.keyboardFocusOwner === "session"
-    readonly property bool shown: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) && GlobalStates.isSessionOpen // qmllint disable
+    readonly property bool hasKeyboardFocus: opened && !showConfirmDialog && GlobalStates.keyboardFocusOwner === "session"
 
     property int           currentIndex: 0
-    property alias         dialog: boxConfirmation
-    property bool          isSessionOpen: GlobalStates.isSessionOpen
     property string        pendingAction: ""
     property string        pendingActionName: ""
     property bool          showConfirmDialog: false
 
-    function               executeAction(action: string): void {
-        SessionActionsService.executeAction(action);
-    }
+    signal                 keyboardFocusReclaimRequested
 
     function               requestAction(actionData): void {
         if (!actionData)
@@ -66,25 +62,17 @@ Drawer {
         GlobalStates.isSessionOpen = false;
     }
 
-    animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
-    animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
-    clipContent: true
-    color: GlobalStates.drawerColors
-    cornerRadius: Appearance.rounding.normal
-    depth: 80
-    edge: Qt.RightEdge
-    filletRadius: 40
-    length: Math.round(Math.min(Math.max(0, parentHoleHeight - filletRadius * 2), Math.max(Math.min(418, Math.max(0, parentHoleHeight - filletRadius * 2)), Math.min(540, parentHoleHeight * 0.55))))
-    open: shown
-    onShownChanged: {
-        if (shown)
+    clip: true
+    onOpenedChanged: {
+        if (opened)
             root.currentIndex = 0;
     }
 
     Loader {
-        active: root.shown || root.visible
+        active: root.opened || root.visible
         anchors.fill: parent
         asynchronous: true
+        enabled: root.opened
         sourceComponent: FocusCage {
             id: focusCage
 
@@ -199,7 +187,7 @@ Drawer {
         title: qsTr("Session")
         onAccepted: {
             if (root.pendingAction)
-                root.executeAction(root.pendingAction);
+                SessionActionsService.executeAction(root.pendingAction);
 
             root.showConfirmDialog     = false;
             GlobalStates.isSessionOpen = false;
@@ -207,8 +195,8 @@ Drawer {
             root.pendingActionName     = "";
         }
         onActiveChanged: {
-            if (!active && panelWindow.needFocusKeyboard) // qmllint disable
-                panelWindow.reclaimKeyboardFocus(); // qmllint disable
+            if (!active)
+                root.keyboardFocusReclaimRequested();
         }
         onRejected: {
             root.showConfirmDialog = false;

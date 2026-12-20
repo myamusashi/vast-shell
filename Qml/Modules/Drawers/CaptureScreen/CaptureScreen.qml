@@ -2,25 +2,22 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 
 import qs.Components.Button
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 import qs.Core.Utils
-import qs.Components.Drawer
 import qs.Modules.Drawers.CaptureScreen.Screenshot
 import qs.Modules.Drawers.CaptureScreen.Video
 import qs.Services.Capture
 import qs.Services.Theme
 
-Drawer {
+Item {
     id: root
 
-    readonly property real   bottomClearance: GlobalStates.reservedBottomSpace + root.dockSpacing
-    readonly property real   dockSpacing: Appearance.spacing.normal
-    readonly property bool   shown: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    required property bool   opened
+
     readonly property string title: mode === 0 ? qsTr("Screen Recorder") : qsTr("Screenshot")
     readonly property string titleIcon: mode === 0 ? "screen_record" : "photo_camera"
 
@@ -28,34 +25,23 @@ Drawer {
     property int             screenshotPage: 0
     property int             videoPage: 0
 
-    function                 openCaptureFile(path, isVideo) {
-        const app = isVideo ? Configs.generals.apps.videoViewer : Configs.generals.apps.imageViewer;
-        if (app === "")
-            return;
-        Quickshell.execDetached({
-            command: [app, path]
-        });
+    clip: true
+    implicitHeight: {
+        const content = captureLoader.item as ColumnLayout;
+        return content ? content.implicitHeight + 2 * Appearance.spacing.small : 0;
     }
-
-    animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
-    animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
-    color: GlobalStates.drawerColors
-    cornerRadius: Appearance.rounding.normal
-    depth: Math.round(Math.max(Math.min(300, parentHoleWidth), Math.min(380, parentHoleWidth * 0.24)))
-    edge: Qt.RightEdge
-    filletRadius: 40
-    length: Math.round(Math.min(380, Math.max(0, Math.floor(parentHoleHeight - filletRadius * 2 - root.bottomClearance))))
-    open: shown && GlobalStates.isRecordingPanelOpen
-    yOffset: Math.max(-(parentHoleHeight - height) / 2, (parentHoleHeight - height) / 2 - root.bottomClearance)
-    onOpenChanged: {
-        if (open)
+    onOpenedChanged: {
+        if (opened)
             CaptureHistoryService.reloadFiles();
     }
 
     Loader {
-        active: root.visible
+        id: captureLoader
+
+        active: root.opened || root.visible
         anchors.fill: parent
         asynchronous: true
+        enabled: root.opened
         sourceComponent: ColumnLayout {
             anchors.fill: parent
             anchors.margins: Appearance.spacing.small
@@ -173,9 +159,14 @@ Drawer {
             StackLayout {
                 Layout.fillHeight: true
                 Layout.fillWidth: true
+                Layout.preferredHeight: root.mode === 0 ? videoStack.currentPageHeight : screenshotStack.currentPageHeight
                 currentIndex: root.mode
 
                 StackLayout {
+                    id: videoStack
+
+                    readonly property real currentPageHeight: children[currentIndex]?.implicitHeight ?? 0
+
                     currentIndex: root.videoPage
 
                     PageMain {
@@ -197,11 +188,15 @@ Drawer {
 
                     PageHistory {
                         onGoBack: root.videoPage = 0
-                        onOpenFile: path => root.openCaptureFile(path, true)
+                        onOpenFile: path => CaptureHistoryService.openFile(path, true)
                     }
                 }
 
                 StackLayout {
+                    id: screenshotStack
+
+                    readonly property real currentPageHeight: children[currentIndex]?.implicitHeight ?? 0
+
                     currentIndex: root.screenshotPage
 
                     PageActions {
@@ -213,7 +208,7 @@ Drawer {
 
                     PageCaptures {
                         onGoBack: root.screenshotPage = 0
-                        onOpenFile: path => root.openCaptureFile(path, false)
+                        onOpenFile: path => CaptureHistoryService.openFile(path, false)
                     }
                 }
             }

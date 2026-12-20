@@ -18,6 +18,7 @@ WrapperItem {
     signal openHistory
 
     clip: true
+    implicitHeight: flickable.contentHeight
 
     Flickable {
         id: flickable

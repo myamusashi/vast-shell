@@ -43,6 +43,7 @@ Item {
             pushCutouts(externalShadowCutouts[externalKeys[keyIndex]]);
         return edges;
     }
+    readonly property rect       holeBounds: Qt.rect(frame.holeLeft, frame.holeTop, frame.holeWidth, frame.holeHeight)
     readonly property real       shadowPadding: frame.shadowQuadExtent
 
     property real                barHeight: 30

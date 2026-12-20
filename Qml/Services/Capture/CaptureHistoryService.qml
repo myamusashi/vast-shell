@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Qt.labs.folderlistmodel
 
+import qs.Core.Configs
 import qs.Core.Utils // qmllint disable
 import qs.Services.Notifications
 
@@ -27,6 +28,14 @@ Singleton {
         const files = parseFileList(data);
         files.sort((a, b) => b.created - a.created);
         return files.slice(0, 10);
+    }
+
+    function                 openFile(path: string, isVideo: bool): void {
+        const app = isVideo ? Configs.generals.apps.videoViewer : Configs.generals.apps.imageViewer;
+        if (app !== "")
+            Quickshell.execDetached({
+                command: [app, path]
+            });
     }
 
     function                 parseFileList(jsonText) {

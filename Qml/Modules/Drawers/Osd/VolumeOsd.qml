@@ -2,32 +2,21 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import qs.Core.Configs
 import qs.Core.States
-import qs.Components.Drawer
 import qs.Services.Audio
 
-Drawer {
+Item {
     id: root
 
-    required property Drawer session
+    required property bool opened
 
-    readonly property bool   shown: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) && GlobalStates.isOSDVisible("volume") // qmllint disable
-
-    animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
-    animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
-    color: GlobalStates.drawerColors
-    cornerRadius: Appearance.rounding.normal
-    depth: {
-        const rawDepth = 60 + (VolumeService.openPerAppVolume && loader.item ? loader.item.perAppWidth + VolumeService.itemSpacing : 0); // qmllint disable
-        const maxDepth = Math.max(60, Math.floor(parentHoleWidth - edgeOffset - 24));
-        return Math.min(Math.round(rawDepth), maxDepth);
+    readonly property int  baseWidth: 60
+    readonly property real preferredWidth: {
+        const content = loader.item as VolumeOsdContent;
+        return baseWidth + (VolumeService.openPerAppVolume && content ? content.perAppWidth + VolumeService.itemSpacing : 0);
     }
-    edge: Qt.RightEdge
-    edgeOffset: session.visible ? session.width : 0
-    filletRadius: 40
-    length: Math.min(280, Math.max(180, Math.floor(parentHoleHeight - filletRadius * 2)))
-    open: shown
+
+    clip: true
 
     Loader {
         id: loader
@@ -35,12 +24,13 @@ Drawer {
         active: root.visible
         anchors.fill: parent
         asynchronous: true
+        enabled: root.opened
         sourceComponent: VolumeOsdContent {
             controller: VolumeService
             linkTracker: VolumeService.linkTracker
         }
         onActiveChanged: {
-            if (!active)
+            if (!active && !GlobalStates.isOSDVisible("volume"))
                 VolumeService.openPerAppVolume = false;
         }
     }

@@ -33,6 +33,7 @@ StyledRect {
 
     clip: true
     color: "transparent"
+    implicitHeight: flickable.contentHeight
     radius: 0
     Component.onCompleted: root.updateAudioLabel()
 

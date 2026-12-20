@@ -17,9 +17,12 @@ StyledRect {
 
     clip: true
     color: "transparent"
+    implicitHeight: pageLayout.implicitHeight
     radius: 0
 
     ColumnLayout {
+        id: pageLayout
+
         anchors.fill: parent
         spacing: Appearance.spacing.small
 
@@ -68,6 +71,7 @@ StyledRect {
 
             Layout.fillHeight: true
             Layout.fillWidth: true
+            Layout.preferredHeight: contentHeight
             boundsBehavior: Flickable.StopAtBounds
             clip: true
             contentHeight: settingsColumn.implicitHeight

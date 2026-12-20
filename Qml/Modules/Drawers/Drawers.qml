@@ -9,14 +9,12 @@ import qs.Core.States
 import qs.Core.Utils
 import qs.Modules.Drawers.Bar
 import qs.Modules.Drawers.BottomDrawers
-import qs.Modules.Drawers.CaptureScreen
 import qs.Modules.Drawers.Clipboard
 import qs.Modules.Drawers.Dashboard
 import qs.Modules.Drawers.Notifications
 import qs.Modules.Drawers.Osd
 import qs.Modules.Drawers.QuickSettings
-import qs.Modules.Drawers.Session
-import qs.Modules.Drawers.Weather
+import qs.Modules.Drawers.RightDrawers
 import qs.Services.Bar
 
 Variants {
@@ -37,7 +35,7 @@ Variants {
             }
             if (!isKeyboardFocusMonitor)
                 return false;
-            if (GlobalStates.keyboardFocusOwner === "session" && sessionDrawer.showConfirmDialog)
+            if (GlobalStates.keyboardFocusOwner === "session" && rightDrawers.sessionConfirmDialogOpen)
                 return false;
             return GlobalStates.hasKeyboardFocusOwner;
         }
@@ -158,10 +156,6 @@ Variants {
                 id: quickSettingsDrawer
             }
 
-            Session {
-                id: sessionDrawer
-            }
-
             BrightnessOsd {
                 id: brightnessOsdDrawer
             }
@@ -170,13 +164,14 @@ Variants {
                 id: osdDrawer
             }
 
-            VolumeOsd {
-                id: volumeDrawer
-                session: sessionDrawer
-            }
+            RightDrawers {
+                id: rightDrawers
 
-            CaptureScreen {
-                id: captureScreenDrawer
+                border: screenBorder
+                onKeyboardFocusReclaimRequested: {
+                    if (panelWindow.needFocusKeyboard)
+                        panelWindow.reclaimKeyboardFocus();
+                }
             }
 
             Notifications {
@@ -202,10 +197,6 @@ Variants {
                 barOpen: panelWindow.barOpen
                 border: screenBorder
                 monitor: panelWindow.modelData
-            }
-
-            WeatherDrawer {
-                id: weathersDrawer
             }
 
             BottomDrawers {

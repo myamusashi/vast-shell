@@ -73,6 +73,7 @@ WrapperItem {
 
             Layout.fillHeight: true
             Layout.fillWidth: true
+            Layout.preferredHeight: Math.ceil(count / columnCount) * cellHeight
             boundsBehavior: Flickable.StopAtBounds
             cellHeight: Math.max(88, Math.round(cellWidth * 0.92))
             cellWidth: Math.max(80, Math.floor(width / columnCount))

@@ -8,38 +8,31 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
-import qs.Components.Drawer
 import qs.Modules.Drawers.Weather.Cards
 import qs.Modules.Drawers.Weather.Pages
 import qs.Services.Theme
 import qs.Services.Weather
 
-Drawer {
+Item {
     id: root
 
-    readonly property bool anyPageOpen: drawerLoader.item ? drawerLoader.item.anyPageOpen : false // qmllint disable
-    readonly property bool onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(panelWindow.modelData.name) // qmllint disable
+    required property bool opened
 
-    animationDuration: Appearance.animations.durations.expressiveDefaultSpatial
-    animationEasingCurve: Appearance.animations.curves.expressiveDefaultSpatial
-    color: GlobalStates.drawerColors
-    cornerRadius: 0
-    depth: Math.round(Math.max(Math.min(380, parentHoleWidth), Math.min(520, parentHoleWidth * 0.28)))
-    edge: Qt.RightEdge
-    filletRadius: 0
-    length: root.parentHoleHeight
-    open: onFocusedMonitor && GlobalStates.isWeatherPanelOpen
-    onOpenChanged: {
-        if (!open && drawerLoader.item)
+    readonly property bool anyPageOpen: drawerLoader.item ? drawerLoader.item.anyPageOpen : false // qmllint disable
+
+    clip: true
+    onOpenedChanged: {
+        if (!opened && drawerLoader.item)
             drawerLoader.item.closeAllPages(); // qmllint disable
     }
 
     Loader {
         id: drawerLoader
 
-        active: root.onFocusedMonitor && (root.open || root.visible)
+        active: root.opened || root.visible
         anchors.fill: parent
         asynchronous: true
+        enabled: root.opened
         onActiveChanged: {
             if (!active)
                 GlobalStates.requestGc();
@@ -104,7 +97,7 @@ Drawer {
                     id: contentColumn
 
                     spacing: Appearance.spacing.normal
-                    visible: GlobalStates.isWeatherPanelOpen
+                    visible: root.opened
 
                     anchors {
                         left: parent.left
@@ -119,7 +112,7 @@ Drawer {
                         id: summaryLoader
 
                         Layout.fillWidth: true
-                        active: Configs.weather.enableQuickSummary && GlobalStates.isWeatherPanelOpen
+                        active: Configs.weather.enableQuickSummary && root.opened
                         asynchronous: true
                         sourceComponent: WrapperRectangle {
                             color: ColorsService.m3Colors.m3SurfaceContainer
@@ -141,7 +134,7 @@ Drawer {
 
                     Loader {
                         Layout.fillWidth: true
-                        active: ((WeatherService.hourlyForecast && WeatherService.hourlyForecast.length > 0) || (WeatherService.dailyForecast && WeatherService.dailyForecast.length > 0)) && GlobalStates.isWeatherPanelOpen
+                        active: ((WeatherService.hourlyForecast && WeatherService.hourlyForecast.length > 0) || (WeatherService.dailyForecast && WeatherService.dailyForecast.length > 0)) && root.opened
                         asynchronous: true
                         sourceComponent: ColumnLayout {
                             spacing: Appearance.spacing.large

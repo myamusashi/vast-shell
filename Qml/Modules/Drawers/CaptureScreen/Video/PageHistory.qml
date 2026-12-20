@@ -21,9 +21,12 @@ StyledRect {
 
     clip: true
     color: "transparent"
+    implicitHeight: pageLayout.implicitHeight
     radius: 0
 
     ColumnLayout {
+        id: pageLayout
+
         anchors.fill: parent
         spacing: Appearance.spacing.small
 
@@ -71,8 +74,11 @@ StyledRect {
         ListView {
             id: listView
 
+            readonly property int rowHeight: 56
+
             Layout.fillHeight: true
             Layout.fillWidth: true
+            Layout.preferredHeight: count * rowHeight + Math.max(0, count - 1) * spacing
             boundsBehavior: Flickable.StopAtBounds
             clip: true
             focus: true
@@ -101,7 +107,7 @@ StyledRect {
                 }
 
                 color: listView.currentIndex === index ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.15) : (delegateMouse.containsMouse ? Qt.alpha(ColorsService.m3Colors.m3Primary, 0.08) : "transparent")
-                height: 56
+                height: listView.rowHeight
                 radius: Appearance.rounding.small
                 width: listView.width
                 Component.onCompleted: requestThumbnail()
