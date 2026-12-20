@@ -115,7 +115,10 @@ namespace vast {
 
         if (removeDevice) {
             it->notifier = nullptr;
-            delete notifier;
+            if (notifier) {
+                notifier->setEnabled(false);
+                notifier->deleteLater();
+            }
             ::close(fd);
             mOpen.erase(it);
         } else if (notifier) {

@@ -61,7 +61,7 @@ namespace vast::capture {
         return QRect(x, y, w, h);
     }
 
-    bool CRegionSelectionStore::save(const QRect& region, QString* errorMessage) const {
+    bool CRegionSelectionStore::save(QRect region, QString* errorMessage) const {
         if (region.width() <= 0 || region.height() <= 0) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Cannot persist an empty region.");
@@ -69,7 +69,7 @@ namespace vast::capture {
         }
 
         const QFileInfo info(mFilePath);
-        QDir            dir = info.dir();
+        const QDir      dir = info.dir();
         if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Failed to create state directory: %1").arg(dir.absolutePath());

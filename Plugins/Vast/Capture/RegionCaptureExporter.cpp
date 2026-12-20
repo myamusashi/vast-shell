@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include <qcoreapplication.h>
 #include <qdir.h>
 #include <qfileinfo.h>
 #include <qimagewriter.h>
@@ -17,7 +18,7 @@ namespace vast::capture {
     namespace {
         constexpr int K_PNG_COMPRESSION = 3;
 
-        QRect         computePhysicalCrop(const QRect& hit, const QRect& screenRect, int imageWidth, int imageHeight) {
+        QRect         computePhysicalCrop(QRect hit, QRect screenRect, int imageWidth, int imageHeight) {
             const double scaleX = static_cast<double>(imageWidth) / static_cast<double>(screenRect.width());
             const double scaleY = static_cast<double>(imageHeight) / static_cast<double>(screenRect.height());
 
@@ -32,7 +33,7 @@ namespace vast::capture {
 
     CRegionCaptureExporter::CRegionCaptureExporter(QObject* parent) : QObject(parent) {}
 
-    QImage CRegionCaptureExporter::compositeRegion(const QList<SGrabbedSlice>& slices, const QRect& selectionLogicalRect) {
+    QImage CRegionCaptureExporter::compositeRegion(const QList<SGrabbedSlice>& slices, QRect selectionLogicalRect) {
         if (slices.isEmpty() || selectionLogicalRect.width() <= 0 || selectionLogicalRect.height() <= 0)
             return {};
 
@@ -115,7 +116,7 @@ namespace vast::capture {
         }
 
         const QFileInfo info(outputPath);
-        QDir            dir = info.dir();
+        const QDir      dir = info.dir();
         if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Failed to create output directory: %1").arg(dir.absolutePath());
@@ -182,8 +183,9 @@ namespace vast::capture {
             return;
         }
 
+        ++mActiveExports;
         setExporting(true);
-        QPointer<CRegionCaptureExporter> self(this);
+        const QPointer<CRegionCaptureExporter> self(this);
 
         QThreadPool::globalInstance()->start([self, slices, selection, outPath, action]() {
             const QImage composited = compositeRegion(slices, selection);
@@ -194,17 +196,19 @@ namespace vast::capture {
             else
                 ok = writePng(composited, outPath, &errorMsg);
 
-            auto* receiver = self.data();
-            if (receiver == nullptr)
+            QCoreApplication* app = QCoreApplication::instance();
+            if (app == nullptr)
                 return;
 
             QMetaObject::invokeMethod(
-                receiver,
+                app,
                 [self, ok, outPath, action, errorMsg]() {
                     auto* target = self.data();
                     if (target == nullptr)
                         return;
-                    target->setExporting(false);
+                    if (target->mActiveExports > 0)
+                        --target->mActiveExports;
+                    target->setExporting(target->mActiveExports > 0);
                     if (ok)
                         Q_EMIT target->exported(outPath, action);
                     else

@@ -124,11 +124,11 @@ namespace vast {
             const size_t            missingZeros = 8 - totalExplicit;
             std::array<uint16_t, 8> out{};
             size_t                  cursor = 0;
-            for (uint16_t g : *leftGroups)
+            for (const uint16_t g : *leftGroups)
                 out[cursor++] = g;
             for (size_t z = 0; z < missingZeros; ++z)
                 out[cursor++] = 0;
-            for (uint16_t g : *rightGroups)
+            for (const uint16_t g : *rightGroups)
                 out[cursor++] = g;
             return out;
         }
@@ -189,8 +189,10 @@ namespace vast {
             const QVariant rawSearch = section.value(QStringLiteral("dns-search"));
             if (!rawSearch.canConvert<QVariantList>())
                 return {};
-            QStringList items;
-            for (const QVariant& v : rawSearch.toList())
+            const QVariantList searchList = rawSearch.toList();
+            QStringList        items;
+            items.reserve(searchList.size());
+            for (const QVariant& v : searchList)
                 items.append(v.toString());
             return items.join(QStringLiteral(", "));
         }
@@ -213,15 +215,15 @@ namespace vast {
 
     CNetworkSettingsCodec::CNetworkSettingsCodec(QObject* parent) : QObject(parent) {}
 
-    bool CNetworkSettingsCodec::isValidIpv4(const QString& ipText) const {
+    bool CNetworkSettingsCodec::isValidIpv4(const QString& ipText) {
         return parseIpv4Octets(ipText).has_value();
     }
 
-    bool CNetworkSettingsCodec::isValidIpv6(const QString& ipText) const {
+    bool CNetworkSettingsCodec::isValidIpv6(const QString& ipText) {
         return expandIpv6Hextets(ipText).has_value();
     }
 
-    quint32 CNetworkSettingsCodec::encodeIpv4Uint32(const QString& ipText) const {
+    quint32 CNetworkSettingsCodec::encodeIpv4Uint32(const QString& ipText) {
         const auto octets = parseIpv4Octets(ipText);
         if (!octets)
             return 0;
@@ -235,7 +237,7 @@ namespace vast {
         }
     }
 
-    QString CNetworkSettingsCodec::decodeIpv4Uint32(const QVariant& value) const {
+    QString CNetworkSettingsCodec::decodeIpv4Uint32(const QVariant& value) {
         if (value.typeId() == QMetaType::QString)
             return value.toString().trimmed();
 
@@ -260,20 +262,20 @@ namespace vast {
         }
     }
 
-    QByteArray CNetworkSettingsCodec::encodeIpv6Bytes(const QString& ipText) const {
+    QByteArray CNetworkSettingsCodec::encodeIpv6Bytes(const QString& ipText) {
         QByteArray bytes(16, '\0');
         const auto groups = expandIpv6Hextets(ipText);
         if (!groups)
             return bytes;
 
         for (size_t i = 0; i < 8; ++i) {
-            bytes[static_cast<qsizetype>(i * 2)]     = static_cast<char>(((*groups)[i] >> 8U) & 0xFFU);
-            bytes[static_cast<qsizetype>(i * 2 + 1)] = static_cast<char>((*groups)[i] & 0xFFU);
+            bytes[static_cast<qsizetype>(i) * 2]     = static_cast<char>(((*groups)[i] >> 8U) & 0xFFU);
+            bytes[static_cast<qsizetype>(i) * 2 + 1] = static_cast<char>((*groups)[i] & 0xFFU);
         }
         return bytes;
     }
 
-    QString CNetworkSettingsCodec::decodeIpv6Bytes(const QVariant& value) const {
+    QString CNetworkSettingsCodec::decodeIpv6Bytes(const QVariant& value) {
         if (value.typeId() == QMetaType::QString)
             return value.toString().trimmed();
 
@@ -335,7 +337,7 @@ namespace vast {
         return joinRange(0, bestStart) + QStringLiteral("::") + joinRange(bestStart + bestLength, 8);
     }
 
-    QStringList CNetworkSettingsCodec::parseCsvList(const QString& text) const {
+    QStringList CNetworkSettingsCodec::parseCsvList(const QString& text) {
         static const QRegularExpression separatorRe(QStringLiteral("[\\s,;]+"));
         const QStringList               rawParts = text.split(separatorRe, Qt::SkipEmptyParts);
         QStringList                     result;
@@ -348,7 +350,7 @@ namespace vast {
         return result;
     }
 
-    QVariantMap CNetworkSettingsCodec::readFormState(const QVariantMap& rawSettings, const QString& fallbackId, const QString& fallbackUuid, bool wirelessMode) const {
+    QVariantMap CNetworkSettingsCodec::readFormState(const QVariantMap& rawSettings, const QString& fallbackId, const QString& fallbackUuid, bool wirelessMode) {
         const QVariantMap connection   = rawSettings.value(QStringLiteral("connection")).toMap();
         const QVariantMap wireless     = rawSettings.value(QStringLiteral("802-11-wireless")).toMap();
         const QVariantMap wifiSecurity = rawSettings.value(QStringLiteral("802-11-wireless-security")).toMap();
@@ -357,7 +359,7 @@ namespace vast {
         const QVariantMap ipv6         = rawSettings.value(QStringLiteral("ipv6")).toMap();
         const QString     keyMgmt      = wifiSecurity.value(QStringLiteral("key-mgmt")).toString();
 
-        auto              readDns = [this](const QVariantMap& section, bool ipv6Mode) -> QString {
+        auto              readDns = [](const QVariantMap& section, bool ipv6Mode) -> QString {
             const QVariant dnsDataVar = section.value(QStringLiteral("dns-data"));
             if (dnsDataVar.canConvert<QVariantList>()) {
                 const QVariantList dnsData = dnsDataVar.toList();
@@ -460,7 +462,7 @@ namespace vast {
         };
     }
 
-    QVariantMap CNetworkSettingsCodec::buildIpPatch(const QVariantMap& originalConfig, const QVariantMap& editedConfig, bool ipv6Mode) const {
+    QVariantMap CNetworkSettingsCodec::buildIpPatch(const QVariantMap& originalConfig, const QVariantMap& editedConfig, bool ipv6Mode) {
         QVariantMap   patch;
         const QString editedMethod     = editedConfig.value(QStringLiteral("method")).toString();
         const QString originalMethod   = originalConfig.value(QStringLiteral("method")).toString();
@@ -553,7 +555,7 @@ namespace vast {
         return patch;
     }
 
-    QVariantMap CNetworkSettingsCodec::buildWritePatch(const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) const {
+    QVariantMap CNetworkSettingsCodec::buildWritePatch(const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) {
         QVariantMap       patch;
         QVariantMap       connectionPatch;
 
@@ -645,7 +647,7 @@ namespace vast {
         return patch;
     }
 
-    bool CNetworkSettingsCodec::writePatch(QObject* nmSettings, const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) const {
+    bool CNetworkSettingsCodec::writePatch(QObject* nmSettings, const QVariantMap& originalState, const QVariantMap& editedState, bool wirelessMode) {
         if (nmSettings == nullptr)
             return false;
 
@@ -659,7 +661,7 @@ namespace vast {
         return QMetaObject::invokeMethod(nmSettings, "write", Qt::DirectConnection, Q_ARG(QVariantMap, patch));
     }
 
-    bool CNetworkSettingsCodec::statesEqual(const QVariantMap& firstState, const QVariantMap& secondState, bool wirelessMode) const {
+    bool CNetworkSettingsCodec::statesEqual(const QVariantMap& firstState, const QVariantMap& secondState, bool wirelessMode) {
         if (firstState.isEmpty() || secondState.isEmpty())
             return true;
         if (wirelessMode && !secondState.value(QStringLiteral("wifi")).toMap().value(QStringLiteral("password")).toString().isEmpty())
@@ -667,7 +669,7 @@ namespace vast {
         return buildWritePatch(firstState, secondState, wirelessMode).isEmpty();
     }
 
-    QVariantMap CNetworkSettingsCodec::validateFormState(const QVariantMap& state, bool wirelessMode) const {
+    QVariantMap CNetworkSettingsCodec::validateFormState(const QVariantMap& state, bool wirelessMode) {
         if (state.isEmpty())
             return makeValidationError(QStringLiteral("noProfile"));
 
@@ -702,18 +704,18 @@ namespace vast {
             }
         }
 
-        const QVariantMap ipv4Validation = validateIpSection(state.value(QStringLiteral("ipv4")).toMap(), false);
+        QVariantMap ipv4Validation = validateIpSection(state.value(QStringLiteral("ipv4")).toMap(), false);
         if (!ipv4Validation.value(QStringLiteral("valid")).toBool())
             return ipv4Validation;
 
-        const QVariantMap ipv6Validation = validateIpSection(state.value(QStringLiteral("ipv6")).toMap(), true);
+        QVariantMap ipv6Validation = validateIpSection(state.value(QStringLiteral("ipv6")).toMap(), true);
         if (!ipv6Validation.value(QStringLiteral("valid")).toBool())
             return ipv6Validation;
 
         return makeValidationOk();
     }
 
-    QVariantMap CNetworkSettingsCodec::validateIpSection(const QVariantMap& config, bool ipv6Mode) const {
+    QVariantMap CNetworkSettingsCodec::validateIpSection(const QVariantMap& config, bool ipv6Mode) {
         const QString label            = ipv6Mode ? QStringLiteral("IPv6") : QStringLiteral("IPv4");
         const int     maxPrefix        = ipv6Mode ? 128 : 32;
         const QString method           = config.value(QStringLiteral("method")).toString();

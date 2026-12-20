@@ -117,6 +117,45 @@ QVariantMap ColorUtils::rgbToHct(const QColor& color) {
     return out;
 }
 
+namespace {
+    struct SRgbChannels {
+        double             r{0.0};
+        double             g{0.0};
+        double             b{0.0};
+
+        [[nodiscard]] bool inGamut() const noexcept {
+            return r >= -0.001 && r <= 1.001 && g >= -0.001 && g <= 1.001 && b >= -0.001 && b <= 1.001;
+        }
+    };
+
+    SRgbChannels hctToUnclampedSrgb(qreal hue, qreal chroma, qreal tone) {
+        constexpr auto pi     = std::numbers::pi;
+        const double   hueRad = hue * pi / 180.0;
+        const double   a      = chroma * std::cos(hueRad);
+        const double   bLab   = chroma * std::sin(hueRad);
+        const double   l      = tone;
+
+        const double   fy = (l + 16.0) / 116.0;
+        const double   fx = a / 500.0 + fy;
+        const double   fz = fy - bLab / 200.0;
+
+        const auto     fromLabF = [](qreal f) -> qreal { return f > 0.206897 ? std::pow(f, 3) : (f - 16.0 / 116.0) / 7.787; };
+
+        qreal          x = fromLabF(fx);
+        const qreal    y = fromLabF(fy);
+        qreal          z = fromLabF(fz);
+
+        x *= 0.95047;
+        z *= 1.08883;
+
+        const double linR = x * 3.2404542 + y * -1.5371385 + z * -0.4985314;
+        const double linG = x * -0.9692660 + y * 1.8760108 + z * 0.0415560;
+        const double linB = x * 0.0556434 + y * -0.2040259 + z * 1.0572252;
+
+        return {.r = fromLinear(linR), .g = fromLinear(linG), .b = fromLinear(linB)};
+    }
+} // namespace
+
 QColor ColorUtils::hctToRgb(qreal hue, qreal chroma, qreal tone) {
     return hctToRgbInternal(hue, chroma, tone);
 }
@@ -127,9 +166,9 @@ QColor ColorUtils::hctToRgbWithGamutMapping(qreal hue, qreal chroma, qreal tone)
     auto          currentChroma = chroma;
 
     for (int i = 0; i < maxAttempts; ++i) {
-        const QColor c = hctToRgbInternal(hue, currentChroma, tone);
-        if (c.redF() >= -0.001F && c.redF() <= 1.001F && c.greenF() >= -0.001F && c.greenF() <= 1.001F && c.blueF() >= -0.001F && c.blueF() <= 1.001F)
-            return c;
+        const SRgbChannels rgb = hctToUnclampedSrgb(hue, currentChroma, tone);
+        if (rgb.inGamut())
+            return QColor::fromRgbF(static_cast<float>(clamp01(rgb.r)), static_cast<float>(clamp01(rgb.g)), static_cast<float>(clamp01(rgb.b)), 1.0F);
         currentChroma -= step;
         if (currentChroma < 0) {
             currentChroma = 0;
@@ -199,38 +238,12 @@ ColorUtils::Hct ColorUtils::rgbToHctInternal(const QColor& color) {
 }
 
 QColor ColorUtils::hctToRgbInternal(qreal hue, qreal chroma, qreal tone) {
-    constexpr auto pi     = std::numbers::pi;
-    const double   hueRad = hue * pi / 180.0;
-    const double   a      = chroma * std::cos(hueRad);
-    const double   bLab   = chroma * std::sin(hueRad);
-    const double   l      = tone;
-
-    const double   fy = (l + 16.0) / 116.0;
-    const double   fx = a / 500.0 + fy;
-    const double   fz = fy - bLab / 200.0;
-
-    auto           fromLabF = [](qreal f) -> qreal { return f > 0.206897 ? std::pow(f, 3) : (f - 16.0 / 116.0) / 7.787; };
-
-    qreal          x = fromLabF(fx);
-    const qreal    y = fromLabF(fy);
-    qreal          z = fromLabF(fz);
-
-    x *= 0.95047;
-    z *= 1.08883;
-
-    double r = x * 3.2404542 + y * -1.5371385 + z * -0.4985314;
-    double g = x * -0.9692660 + y * 1.8760108 + z * 0.0415560;
-    double b = x * 0.0556434 + y * -0.2040259 + z * 1.0572252;
-
-    r = fromLinear(r);
-    g = fromLinear(g);
-    b = fromLinear(b);
-
+    const SRgbChannels rgb = hctToUnclampedSrgb(hue, chroma, tone);
     // clang-format off
     return QColor::fromRgbF(
-        static_cast<float>(clamp01(r)),
-        static_cast<float>(clamp01(g)),
-        static_cast<float>(clamp01(b)),
+        static_cast<float>(clamp01(rgb.r)),
+        static_cast<float>(clamp01(rgb.g)),
+        static_cast<float>(clamp01(rgb.b)),
         1.0F);
     // clang-format on
 }

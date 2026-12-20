@@ -6,7 +6,7 @@
 #include <qmap.h>
 #include <qstring.h>
 #include <QtCore/qnamespace.h>
-#include <QtGlobal>
+#include <qglobal.h>
 #include <cmath>
 #include <utility>
 

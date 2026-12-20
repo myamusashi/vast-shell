@@ -48,8 +48,10 @@ namespace vast {
             pragma.exec(QString::fromUtf8(sql));
 
         if (auto result = createSchema(); !result) {
-            mDb->close();
-            mDb.reset();
+            if (mDb) {
+                mDb->close();
+                mDb.reset();
+            }
             QSqlDatabase::removeDatabase(mConnectionName);
             return std::unexpected(result.error());
         }

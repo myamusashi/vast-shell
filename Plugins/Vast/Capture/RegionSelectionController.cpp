@@ -3,7 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
+#include <qcoreapplication.h>
 #include <qmetaobject.h>
 #include <qpointer.h>
 #include <qthreadpool.h>
@@ -17,11 +19,11 @@ namespace vast::capture {
         constexpr int               K_LOUPE_OFFSET = 20;
         constexpr double            K_SCALE_EPS    = 1e-6;
 
-        [[nodiscard]] constexpr int rectRight(const QRect& rect) {
+        [[nodiscard]] constexpr int rectRight(QRect rect) {
             return rect.x() + rect.width();
         }
 
-        [[nodiscard]] constexpr int rectBottom(const QRect& rect) {
+        [[nodiscard]] constexpr int rectBottom(QRect rect) {
             return rect.y() + rect.height();
         }
     } // namespace
@@ -31,39 +33,42 @@ namespace vast::capture {
     }
 
     void CRegionSelectionController::setStoragePathForTesting(const QString& path) {
+        ++mLoadGeneration;
         mStore       = CRegionSelectionStore(path);
         mStoreLoaded = false;
         mRememberedRect.reset();
     }
 
     void CRegionSelectionController::loadFromStoreSync() {
-        std::lock_guard<std::mutex> lock(*mStoreMutex);
+        ++mLoadGeneration;
+        const std::scoped_lock lock(*mStoreMutex);
         mRememberedRect = mStore.load();
         mStoreLoaded    = true;
     }
 
     void CRegionSelectionController::startAsyncLoad() {
-        QPointer<CRegionSelectionController> self(this);
-        const QString                        path  = mStore.filePath();
-        auto                                 mutex = mStoreMutex;
+        const QPointer<CRegionSelectionController> self(this);
+        const QString                              path       = mStore.filePath();
+        const quint64                              generation = ++mLoadGeneration;
+        auto                                       mutex      = mStoreMutex;
 
-        QThreadPool::globalInstance()->start([self, path, mutex]() {
+        QThreadPool::globalInstance()->start([self, path, generation, mutex]() {
             std::optional<QRect> loaded;
             {
-                std::lock_guard<std::mutex> lock(*mutex);
-                CRegionSelectionStore       reader(path);
+                const std::scoped_lock      lock(*mutex);
+                const CRegionSelectionStore reader(path);
                 loaded = reader.load();
             }
 
-            auto* receiver = self.data();
-            if (receiver == nullptr)
+            QCoreApplication* app = QCoreApplication::instance();
+            if (app == nullptr)
                 return;
 
             QMetaObject::invokeMethod(
-                receiver,
-                [self, loaded]() {
+                app,
+                [self, generation, loaded]() {
                     auto* target = self.data();
-                    if (target == nullptr)
+                    if (target == nullptr || target->mLoadGeneration != generation)
                         return;
                     if (!target->mStoreLoaded) {
                         target->mRememberedRect = loaded;
@@ -223,10 +228,10 @@ namespace vast::capture {
             int           y;
         };
         const std::array<SCornerCandidate, 4> corners = {{
-            {EResizeHandle::TopLeft, left, top},
-            {EResizeHandle::TopRight, right, top},
-            {EResizeHandle::BottomLeft, left, bottom},
-            {EResizeHandle::BottomRight, right, bottom},
+            {.handle = EResizeHandle::TopLeft, .x = left, .y = top},
+            {.handle = EResizeHandle::TopRight, .x = right, .y = top},
+            {.handle = EResizeHandle::BottomLeft, .x = left, .y = bottom},
+            {.handle = EResizeHandle::BottomRight, .x = right, .y = bottom},
         }};
 
         EResizeHandle                         bestCorner     = EResizeHandle::None;
@@ -457,8 +462,8 @@ namespace vast::capture {
         auto          mutex  = mStoreMutex;
 
         QThreadPool::globalInstance()->start([toSave, path, mutex]() {
-            std::lock_guard<std::mutex> lock(*mutex);
-            CRegionSelectionStore       writer(path);
+            const std::scoped_lock      lock(*mutex);
+            const CRegionSelectionStore writer(path);
             (void)writer.save(toSave);
         });
     }
@@ -487,7 +492,7 @@ namespace vast::capture {
         return names;
     }
 
-    QPoint CRegionSelectionController::computeBadgePosition(const QRect& localSelection, const QSize& screenSize, const QSize& badgeSize) const {
+    QPoint CRegionSelectionController::computeBadgePosition(QRect localSelection, QSize screenSize, QSize badgeSize) {
         if (screenSize.width() <= 0 || screenSize.height() <= 0)
             return QPoint(K_EDGE_MARGIN, K_EDGE_MARGIN);
 
@@ -508,7 +513,7 @@ namespace vast::capture {
         return QPoint(x, y);
     }
 
-    QPoint CRegionSelectionController::computeToolbarPosition(const QRect& localSelection, const QSize& screenSize, const QSize& toolbarSize, const QRect& badgeRect) const {
+    QPoint CRegionSelectionController::computeToolbarPosition(QRect localSelection, QSize screenSize, QSize toolbarSize, QRect badgeRect) {
         if (screenSize.width() <= 0 || screenSize.height() <= 0)
             return QPoint(K_EDGE_MARGIN, K_EDGE_MARGIN);
 
@@ -542,7 +547,7 @@ namespace vast::capture {
     }
 
     QVariantMap CRegionSelectionController::computeLoupeGeometry(int localCursorX, int localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeViewportSize,
-                                                                 int loupeTotalHeight, int zoom) const {
+                                                                 int loupeTotalHeight, int zoom) {
         const int safeZoom = std::max(1, zoom);
         const int maxX     = std::max(K_EDGE_MARGIN, screenWidth - loupeWidth - K_EDGE_MARGIN);
         const int maxY     = std::max(K_EDGE_MARGIN, screenHeight - loupeTotalHeight - K_EDGE_MARGIN);
@@ -612,7 +617,7 @@ namespace vast::capture {
         qint64  bestArea = -1;
         QString bestScreen;
 
-        for (const SScreenGeometry& screen : mScreens) {
+        for (const SScreenGeometry& screen : std::as_const(mScreens)) {
             const QRect hit = mRect.intersected(screen.logicalRect);
             if (hit.isEmpty())
                 continue;
@@ -646,7 +651,7 @@ namespace vast::capture {
         mToolbarAnchorScreen = bestScreen;
     }
 
-    void CRegionSelectionController::setSelectionRect(const QRect& rect) {
+    void CRegionSelectionController::setSelectionRect(QRect rect) {
         const bool    prevHas    = hasSelection();
         const int     prevOutW   = mOutputPixelWidth;
         const int     prevOutH   = mOutputPixelHeight;
@@ -688,7 +693,7 @@ namespace vast::capture {
         Q_EMIT cursorChanged();
     }
 
-    QRect CRegionSelectionController::clampMoveRect(const QRect& candidate, const QRect& fallback) const {
+    QRect CRegionSelectionController::clampMoveRect(QRect candidate, QRect fallback) const {
         if (mVirtualBounds.isEmpty())
             return candidate;
 
@@ -720,13 +725,11 @@ namespace vast::capture {
         return QPoint(std::clamp(vx, mVirtualBounds.x(), rectRight(mVirtualBounds)), std::clamp(vy, mVirtualBounds.y(), rectBottom(mVirtualBounds)));
     }
 
-    bool CRegionSelectionController::intersectsAnyScreen(const QRect& rect, int minExtent) const {
-        for (const SScreenGeometry& screen : mScreens) {
+    bool CRegionSelectionController::intersectsAnyScreen(QRect rect, int minExtent) const {
+        return std::ranges::any_of(mScreens, [rect, minExtent](const SScreenGeometry& screen) {
             const QRect hit = rect.intersected(screen.logicalRect);
-            if (hit.width() >= minExtent && hit.height() >= minExtent)
-                return true;
-        }
-        return false;
+            return hit.width() >= minExtent && hit.height() >= minExtent;
+        });
     }
 
     int CRegionSelectionController::cursorShapeForHandle(EResizeHandle handle) {

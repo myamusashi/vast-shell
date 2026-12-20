@@ -522,6 +522,7 @@ void TestFuzzy::editBoundedOsaMatchesOracleExhaustive() {
         }
     }
 
+    qsizetype checkedCount = 0;
     for (const QString& a : alphabetStrings) {
         const vast::edit::SPatternMasks masks = vast::edit::SPatternMasks::build(a);
         for (const QString& b : alphabetStrings) {
@@ -530,11 +531,17 @@ void TestFuzzy::editBoundedOsaMatchesOracleExhaustive() {
                 const int expected = (oracle <= maxDist) ? oracle : (maxDist + 1);
                 const int bounded  = vast::edit::boundedOsa(a, b, maxDist);
                 const int cached   = vast::edit::cachedOsa(masks, a, b, maxDist);
-                QCOMPARE(bounded, expected);
-                QCOMPARE(cached, expected);
+                if (bounded != expected) {
+                    QFAIL(qPrintable(QStringLiteral("boundedOsa(\"%1\", \"%2\", %3) = %4, expected %5").arg(a, b).arg(maxDist).arg(bounded).arg(expected)));
+                }
+                if (cached != expected) {
+                    QFAIL(qPrintable(QStringLiteral("cachedOsa(\"%1\", \"%2\", %3) = %4, expected %5").arg(a, b).arg(maxDist).arg(cached).arg(expected)));
+                }
+                ++checkedCount;
             }
         }
     }
+    QCOMPARE(checkedCount, alphabetStrings.size() * alphabetStrings.size() * 5);
 }
 
 void TestFuzzy::editOsaHandlesUnicodeAndOver64Chars() {

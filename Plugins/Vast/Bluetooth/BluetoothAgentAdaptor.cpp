@@ -1,7 +1,7 @@
 #include "BluetoothAgentAdaptor.hpp"
 #include "BluetoothAgentManager.hpp"
 
-#include <QDBusObjectPath>
+#include <qdbusextratypes.h>
 #include <qloggingcategory.h>
 
 namespace vast {

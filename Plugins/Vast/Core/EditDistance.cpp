@@ -166,36 +166,34 @@ namespace vast::edit {
             if (p > n)
                 return false;
 
-            const QChar* const h     = haystack.data();
-            const QChar* const s     = piece.data();
-            const QChar        first = s[0];
-            const qsizetype    limit = n - p;
+            const QChar     first = piece.at(0);
+            const qsizetype limit = n - p;
 
             if (p == 2) {
-                const QChar second = s[1];
+                const QChar second = piece.at(1);
                 for (qsizetype i = 0; i <= limit; ++i) {
-                    if (h[i] == first && h[i + 1] == second)
+                    if (haystack.at(i) == first && haystack.at(i + 1) == second)
                         return true;
                 }
                 return false;
             }
 
             if (p == 3) {
-                const QChar second = s[1];
-                const QChar third  = s[2];
+                const QChar second = piece.at(1);
+                const QChar third  = piece.at(2);
                 for (qsizetype i = 0; i <= limit; ++i) {
-                    if (h[i] == first && h[i + 1] == second && h[i + 2] == third)
+                    if (haystack.at(i) == first && haystack.at(i + 1) == second && haystack.at(i + 2) == third)
                         return true;
                 }
                 return false;
             }
 
             for (qsizetype i = 0; i <= limit; ++i) {
-                if (h[i] != first)
+                if (haystack.at(i) != first)
                     continue;
                 bool match = true;
                 for (qsizetype k = 1; k < p; ++k) {
-                    if (h[i + k] != s[k]) {
+                    if (haystack.at(i + k) != piece.at(k)) {
                         match = false;
                         break;
                     }
@@ -221,7 +219,7 @@ namespace vast::edit {
                 return containsInline(haystack, pattern);
 
             const qsizetype m = pattern.size();
-            const qsizetype k = static_cast<qsizetype>(maxDist);
+            const auto      k = static_cast<qsizetype>(maxDist);
             if (m <= k)
                 return true;
 
@@ -247,7 +245,6 @@ namespace vast::edit {
                 return (m <= maxDist) ? static_cast<int>(m) : (maxDist + 1);
 
             const std::uint64_t maskLast = std::uint64_t{1} << static_cast<unsigned>(m - 1);
-            const QChar* const  data     = text.data();
             const bool          wide     = pat.hasWideChars();
             std::uint64_t       vp       = ~std::uint64_t{0};
             std::uint64_t       vn       = 0ULL;
@@ -279,11 +276,11 @@ namespace vast::edit {
             };
 
             if (!wide) {
-                for (qsizetype j = 0; j < n; ++j)
-                    step(pat.asciiMaskFor(data[j]));
+                for (const QChar ch : text)
+                    step(pat.asciiMaskFor(ch));
             } else {
-                for (qsizetype j = 0; j < n; ++j)
-                    step(pat.maskFor(data[j]));
+                for (const QChar ch : text)
+                    step(pat.maskFor(ch));
             }
 
             return (score <= maxDist) ? score : (maxDist + 1);
@@ -308,7 +305,7 @@ namespace vast::edit {
 
             auto       runBanded = [&](std::span<int> prev2, std::span<int> prev1, std::span<int> curr) -> int {
                 for (std::size_t j = 0; j < rowWidth; ++j)
-                    prev1[j] = (j <= static_cast<std::size_t>(maxDist)) ? static_cast<int>(j) : inf;
+                    prev1[j] = std::cmp_less_equal(j, maxDist) ? static_cast<int>(j) : inf;
 
                 for (qsizetype i = 1; i <= m; ++i) {
                     const qsizetype jMin = std::max<qsizetype>(1, i - maxDist);
@@ -345,9 +342,9 @@ namespace vast::edit {
             };
 
             if (n <= K_STACK_DP_LIMIT) {
-                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> prev2Buf;
-                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> prev1Buf;
-                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> currBuf;
+                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> prev2Buf{};
+                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> prev1Buf{};
+                std::array<int, static_cast<std::size_t>(K_STACK_DP_LIMIT + 1)> currBuf{};
                 std::fill_n(prev2Buf.begin(), rowWidth, inf);
                 std::fill_n(prev1Buf.begin(), rowWidth, inf);
                 std::fill_n(currBuf.begin(), rowWidth, inf);
@@ -603,7 +600,6 @@ namespace vast::edit {
         // bit-parallel OSA: row 0 has D[0, j] = 0 for every column j, so
         // horizontal delta at row 0 is 0 (hpShift = hp << 1, without `| 1`).
         const std::uint64_t maskLast         = std::uint64_t{1} << static_cast<unsigned>(m - 1);
-        const QChar* const  data             = haystack.data();
         const bool          wide             = pat.hasWideChars();
         std::uint64_t       vp               = ~std::uint64_t{0};
         std::uint64_t       vn               = 0ULL;
@@ -646,10 +642,10 @@ namespace vast::edit {
 
         if (!wide) {
             for (qsizetype j = 0; j < n; ++j)
-                step(j, pat.asciiMaskFor(data[j]));
+                step(j, pat.asciiMaskFor(haystack.at(j)));
         } else {
             for (qsizetype j = 0; j < n; ++j)
-                step(j, pat.maskFor(data[j]));
+                step(j, pat.maskFor(haystack.at(j)));
         }
 
         if (bestEnd < 0)

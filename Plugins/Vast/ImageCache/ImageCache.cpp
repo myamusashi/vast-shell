@@ -136,6 +136,9 @@ std::expected<QString, ImageCacheError> ImageCache::saveProviderImage(const QStr
     if (img.isNull())
         return std::unexpected(ImageCacheError::NullImage);
 
+    if (cacheKey.isEmpty() || cacheKey.contains(u'/') || cacheKey.contains(u'\\') || cacheKey.contains(u".."))
+        return std::unexpected(ImageCacheError::SaveFailed);
+
     const QString dir  = ImageCacheIndex::directory();
     const QString path = u"%1/%2.png"_s.arg(dir, cacheKey);
     QDir{}.mkpath(dir);

@@ -23,11 +23,9 @@ namespace vast {
         constexpr int K_MAX_SUBCOMPONENT_DEPTH = 4;
         constexpr int K_MAX_LABEL_TEXT_LEN     = 48;
 
-        using qml_scan::ExtractedStrings;
         using qml_scan::extractStringLiterals;
         using qml_scan::findMatchingBrace;
         using qml_scan::findMatchingBracket;
-        using qml_scan::findMatchingParen;
         using qml_scan::findPropertyExprEnd;
         using qml_scan::Token;
         using qml_scan::tokenize;

@@ -6,7 +6,7 @@
 #include <qimage.h>
 #include <qimagereader.h>
 #include <QtGui/qrgb.h>
-#include <QtGlobal>
+#include <qglobal.h>
 #include <algorithm>
 #include <span>
 #include <cmath>

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -43,7 +44,7 @@ namespace vast::capture {
         Q_PROPERTY(int cursorY READ cursorY NOTIFY cursorChanged)
 
       public:
-        enum class EInteractionMode : int {
+        enum class EInteractionMode : std::uint8_t {
             Idle = 0,
             Creating,
             Moving,
@@ -51,7 +52,7 @@ namespace vast::capture {
         };
         Q_ENUM(EInteractionMode)
 
-        enum class EResizeHandle : int {
+        enum class EResizeHandle : std::uint8_t {
             None = 0,
             Move,
             TopLeft,
@@ -69,7 +70,11 @@ namespace vast::capture {
         static constexpr int K_DEFAULT_HANDLE_PX  = 10;
 
         explicit CRegionSelectionController(QObject* parent = nullptr);
-        ~CRegionSelectionController() override = default;
+        ~CRegionSelectionController() override                                   = default;
+        CRegionSelectionController(const CRegionSelectionController&)            = delete;
+        CRegionSelectionController& operator=(const CRegionSelectionController&) = delete;
+        CRegionSelectionController(CRegionSelectionController&&)                 = delete;
+        CRegionSelectionController& operator=(CRegionSelectionController&&)      = delete;
 
         // C++ test helpers (not exposed to QML)
         void                               setStoragePathForTesting(const QString& path);
@@ -130,23 +135,23 @@ namespace vast::capture {
         Q_INVOKABLE void          setScreens(const QVariantList& screens);
         Q_INVOKABLE void          updateScreenMetrics(const QString& name, int physicalWidth, int physicalHeight, int logicalWidth, int logicalHeight);
 
-        Q_INVOKABLE EResizeHandle hitTest(int vx, int vy, int handleRadius = K_DEFAULT_HANDLE_PX) const;
-        Q_INVOKABLE void          pointerPress(int vx, int vy);
-        Q_INVOKABLE void          pointerMove(int vx, int vy);
-        Q_INVOKABLE void          pointerRelease(int vx, int vy);
-        Q_INVOKABLE void          pointerLeave();
+        [[nodiscard]] Q_INVOKABLE vast::capture::CRegionSelectionController::EResizeHandle hitTest(int vx, int vy, int handleRadius = K_DEFAULT_HANDLE_PX) const;
+        Q_INVOKABLE void                                                                   pointerPress(int vx, int vy);
+        Q_INVOKABLE void                                                                   pointerMove(int vx, int vy);
+        Q_INVOKABLE void                                                                   pointerRelease(int vx, int vy);
+        Q_INVOKABLE void                                                                   pointerLeave();
 
-        Q_INVOKABLE void          nudge(int dx, int dy);
-        Q_INVOKABLE void          clearSelection();
-        Q_INVOKABLE void          commitAndPersist();
+        Q_INVOKABLE void                                                                   nudge(int dx, int dy);
+        Q_INVOKABLE void                                                                   clearSelection();
+        Q_INVOKABLE void                                                                   commitAndPersist();
 
-        Q_INVOKABLE QRect         screenLocalRect(int screenX, int screenY, int screenWidth, int screenHeight) const;
-        Q_INVOKABLE QStringList   intersectingScreenNames() const;
+        [[nodiscard]] Q_INVOKABLE QRect                                                    screenLocalRect(int screenX, int screenY, int screenWidth, int screenHeight) const;
+        [[nodiscard]] Q_INVOKABLE QStringList                                              intersectingScreenNames() const;
 
-        Q_INVOKABLE QPoint        computeBadgePosition(const QRect& localSelection, const QSize& screenSize, const QSize& badgeSize) const;
-        Q_INVOKABLE QPoint        computeToolbarPosition(const QRect& localSelection, const QSize& screenSize, const QSize& toolbarSize, const QRect& badgeRect) const;
-        Q_INVOKABLE QVariantMap   computeLoupeGeometry(int localCursorX, int localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeViewportSize,
-                                                       int loupeTotalHeight, int zoom) const;
+        [[nodiscard]] Q_INVOKABLE static QPoint                                            computeBadgePosition(QRect localSelection, QSize screenSize, QSize badgeSize);
+        [[nodiscard]] Q_INVOKABLE static QPoint      computeToolbarPosition(QRect localSelection, QSize screenSize, QSize toolbarSize, QRect badgeRect);
+        [[nodiscard]] Q_INVOKABLE static QVariantMap computeLoupeGeometry(int localCursorX, int localCursorY, int screenWidth, int screenHeight, int loupeWidth,
+                                                                          int loupeViewportSize, int loupeTotalHeight, int zoom);
 
       Q_SIGNALS:
         void selectionChanged();
@@ -157,17 +162,18 @@ namespace vast::capture {
         void                        startAsyncLoad();
         void                        applyRememberedRect();
         void                        recomputeDerivedMetrics();
-        void                        setSelectionRect(const QRect& rect);
+        void                        setSelectionRect(QRect rect);
         void                        setInteractionState(EInteractionMode mode, EResizeHandle active, EResizeHandle hovered);
         void                        setCursorPosition(int vx, int vy);
-        [[nodiscard]] QRect         clampMoveRect(const QRect& candidate, const QRect& fallback) const;
+        [[nodiscard]] QRect         clampMoveRect(QRect candidate, QRect fallback) const;
         [[nodiscard]] QPoint        clampToVirtualBounds(int vx, int vy) const;
-        [[nodiscard]] bool          intersectsAnyScreen(const QRect& rect, int minExtent = 1) const;
+        [[nodiscard]] bool          intersectsAnyScreen(QRect rect, int minExtent = 1) const;
         [[nodiscard]] static int    cursorShapeForHandle(EResizeHandle handle);
         [[nodiscard]] static QRect  normalizedRectFromCorners(int x1, int y1, int x2, int y2);
 
         CRegionSelectionStore       mStore;
         std::shared_ptr<std::mutex> mStoreMutex;
+        quint64                     mLoadGeneration          = 0;
         bool                        mStoreLoaded             = false;
         bool                        mSessionOpen             = false;
         bool                        mUserInteractedInSession = false;

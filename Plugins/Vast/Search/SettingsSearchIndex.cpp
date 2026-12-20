@@ -553,7 +553,7 @@ namespace vast {
             if (tok.size() >= 2 && normText.size() <= fzy::K_MATCH_MAX_LEN) {
                 const fzy::MatchResult res = fzy::matchPositions(tok, normText);
                 if (res.matched && res.score >= static_cast<double>(tok.size()) * K_FZY_CONCISE_FLOOR && !res.positions.empty()) {
-                    const qsizetype fzySpan = static_cast<qsizetype>(res.positions.back() - res.positions.front() + 1);
+                    const auto fzySpan = static_cast<qsizetype>(res.positions.back()) - static_cast<qsizetype>(res.positions.front()) + 1;
                     if (tok.size() >= 4 && fzySpan > tok.size() + 2) {
                         const int                   maxDist = (tok.size() <= 5) ? 1 : 2;
                         const edit::SSubstringMatch tight   = edit::substringOsa(tok, normText, maxDist);

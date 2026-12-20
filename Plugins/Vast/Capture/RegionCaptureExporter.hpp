@@ -22,13 +22,17 @@ namespace vast::capture {
 
       public:
         explicit CRegionCaptureExporter(QObject* parent = nullptr);
-        ~CRegionCaptureExporter() override = default;
+        ~CRegionCaptureExporter() override                               = default;
+        CRegionCaptureExporter(const CRegionCaptureExporter&)            = delete;
+        CRegionCaptureExporter& operator=(const CRegionCaptureExporter&) = delete;
+        CRegionCaptureExporter(CRegionCaptureExporter&&)                 = delete;
+        CRegionCaptureExporter& operator=(CRegionCaptureExporter&&)      = delete;
 
-        [[nodiscard]] bool isExporting() const {
+        [[nodiscard]] bool      isExporting() const {
             return mExporting;
         }
 
-        [[nodiscard]] static QImage compositeRegion(const QList<SGrabbedSlice>& slices, const QRect& selectionLogicalRect);
+        [[nodiscard]] static QImage compositeRegion(const QList<SGrabbedSlice>& slices, QRect selectionLogicalRect);
         [[nodiscard]] static bool   writePng(const QImage& image, const QString& outputPath, QString* errorMessage = nullptr);
 
         Q_INVOKABLE void            beginBatch(int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QString& outputPath, const QString& action);
@@ -44,8 +48,9 @@ namespace vast::capture {
       private:
         void                 setExporting(bool value);
 
-        bool                 mBatchActive = false;
-        bool                 mExporting   = false;
+        bool                 mBatchActive   = false;
+        bool                 mExporting     = false;
+        int                  mActiveExports = 0;
         QRect                mSelectionRect;
         QString              mOutputPath;
         QString              mAction;

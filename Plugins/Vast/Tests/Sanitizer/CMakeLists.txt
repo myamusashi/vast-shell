@@ -21,6 +21,7 @@ target_link_libraries(tst_sanitizer PRIVATE
     vast-core
     vast-audio
     vast-brightness
+    vast-capture
     vast-clipboard
     vast-imagecache
     vast-jobs

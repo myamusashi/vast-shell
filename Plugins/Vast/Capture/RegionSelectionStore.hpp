@@ -18,7 +18,7 @@ namespace vast::capture {
         }
 
         [[nodiscard]] std::optional<QRect> load(QString* errorMessage = nullptr) const;
-        [[nodiscard]] bool                 save(const QRect& region, QString* errorMessage = nullptr) const;
+        [[nodiscard]] bool                 save(QRect region, QString* errorMessage = nullptr) const;
 
       private:
         QString mFilePath;

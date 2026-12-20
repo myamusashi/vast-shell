@@ -150,8 +150,8 @@ namespace vast {
             if (normText.length() <= fzy::K_MATCH_MAX_LEN) {
                 const fzy::MatchResult result = fzy::matchPositions(word, normText);
                 if (result.matched && !result.positions.empty()) {
-                    const qsizetype fzySpan = static_cast<qsizetype>(result.positions.back() - result.positions.front() + 1);
-                    const int       maxDist = substringMaxDist(word.size());
+                    const auto fzySpan = static_cast<qsizetype>(result.positions.back()) - static_cast<qsizetype>(result.positions.front()) + 1;
+                    const int  maxDist = substringMaxDist(word.size());
                     if (maxDist > 0 && fzySpan > word.size() + 2) {
                         const edit::SSubstringMatch tight = edit::substringOsa(word, normText, maxDist);
                         if (tight.matched) {
@@ -274,7 +274,7 @@ namespace vast {
         if (words.empty())
             return 0.0;
 
-        const double wordCount     = static_cast<double>(words.size());
+        const auto   wordCount     = static_cast<double>(words.size());
         const double requiredTotal = (minScore > 0.0) ? (minScore * wordCount) : 0.0;
 
         double       remainingMax = 0.0;

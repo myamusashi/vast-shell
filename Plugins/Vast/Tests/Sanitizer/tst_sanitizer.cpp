@@ -17,6 +17,7 @@
 #include <qstringlist.h>
 #include <qtemporarydir.h>
 #include <qtest.h>
+#include <qthreadpool.h>
 #include <qurl.h>
 #include <qvariant.h>
 
@@ -37,6 +38,8 @@
 #include "../../Audio/AudioProfileFormat.hpp"
 #include "../../Audio/AudioProfilesWatcher.hpp"
 #include "../../Brightness/BrightnessManager.hpp"
+#include "../../Capture/RegionCaptureExporter.hpp"
+#include "../../Capture/RegionSelectionController.hpp"
 #include "../../Clipboard/ClipboardContentClassifier.hpp"
 #include "../../Clipboard/ClipboardDatabase.hpp"
 #include "../../Clipboard/ClipboardEntry.hpp"
@@ -349,8 +352,16 @@ void TestSanitizer::asyncJobCallerDestructionChurn() {
             QVERIFY(clip.initialize(dbPath));
             clip.requestFullEntry(99999);
         }
+        {
+            vast::capture::CRegionSelectionController selection;
+            selection.setStoragePathForTesting(dir.filePath(QStringLiteral("region_churn_%1.json").arg(iter)));
+            vast::capture::CRegionCaptureExporter exporter;
+            exporter.beginBatch(0, 0, 16, 16, dir.filePath(QStringLiteral("region_out_%1.png").arg(iter)), QStringLiteral("save"));
+            exporter.cancelBatch();
+        }
     }
 
+    QThreadPool::globalInstance()->waitForDone(5000);
     drainExecutorAndEvents();
 }
 

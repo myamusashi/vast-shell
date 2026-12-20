@@ -33,7 +33,7 @@ namespace vast {
     struct DisplayMeta {
         QString               id;
         QString               name;
-        DisplayType           type;
+        DisplayType           type{DisplayType::Backlight};
         std::filesystem::path backlightPath;
         DdcTarget             ddc;
     };

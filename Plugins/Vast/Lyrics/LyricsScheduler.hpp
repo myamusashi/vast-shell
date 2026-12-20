@@ -53,8 +53,8 @@ namespace vast {
 
       private:
         struct LineBoundary {
-            qint64 timeMs;
-            int    lineIndex;
+            qint64 timeMs{0};
+            int    lineIndex{-1};
         };
 
         void                seekTo(qint64 posMs);
