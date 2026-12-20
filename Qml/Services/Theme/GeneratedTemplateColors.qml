@@ -52,6 +52,7 @@ QtObject {
     readonly property color m3PrimaryContainer: ColorUtils.createTonalColor(m3SourceColor, Configs.colors.isDarkMode ? 30 : 90)
     readonly property color m3PrimaryFixed: ColorUtils.createTonalColor(m3SourceColor, 90)
     readonly property color m3PrimaryFixedDim: ColorUtils.createTonalColor(m3SourceColor, 80)
+    readonly property color m3Purple: "#9C27B0"
     readonly property color m3Red: m3Error
     readonly property color m3Scrim: "#000000"
     readonly property color m3Secondary: ColorUtils.createTonalColor(m3SecondarySource, Configs.colors.isDarkMode ? 80 : 40)

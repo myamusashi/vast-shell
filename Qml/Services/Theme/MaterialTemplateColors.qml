@@ -39,6 +39,7 @@ Scope {
     readonly property color m3PrimaryContainer: source?.primaryContainer ?? "transparent"
     readonly property color m3PrimaryFixed: source?.primaryFixed ?? "transparent"
     readonly property color m3PrimaryFixedDim: source?.primaryFixedDim ?? "transparent"
+    readonly property color m3Purple: "#9C27B0"
     readonly property color m3Red: m3Error
     readonly property color m3Scrim: source?.scrim ?? "transparent"
     readonly property color m3Secondary: source?.secondary ?? "transparent"
