@@ -30,7 +30,7 @@ Rectangle {
         if (next.length > maxPoints)
             next.shift();
         graph.samples = next;
-        if (graph.visible && GlobalStates.isSettingsOpen)
+        if (graph.visible && GlobalStates.isSystemMonitorOpen)
             syncUniforms();
     }
 
@@ -74,8 +74,8 @@ Rectangle {
 
     Connections {
 
-        function onIsSettingsOpenChanged(): void {
-            if (GlobalStates.isSettingsOpen && graph.visible)
+        function onIsSystemMonitorOpenChanged(): void {
+            if (GlobalStates.isSystemMonitorOpen && graph.visible)
                 graph.syncUniforms();
         }
 

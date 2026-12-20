@@ -196,12 +196,6 @@ LazyLoader {
                         label: qsTr("About"),
                         sourceLabel: "About",
                         qmlFile: "Pages/AboutPage.qml"
-                    },
-                    {
-                        icon: "speed",
-                        label: qsTr("System Monitor"),
-                        sourceLabel: "System Monitor",
-                        qmlFile: "Pages/PerformancePage.qml"
                     }
                 ]
             },
@@ -389,7 +383,7 @@ LazyLoader {
                         id: pagesColumn
                         readonly property string currentHyprlandCategory: (hyprlandCategoryOffset >= 0 && hyprlandCategoryOffset < hyprlandCategories.length) ? hyprlandCategories[hyprlandCategoryOffset] : ""
                         readonly property var    hyprlandCategories: ["general", "decoration", "input", "group", "misc", "binds", "render", "cursor", "debug", "advanced"]
-                        readonly property int    hyprlandCategoryOffset: settingsLoader.currentPage - 24
+                        readonly property int    hyprlandCategoryOffset: settingsLoader.currentPage - 23
 
                         function                 revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): void {
                             const kids = pagesColumn.children;
@@ -540,18 +534,13 @@ LazyLoader {
 
                         PageLoader {
                             pageIndex: 22
-                            sourceComponent: PerformancePage {}
-                        }
-
-                        PageLoader {
-                            pageIndex: 23
                             sourceComponent: MonitorsPage {}
                         }
 
                         Loader {
                             id: hyprlandOptionsLoader
 
-                            readonly property bool isCurrentPage: settingsLoader.currentPage >= 24 && settingsLoader.currentPage <= 33
+                            readonly property bool isCurrentPage: settingsLoader.currentPage >= 23 && settingsLoader.currentPage <= 32
 
                             property string        activeCategory: "general"
 
@@ -580,17 +569,17 @@ LazyLoader {
                         }
 
                         PageLoader {
-                            pageIndex: 34
+                            pageIndex: 33
                             sourceComponent: WindowRulesPage {}
                         }
 
                         PageLoader {
-                            pageIndex: 35
+                            pageIndex: 34
                             sourceComponent: LayerRulesPage {}
                         }
 
                         PageLoader {
-                            pageIndex: 36
+                            pageIndex: 35
                             sourceComponent: EnvironmentPage {}
                         }
                     }

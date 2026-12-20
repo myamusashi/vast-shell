@@ -5,7 +5,7 @@ import QtQuick
 import qs.Services.Theme
 
 Item {
-    id: segBar
+    id: segmentedBar
 
     readonly property real appsRatio: total > 0 ? Math.max(0, Math.min(1, appsValue / total)) : 0
     readonly property real systemPlusAppsRatio: total > 0 ? Math.max(0, Math.min(1, (systemValue + appsValue) / total)) : 0
@@ -29,7 +29,7 @@ Item {
         anchors.top: parent.top
         color: ColorsService.m3Colors.m3Tertiary
         radius: height / 2
-        width: Math.round(parent.width * segBar.systemPlusAppsRatio)
+        width: Math.round(parent.width * segmentedBar.systemPlusAppsRatio)
         z: 1
         Behavior on width {
             SpringAnimation {
@@ -46,7 +46,7 @@ Item {
         anchors.top: parent.top
         color: ColorsService.m3Colors.m3Primary
         radius: height / 2
-        width: Math.round(parent.width * segBar.appsRatio)
+        width: Math.round(parent.width * segmentedBar.appsRatio)
         z: 2
         Behavior on width {
             SpringAnimation {

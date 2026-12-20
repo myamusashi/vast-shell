@@ -263,11 +263,10 @@ class TestSettingsSearch : public QObject {
             makePage(19, QStringLiteral("Idle"), QStringLiteral("Pages/IdlePage.qml")),
             makePage(20, QStringLiteral("Lockscreen"), QStringLiteral("Pages/LockscreenPage.qml")),
             makePage(21, QStringLiteral("About"), QStringLiteral("Pages/AboutPage.qml")),
-            makePage(22, QStringLiteral("System Monitor"), QStringLiteral("Pages/PerformancePage.qml")),
-            makePage(23, QStringLiteral("Monitors"), QStringLiteral("Pages/Hyprland/MonitorsPage.qml")),
-            makePage(34, QStringLiteral("Window Rules"), QStringLiteral("Pages/Hyprland/WindowRulesPage.qml")),
-            makePage(35, QStringLiteral("Layer Rules"), QStringLiteral("Pages/Hyprland/LayerRulesPage.qml")),
-            makePage(36, QStringLiteral("Environment"), QStringLiteral("Pages/Hyprland/EnvironmentPage.qml")),
+            makePage(22, QStringLiteral("Monitors"), QStringLiteral("Pages/Hyprland/MonitorsPage.qml")),
+            makePage(33, QStringLiteral("Window Rules"), QStringLiteral("Pages/Hyprland/WindowRulesPage.qml")),
+            makePage(34, QStringLiteral("Layer Rules"), QStringLiteral("Pages/Hyprland/LayerRulesPage.qml")),
+            makePage(35, QStringLiteral("Environment"), QStringLiteral("Pages/Hyprland/EnvironmentPage.qml")),
         };
 
         const auto entries = vast::SettingsQmlScanner::scanPages(settingsDir, pages);

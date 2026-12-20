@@ -1,0 +1,57 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+
+import qs.Components.Base
+import qs.Core.Configs
+import qs.Services.Theme
+
+Rectangle {
+    id: root
+
+    default property alias content: contentLayout.data
+    property bool          showTitle: true
+    property alias         title: titleText.text
+
+    Layout.fillWidth: true
+    color: ColorsService.m3Colors.m3SurfaceContainerLow
+    implicitHeight: layout.implicitHeight + (Appearance.margin.large * 2)
+    radius: Appearance.rounding.large
+
+    Elevation {
+        anchors.fill: parent
+        level: 1
+        radius: root.radius
+        z: -1
+    }
+
+    ColumnLayout {
+        id: layout
+
+        spacing: Appearance.spacing.larger
+
+        anchors {
+            left: parent.left
+            margins: Appearance.margin.large
+            right: parent.right
+            top: parent.top
+        }
+
+        StyledText {
+            id: titleText
+
+            color: ColorsService.m3Colors.m3Primary
+            font.pixelSize: Appearance.fonts.size.large
+            font.weight: Font.DemiBold
+            visible: root.showTitle && text !== ""
+        }
+
+        ColumnLayout {
+            id: contentLayout
+
+            Layout.fillWidth: true
+            spacing: Appearance.spacing.normal
+        }
+    }
+}

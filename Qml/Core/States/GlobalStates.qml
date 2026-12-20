@@ -47,6 +47,7 @@ Singleton {
     property bool            isSelectionOpen: false
     property alias           isSessionOpen: panel.isSessionOpen // qmllint disable
     property alias           isSettingsOpen: panel.isSettingsOpen // qmllint disable
+    property alias           isSystemMonitorOpen: panel.isSystemMonitorOpen
     property alias           isWallpaperSwitcherOpen: panel.isWallpaperSwitcherOpen
     property alias           isWeatherPanelOpen: panel.isWeatherPanelOpen
     property bool            isWifiScannerOpen: true
@@ -187,6 +188,10 @@ Singleton {
             {
                 panel: "settings",
                 shortcut: "settings"
+            },
+            {
+                panel: "systemMonitor",
+                shortcut: "systemMonitor"
             },
             {
                 panel: "clipboard",

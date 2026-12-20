@@ -113,7 +113,7 @@ Singleton {
     Binding {
         target: SystemUsageMonitor
         property: "running"
-        value: GlobalStates.isSettingsOpen
+        value: GlobalStates.isSettingsOpen || GlobalStates.isSystemMonitorOpen
     }
 
     Binding {

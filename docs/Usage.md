@@ -155,7 +155,7 @@ hyprctl dispatch global quickshell:<target>
 hyprctl dispatch 'hl.dsp.global("quickshell:<target>")'
 ```
 
-Targets: `wallpaperSwitcher`, `bar`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `clipboard`, `recordingPanel`, `dragAndDrop`.
+Targets: `wallpaperSwitcher`, `bar`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `systemMonitor`, `clipboard`, `recordingPanel`, `dragAndDrop`.
 
 List what your compositor knows with `vastctl hypr shortcuts list`.
 
@@ -170,7 +170,7 @@ qs -c <shell directory> ipc call <target> <function> # otherwise
 
 | Target | Functions |
 |---|---|
-| `bar`, `wallpaperSwitcher`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `clipboard`, `recordingPanel` | `open()`, `openWith(query: string)`, `close()`, `toggle()`. `openWith` prefills the launcher search. |
+| `bar`, `wallpaperSwitcher`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `systemMonitor`, `clipboard`, `recordingPanel` | `open()`, `openWith(query: string)`, `close()`, `toggle()`. `openWith` prefills the launcher search. |
 | `toast` | `open(header: string, description: string, icon: string, duration: int)` |
 | `img` | `get(): string`, `set(path: string)` |
 | `lock` | `lock()`, `unlock()`, `isLocked(): bool` |

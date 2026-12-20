@@ -19,6 +19,7 @@ Scope {
             "quickSettings": "isQuickSettingsOpen",
             "weather": "isWeatherPanelOpen",
             "settings": "isSettingsOpen",
+            "systemMonitor": "isSystemMonitorOpen",
             "clipboard": "isClipboardOpen",
             "recordingPanel": "isRecordingPanelOpen",
             "overview": "isOverviewOpen"
@@ -34,6 +35,7 @@ Scope {
     property bool          isRecordingPanelOpen: false
     property bool          isSessionOpen: false
     property bool          isSettingsOpen: false
+    property bool          isSystemMonitorOpen: false
     property bool          isWeatherPanelOpen: false
     property real          reservedBottomSpace: 0
 
