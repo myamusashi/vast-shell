@@ -8,6 +8,7 @@ import qs.Components.Feedback
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
+import qs.Services.SystemMonitor
 import qs.Services.Theme
 
 import "../Components"
@@ -16,12 +17,6 @@ MonitorCard {
     id: root
 
     readonly property real totalStorageKiB: SystemUsageService.storageFree + SystemUsageService.storageSystem + SystemUsageService.storageAppsData
-
-    function               formatStoragePercent(part: real, total: real): string {
-        if (total <= 0)
-            return "0%";
-        return Math.round((part / total) * 100) + "%";
-    }
 
     title: qsTr("Storage & Filesystems")
 
@@ -77,21 +72,21 @@ MonitorCard {
 
                 LegendValue {
                     Layout.fillWidth: true
-                    label: qsTr("Root (%1)").arg(root.formatStoragePercent(SystemUsageService.storageAppsData, root.totalStorageKiB))
+                    label: qsTr("Root (%1)").arg(SystemMonitorMetrics.formatPercent(SystemUsageService.storageAppsData, root.totalStorageKiB))
                     swatchColor: ColorsService.m3Colors.m3Primary
                     valueText: SystemUsageService.formatKiB(SystemUsageService.storageAppsData)
                 }
 
                 LegendValue {
                     Layout.fillWidth: true
-                    label: qsTr("Boot (%1)").arg(root.formatStoragePercent(SystemUsageService.storageSystem, root.totalStorageKiB))
+                    label: qsTr("Boot (%1)").arg(SystemMonitorMetrics.formatPercent(SystemUsageService.storageSystem, root.totalStorageKiB))
                     swatchColor: ColorsService.m3Colors.m3Tertiary
                     valueText: SystemUsageService.formatKiB(SystemUsageService.storageSystem)
                 }
 
                 LegendValue {
                     Layout.fillWidth: true
-                    label: qsTr("Free (%1)").arg(root.formatStoragePercent(SystemUsageService.storageFree, root.totalStorageKiB))
+                    label: qsTr("Free (%1)").arg(SystemMonitorMetrics.formatPercent(SystemUsageService.storageFree, root.totalStorageKiB))
                     swatchColor: ColorsService.m3Colors.m3SurfaceContainerHighest
                     valueText: SystemUsageService.formatKiB(SystemUsageService.storageFree)
                 }

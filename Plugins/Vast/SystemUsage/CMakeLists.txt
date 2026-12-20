@@ -11,6 +11,10 @@ vast_module(vast-systemusage
         GraphicsInfoProbe.cpp
         NetworkInterfaceScanner.hpp
         NetworkInterfaceScanner.cpp
+        ProcessCollector.hpp
+        ProcessCollector.cpp
+        ProcessModel.hpp
+        ProcessModel.cpp
         SensorScanner.hpp
         SensorScanner.cpp
         StorageCollector.hpp

@@ -8,6 +8,7 @@ import qs.Components.Feedback
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services
+import qs.Services.SystemMonitor
 import qs.Services.Theme
 
 import "../Components"
@@ -182,7 +183,6 @@ ColumnLayout {
         readonly property real freeGiB: Math.max(0, totalGiB - usedGiB)
         readonly property real totalGiB: SystemUsageService.memTotal / 1048576
         readonly property real usedGiB: SystemUsageService.memUsed / 1048576
-        readonly property int  usedPercent: SystemUsageService.memTotal > 0 ? Math.round((SystemUsageService.memUsed / SystemUsageService.memTotal) * 100) : 0
 
         title: qsTr("Memory (RAM)")
 
@@ -196,7 +196,7 @@ ColumnLayout {
                 implicitWidth: 96
                 text: value + "%"
                 textSize: Appearance.fonts.size.medium
-                value: memoryCard.usedPercent
+                value: SystemMonitorMetrics.memoryPercent
             }
 
             ColumnLayout {

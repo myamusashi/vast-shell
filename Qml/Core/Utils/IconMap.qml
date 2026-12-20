@@ -52,6 +52,7 @@ Singleton {
             "content_copy": "copy",
             "content_paste": "clipboard",
             "crop": "crop",
+            "dangerous": "warning-octagon",
             "dashboard": "squares-four",
             "data_object": "brackets-curly",
             "delete": "trash",

@@ -1,5 +1,7 @@
 #include "SystemFormatters.hpp"
 
+#include <algorithm>
+
 namespace vast::sysusage {
 
     QString formatKiB(quint64 kib) {
@@ -49,6 +51,32 @@ namespace vast::sysusage {
             return QStringLiteral(u"%1h %2m").arg(hours).arg(minutes);
         }
         return QStringLiteral(u"%1m").arg(minutes);
+    }
+
+    QString formatProcessMemory(quint64 bytes) {
+        const double megabytes = static_cast<double>(bytes) / (1024.0 * 1024.0);
+        if (megabytes >= 1024.0) {
+            const double gigabytes = megabytes / 1024.0;
+            return QString::number(gigabytes, 'f', 2) + u" GB";
+        }
+        return QString::number(megabytes, 'f', 1) + u" MB";
+    }
+
+    QString formatProcessTimePlus(quint64 centiseconds) {
+        const quint64 totalSeconds = centiseconds / 100;
+        const quint64 cs           = centiseconds % 100;
+        const quint64 hours        = totalSeconds / 3600;
+        const quint64 minutes      = (totalSeconds % 3600) / 60;
+        const quint64 seconds      = totalSeconds % 60;
+
+        if (hours > 0) {
+            return QStringLiteral(u"%1:%2:%3").arg(hours).arg(minutes, 2, 10, u'0').arg(seconds, 2, 10, u'0');
+        }
+        return QStringLiteral(u"%1:%2.%3").arg(minutes, 2, 10, u'0').arg(seconds, 2, 10, u'0').arg(cs, 2, 10, u'0');
+    }
+
+    QString formatProcessCpuPercent(double cpuPercent) {
+        return QString::number(std::clamp(cpuPercent, 0.0, 100.0), 'f', 1) + u'%';
     }
 
 } // namespace vast::sysusage

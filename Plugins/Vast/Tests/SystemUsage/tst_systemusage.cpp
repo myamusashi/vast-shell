@@ -2,6 +2,8 @@
 #include "../../SystemUsage/FilesystemsModel.hpp"
 #include "../../SystemUsage/GraphicsInfoProbe.hpp"
 #include "../../SystemUsage/NetworkInterfaceScanner.hpp"
+#include "../../SystemUsage/ProcessCollector.hpp"
+#include "../../SystemUsage/ProcessModel.hpp"
 #include "../../SystemUsage/SensorScanner.hpp"
 #include "../../SystemUsage/SystemFormatters.hpp"
 #include "../../SystemUsage/SystemStatParsers.hpp"
@@ -27,6 +29,7 @@
 #include <qtest.h>
 
 #include <algorithm>
+#include <csignal>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -243,6 +246,11 @@ class tst_SystemUsage : public QObject {
     void testSystemUsageMonitorNetworkUnplug();
     void testSystemUsageMonitorLspci();
     void testBatteryHealthSysfs();
+    void testProcessFormatters();
+    void testParseProcPidStatAndCmdline();
+    void testProcessCollectorCpuDeltaAndPidReuse();
+    void testProcessModelFilterSortAndSelection();
+    void testProcessSignalGuardsAndLifecycle();
 
   private:
     std::unique_ptr<QTemporaryDir> mBusDir;
@@ -1512,6 +1520,247 @@ void tst_SystemUsage::testBatteryHealthSysfs() {
     QCOMPARE(batteries[0].toMap().value(QStringLiteral("health")).toDouble(), 90.0);
     QCOMPARE(batteries[1].toMap().value(QStringLiteral("name")).toString(), QStringLiteral("BAT1"));
     QCOMPARE(batteries[1].toMap().value(QStringLiteral("health")).toDouble(), 90.0);
+}
+
+void tst_SystemUsage::testProcessFormatters() {
+    QCOMPARE(formatProcessMemory(0), QStringLiteral("0.0 MB"));
+    QCOMPARE(formatProcessMemory(512ULL * 1024ULL), QStringLiteral("0.5 MB"));
+    QCOMPARE(formatProcessMemory(128ULL * 1024ULL * 1024ULL), QStringLiteral("128.0 MB"));
+    QCOMPARE(formatProcessMemory(1024ULL * 1024ULL * 1024ULL), QStringLiteral("1.00 GB"));
+    QCOMPARE(formatProcessMemory(2560ULL * 1024ULL * 1024ULL), QStringLiteral("2.50 GB"));
+
+    QCOMPARE(formatProcessTimePlus(0), QStringLiteral("00:00.00"));
+    QCOMPARE(formatProcessTimePlus(25235), QStringLiteral("04:12.35"));
+    QCOMPARE(formatProcessTimePlus(391200), QStringLiteral("1:05:12"));
+    QCOMPARE(formatProcessTimePlus(4529600), QStringLiteral("12:34:56"));
+
+    QCOMPARE(formatProcessCpuPercent(-5.0), QStringLiteral("0.0%"));
+    QCOMPARE(formatProcessCpuPercent(14.26), QStringLiteral("14.3%"));
+    QCOMPARE(formatProcessCpuPercent(140.0), QStringLiteral("100.0%"));
+}
+
+void tst_SystemUsage::testParseProcPidStatAndCmdline() {
+    // Comm with spaces and nested parentheses
+    const QByteArray trickyStat = "4242 (Web (Isolated) Content) R 1000 4242 4242 0 -1 4194304 100 0 10 0 350 150 0 0 20 0 8 0 123456 987654321 5120 18446744073709551615\n";
+    const auto       parsed     = parseProcPidStat(trickyStat);
+    QVERIFY(parsed.valid);
+    QCOMPARE(parsed.programName, QStringLiteral("Web (Isolated) Content"));
+    QCOMPARE(parsed.state, 'R');
+    QCOMPARE(parsed.parentPid, 1000);
+    QCOMPARE(parsed.utimeTicks, 350ULL);
+    QCOMPARE(parsed.stimeTicks, 150ULL);
+    QCOMPARE(parsed.threadCount, 8);
+    QCOMPARE(parsed.startTimeTicks, 123456ULL);
+    QCOMPARE(parsed.rssPages, 5120ULL);
+
+    QVERIFY(!parseProcPidStat("malformed stat").valid);
+
+    const QByteArray nulCmdline("/usr/bin/firefox\0--new-window\0https://example.org\0", 50);
+    QCOMPARE(parseProcPidCmdline(nulCmdline, QStringLiteral("firefox")), QStringLiteral("/usr/bin/firefox --new-window https://example.org"));
+    QCOMPARE(parseProcPidCmdline({}, QStringLiteral("kworker/0:1")), QStringLiteral("[kworker/0:1]"));
+
+    const QByteArray statusContent = "Name:\tfirefox\nState:\tS (sleeping)\nUid:\t1000\t1000\t1000\t1000\n";
+    const auto       uid           = parseProcPidUid(statusContent);
+    QVERIFY(uid.has_value());
+    QCOMPARE(*uid, 1000U);
+    QVERIFY(!parseProcPidUid("Name:\tmissing\n").has_value());
+}
+
+void tst_SystemUsage::testProcessCollectorCpuDeltaAndPidReuse() {
+    QTemporaryDir procRoot;
+    QVERIFY(procRoot.isValid());
+
+    auto writeProcStat = [&](quint64 userTicks) {
+        const QByteArray content = QStringLiteral("cpu  %1 0 100 900 0 0 0 0 0 0\n").arg(userTicks).toUtf8();
+        QVERIFY(writeSysfsFile(procRoot, u"stat", content));
+    };
+    auto writePid = [&](int pid, const QString& comm, char state, quint64 utime, quint64 stime, int threads, quint64 startTime, quint64 rssPages, quint32 uid,
+                        const QByteArray& cmdline) {
+        const QString    dir     = QString::number(pid);
+        const QByteArray statRow = QStringLiteral("%1 (%2) %3 1 1 1 0 -1 0 0 0 0 0 %4 %5 0 0 20 0 %6 0 %7 0 %8 0\n")
+                                       .arg(pid)
+                                       .arg(comm)
+                                       .arg(QChar::fromLatin1(state))
+                                       .arg(utime)
+                                       .arg(stime)
+                                       .arg(threads)
+                                       .arg(startTime)
+                                       .arg(rssPages)
+                                       .toUtf8();
+        QVERIFY(writeSysfsFile(procRoot, dir + u"/stat", statRow));
+        QVERIFY(writeSysfsFile(procRoot, dir + u"/cmdline", cmdline));
+        QVERIFY(writeSysfsFile(procRoot, dir + u"/status", QStringLiteral("Uid:\t%1\t%1\t%1\t%1\n").arg(uid).toUtf8()));
+    };
+
+    writeProcStat(1000);
+    writePid(101, QStringLiteral("worker"), 'R', 200, 50, 4, 1000, 25600, 0, QByteArray("/usr/bin/worker\0--fast", 22));
+    writePid(202, QStringLiteral("reused"), 'S', 500, 100, 2, 2000, 512, 0, QByteArray("/usr/bin/old", 12));
+
+    SProcessCollectorState initialState;
+    initialState.usernameCache.insert(0, QStringLiteral("root"));
+
+    const auto snap1 = collectProcesses(initialState, procRoot.path(), 4096, 100);
+    QCOMPARE(snap1.totalProcesses, 2);
+    QCOMPARE(snap1.runningProcesses, 1);
+    QCOMPARE(snap1.totalThreads, 6);
+
+    // Advance total CPU by 1000 ticks; PID 101 burns 250 ticks (25.0%); PID 202 gets reused with a new startTime
+    writeProcStat(2000);
+    writePid(101, QStringLiteral("worker"), 'R', 400, 100, 4, 1000, 25600, 0, QByteArray("/usr/bin/worker\0--fast", 22));
+    writePid(202, QStringLiteral("newproc"), 'S', 600, 100, 1, 9999, 512, 0, QByteArray("/usr/bin/new", 12));
+
+    const auto snap2 = collectProcesses(snap1.nextState, procRoot.path(), 4096, 100);
+    QCOMPARE(snap2.processes.size(), 2);
+
+    const auto findPid = [&](int pid) -> std::optional<SProcessEntry> {
+        for (const auto& entry : snap2.processes) {
+            if (entry.pid == pid)
+                return entry;
+        }
+        return std::nullopt;
+    };
+
+    const auto worker = findPid(101);
+    QVERIFY(worker.has_value());
+    QCOMPARE(worker->cpuFormatted, QStringLiteral("25.0%"));
+    QCOMPARE(worker->memoryFormatted, QStringLiteral("100.0 MB"));
+    QCOMPARE(worker->timePlus, QStringLiteral("00:05.00"));
+    QCOMPARE(worker->user, QStringLiteral("root"));
+    QCOMPARE(worker->command, QStringLiteral("/usr/bin/worker --fast"));
+
+    const auto reused = findPid(202);
+    QVERIFY(reused.has_value());
+    QCOMPARE(reused->cpuPercent, 0.0);
+    QCOMPARE(reused->programName, QStringLiteral("newproc"));
+}
+
+void tst_SystemUsage::testProcessModelFilterSortAndSelection() {
+    QTemporaryDir procRoot;
+    QVERIFY(procRoot.isValid());
+    QVERIFY(writeSysfsFile(procRoot, u"stat", "cpu  1000 0 0 0 0 0 0 0 0 0\n"));
+
+    ProcessModel     model(nullptr, procRoot.path());
+
+    SProcessSnapshot snapshot;
+    snapshot.totalProcesses   = 3;
+    snapshot.runningProcesses = 1;
+    snapshot.totalThreads     = 11;
+    snapshot.processes        = {
+        SProcessEntry{
+                   .pid              = 120,
+                   .programName      = QStringLiteral("firefox"),
+                   .command          = QStringLiteral("/usr/bin/firefox --profile default"),
+                   .user             = QStringLiteral("alice"),
+                   .state            = QStringLiteral("Running"),
+                   .threads          = 8,
+                   .cpuPercent       = 18.5,
+                   .cpuFormatted     = QStringLiteral("18.5%"),
+                   .memoryBytes      = 2ULL * 1024ULL * 1024ULL * 1024ULL,
+                   .memoryFormatted  = QStringLiteral("2.00 GB"),
+                   .timeCentiseconds = 12050,
+                   .timePlus         = QStringLiteral("02:00.50"),
+        },
+        SProcessEntry{
+                   .pid              = 45,
+                   .programName      = QStringLiteral("systemd"),
+                   .command          = QStringLiteral("/sbin/init"),
+                   .user             = QStringLiteral("root"),
+                   .state            = QStringLiteral("Sleeping"),
+                   .threads          = 1,
+                   .cpuPercent       = 1.2,
+                   .cpuFormatted     = QStringLiteral("1.2%"),
+                   .memoryBytes      = 32ULL * 1024ULL * 1024ULL,
+                   .memoryFormatted  = QStringLiteral("32.0 MB"),
+                   .timeCentiseconds = 45000,
+                   .timePlus         = QStringLiteral("07:30.00"),
+        },
+        SProcessEntry{
+                   .pid              = 987,
+                   .programName      = QStringLiteral("nvim"),
+                   .command          = QStringLiteral("nvim src/main.cpp"),
+                   .user             = QStringLiteral("bob"),
+                   .state            = QStringLiteral("Sleeping"),
+                   .threads          = 2,
+                   .cpuPercent       = 6.4,
+                   .cpuFormatted     = QStringLiteral("6.4%"),
+                   .memoryBytes      = 150ULL * 1024ULL * 1024ULL,
+                   .memoryFormatted  = QStringLiteral("150.0 MB"),
+                   .timeCentiseconds = 950,
+                   .timePlus         = QStringLiteral("00:09.50"),
+        },
+    };
+
+    model.applySnapshot(std::move(snapshot));
+    QCOMPARE(model.count(), 3);
+    QCOMPARE(model.totalProcessCount(), 3);
+    QCOMPARE(model.runningProcessCount(), 1);
+    QCOMPARE(model.totalThreadCount(), 11);
+
+    // Default sort is CPU descending: firefox (18.5%), nvim (6.4%), systemd (1.2%)
+    QCOMPARE(model.get(0).value(QStringLiteral("pid")).toInt(), 120);
+    QCOMPARE(model.get(1).value(QStringLiteral("pid")).toInt(), 987);
+    QCOMPARE(model.get(2).value(QStringLiteral("pid")).toInt(), 45);
+
+    // Toggle sort by TimePlus descending: systemd (45000), firefox (12050), nvim (950)
+    model.toggleSort(ProcessModel::SortColumn::SortByTimePlus);
+    QCOMPARE(model.get(0).value(QStringLiteral("pid")).toInt(), 45);
+    QCOMPARE(model.get(1).value(QStringLiteral("pid")).toInt(), 120);
+    QCOMPARE(model.get(2).value(QStringLiteral("pid")).toInt(), 987);
+
+    // Toggle TimePlus again -> ascending
+    model.toggleSort(ProcessModel::SortColumn::SortByTimePlus);
+    QCOMPARE(model.get(0).value(QStringLiteral("pid")).toInt(), 987);
+
+    // Search by user
+    model.setSearchScope(ProcessModel::SearchScope::ScopeUser);
+    model.setSearchQuery(QStringLiteral("ROOT"));
+    QCOMPARE(model.count(), 1);
+    QCOMPARE(model.get(0).value(QStringLiteral("pid")).toInt(), 45);
+
+    // Search by PID
+    model.setSearchScope(ProcessModel::SearchScope::ScopePid);
+    model.setSearchQuery(QStringLiteral("987"));
+    QCOMPARE(model.count(), 1);
+    QCOMPARE(model.get(0).value(QStringLiteral("programName")).toString(), QStringLiteral("nvim"));
+
+    // Search by program
+    model.setSearchScope(ProcessModel::SearchScope::ScopeProgram);
+    model.setSearchQuery(QStringLiteral("fire"));
+    QCOMPARE(model.count(), 1);
+    QCOMPARE(model.get(0).value(QStringLiteral("pid")).toInt(), 120);
+
+    // Selection tracks PID and clears when process disappears
+    model.setSelectedPid(120);
+    QVERIFY(model.hasSelectedProcess());
+    QCOMPARE(model.selectedProcess().value(QStringLiteral("programName")).toString(), QStringLiteral("firefox"));
+
+    SProcessSnapshot emptySnapshot;
+    model.applySnapshot(std::move(emptySnapshot));
+    QVERIFY(!model.hasSelectedProcess());
+    QCOMPARE(model.selectedPid(), 0);
+}
+
+void tst_SystemUsage::testProcessSignalGuardsAndLifecycle() {
+    QVERIFY(!sendSignalToProcess(0, SIGTERM).success);
+    QVERIFY(!sendSignalToProcess(-1, SIGTERM).success);
+    QVERIFY(!sendSignalToProcess(1, SIGTERM).success);
+    QVERIFY(!sendSignalToProcess(static_cast<int>(QCoreApplication::applicationPid()), SIGTERM).success);
+
+    // Spawn a real short-lived sleep child process and terminate it via ProcessModel
+    QProcess sleeper;
+    sleeper.start(QStringLiteral("sleep"), {QStringLiteral("30")});
+    QVERIFY(sleeper.waitForStarted(3000));
+    const int childPid = static_cast<int>(sleeper.processId());
+    QVERIFY(childPid > 1);
+
+    ProcessModel model;
+    QSignalSpy   spy(&model, &ProcessModel::processActionFinished);
+    QVERIFY(model.terminateProcess(childPid));
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.at(0).at(0).toInt(), childPid);
+    QCOMPARE(spy.at(0).at(1).toString(), QStringLiteral("terminate"));
+    QCOMPARE(spy.at(0).at(2).toBool(), true);
+    QVERIFY(sleeper.waitForFinished(3000));
 }
 
 QTEST_MAIN(tst_SystemUsage)
