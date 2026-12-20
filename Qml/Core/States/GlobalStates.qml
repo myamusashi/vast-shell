@@ -23,9 +23,10 @@ Singleton {
     readonly property bool   idleEnabled: IdleService.enabled
     readonly property bool   isCapsLockOSDVisible: osd.isActive("capslock")
     readonly property bool   isNumLockOSDVisible: osd.isActive("numlock")
-    readonly property bool   isShellKeyboardGrabActive: isLauncherOpen || isSessionOpen || isWallpaperSwitcherOpen || (Configs.clipboard.enabled && isClipboardOpen) || hasInlineReply || isAddTodoListOpen || isEditTodoListOpen || isOverviewOpen
+    readonly property bool   isShellKeyboardGrabActive: isLauncherOpen || isSessionOpen || isWallpaperSwitcherOpen || (Configs.clipboard.enabled && isClipboardOpen) || hasInlineReply || isAddTodoListOpen || isEditTodoListOpen || isOverviewOpen || quickSettingsKeyboardActive
     readonly property bool   isVolumeOSDVisible: osd.isActive("volume")
     readonly property string keyboardFocusOwner: keyboardFocus.activeOwner
+    readonly property bool   quickSettingsKeyboardActive: isQuickSettingsOpen && !isLockscreenOpen
 
     property alias           activeDrawer: panel.activeDrawer
     property var             inlineReplyOwner: null
@@ -56,6 +57,8 @@ Singleton {
     property string          previewWallpaper: ""
     property alias           reservedBottomSpace: panel.reservedBottomSpace
     property string          scriptPath: `${Paths.projectRoot}/Assets/shell/screen-capture.sh`
+
+    signal                   quickSettingsDismissed
 
     function                 closePanel(name): void {
         panel.closePanel(name);
@@ -108,6 +111,10 @@ Singleton {
         panel.setPanel(name, value);
     }
 
+    function                 setQuickSettingsPreview(owner: QtObject, shown: bool): void {
+        panel.setQuickSettingsPreview(owner, shown);
+    }
+
     function                 shareFilesViaKdeConnect(files): void {
         if (!files || files.length === 0)
             return;
@@ -138,6 +145,7 @@ Singleton {
     onIsLauncherOpenChanged: keyboardFocus.sync("launcher", root.isLauncherOpen)
     onIsSessionOpenChanged: keyboardFocus.sync("session", root.isSessionOpen)
     onIsWallpaperSwitcherOpenChanged: keyboardFocus.sync("wallpaperSwitcher", root.isWallpaperSwitcherOpen)
+    onQuickSettingsKeyboardActiveChanged: keyboardFocus.sync("quickSettings", root.quickSettingsKeyboardActive)
 
     KeyboardFocusStack {
         id: keyboardFocus
@@ -149,6 +157,8 @@ Singleton {
 
     PanelManager {
         id: panel
+
+        onQuickSettingsDismissed: root.quickSettingsDismissed()
     }
 
     Timer {

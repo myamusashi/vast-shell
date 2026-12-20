@@ -153,7 +153,10 @@ Variants {
             }
 
             QuickSettings {
-                id: quickSettingsDrawer
+                border: screenBorder
+                keyboardFocusMonitor: panelWindow.isKeyboardFocusMonitor
+                monitor: panelWindow.modelData
+                onFocusedMonitor: panelWindow.isFocusedMonitor
             }
 
             BrightnessOsd {

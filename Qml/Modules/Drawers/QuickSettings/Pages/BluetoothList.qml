@@ -1,60 +1,32 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Components.Popup
 import qs.Modules.Drawers.QuickSettings.Pages.Bluetooth
 
-ZoomPopup {
+ColumnLayout {
     id: root
 
-    clipContent: true
-    contentMargin: Appearance.margin.normal
-    enableScroll: false
-    content: ColumnLayout {
-        spacing: Appearance.spacing.small
-        width: Math.max(0, root.width - root.contentMargin * 2)
+    spacing: Appearance.spacing.small
 
-        BluetoothHeader {}
+    BluetoothHeader {}
 
-        AdapterControls {
-            isVisible: root.isVisible
-        }
+    AdapterControls {
+        Layout.fillWidth: true
+        isVisible: root.visible
+    }
 
-        ScrollView {
-            id: deviceScroll
+    PairedDevices {
+        Layout.fillWidth: true
+    }
 
-            readonly property int maxListHeight: Math.max(120, Math.min(320, Math.floor((root.hostItem ? root.hostItem.height : 480) * 0.85) - 180))
+    AvailableDevices {
+        Layout.fillWidth: true
+    }
 
-            Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(deviceColumn.implicitHeight, maxListHeight)
-            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-            ScrollBar.vertical.policy: ScrollBar.AsNeeded
-            clip: true
-            contentWidth: availableWidth
-
-            ColumnLayout {
-                id: deviceColumn
-
-                spacing: Appearance.spacing.small
-                width: deviceScroll.availableWidth
-                clip: true
-
-                PairedDevices {
-                    Layout.fillWidth: true
-                }
-
-                AvailableDevices {
-                    Layout.fillWidth: true
-                }
-
-                BlockedDevices {
-                    Layout.fillWidth: true
-                }
-            }
-        }
+    BlockedDevices {
+        Layout.fillWidth: true
     }
 }

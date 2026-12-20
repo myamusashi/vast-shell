@@ -5,6 +5,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
+import qs.Core.Utils
+
 Singleton {
     id: root
 
@@ -14,19 +16,7 @@ Singleton {
     }
 
     function iconFor(strength, locked) {
-        const s  = strength ?? 0;
-        var base = "";
-        if (s >= 0.8)
-            base = "network_wifi";
-        else if (s >= 0.5)
-            base = "network_wifi_3_bar";
-        else if (s >= 0.3)
-            base = "network_wifi_2_bar";
-        else if (s >= 0.15)
-            base = "network_wifi_1_bar";
-        else
-            return "signal_wifi_0_bar";
-        return locked ? base + "_locked" : base;
+        return root.themedIconFor(Number(strength ?? 0), !!locked).material;
     }
 
     function sorted(networks) {
@@ -37,6 +27,18 @@ Singleton {
                 return b.known - a.known;
             return b.signalStrength - a.signalStrength;
         });
+    }
+
+    function themedIconFor(strength: real, locked: bool): IconPair {
+        if (strength >= 0.8)
+            return locked ? IconMap.networkWifiLocked : IconMap.networkWifi;
+        if (strength >= 0.5)
+            return locked ? IconMap.networkWifi3BarLocked : IconMap.networkWifi3Bar;
+        if (strength >= 0.3)
+            return locked ? IconMap.networkWifi2BarLocked : IconMap.networkWifi2Bar;
+        if (strength >= 0.15)
+            return locked ? IconMap.networkWifi1BarLocked : IconMap.networkWifi1Bar;
+        return IconMap.signalWifi0Bar;
     }
 
     function tryConnect(network, showPsk) {

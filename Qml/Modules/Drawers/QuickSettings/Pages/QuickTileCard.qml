@@ -1,99 +1,89 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 import qs.Components.Base
+import qs.Components.Tooltip
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services.Theme
 
-StyledRect {
+Button {
     id: root
 
-    required property string iconName
-    required property string subtitle
-    required property string title
+    readonly property color contentColor: root.selected ? ColorsService.m3Colors.m3OnPrimaryContainer : ColorsService.m3Colors.m3OnSurface
+    readonly property alias previewHovered: pointerHover.hovered
 
-    property color           iconBackgroundColor: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.1)
-    property color           iconColor: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.38)
-    property int             iconSize: Appearance.fonts.size.extraLarge
-    property bool            interactive: true
-    property color           subtitleColor: ColorsService.m3Colors.m3OnSurface
-    property int             subtitleWeight: Font.Medium
-    property string          titleBadge: ""
-    property color           titleColor: ColorsService.m3Colors.m3OnSurfaceVariant
-    property int             titleWeight: Font.Normal
+    property Component      artwork: iconArtwork
+    property string         detailName: ""
+    property bool           emphasized: false
+    property IconPair       glyph: null
+    property bool           selected: false
+    property string         statusText: ""
+    property bool           statusVisible: false
+    property string         valueText: statusText
 
-    signal                   clicked
-
+    Accessible.description: root.statusText
     Layout.fillWidth: true
-    color: ColorsService.m3Colors.m3SurfaceContainer
-    implicitHeight: 70
-    radius: Appearance.rounding.normal
-
-    RippleMouseArea {
-        anchors.fill: parent
-        cursorShape: root.interactive ? Qt.PointingHandCursor : Qt.ArrowCursor
-        enabled: root.interactive
-        hoverEnabled: true
-        onClicked: root.clicked()
+    Layout.minimumWidth: 0
+    focusPolicy: Qt.StrongFocus
+    hoverEnabled: true
+    implicitHeight: Math.ceil((statusVisible ? 44 : 32) * Math.max(1, Appearance.fonts.size.small / 12))
+    padding: 2
+    Keys.onEnterPressed: root.click()
+    Keys.onReturnPressed: root.click()
+    background: StyledRect {
+        border.color: root.visualFocus ? ColorsService.m3Colors.m3Primary : "transparent"
+        border.width: 1
+        color: {
+            if (root.selected)
+                return ColorsService.m3Colors.m3PrimaryContainer;
+            if (root.down || root.hovered)
+                return ColorsService.m3Colors.m3SurfaceContainerHighest;
+            return Qt.alpha(ColorsService.m3Colors.m3SurfaceContainer, 0.55);
+        }
+        radius: Appearance.rounding.small
     }
+    contentItem: ColumnLayout {
+        spacing: 1
 
-    RowLayout {
-        anchors.fill: parent
-        anchors.margins: Appearance.margin.normal
-        spacing: Appearance.spacing.normal
-
-        Rectangle {
-            Layout.preferredHeight: 50
-            Layout.preferredWidth: 50
-            color: root.iconBackgroundColor
-            radius: Appearance.rounding.small
-
-            Icon {
-                anchors.centerIn: parent
-                color: root.iconColor
-                font.pixelSize: root.iconSize
-                icon: root.iconName
-                type: Icon.Material
-            }
+        Loader {
+            Layout.alignment: Qt.AlignHCenter
+            sourceComponent: root.artwork
         }
 
-        Column {
+        StyledText {
             Layout.fillWidth: true
-            spacing: 2
+            Layout.minimumWidth: 0
+            color: root.selected ? root.contentColor : ColorsService.m3Colors.m3OnSurfaceVariant
+            elide: Text.ElideRight
+            font.pixelSize: Appearance.fonts.size.small
+            horizontalAlignment: Text.AlignHCenter
+            text: root.valueText
+            visible: root.statusVisible
+        }
+    }
 
-            RowLayout {
-                spacing: Appearance.spacing.small
-                width: parent.width
+    HoverHandler {
+        id: pointerHover
 
-                StyledText {
-                    Layout.fillWidth: root.titleBadge === ""
-                    color: root.titleColor
-                    elide: Text.ElideRight
-                    font.pixelSize: Appearance.fonts.size.large
-                    font.weight: root.titleWeight
-                    text: root.title
-                }
+        cursorShape: Qt.PointingHandCursor
+    }
 
-                StyledText {
-                    Layout.fillWidth: true
-                    color: root.titleColor
-                    elide: Text.ElideRight
-                    font.pixelSize: Appearance.fonts.size.small
-                    text: root.titleBadge
-                    visible: root.titleBadge !== ""
-                }
-            }
+    Tooltip {
+        anchorItem: root
+        text: root.statusText === "" ? root.text : qsTr("%1 · %2").arg(root.text).arg(root.statusText)
+    }
 
-            StyledText {
-                color: root.subtitleColor
-                elide: Text.ElideRight
-                font.pixelSize: Appearance.fonts.size.normal
-                font.weight: root.subtitleWeight
-                text: root.subtitle
-                width: parent.width
-            }
+    Component {
+        id: iconArtwork
+
+        Icon {
+            color: root.emphasized && !root.selected ? ColorsService.m3Colors.m3Primary : root.contentColor
+            font.pixelSize: Appearance.fonts.size.larger
+            themedIcon: root.glyph
         }
     }
 }

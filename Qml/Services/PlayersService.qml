@@ -44,6 +44,23 @@ Singleton {
         return name.charAt(0).toUpperCase() + name.slice(1);
     }
 
+    function                            cycleLoopState(): void {
+        const player = root.active;
+        if (!player)
+            return;
+        switch (player.loopState) {
+        case MprisLoopState.None:
+            player.loopState = MprisLoopState.Playlist;
+            break;
+        case MprisLoopState.Playlist:
+            player.loopState = MprisLoopState.Track;
+            break;
+        case MprisLoopState.Track:
+            player.loopState = MprisLoopState.None;
+            break;
+        }
+    }
+
     function                            playerName(player: MprisPlayer): string {
         if (!player)
             return "No Player";
@@ -60,9 +77,19 @@ Singleton {
         return "Unknown Player";
     }
 
+    function                            seekActive(fraction: real): void {
+        if (root.active)
+            root.active.position = fraction * root.active.length;
+    }
+
     function                            syncActivePlayer(): void {
         if (Configs.mediaPlayer.autoSwitchActivePlayer && root.playingIndex >= 0)
             root.manualIndex = root.playingIndex;
+    }
+
+    function                            toggleShuffle(): void {
+        if (root.active)
+            root.active.shuffle = !root.active.shuffle;
     }
 
     Component.onCompleted: root.syncActivePlayer()

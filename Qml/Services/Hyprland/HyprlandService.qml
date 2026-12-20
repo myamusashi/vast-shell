@@ -54,6 +54,12 @@ Singleton {
 
     signal                              configReloaded
 
+    function                            activeWorkspaceToplevels(screen: ShellScreen): var {
+        const mon = screen ? root.monitorFor(screen) : root.focusedMonitor;
+        const key = mon?.activeWorkspace ? root.workspaceAddress(mon.activeWorkspace) : root.activeWsAddress;
+        return root.toplevelsByWorkspace[key] ?? [];
+    }
+
     function                            dispatch(request: string): void {
         Quickshell.execDetached({
             command: ["hyprctl", "dispatch", request]
@@ -98,11 +104,12 @@ Singleton {
         root.lastFocusedToplevel = map;
     }
 
+    function                            workspaceHasTiledToplevel(screen: ShellScreen): bool {
+        return root.activeWorkspaceToplevels(screen).some(toplevel => !root.isToplevelFloating(toplevel));
+    }
+
     function                            workspaceHasTilingOrMaximizedToplevel(screen: ShellScreen): bool {
-        const mon  = screen ? root.monitorFor(screen) : root.focusedMonitor;
-        const key  = mon?.activeWorkspace ? root.workspaceAddress(mon.activeWorkspace) : root.activeWsAddress;
-        const list = root.toplevelsByWorkspace[key] ?? [];
-        return list.some(toplevel => !root.isToplevelFloating(toplevel) || root.isToplevelMaximizedOrFullscreen(toplevel));
+        return root.activeWorkspaceToplevels(screen).some(toplevel => !root.isToplevelFloating(toplevel) || root.isToplevelMaximizedOrFullscreen(toplevel));
     }
 
     // Hyprland IPC also lists unmapped/hidden clients (Steam helpers, FreeRDP RAIL windows)

@@ -16,7 +16,8 @@ Switch {
         implicitHeight: 32
         implicitWidth: 52
         radius: Appearance.rounding.full
-        x: root.leftPadding
+        // Compact layouts can allocate exactly the track width.
+        x: Math.max(0, Math.min(root.leftPadding, root.width - width))
         y: parent.height / 2 - height / 2
 
         StyledRect {

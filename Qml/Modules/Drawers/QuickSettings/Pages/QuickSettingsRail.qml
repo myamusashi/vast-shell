@@ -1,0 +1,118 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+import qs.Core.Configs
+import qs.Core.Utils
+import qs.Services.Bluetooth
+import qs.Services.Hyprland
+import qs.Services.QuickSettings
+
+ScrollView {
+    id: root
+
+    required property string              activeWidget
+
+    readonly property alias               firstTile: bluetoothTile
+    readonly property QuickTileCard       focusedTile: tiles.find(tile => tile.activeFocus) ?? null
+    readonly property string              hoveredWidget: tiles.find(tile => tile.detailName !== "" && tile.previewHovered)?.detailName ?? ""
+    readonly property list<QuickTileCard> tiles: [bluetoothTile, wifiTile, ethernetTile, mediaTile, nightLightTile, brightnessTile]
+    readonly property Flickable           viewport: root.contentItem as Flickable
+
+    signal                                widgetClicked(string widget)
+
+    function                              tileCenter(widget: string): real {
+        const tile = root.tiles.find(tile => tile.detailName === widget);
+        if (!tile)
+            return 0;
+        // The layout is a direct child of the ScrollView's Flickable content item.
+        const center = widgetColumn.y + tile.y + tile.height / 2 - (root.viewport?.contentY ?? 0);
+        return (root.viewport?.y ?? 0) + Math.max(0, Math.min(center, root.viewport?.height ?? root.height));
+    }
+
+    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+    ScrollBar.vertical.policy: ScrollBar.AsNeeded
+    clip: true
+    contentHeight: widgetColumn.implicitHeight
+    contentWidth: availableWidth
+    implicitHeight: widgetColumn.implicitHeight
+    onFocusedTileChanged: {
+        if (!focusedTile || !viewport)
+            return;
+        const top         = widgetColumn.y + focusedTile.y;
+        viewport.contentY = Math.max(viewport.originY, Math.min(top, Math.max(viewport.contentY, top + focusedTile.height - viewport.height)));
+    }
+
+    ColumnLayout {
+        id: widgetColumn
+
+        spacing: Math.max(2, Math.round(Appearance.spacing.small / 3))
+        width: root.availableWidth
+
+        QuickTileCard {
+            id: bluetoothTile
+
+            detailName: "bluetooth"
+            emphasized: BluetoothService.isPowered
+            glyph: BluetoothService.cardIcon
+            selected: root.activeWidget === detailName
+            statusText: BluetoothService.cardSubtitle
+            text: qsTr("Bluetooth")
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickTileCard {
+            id: wifiTile
+
+            detailName: "wifi"
+            emphasized: QuickSettingsIndicators.connectedWifiNetwork !== null
+            glyph: QuickSettingsIndicators.wifiIcon
+            selected: root.activeWidget === detailName
+            statusText: QuickSettingsIndicators.wifiStatus
+            text: qsTr("Wi-Fi")
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickTileCard {
+            id: ethernetTile
+
+            detailName: "ethernet"
+            emphasized: QuickSettingsIndicators.ethernetConnected
+            glyph: IconMap.settingsEthernet
+            selected: root.activeWidget === detailName
+            statusText: QuickSettingsIndicators.ethernetConnected ? qsTr("Connected") : qsTr("Disconnected")
+            text: qsTr("Ethernet")
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickMediaTile {
+            id: mediaTile
+
+            detailName: "media"
+            selected: root.activeWidget === detailName
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickTileCard {
+            id: nightLightTile
+
+            detailName: "nightLight"
+            emphasized: HyprsunsetService.isNightModeOn
+            glyph: IconMap.bedtime
+            selected: root.activeWidget === detailName
+            statusText: HyprsunsetService.isNightModeOn ? qsTr("On") : qsTr("Off")
+            text: qsTr("Night Light")
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickBrightnessTile {
+            id: brightnessTile
+
+            detailName: "brightness"
+            selected: root.activeWidget === detailName
+            onClicked: root.widgetClicked(detailName)
+        }
+    }
+}

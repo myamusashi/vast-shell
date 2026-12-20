@@ -2,32 +2,42 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Networking
 
+import qs.Components.Base
 import qs.Core.Configs
-import qs.Components.Popup
 import qs.Modules.Drawers.QuickSettings.Pages.Wifi
+import qs.Services
+import qs.Services.Theme
 import qs.Widgets.Shared
 
-ZoomPopup {
+ColumnLayout {
     id: root
 
-    clipContent: true
-    contentMargin: Appearance.margin.normal
-    enableScroll: false
-    content: ColumnLayout {
-        spacing: Appearance.spacing.small
-        width: Math.max(0, root.width - root.contentMargin * 2)
+    required property int   maxListHeight
 
-        WifiHeader {}
+    readonly property alias passwordDialog: wifiPskDialog
 
-        WifiToggle {
-            isVisible: root.isVisible
-        }
+    spacing: Appearance.spacing.small
 
-        NetworkList {
-            maxListHeight: Math.max(120, Math.min(320, Math.floor((root.hostItem ? root.hostItem.height : 480) * 0.85) - 180))
-            pskDialog: wifiPskDialog
-        }
+    WifiHeader {}
+
+    WifiToggle {
+        isVisible: root.visible
+    }
+
+    StyledText {
+        Layout.fillWidth: true
+        color: ColorsService.m3Colors.m3OnSurfaceVariant
+        elide: Text.ElideRight
+        font.pixelSize: Appearance.fonts.size.small
+        text: qsTr("%1 downloaded today").arg(SystemUsageService.formatUsageMiB(SystemUsageService.totalWirelessDownloadUsage))
+        visible: Networking.wifiEnabled
+    }
+
+    NetworkList {
+        maxListHeight: root.maxListHeight
+        pskDialog: wifiPskDialog
     }
 
     WifiPskDialog {

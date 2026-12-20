@@ -8,10 +8,10 @@ import qs.Core.Configs
 Scope {
     id: root
 
-    readonly property var  exclusiveDrawers: ["launcher", "wallpaperSwitcher"]
-    readonly property bool isLauncherOpen: activeDrawer === "launcher"
-    readonly property bool isWallpaperSwitcherOpen: activeDrawer === "wallpaperSwitcher"
-    readonly property var  panelProps: ({
+    readonly property var   exclusiveDrawers: ["launcher", "wallpaperSwitcher"]
+    readonly property bool  isLauncherOpen: activeDrawer === "launcher"
+    readonly property bool  isWallpaperSwitcherOpen: activeDrawer === "wallpaperSwitcher"
+    readonly property var   panelProps: ({
             "dashboard": "isDashboardOpen",
             "session": "isSessionOpen",
             "mediaPlayer": "isMediaPlayerOpen",
@@ -25,33 +25,36 @@ Scope {
             "overview": "isOverviewOpen"
         })
 
-    property string        activeDrawer: ""
-    property bool          isClipboardOpen: false
-    property bool          isDashboardOpen: false
-    property bool          isMediaPlayerOpen: false
-    property bool          isNotificationCenterOpen: false
-    property bool          isOverviewOpen: false
-    property bool          isQuickSettingsOpen: false
-    property bool          isRecordingPanelOpen: false
-    property bool          isSessionOpen: false
-    property bool          isSettingsOpen: false
-    property bool          isSystemMonitorOpen: false
-    property bool          isWeatherPanelOpen: false
-    property real          reservedBottomSpace: 0
+    property string         activeDrawer: ""
+    property bool           isClipboardOpen: false
+    property bool           isDashboardOpen: false
+    property bool           isMediaPlayerOpen: false
+    property bool           isNotificationCenterOpen: false
+    property bool           isOverviewOpen: false
+    property bool           isQuickSettingsOpen: false
+    property bool           isRecordingPanelOpen: false
+    property bool           isSessionOpen: false
+    property bool           isSettingsOpen: false
+    property bool           isSystemMonitorOpen: false
+    property bool           isWeatherPanelOpen: false
+    property list<QtObject> quickSettingsPreviews: []
+    property real           reservedBottomSpace: 0
 
-    function               closePanel(name) {
+    signal                  quickSettingsDismissed
+
+    function                closePanel(name) {
         setPanel(name, false);
     }
 
-    function               openPanel(name) {
+    function                openPanel(name) {
         setPanel(name, true);
     }
 
-    function               setActiveDrawer(nextDrawer) {
+    function                setActiveDrawer(nextDrawer) {
         root.activeDrawer = nextDrawer;
     }
 
-    function               setPanel(name, value) {
+    function                setPanel(name, value) {
         if (name === "overview") {
             if (value && !Configs.overview.enabled)
                 return;
@@ -65,6 +68,11 @@ Scope {
         }
         if (name === "clipboard" && value && !Configs.clipboard.enabled)
             return;
+        if (name === "quickSettings" && !value) {
+            root.isQuickSettingsOpen = false;
+            root.quickSettingsDismissed();
+            return;
+        }
         if (root.exclusiveDrawers.includes(name)) {
             if (!value && root.activeDrawer !== name)
                 return;
@@ -78,9 +86,20 @@ Scope {
             console.warn("Unknown panel:", name);
     }
 
-    function               togglePanel(name) {
+    function                setQuickSettingsPreview(owner: QtObject, shown: bool): void {
+        const previews = root.quickSettingsPreviews.filter(preview => preview !== null);
+        if (previews.includes(owner) === shown)
+            return;
+        root.quickSettingsPreviews = shown ? previews.concat([owner]) : previews.filter(preview => preview !== owner);
+    }
+
+    function                togglePanel(name) {
         if (root.exclusiveDrawers.includes(name)) {
             setPanel(name, root.activeDrawer !== name);
+            return;
+        }
+        if (name === "quickSettings" && root.quickSettingsPreviews.some(drawer => drawer !== null)) {
+            setPanel(name, false);
             return;
         }
         const prop = panelProps[name];

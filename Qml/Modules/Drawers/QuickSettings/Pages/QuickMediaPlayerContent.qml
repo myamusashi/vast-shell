@@ -11,7 +11,6 @@ import Vast.Color
 
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Core.States
 import qs.Services
 import qs.Components.Base
 import qs.Components.Button
@@ -22,6 +21,7 @@ Item {
     id: root
 
     readonly property color accentColor: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.primary : ColorsService.m3Colors.m3Primary
+    readonly property alias detailPopup: playerPopup
     readonly property color onSurfaceColor: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurface : ColorsService.m3Colors.m3OnSurface
     readonly property color onSurfaceVariantColor: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.onSurfaceVariant : ColorsService.m3Colors.m3OnSurfaceVariant
     readonly property color outlineColor: Configs.mediaPlayer.dynamicColorsCover ? trackArtColors.outline : ColorsService.m3Colors.m3Outline
@@ -29,11 +29,11 @@ Item {
 
     property var            trackArtColors: TrackArtService.colors
 
-    function                playerName(player: MprisPlayer): string {
-        return PlayersService.playerName(player);
-    }
+    implicitHeight: contentColumn.implicitHeight + Appearance.margin.normal * 2
 
     ColumnLayout {
+        id: contentColumn
+
         anchors.fill: parent
         anchors.margins: Appearance.margin.normal
         spacing: Appearance.spacing.small
@@ -56,66 +56,46 @@ Item {
             }
         }
 
-        RowLayout {
+        StyledText {
+            id: playerArtistText
+
             Layout.fillWidth: true
-            spacing: Appearance.spacing.small
+            color: Qt.alpha(root.onSurfaceColor, 0.8)
+            elide: Text.ElideRight
+            font.pixelSize: Appearance.fonts.size.small
+            font.weight: Font.DemiBold
+            text: PlayersService.active?.trackArtist ?? ""
 
-            StyledText {
-                id: playerArtistText
-
-                Layout.fillWidth: true
-                color: Qt.alpha(root.onSurfaceColor, 0.8)
-                elide: Text.ElideRight
-                font.pixelSize: Appearance.fonts.size.small
-                font.weight: Font.DemiBold
-                text: PlayersService.active?.trackArtist ?? ""
-
-                Tooltip {
-                    anchorItem: playerArtistText
-                    enabled: playerArtistText.truncated
-                    text: playerArtistText.text
-                }
-            }
-
-            StyledText {
-                color: root.onSurfaceColor
-                font.pixelSize: Appearance.fonts.size.small
-                font.weight: Font.DemiBold
-                text: PlayersService.active == null ? "0:00" : `${FormatTimeUtils.formatDuration(PlayersService.boundedPosition(PlayersService.active))} / ${FormatTimeUtils.formatDuration(PlayersService.active?.length)}`
-
-                Timer {
-                    interval: 1000
-                    repeat: true
-                    running: GlobalStates.isQuickSettingsOpen && PlayersService.active?.playbackState == MprisPlaybackState.Playing
-                    onTriggered: PlayersService.active.positionChanged()
-                }
+            Tooltip {
+                anchorItem: playerArtistText
+                enabled: playerArtistText.truncated
+                text: playerArtistText.text
             }
         }
 
         Wavy {
             Layout.fillWidth: true
-            active: GlobalStates.isQuickSettingsOpen
+            active: root.visible
             activeColor: root.accentColor
             enableWave: PlayersService.active?.playbackState === MprisPlaybackState.Playing && !pressed
+            enabled: (PlayersService.active?.canSeek ?? false) && PlayersService.active.lengthSupported
             implicitWidth: 28
             value: PlayersService.active === null ? 0 : PlayersService.active.length > 0 ? PlayersService.boundedPosition(PlayersService.active) / PlayersService.active.length : 0
-            onMoved: PlayersService.active ? PlayersService.active.position = value * PlayersService.active.length : {}
+            onMoved: PlayersService.seekActive(value)
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            implicitHeight: controlsRow.implicitHeight
-            spacing: Appearance.spacing.small
+        GridLayout {
+            id: playbackLayout
 
-            Item {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 0
-            }
+            Layout.fillWidth: true
+            columnSpacing: Appearance.spacing.small
+            columns: contentColumn.width < controlsRow.implicitWidth + columnSpacing + 92 ? 1 : 2
+            rowSpacing: Appearance.spacing.small
 
             RowLayout {
                 id: controlsRow
 
-                Layout.alignment: Qt.AlignVCenter
+                Layout.alignment: playbackLayout.columns === 1 ? Qt.AlignHCenter : Qt.AlignLeft | Qt.AlignVCenter
                 spacing: Appearance.spacing.small
 
                 FloatingButton {
@@ -146,10 +126,7 @@ Item {
                     implicitHeight: 24
                     implicitWidth: 24
                     tooltipText: PlayersService.active?.shuffle ? qsTr("Disable shuffle") : qsTr("Enable shuffle")
-                    onClicked: {
-                        if (PlayersService.active)
-                            PlayersService.active.shuffle = !PlayersService.active.shuffle;
-                    }
+                    onClicked: PlayersService.toggleShuffle()
                 }
 
                 FloatingButton {
@@ -198,21 +175,7 @@ Item {
                     implicitHeight: 24
                     implicitWidth: 24
                     tooltipText: PlayersService.active?.loopState === MprisLoopState.Playlist ? qsTr("Repeat: Playlist") : PlayersService.active?.loopState === MprisLoopState.Track ? qsTr("Repeat: Track") : qsTr("Repeat: Off")
-                    onClicked: {
-                        if (!PlayersService.active)
-                            return;
-                        switch (PlayersService.active.loopState) {
-                        case MprisLoopState.None:
-                            PlayersService.active.loopState = MprisLoopState.Playlist;
-                            break;
-                        case MprisLoopState.Playlist:
-                            PlayersService.active.loopState = MprisLoopState.Track;
-                            break;
-                        case MprisLoopState.Track:
-                            PlayersService.active.loopState = MprisLoopState.None;
-                            break;
-                        }
-                    }
+                    onClicked: PlayersService.cycleLoopState()
                 }
             }
 
@@ -221,13 +184,14 @@ Item {
 
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                 Layout.fillWidth: true
-                Layout.maximumWidth: Math.max(44, Math.min(130, root.width - controlsRow.implicitWidth - Appearance.spacing.small * 3))
-                Layout.preferredWidth: 0
+                Layout.maximumWidth: 130
+                Layout.minimumWidth: 44
+                Layout.preferredWidth: 130
 
                 Tooltip {
                     anchorItem: playerComboBox
                     enabled: !playerComboBox.popup.visible
-                    text: qsTr("Switch player (%1)").arg(root.playerName(PlayersService.active))
+                    text: qsTr("Switch player (%1)").arg(PlayersService.playerName(PlayersService.active))
                 }
 
                 currentIndex: PlayersService.index
@@ -255,7 +219,7 @@ Item {
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
                         maximumLineCount: 1
-                        text: root.playerName(PlayersService.active)
+                        text: PlayersService.playerName(PlayersService.active)
                         visible: playerComboBox.width >= 60
                     }
                 }
@@ -350,7 +314,7 @@ Item {
                             elide: Text.ElideRight
                             font.pixelSize: Appearance.fonts.size.normal
                             font.weight: PlayersService.index === playerDelegate.index ? Font.Medium : Font.Normal
-                            text: root.playerName(playerDelegate.modelData)
+                            text: PlayersService.playerName(playerDelegate.modelData)
                         }
                     }
                     onClicked: {
@@ -359,8 +323,11 @@ Item {
                     }
                 }
                 popup: Popup {
+                    id: playerPopup
+
                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
                     padding: 0
+                    popupType: Popup.Item
                     width: 220
                     x: playerComboBox.width - width
                     y: playerComboBox.height + 4

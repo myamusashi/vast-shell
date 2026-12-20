@@ -5,7 +5,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
+import qs.Core.Utils
+
 Singleton {
+    id: root
 
     function addressLine(device): string {
         if (!device)
@@ -15,16 +18,16 @@ Singleton {
         return addr + extra;
     }
 
-    function cardIconName(hasAdapter, isPowered, hasConnected, discovering): string {
-        if (!hasAdapter)
-            return "bluetooth_disabled";
-        if (!isPowered)
-            return "bluetooth_disabled";
+    function cardIcon(hasAdapter: bool, isPowered: bool, hasConnected: bool, discovering: bool): IconPair {
+        if (!hasAdapter || !isPowered)
+            return IconMap.bluetoothDisabled;
         if (hasConnected)
-            return "bluetooth_connected";
-        if (discovering)
-            return "bluetooth_searching";
-        return "bluetooth";
+            return IconMap.bluetoothConnected;
+        return discovering ? IconMap.bluetoothSearching : IconMap.bluetooth;
+    }
+
+    function cardIconName(hasAdapter, isPowered, hasConnected, discovering): string {
+        return root.cardIcon(!!hasAdapter, !!isPowered, !!hasConnected, !!discovering).material;
     }
 
     function cardSubtitle(hasAdapter, isPowered, hasConnected, connectedCount, discovering): string {

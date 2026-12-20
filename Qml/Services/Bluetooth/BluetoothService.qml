@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 
+import qs.Core.Utils
 import qs.Services.Bluetooth
 
 Singleton {
@@ -13,7 +14,8 @@ Singleton {
     readonly property bool             adapterEnabled: adapter ? adapter.enabled : false
     readonly property var              availableDevices: BluetoothDeviceIndex.availableDevices(Bluetooth.devices.values, adapter) // qmllint disable
     readonly property var              blockedDevices: BluetoothDeviceIndex.blockedDevices(Bluetooth.devices.values, adapter) // qmllint disable
-    readonly property string           cardIconName: BluetoothDeviceFormatter.cardIconName(hasAdapter, isPowered, hasConnected, adapter ? adapter.discovering : false)
+    readonly property IconPair         cardIcon: BluetoothDeviceFormatter.cardIcon(hasAdapter, isPowered, hasConnected, isDiscovering)
+    readonly property string           cardIconName: cardIcon.material
     readonly property string           cardSubtitle: BluetoothDeviceFormatter.cardSubtitle(hasAdapter, isPowered, hasConnected, connectedCount, adapter ? adapter.discovering : false)
     readonly property int              connectedCount: BluetoothDeviceIndex.connectedCount(Bluetooth.devices.values, adapter) // qmllint disable
     readonly property bool             discoverable: adapter ? adapter.discoverable : false
