@@ -13,6 +13,7 @@ import qs.Services
 import qs.Services.Bar
 import qs.Services.Theme
 import qs.Widgets.Shared
+import qs.Core.Utils
 
 Item {
     id: root
@@ -101,7 +102,7 @@ Item {
                         anchors.centerIn: parent
                         color: root.dynOnSurface
                         font.pixelSize: Appearance.fonts.size.extraLarge
-                        icon: "music_note"
+                        themedIcon: IconMap.musicNote
                         visible: TrackArtService.cachedPath === ""
                     }
 

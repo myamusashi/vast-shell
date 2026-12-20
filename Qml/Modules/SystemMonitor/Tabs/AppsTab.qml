@@ -127,7 +127,7 @@ Rectangle {
                 Icon {
                     color: controller.feedback.isError ? ColorsService.m3Colors.m3OnErrorContainer : ColorsService.m3Colors.m3OnSecondaryContainer
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: controller.feedback.isError ? "error" : "check_circle"
+                    themedIcon: controller.feedback.isError ? IconMap.error : IconMap.checkCircle
                 }
 
                 StyledText {

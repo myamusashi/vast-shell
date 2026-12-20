@@ -41,7 +41,7 @@ ColumnLayout {
             Icon {
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
-                icon: "location_on"
+                themedIcon: IconMap.locationOn
                 type: Icon.Material
             }
 
@@ -122,7 +122,7 @@ ColumnLayout {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.normal
-                        icon: "arrow_upward"
+                        themedIcon: IconMap.arrowUpward
                         type: Icon.Material
                     }
 
@@ -140,7 +140,7 @@ ColumnLayout {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.normal
-                        icon: "arrow_downward"
+                        themedIcon: IconMap.arrowDownward
                         type: Icon.Material
                     }
 
@@ -197,7 +197,7 @@ ColumnLayout {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "update"
+                    themedIcon: IconMap.update
                     type: Icon.Material
                 }
 

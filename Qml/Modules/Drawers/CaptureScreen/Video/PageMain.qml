@@ -10,6 +10,7 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Services.Capture
 import qs.Services.Theme
+import qs.Core.Utils
 
 StyledRect {
     id: root
@@ -81,7 +82,7 @@ StyledRect {
                     Icon {
                         color: ScreenRecorderService.includeAudio ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: ScreenRecorderService.includeAudio ? "mic" : "mic_off"
+                        themedIcon: ScreenRecorderService.includeAudio ? IconMap.mic : IconMap.micOff
                         type: Icon.Material
                     }
 
@@ -104,7 +105,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "chevron_right"
+                        themedIcon: IconMap.chevronRight
                         type: Icon.Material
                     }
                 }
@@ -137,7 +138,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "tune"
+                        themedIcon: IconMap.tune
                         type: Icon.Material
                     }
 
@@ -151,7 +152,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "chevron_right"
+                        themedIcon: IconMap.chevronRight
                         type: Icon.Material
                     }
                 }
@@ -184,7 +185,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "history"
+                        themedIcon: IconMap.history
                         type: Icon.Material
                     }
 
@@ -198,7 +199,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "chevron_right"
+                        themedIcon: IconMap.chevronRight
                         type: Icon.Material
                     }
                 }
@@ -250,7 +251,7 @@ StyledRect {
                             Icon {
                                 color: ColorsService.m3Colors.m3Primary
                                 font.pixelSize: Appearance.fonts.size.medium
-                                icon: ScreenRecorderService.isPaused ? "play_arrow" : "pause"
+                                themedIcon: ScreenRecorderService.isPaused ? IconMap.playArrow : IconMap.pause
                                 type: Icon.Material
                             }
 

@@ -10,6 +10,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -108,7 +109,7 @@ Item {
                 anchors.centerIn: parent
                 color: root.isPinned ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.large
-                icon: root.isPinned ? "keep" : "keep_off"
+                themedIcon: root.isPinned ? IconMap.keep : IconMap.keepOff
             }
 
             RippleMouseArea {

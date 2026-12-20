@@ -7,6 +7,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -239,7 +240,7 @@ Item {
             anchors.centerIn: parent
             color: ColorsService.m3Colors.m3Primary
             font.pixelSize: root.toggleIconSize
-            icon: "visibility_off"
+            themedIcon: IconMap.visibilityOff
             opacity: root.passwordMode ? 1.0 : 0.0
             scale: root.passwordMode ? 1.0 : 0.5
             Behavior on opacity {
@@ -260,7 +261,7 @@ Item {
             anchors.centerIn: parent
             color: ColorsService.m3Colors.m3Secondary
             font.pixelSize: root.toggleIconSize
-            icon: "visibility"
+            themedIcon: IconMap.visibility
             opacity: root.passwordMode ? 0.0 : 1.0
             scale: root.passwordMode ? 0.5 : 1.0
             Behavior on opacity {

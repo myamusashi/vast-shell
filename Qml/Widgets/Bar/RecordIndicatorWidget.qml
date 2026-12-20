@@ -94,7 +94,7 @@ StyledRect {
                 anchors.centerIn: parent
                 color: ColorsService.m3Colors.m3OnPrimary
                 font.pixelSize: Appearance.fonts.size.normal
-                icon: "screen_record"
+                themedIcon: IconMap.screenRecord
                 opacity: iconStatus.isHovering ? 0 : 1
                 scale: iconStatus.isHovering ? 0.5 : 1.0
                 type: Icon.Material
@@ -116,7 +116,7 @@ StyledRect {
                 anchors.centerIn: parent
                 color: ColorsService.m3Colors.m3OnPrimary
                 font.pixelSize: Appearance.fonts.size.normal
-                icon: "stop_circle"
+                themedIcon: IconMap.stopCircle
                 opacity: iconStatus.isHovering ? 1 : 0
                 scale: iconStatus.isHovering ? 1.0 : 0.5
                 type: Icon.Material

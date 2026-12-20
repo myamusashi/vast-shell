@@ -9,6 +9,7 @@ import qs.Core.Configs
 import qs.Components.Base
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 StyledRect {
     color: ColorsService.m3Colors.m3SurfaceContainer
@@ -33,7 +34,7 @@ StyledRect {
             Icon {
                 color: ColorsService.m3Colors.m3Primary
                 font.pixelSize: Appearance.fonts.size.large
-                icon: "calendar_month"
+                themedIcon: IconMap.calendarMonth
                 type: Icon.Material
             }
 

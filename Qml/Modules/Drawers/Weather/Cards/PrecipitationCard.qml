@@ -8,6 +8,7 @@ import qs.Core.Configs
 import qs.Components.Base
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 MaterialShape {
     color: ColorsService.m3Colors.m3SurfaceContainer
@@ -29,7 +30,7 @@ MaterialShape {
             Icon {
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Math.round(Appearance.fonts.size.large * 1.35)
-                icon: "rainy"
+                themedIcon: IconMap.rainy
                 type: Icon.Material
             }
 
@@ -81,7 +82,7 @@ MaterialShape {
             Icon {
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.normal
-                icon: "rainy"
+                themedIcon: IconMap.rainy
                 type: Icon.Material
             }
         }

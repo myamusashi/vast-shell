@@ -109,7 +109,7 @@ SettingsCard {
                         Icon {
                             color: wiredNetworkDelegate.primaryTextColor
                             font.pixelSize: Appearance.fonts.size.large * 1.5
-                            icon: "settings_ethernet"
+                            themedIcon: IconMap.settingsEthernet
                         }
 
                         ColumnLayout {

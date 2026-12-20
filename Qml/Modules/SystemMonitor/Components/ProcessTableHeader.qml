@@ -7,6 +7,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services.SystemMonitor
 import qs.Services.Theme
+import qs.Core.Utils
 
 Rectangle {
     id: root
@@ -71,7 +72,7 @@ Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: root.sortDescending ? "arrow_downward" : "arrow_upward"
+                            themedIcon: root.sortDescending ? IconMap.arrowDownward : IconMap.arrowUpward
                             visible: headerCell.isActive && headerCell.modelData.alignRight
                         }
 
@@ -87,7 +88,7 @@ Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: root.sortDescending ? "arrow_downward" : "arrow_upward"
+                            themedIcon: root.sortDescending ? IconMap.arrowDownward : IconMap.arrowUpward
                             visible: headerCell.isActive && !headerCell.modelData.alignRight
                         }
                     }

@@ -55,7 +55,7 @@ StyledRect {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3OnPrimaryContainer
                     font.pixelSize: Appearance.fonts.size.extraLarge
-                    icon: "person"
+                    themedIcon: IconMap.person
                     visible: avatar.status !== Image.Ready
                 }
 
@@ -78,7 +78,7 @@ StyledRect {
             Layout.alignment: Qt.AlignVCenter
             color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large * 1.4
-            icon: "lock"
+            themedIcon: IconMap.lock
             transformOrigin: Item.Bottom
 
             SequentialAnimation {

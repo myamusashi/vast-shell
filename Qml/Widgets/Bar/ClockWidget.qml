@@ -51,7 +51,7 @@ StyledRect {
             color: ColorsService.m3Colors.m3OnBackground
             font.bold: true
             font.pixelSize: Appearance.fonts.size.normal
-            icon: "schedule"
+            themedIcon: IconMap.schedule
         }
 
         StyledText {

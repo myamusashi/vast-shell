@@ -265,7 +265,7 @@ Item {
         Icon {
             color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.large
-            icon: "search"
+            themedIcon: IconMap.search
         }
 
         MaterialTextField {

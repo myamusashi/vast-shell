@@ -27,6 +27,12 @@ vast-shell/
 └── flake.nix / flake.lock / shell.nix
 ```
 
+### Themed icons
+
+For built-in icons, use a typed reference: `Icon { themedIcon: IconMap.search }`. To add one, declare a `readonly property IconPair` in [`Qml/Core/Utils/IconMap.qml`](../Qml/Core/Utils/IconMap.qml), named after the camelCase form of its Material Symbols ligature. Both `material` and `phosphor` are required. QML lint checks references; CI also verifies that both names shape to a single glyph in their bundled fonts (`python3 Assets/shell/check_icon_pairs.py` in the Nix dev shell).
+
+Use `icon:` for dynamic or external strings, Nerd Font, and Weather Icons. Existing string-based component APIs still accept Material IDs.
+
 ### C++ plugins
 
 `Plugins/Vast/` houses focused QML modules (`URI Vast.<Name>`) alongside internal C++ libraries:

@@ -11,6 +11,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Capture
 import qs.Services.Theme
+import qs.Core.Utils
 
 WrapperItem {
     id: root
@@ -40,7 +41,7 @@ WrapperItem {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "arrow_back"
+                    themedIcon: IconMap.arrowBack
                     type: Icon.Material
                 }
 
@@ -110,7 +111,7 @@ WrapperItem {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "image"
+                    themedIcon: IconMap.image
                     type: Icon.Material
                     visible: thumbnail.status !== Image.Ready && thumbnail.status !== Image.Loading
                 }

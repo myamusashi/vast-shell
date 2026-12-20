@@ -287,7 +287,7 @@ Item {
                             anchors.centerIn: parent
                             color: root.dynOnSurface
                             font.pixelSize: Appearance.fonts.size.extraLarge
-                            icon: "music_note"
+                            themedIcon: IconMap.musicNote
                             visible: coverImage.status !== Image.Ready
                         }
 

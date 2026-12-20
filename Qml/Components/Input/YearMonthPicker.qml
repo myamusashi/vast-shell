@@ -8,6 +8,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 Control {
     id: root
@@ -40,7 +41,7 @@ Control {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "chevron_left"
+                    themedIcon: IconMap.chevronLeft
                 }
 
                 RippleMouseArea {
@@ -76,7 +77,7 @@ Control {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "chevron_right"
+                    themedIcon: IconMap.chevronRight
                 }
 
                 RippleMouseArea {

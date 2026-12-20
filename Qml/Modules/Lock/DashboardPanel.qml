@@ -233,7 +233,7 @@ ColumnLayout {
                 Icon {
                     color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "brightness_6"
+                    themedIcon: IconMap.brightness6
                 }
 
                 StyledSlider {

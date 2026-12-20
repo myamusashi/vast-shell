@@ -11,6 +11,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -193,7 +194,7 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 color: lockButton.iconColor
                                 font.pixelSize: Appearance.fonts.size.normal
-                                icon: root.isLocked ? "lock" : "lock_open_right"
+                                themedIcon: root.isLocked ? IconMap.lock : IconMap.lockOpenRight
                             }
 
                             StyledText {
@@ -237,7 +238,7 @@ Item {
                             anchors.centerIn: parent
                             color: closeArea.containsMouse ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.large
-                            icon: "close"
+                            themedIcon: IconMap.close
                         }
 
                         RippleMouseArea {
@@ -386,7 +387,7 @@ Item {
                             Layout.alignment: Qt.AlignVCenter
                             color: ColorsService.m3Colors.m3Tertiary
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: "lock"
+                            themedIcon: IconMap.lock
                         }
 
                         StyledText {

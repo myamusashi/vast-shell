@@ -8,6 +8,7 @@ import qs.Core.Configs
 import qs.Components.Base
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 MaterialShape {
     color: ColorsService.m3Colors.m3SurfaceContainer
@@ -38,7 +39,7 @@ MaterialShape {
                 "opsz": fontInfo.pixelSize,
                 "wght": fontInfo.weight
             }
-            icon: "cloud"
+            themedIcon: IconMap.cloud
             type: Icon.Material
         }
 

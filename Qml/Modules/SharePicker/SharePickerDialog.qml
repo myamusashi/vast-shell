@@ -132,7 +132,7 @@ LazyLoader {
                             anchors.centerIn: parent
                             color: ColorsService.m3Colors.m3OnPrimaryContainer
                             font.pixelSize: Appearance.fonts.size.larger
-                            icon: "cast"
+                            themedIcon: IconMap.cast
                         }
                     }
 
@@ -174,7 +174,7 @@ LazyLoader {
                                 return ColorsService.m3Colors.m3OnSurfaceVariant;
                             }
                             font.pixelSize: Appearance.fonts.size.large
-                            icon: "close"
+                            themedIcon: IconMap.close
                         }
 
                         RippleMouseArea {

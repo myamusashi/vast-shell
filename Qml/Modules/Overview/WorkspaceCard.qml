@@ -10,6 +10,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -143,7 +144,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "arrow_downward"
+                    themedIcon: IconMap.arrowDownward
                     visible: root.isDragOver
                 }
 
@@ -151,7 +152,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "lock"
+                    themedIcon: IconMap.lock
                     visible: !root.isDragOver && root.isLockedSource
                 }
 
@@ -320,7 +321,7 @@ Item {
                     anchors.centerIn: parent
                     color: root.isKeyboardFocused || root.isDragOver ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.extraLarge
-                    icon: "add"
+                    themedIcon: IconMap.add
                     visible: root.isNewWorkspaceCard
                 }
             }

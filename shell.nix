@@ -27,6 +27,7 @@
         qt6.qtshadertools
         python314Packages.pillow
         python314Packages.materialyoucolor
+        harfbuzz.dev
         dbus
         clang
         clazy

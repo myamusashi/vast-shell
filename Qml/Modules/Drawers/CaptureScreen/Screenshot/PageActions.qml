@@ -10,6 +10,7 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Services.Capture
 import qs.Services.Theme
+import qs.Core.Utils
 
 WrapperItem {
     id: root
@@ -88,7 +89,7 @@ WrapperItem {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.larger
-                        icon: "history"
+                        themedIcon: IconMap.history
                         type: Icon.Material
                     }
 
@@ -103,7 +104,7 @@ WrapperItem {
                     Icon {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.larger
-                        icon: "chevron_right"
+                        themedIcon: IconMap.chevronRight
                         type: Icon.Material
                     }
                 }

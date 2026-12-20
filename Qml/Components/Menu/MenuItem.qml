@@ -75,7 +75,7 @@ Item {
             Layout.preferredWidth: Math.max(12, Math.round(20 * root.menuScale))
             color: ColorsService.m3Colors.m3OnSecondaryContainer
             font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
-            icon: "check"
+            themedIcon: IconMap.check
             visible: root.selected
         }
 

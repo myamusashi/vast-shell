@@ -7,6 +7,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 StyledRect {
     id: root
@@ -59,7 +60,7 @@ StyledRect {
         Icon {
             color: ColorsService.m3Colors.m3Primary
             font.pixelSize: Appearance.fonts.size.normal
-            icon: "check"
+            themedIcon: IconMap.check
             type: Icon.Material
             visible: root.isSelected
         }

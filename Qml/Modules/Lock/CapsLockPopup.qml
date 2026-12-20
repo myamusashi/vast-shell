@@ -4,6 +4,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -59,7 +60,7 @@ Item {
             Icon {
                 color: root.capsLockOn ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3Tertiary
                 font.pixelSize: Appearance.fonts.size.extraLarge
-                icon: root.capsLockOn ? "lock" : "lock_open_right"
+                themedIcon: root.capsLockOn ? IconMap.lock : IconMap.lockOpenRight
             }
         }
     }

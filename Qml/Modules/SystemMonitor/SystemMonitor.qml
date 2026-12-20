@@ -12,6 +12,7 @@ import qs.Core.States
 import qs.Services
 import qs.Services.SystemMonitor
 import qs.Services.Theme
+import qs.Core.Utils
 
 import "./Tabs"
 
@@ -90,7 +91,7 @@ LazyLoader {
                     Icon {
                         color: ColorsService.m3Colors.m3Primary
                         font.pixelSize: Appearance.fonts.size.larger + 4
-                        icon: "speed"
+                        themedIcon: IconMap.speed
                     }
 
                     ColumnLayout {

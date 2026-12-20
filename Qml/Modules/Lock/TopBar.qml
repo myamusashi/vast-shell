@@ -13,6 +13,7 @@ import qs.Widgets.Bar
 import qs.Services.Notifications
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 StyledRect {
     id: root
@@ -200,7 +201,7 @@ StyledRect {
                 Icon {
                     color: root.unreadCount > 0 && !NotificationsService.dnd ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: NotificationsService.dnd ? "notifications_off" : (root.unreadCount > 0 ? "notifications_active" : "notifications")
+                    themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : (root.unreadCount > 0 ? IconMap.notificationsActive : IconMap.notifications)
                 }
 
                 StyledText {

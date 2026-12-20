@@ -56,7 +56,7 @@ ClippingWrapperRectangle {
                 anchors.fill: parent
                 color: root.network.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Math.round(Appearance.fonts.size.large * 1.5)
-                icon: "signal_wifi_0_bar"
+                themedIcon: IconMap.signalWifi0Bar
             }
 
             Icon {

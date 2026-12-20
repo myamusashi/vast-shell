@@ -300,7 +300,7 @@ Scope {
                         Icon {
                             color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.medium
-                            icon: "search"
+                            themedIcon: IconMap.search
                         }
 
                         MaterialTextField {

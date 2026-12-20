@@ -9,6 +9,7 @@ Text {
     readonly property string setId: root.type === Icon.Phosphor ? "phosphor" : IconFonts.type
 
     property string          icon: ""
+    property IconPair        themedIcon: null
     property int             type: Icon.Material
 
     enum IconType {
@@ -21,7 +22,15 @@ Text {
     color: "transparent"
     horizontalAlignment: Text.AlignHCenter
     renderType: Text.NativeRendering
-    text: root.pending ? "" : root.setId === "phosphor" ? IconMap.phosphorName(root.icon) : root.icon
+    text: {
+        if (root.pending)
+            return "";
+        if (root.type === Icon.Nerd || root.type === Icon.Weather)
+            return root.icon;
+        if (root.themedIcon !== null)
+            return root.setId === "phosphor" ? root.themedIcon.phosphor : root.themedIcon.material;
+        return IconMap.nameFor(root.icon, root.setId);
+    }
     verticalAlignment: Text.AlignVCenter
 
     font {

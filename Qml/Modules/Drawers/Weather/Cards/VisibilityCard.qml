@@ -8,6 +8,7 @@ import qs.Core.Configs
 import qs.Components.Base
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 MaterialShape {
     color: ColorsService.m3Colors.m3SurfaceContainer
@@ -32,7 +33,7 @@ MaterialShape {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large * 1.5
-                    icon: "visibility"
+                    themedIcon: IconMap.visibility
                     type: Icon.Material
                 }
 

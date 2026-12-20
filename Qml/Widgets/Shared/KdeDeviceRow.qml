@@ -7,6 +7,7 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 RowLayout {
     id: root
@@ -24,7 +25,7 @@ RowLayout {
     Icon {
         color: ColorsService.m3Colors.m3Primary
         font.pixelSize: Appearance.fonts.size.normal
-        icon: "smartphone"
+        themedIcon: IconMap.smartphone
     }
 
     ColumnLayout {

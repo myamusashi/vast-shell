@@ -7,6 +7,7 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 StyledRect {
     id: root
@@ -68,7 +69,7 @@ StyledRect {
                     Layout.alignment: Qt.AlignVCenter
                     color: ColorsService.m3Colors.m3OnPrimary
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "check"
+                    themedIcon: IconMap.check
                     type: Icon.Material
                 }
 

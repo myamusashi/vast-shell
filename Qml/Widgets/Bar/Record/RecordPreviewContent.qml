@@ -194,7 +194,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     color: ColorsService.m3Colors.m3Red
                     font.pixelSize: 32
-                    icon: "screen_record"
+                    themedIcon: IconMap.screenRecord
                 }
 
                 StyledText {
@@ -281,7 +281,7 @@ Item {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3Primary
                     font.pixelSize: Appearance.fonts.size.medium
-                    icon: ScreenRecorderService.isPaused ? "play_arrow" : "pause"
+                    themedIcon: ScreenRecorderService.isPaused ? IconMap.playArrow : IconMap.pause
                 }
 
                 RippleMouseArea {
@@ -312,7 +312,7 @@ Item {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3Error
                     font.pixelSize: Appearance.fonts.size.medium
-                    icon: "stop"
+                    themedIcon: IconMap.stop
                 }
 
                 RippleMouseArea {

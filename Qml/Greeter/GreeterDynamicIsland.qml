@@ -251,7 +251,7 @@ StyledRect {
                     Icon {
                         color: root.greeterColors.warningText
                         font.pixelSize: root.scaled(Appearance.fonts.size.small)
-                        icon: "keyboard_capslock"
+                        themedIcon: IconMap.keyboardCapslock
                     }
 
                     StyledText {
@@ -387,7 +387,7 @@ StyledRect {
                         Icon {
                             color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: root.scaled(Appearance.fonts.size.normal)
-                            icon: "computer"
+                            themedIcon: IconMap.computer
                         }
 
                         StyledText {
@@ -514,7 +514,7 @@ StyledRect {
                     Icon {
                         color: ColorsService.m3Colors.m3Primary
                         font.pixelSize: root.scaled(Appearance.fonts.size.large)
-                        icon: root.activeBrightnessValue <= 30 ? "brightness_low" : (root.activeBrightnessValue <= 70 ? "brightness_medium" : "brightness_high")
+                        themedIcon: root.activeBrightnessValue <= 30 ? IconMap.brightnessLow : (root.activeBrightnessValue <= 70 ? IconMap.brightnessMedium : IconMap.brightnessHigh)
                     }
 
                     StyledSlider {

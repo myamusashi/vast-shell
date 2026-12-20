@@ -33,7 +33,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
-        icon: "videocam"
+        themedIcon: IconMap.videocam
         type: Icon.Material
         visible: PrivacyService.screenshareAppNames.length > 0
 
@@ -49,7 +49,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
-        icon: "mic"
+        themedIcon: IconMap.mic
         type: Icon.Material
         visible: PrivacyService.audioInAppNames.length > 0
 
@@ -65,7 +65,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
-        icon: "volume_up"
+        themedIcon: IconMap.volumeUp
         type: Icon.Material
         visible: PrivacyService.audioOutAppNames.length > 0
 

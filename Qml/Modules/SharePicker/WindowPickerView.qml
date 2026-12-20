@@ -12,6 +12,7 @@ import qs.Core.Configs
 import qs.Services.Capture
 import qs.Services.Hyprland
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -233,7 +234,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: 40
-                    icon: "web_asset_off"
+                    themedIcon: IconMap.webAssetOff
                 }
 
                 StyledText {

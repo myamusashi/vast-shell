@@ -13,6 +13,7 @@ import qs.Core.States
 import qs.Services
 import qs.Components.Input
 import qs.Services.Theme
+import qs.Core.Utils
 
 WrapperRectangle {
     id: root
@@ -145,7 +146,7 @@ WrapperRectangle {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.larger
-                    icon: "calendar"
+                    themedIcon: IconMap.calendarMonth
                 }
 
                 StyledText {
@@ -188,7 +189,7 @@ WrapperRectangle {
 
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: todoRow.modelData.done ? "check_box" : "check_box_outline_blank"
+                    themedIcon: todoRow.modelData.done ? IconMap.checkBox : IconMap.checkBoxOutlineBlank
 
                     MouseArea {
                         anchors.fill: parent

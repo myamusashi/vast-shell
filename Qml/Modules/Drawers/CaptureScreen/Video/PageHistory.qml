@@ -44,7 +44,7 @@ StyledRect {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "arrow_back"
+                    themedIcon: IconMap.arrowBack
                     type: Icon.Material
                 }
 
@@ -156,7 +156,7 @@ StyledRect {
                                 anchors.centerIn: parent
                                 color: ColorsService.m3Colors.m3OnPrimaryContainer
                                 font.pixelSize: 20
-                                icon: "play_circle"
+                                themedIcon: IconMap.playCircle
                                 type: Icon.Material
                                 visible: thumbImage.status !== Image.Ready && thumbImage.status !== Image.Loading
                             }
@@ -209,7 +209,7 @@ StyledRect {
                         Layout.alignment: Qt.AlignVCenter
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.medium
-                        icon: "open_in_new"
+                        themedIcon: IconMap.openInNew
                         type: Icon.Material
 
                         RippleMouseArea {

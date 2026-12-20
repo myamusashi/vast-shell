@@ -8,6 +8,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -104,7 +105,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.extraLarge * 1.5
-                icon: "desktop_windows"
+                themedIcon: IconMap.desktopWindows
             }
 
             StyledText {
@@ -159,7 +160,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     color: ColorsService.m3Colors.m3Tertiary
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "arrow_downward"
+                    themedIcon: IconMap.arrowDownward
                 }
 
                 StyledText {

@@ -92,7 +92,7 @@ Item {
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.extraLarge
                     horizontalAlignment: Text.AlignHCenter
-                    icon: "keyboard_arrow_down"
+                    themedIcon: IconMap.keyboardArrowDown
                 }
             }
         }

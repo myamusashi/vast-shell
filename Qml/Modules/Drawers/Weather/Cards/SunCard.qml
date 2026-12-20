@@ -47,7 +47,7 @@ MaterialShape {
                 "opsz": fontInfo.pixelSize,
                 "wght": fontInfo.weight
             }
-            icon: "wb_twilight"
+            themedIcon: IconMap.wbTwilight
             type: Icon.Material
         }
 
@@ -105,7 +105,7 @@ MaterialShape {
                         Icon {
                             color: ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: "vertical_align_top"
+                            themedIcon: IconMap.verticalAlignTop
                             type: Icon.Material
                         }
 
@@ -123,7 +123,7 @@ MaterialShape {
                         Icon {
                             color: ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: "vertical_align_bottom"
+                            themedIcon: IconMap.verticalAlignBottom
                             type: Icon.Material
                         }
 

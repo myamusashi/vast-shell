@@ -8,6 +8,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 import "../Components"
 
@@ -25,7 +26,7 @@ MonitorCard {
         Icon {
             color: ColorsService.m3Colors.m3Green
             font.pixelSize: Appearance.fonts.size.extraLarge
-            icon: root.isWiredNetwork ? "lan" : "network_wifi"
+            themedIcon: root.isWiredNetwork ? IconMap.lan : IconMap.networkWifi
         }
 
         ColumnLayout {

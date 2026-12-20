@@ -10,6 +10,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Bluetooth
 import qs.Services.Theme
+import qs.Core.Utils
 
 ClippingWrapperRectangle {
     id: root
@@ -46,7 +47,7 @@ ClippingWrapperRectangle {
                 anchors.centerIn: parent
                 color: root.device?.connected ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
-                icon: root.device?.connected ? "bluetooth_connected" : root.device?.pairing ? "bluetooth_searching" : "bluetooth"
+                themedIcon: root.device?.connected ? IconMap.bluetoothConnected : root.device?.pairing ? IconMap.bluetoothSearching : IconMap.bluetooth
             }
         }
 

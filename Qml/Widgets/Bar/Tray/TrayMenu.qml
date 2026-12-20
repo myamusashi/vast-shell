@@ -7,6 +7,7 @@ import Quickshell
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -95,7 +96,7 @@ Item {
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
                         height: 20
-                        icon: "chevron_left"
+                        themedIcon: IconMap.chevronLeft
                         width: 20
                     }
 

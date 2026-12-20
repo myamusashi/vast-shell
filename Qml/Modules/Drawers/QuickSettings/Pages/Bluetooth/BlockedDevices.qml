@@ -10,6 +10,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Bluetooth
 import qs.Services.Theme
+import qs.Core.Utils
 
 ColumnLayout {
     spacing: Math.round(Appearance.spacing.small * 0.5)
@@ -55,7 +56,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         color: ColorsService.m3Colors.m3Error
                         font.pixelSize: Appearance.fonts.size.large
-                        icon: "block"
+                        themedIcon: IconMap.block
                     }
                 }
 

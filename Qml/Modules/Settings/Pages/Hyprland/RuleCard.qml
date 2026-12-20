@@ -8,6 +8,7 @@ import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Theme
+import qs.Core.Utils
 
 Rectangle {
     id: root
@@ -332,7 +333,7 @@ Rectangle {
                         anchors.centerIn: parent
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.normal
-                        icon: "arrow_forward"
+                        themedIcon: IconMap.arrowForward
                     }
                 }
 

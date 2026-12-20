@@ -4,6 +4,10 @@ description: Lint shell.qml and greeter.qml import closures and verify coverage
 runs:
   using: composite
   steps:
+    - name: Check bundled icon pairs
+      shell: bash
+      run: nix develop --command python3 Assets/shell/check_icon_pairs.py
+
     - name: Lint shell.qml and its imports
       shell: bash
       run: |

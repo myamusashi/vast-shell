@@ -42,7 +42,7 @@ MaterialShape {
         Icon {
             color: ColorsService.m3Colors.m3OnSurface
             font.pixelSize: Appearance.fonts.size.large * 1.5
-            icon: "bedtime"
+            themedIcon: IconMap.bedtime
             type: Icon.Material
         }
 
@@ -94,7 +94,7 @@ MaterialShape {
                         Icon {
                             color: ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: "vertical_align_top"
+                            themedIcon: IconMap.verticalAlignTop
                             type: Icon.Material
                         }
 
@@ -115,7 +115,7 @@ MaterialShape {
 
                             color: ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.normal
-                            icon: "vertical_align_bottom"
+                            themedIcon: IconMap.verticalAlignBottom
                             type: Icon.Material
                         }
 

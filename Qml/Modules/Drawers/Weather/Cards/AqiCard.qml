@@ -9,6 +9,7 @@ import qs.Components.Base
 import qs.Modules.Drawers.Weather
 import qs.Services.Theme
 import qs.Services.Weather
+import qs.Core.Utils
 
 MaterialShape {
     id: canvas
@@ -38,7 +39,7 @@ MaterialShape {
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large * 1.5
                 font.weight: Font.DemiBold
-                icon: "waves"
+                themedIcon: IconMap.waves
                 type: Icon.Material
             }
 

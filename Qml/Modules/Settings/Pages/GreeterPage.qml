@@ -10,6 +10,7 @@ import qs.Components.Dialog.FileDialog
 import qs.Core.Configs
 import qs.Greeter
 import qs.Services.Theme
+import qs.Core.Utils
 
 import "../Components"
 
@@ -120,7 +121,7 @@ SettingsPageBase {
                             anchors.centerIn: parent
                             color: ColorsService.m3Colors.m3OnSurfaceVariant
                             font.pixelSize: Appearance.fonts.size.extraLarge
-                            icon: "image"
+                            themedIcon: IconMap.image
                         }
 
                         StyledText {

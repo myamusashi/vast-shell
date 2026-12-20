@@ -7,6 +7,7 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -124,7 +125,7 @@ Item {
                             anchors.centerIn: parent
                             color: ColorsService.m3Colors.m3Primary
                             font.pixelSize: Math.round(Appearance.fonts.size.extraLarge * 1.4)
-                            icon: "brightness_5"
+                            themedIcon: IconMap.brightness5
 
                             // Lower brightness -> darker icon
                             opacity: 0.25 + 0.75 * pill.levelRatio

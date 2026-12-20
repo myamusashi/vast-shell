@@ -148,7 +148,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.extraLarge
-            icon: "content_paste"
+            themedIcon: IconMap.contentPaste
         }
 
         StyledText {
@@ -178,7 +178,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: ColorsService.m3Colors.m3Error
                 font.pixelSize: Appearance.fonts.size.extraLarge
-                icon: "error"
+                themedIcon: IconMap.error
             }
 
             StyledText {
@@ -229,7 +229,7 @@ Item {
                             anchors.centerIn: parent
                             color: entryDetails.isImage ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                             font.pixelSize: Appearance.fonts.size.large
-                            icon: entryDetails.isImage ? "image" : "assignment"
+                            themedIcon: entryDetails.isImage ? IconMap.image : IconMap.assignment
                         }
                     }
 

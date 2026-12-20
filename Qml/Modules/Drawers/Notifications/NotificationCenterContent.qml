@@ -11,6 +11,7 @@ import qs.Core.Configs
 import qs.Modules.Drawers.Notifications.Components
 import qs.Services.Notifications
 import qs.Services.Theme
+import qs.Core.Utils
 
 StyledRect {
     id: centerRoot
@@ -75,7 +76,7 @@ StyledRect {
                 anchors.centerIn: parent
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large
-                icon: NotificationsService.dnd ? "notifications_off" : "notifications_active"
+                themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : IconMap.notificationsActive
                 type: Icon.Material
             }
 

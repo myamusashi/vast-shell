@@ -8,6 +8,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Components.Input
 import qs.Services.Theme
+import qs.Core.Utils
 
 ColumnLayout {
     id: root
@@ -102,7 +103,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignTop
                 color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.large
-                icon: "error"
+                themedIcon: IconMap.error
             }
 
             StyledText {
@@ -162,7 +163,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
-                        icon: "info"
+                        themedIcon: IconMap.info
                     }
 
                     Tooltip {
@@ -283,7 +284,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
-                        icon: "info"
+                        themedIcon: IconMap.info
                     }
 
                     Tooltip {

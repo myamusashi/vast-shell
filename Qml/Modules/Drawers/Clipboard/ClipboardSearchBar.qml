@@ -46,7 +46,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 color: searchFieldInput.activeFocus ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.larger
-                icon: "search"
+                themedIcon: IconMap.search
             }
 
             MaterialTextField {

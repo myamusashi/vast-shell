@@ -8,6 +8,7 @@ import qs.Components.Base
 import qs.Core.Configs
 import qs.Services.Capture
 import qs.Services.Theme
+import qs.Core.Utils
 
 StyledRect {
     id: root
@@ -36,7 +37,7 @@ StyledRect {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurface
                     font.pixelSize: Appearance.fonts.size.large
-                    icon: "arrow_back"
+                    themedIcon: IconMap.arrowBack
                     type: Icon.Material
                 }
 

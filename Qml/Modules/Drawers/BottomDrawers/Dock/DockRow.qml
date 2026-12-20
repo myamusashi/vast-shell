@@ -10,6 +10,7 @@ import qs.Core.Configs
 import qs.Core.States
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -193,7 +194,7 @@ Item {
                 anchors.centerIn: parent
                 color: GlobalStates.isLauncherOpen ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.extraLarge
-                icon: "apps"
+                themedIcon: IconMap.apps
 
                 RippleMouseArea {
                     cursorShape: Qt.PointingHandCursor

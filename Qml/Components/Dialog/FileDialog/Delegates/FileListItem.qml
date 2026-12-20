@@ -98,7 +98,7 @@ Rectangle {
             Layout.preferredWidth: 32
             color: iconBlend.value
             font.pixelSize: Appearance.fonts.size.large
-            icon: root.isFolder ? "folder" : "description"
+            themedIcon: root.isFolder ? IconMap.folder : IconMap.description
 
             ColorBlend {
                 id: iconBlend

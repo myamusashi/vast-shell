@@ -44,7 +44,7 @@ MaterialShape {
             Icon {
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.large * 1.5
-                icon: "water_drop"
+                themedIcon: IconMap.waterDrop
                 type: Icon.Material
             }
 

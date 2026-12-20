@@ -10,6 +10,7 @@ import qs.Components.Dialog
 import qs.Core.Configs
 import qs.Components.Input
 import qs.Services.Theme
+import qs.Core.Utils
 
 Scope {
     id: root
@@ -190,7 +191,7 @@ Scope {
                         anchors.centerIn: parent
                         color: ColorsService.m3Colors.m3Primary
                         font.pixelSize: 28
-                        icon: "bluetooth_connected"
+                        themedIcon: IconMap.bluetoothConnected
                     }
                 }
 

@@ -36,7 +36,7 @@ StyledRect {
                     "opsz": fontInfo.pixelSize,
                     "wght": fontInfo.weight
                 }
-                icon: "schedule"
+                themedIcon: IconMap.schedule
                 type: Icon.Material
             }
 

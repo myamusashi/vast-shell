@@ -35,6 +35,7 @@ NEVER AND EVER SMOKE TEST THE QML
 
 - ALWAYS format with `.qmlformat.toml` (`vastctl fmt -i`); AND ALWAYS run LINTING with `Assets/shell/qmllint_qs.sh` EVERYTIME YOU FINISHED THE CODE.
 - Imports: `qs.<path_from_Qml_directory_root>` unless the target is in the same directory.
+- For built-in themed `Icon` bindings, use `themedIcon: IconMap.someIcon`, not an `icon:` string. New `IconPair` entries need both bundled font ligatures; verify them with `python3 Assets/shell/check_icon_pairs.py`. Keep `icon:` for external strings and non-themed fonts.
 - IDs: `camelCase`, descriptive (`root`, `rect`, `mouseArea` OK as defaults).
 - Local properties: `camelCase`, descriptive, NO abbreviations AND underscores.
 - Order: `id` → `property` declarations → signal handlers → children. Don't interleave.

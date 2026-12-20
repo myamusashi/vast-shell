@@ -89,7 +89,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.extraLarge * 1.4
-                icon: NotificationsService.dnd ? "notifications_off" : "notifications_none"
+                themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : IconMap.notificationsNone
             }
 
             StyledText {

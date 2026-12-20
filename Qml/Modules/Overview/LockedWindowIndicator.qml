@@ -10,6 +10,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -109,7 +110,7 @@ Item {
                         Layout.alignment: Qt.AlignVCenter
                         color: ColorsService.m3Colors.m3OnTertiaryContainer
                         font.pixelSize: Appearance.fonts.size.normal
-                        icon: "lock"
+                        themedIcon: IconMap.lock
                     }
 
                     StyledText {
@@ -145,7 +146,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 color: root.isTargetSameWorkspace ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3Tertiary
                 font.pixelSize: Appearance.fonts.size.normal
-                icon: "arrow_forward"
+                themedIcon: IconMap.arrowForward
                 visible: root.hasLockedWindow
             }
 
@@ -189,7 +190,7 @@ Item {
                     anchors.centerIn: parent
                     color: unlockArea.containsMouse ? ColorsService.m3Colors.m3Tertiary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
-                    icon: "close"
+                    themedIcon: IconMap.close
                 }
 
                 RippleMouseArea {
@@ -214,7 +215,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 color: ColorsService.m3Colors.m3Primary
                 font.pixelSize: Appearance.fonts.size.normal
-                icon: "lock_open_right"
+                themedIcon: IconMap.lockOpenRight
                 visible: !root.hasLockedWindow
             }
 

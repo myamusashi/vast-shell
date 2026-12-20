@@ -11,6 +11,7 @@ import qs.Core.Configs
 import qs.Services.Capture
 import qs.Services.Hyprland
 import qs.Services.Theme
+import qs.Core.Utils
 
 Item {
     id: root
@@ -118,7 +119,7 @@ Item {
                                         return ColorsService.m3Colors.m3OnSurfaceVariant;
                                     }
                                     font.pixelSize: Appearance.fonts.size.medium
-                                    icon: "workspaces"
+                                    themedIcon: IconMap.workspaces
                                 }
 
                                 StyledText {
@@ -194,7 +195,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: 40
-            icon: "workspaces"
+            themedIcon: IconMap.workspaces
         }
 
         StyledText {

@@ -7,6 +7,7 @@ import qs.Core.Configs
 import qs.Components.Base
 import qs.Components.Button
 import qs.Services.Theme
+import qs.Core.Utils
 
 Rectangle {
     id: root
@@ -168,7 +169,7 @@ Rectangle {
                 Icon {
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.medium
-                    icon: "folder_open"
+                    themedIcon: IconMap.folderOpen
                 }
 
                 TextInput {

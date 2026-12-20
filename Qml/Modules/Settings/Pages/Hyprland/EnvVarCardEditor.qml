@@ -10,6 +10,7 @@ import qs.Core.Configs
 import qs.Services.Hyprland
 import qs.Components.Input
 import qs.Services.Theme
+import qs.Core.Utils
 
 ColumnLayout {
     id: root
@@ -64,7 +65,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignTop
                 color: ColorsService.m3Colors.m3OnErrorContainer
                 font.pixelSize: Appearance.fonts.size.large
-                icon: "error"
+                themedIcon: IconMap.error
             }
 
             StyledText {
@@ -100,7 +101,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignTop
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.large
-                icon: "warning"
+                themedIcon: IconMap.warning
             }
 
             StyledText {
