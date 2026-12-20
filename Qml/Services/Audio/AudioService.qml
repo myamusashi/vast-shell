@@ -7,6 +7,8 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Vast.Audio
 
+import qs.Core.Configs
+
 Singleton {
     id: root
 
@@ -18,7 +20,7 @@ Singleton {
     readonly property var  cards: AudioProfilesWatcher.cards
 
     // Pick the AudioCard that backs Pipewire's current default sink. Falls back
-    // to the first card so the Quick Settings drawer still has a profile to show
+    // to the first card so the audio panel still has a profile to show
     // when the user hasn't selected anything yet.
     readonly property var  defaultSinkCard: {
         if (!cards)
@@ -67,6 +69,19 @@ Singleton {
             return appName || mediaName;
         }
         return node.description || node.nickname || node.name || "";
+    }
+
+    function               selectCardProfile(card: AudioCard, profile: var): void {
+        if (!card || !profile || profile.available !== "yes")
+            return;
+
+        AudioProfilesWatcher.setProfile(card.deviceId, profile.index);
+
+        if (card.name) {
+            const profiles             = Object.assign({}, Configs.audio.sinkProfiles || {});
+            profiles[card.name]        = profile.index;
+            Configs.audio.sinkProfiles = profiles;
+        }
     }
 
     function               toggleMute(node) {

@@ -28,7 +28,7 @@ ScrollView {
         ColumnLayout {
             Layout.alignment: Qt.AlignTop
             Layout.fillWidth: true
-            Layout.margins: 10
+            Layout.margins: Appearance.margin.normal
 
             PwNodeLinkTracker {
                 id: linkTracker
@@ -37,10 +37,11 @@ ScrollView {
             }
 
             Repeater {
-                delegate: RowLayout {
-                    id: volumeEntryDelegate
+                id: outputDevices
 
-                    required property int    index
+                delegate: RowLayout {
+                    id: sinkDelegate
+
                     required property PwNode modelData
 
                     readonly property bool   isCurrentSink: Pipewire.defaultAudioSink?.id === modelData.id
@@ -49,28 +50,26 @@ ScrollView {
                     spacing: Appearance.spacing.small
 
                     StyledRect {
-                        id: sinkIndicator
-
                         border.color: ColorsService.m3Colors.m3Primary
                         border.width: 1
-                        color: volumeEntryDelegate.isCurrentSink ? ColorsService.m3Colors.m3Primary : "transparent"
+                        color: sinkDelegate.isCurrentSink ? ColorsService.m3Colors.m3Primary : "transparent"
                         implicitHeight: 15
                         implicitWidth: 15
                     }
 
                     StyledText {
                         Layout.fillWidth: true
-                        color: volumeEntryDelegate.isCurrentSink ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
+                        color: sinkDelegate.isCurrentSink ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurface
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.fonts.size.normal
-                        font.weight: volumeEntryDelegate.isCurrentSink ? Font.Medium : Font.Normal
-                        text: volumeEntryDelegate.modelData.description ?? ""
+                        font.weight: sinkDelegate.isCurrentSink ? Font.Medium : Font.Normal
+                        text: sinkDelegate.modelData.description || sinkDelegate.modelData.name
                     }
 
                     TapHandler {
                         onTapped: {
-                            AudioDevicesWatcher.setDefaultSink(volumeEntryDelegate.modelData.name);
-                            Configs.audio.defaultSinkName = volumeEntryDelegate.modelData.name;
+                            AudioDevicesWatcher.setDefaultSink(sinkDelegate.modelData.name);
+                            Configs.audio.defaultSinkName = sinkDelegate.modelData.name;
                         }
                     }
                 }
@@ -80,11 +79,24 @@ ScrollView {
                 }
             }
 
-            MixerEntry {
-                audioNode: Pipewire.defaultAudioSink
-                useCustomProperties: true
-                customProperty: AudioProfilesControl {
-                    Layout.fillWidth: true
+            AudioProfileList {
+                Layout.fillWidth: true
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
+                text: qsTr("No audio outputs available")
+                visible: outputDevices.count === 0 && !Pipewire.defaultAudioSink
+                wrapMode: Text.Wrap
+            }
+
+            Loader {
+                Layout.fillWidth: true
+                active: Pipewire.defaultAudioSink !== null
+                visible: active
+                sourceComponent: MixerEntry {
+                    audioNode: Pipewire.defaultAudioSink
                 }
             }
 
@@ -92,6 +104,7 @@ ScrollView {
                 Layout.fillWidth: true
                 color: ColorsService.m3Colors.m3Outline
                 implicitHeight: 1
+                visible: linkTracker.linkGroups.length > 0
             }
 
             Repeater {
@@ -116,8 +129,6 @@ ScrollView {
                     }
 
                     MixerEntry {
-                        id: mixerGroup
-
                         Layout.fillWidth: true
                         audioNode: groups.modelData.source
                     }

@@ -8,6 +8,7 @@ import qs.Modules.Drawers.Dashboard
 import qs.Modules.Drawers.Notifications
 import qs.Services.Bar
 import qs.Widgets.Bar
+import qs.Widgets.Bar.Audio
 import qs.Widgets.Bar.Mpris
 import qs.Widgets.Bar.Record
 import qs.Widgets.Bar.Tray
@@ -28,7 +29,7 @@ Item {
     readonly property real workspaceBoardWidth: workspaceState.boardWidth
 
     opacity: root.controller.isExpanded ? 1 : 0
-    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || recordSlot.visible || systemUsageSlot.visible || workspaceSlot.visible
+    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || recordSlot.visible || systemUsageSlot.visible || workspaceSlot.visible || audioSlot.visible
     Behavior on opacity {
         NAnim {
             duration: Appearance.animations.durations.small
@@ -56,6 +57,15 @@ Item {
     HoverHandler {
         enabled: root.controller.displayedPanel !== ""
         onHoveredChanged: root.controller.setBodyHovered(hovered)
+    }
+
+    NotchPanelSlot {
+        id: audioSlot
+
+        isCurrent: root.controller.displayedPanel === "audio"
+        slotHeight: root.metrics.panelHeightFor("audio")
+        slotWidth: root.metrics.panelWidthFor("audio")
+        sourceComponent: AudioPreviewContent {}
     }
 
     NotchPanelSlot {

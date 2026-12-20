@@ -1,9 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Vast.Audio
 
-import qs.Core.Configs
 import qs.Components.Button
 import qs.Services.Audio
 
@@ -41,19 +39,5 @@ SplitButton {
     model: profileModel
     text: selectedLabel
     textRole: "readable"
-    onMenuItemActivated: rowIndex => {
-        const profile = profileAt(rowIndex);
-        if (!profile || profile.available !== "yes" || !resolvedCard)
-            return;
-
-        AudioProfilesWatcher.setProfile(resolvedCard.deviceId, profile.index);
-
-        const deviceName = resolvedCard.name;
-        if (deviceName) {
-            const profiles             = Configs.audio.sinkProfiles;
-            const copied               = Object.assign({}, profiles || {});
-            copied[deviceName]         = profile.index;
-            Configs.audio.sinkProfiles = copied;
-        }
-    }
+    onMenuItemActivated: rowIndex => AudioService.selectCardProfile(root.resolvedCard, root.profileAt(rowIndex))
 }

@@ -63,7 +63,7 @@ Scope {
     }
 
     function                 canShowHoverPanel(panelName: string): bool {
-        if (panelName === "dashboard" || panelName === "notificationCenter")
+        if (panelName === "dashboard" || panelName === "notificationCenter" || panelName === "audio")
             return true;
         if (panelName === "tray")
             return root.trayMenu !== null;
@@ -92,6 +92,12 @@ Scope {
         root.trayMenu           = null;
         root.workspaceId        = 0;
         root.workspaceToplevels = [];
+    }
+
+    function                 enterAudio(anchorX: real): void {
+        if (!root.hoverAllowed())
+            return;
+        root.activateHoverPanel("audio", anchorX);
     }
 
     function                 enterDashboard(anchorX: real): void {

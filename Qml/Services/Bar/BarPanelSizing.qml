@@ -15,6 +15,14 @@ Singleton {
     readonly property real trayMenuMaxHeight: 500
     readonly property real trayMenuWidth: 280
 
+    function               audioPreviewHeight(maxHeight: real): real {
+        return Math.round(Math.min(Math.max(0, maxHeight), 360));
+    }
+
+    function               audioPreviewWidth(maxWidth: real): real {
+        return Math.round(Math.min(Math.max(0, maxWidth), 360));
+    }
+
     function               dashboardHeight(maxHeight: real): real {
         const clamped = Math.max(0, maxHeight);
         return Math.round(Math.min(500, Math.max(Math.min(360, clamped), clamped)));

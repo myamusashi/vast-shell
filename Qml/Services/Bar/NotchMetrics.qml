@@ -46,6 +46,8 @@ Scope {
     readonly property real   targetPanelWidth: root.activePanel !== "" ? root.activePanelWidth : root.displayedPanelWidth
 
     function                 panelHeightFor(panelName: string): real {
+        if (panelName === "audio")
+            return BarPanelSizing.audioPreviewHeight(root.maxPanelHeight);
         if (panelName === "dashboard")
             return BarPanelSizing.dashboardHeight(root.maxPanelHeight);
         if (panelName === "notificationCenter")
@@ -89,6 +91,8 @@ Scope {
     }
 
     function                 panelWidthFor(panelName: string): real {
+        if (panelName === "audio")
+            return BarPanelSizing.audioPreviewWidth(root.maxNotchWidth);
         if (panelName === "dashboard")
             return BarPanelSizing.dashboardWidth(root.parentHoleWidth, root.maxNotchWidth);
         if (panelName === "notificationCenter")

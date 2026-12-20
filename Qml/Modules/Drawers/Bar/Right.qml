@@ -56,6 +56,9 @@ RowLayout {
     SoundWidget {
         Layout.alignment: Qt.AlignVCenter
         compactMode: root.compactMode
+        monitor: root.monitor
+        notchController: root.notchController
+        screenBorder: root.screenBorder
     }
 
     PrivacyWidget {

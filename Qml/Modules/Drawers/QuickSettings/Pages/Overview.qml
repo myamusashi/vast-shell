@@ -11,6 +11,7 @@ import qs.Services.Theme
 
 Item {
     id: root
+
     readonly property bool        anyPopupVisible: wifiPopup.isVisible || ethernetPopup.isVisible || bluetoothPopup.isVisible
     readonly property var         connectedWifiNetwork: wifiDevice?.networks.values.find(network => network.connected) ?? null
     readonly property bool        isConnected: SystemUsageService.statusWiredInterface === "connected"
