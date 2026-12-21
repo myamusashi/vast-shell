@@ -15,6 +15,7 @@
     wl-clipboard,
     ffmpeg,
     foot,
+    pinentry-curses,
     polkit,
     hyprland,
     qt6,
@@ -32,6 +33,23 @@
             makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
                 --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
         '';
+    pinentry-vast = runCommand "pinentry-vast-${version}" {
+        nativeBuildInputs = [makeWrapper];
+        meta = with lib; {
+            description = "GPG Pinentry and SSH_ASKPASS frontend for vast-shell";
+            license = licenses.gpl3Only;
+            mainProgram = "pinentry-vast";
+            platforms = platforms.linux;
+        };
+    } ''
+        install -Dm755 ${vastPlugin}/bin/pinentry-vast $out/libexec/pinentry-vast
+        makeWrapper $out/libexec/pinentry-vast $out/bin/pinentry-vast \
+            --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}" \
+            --suffix PATH : "${lib.makeBinPath [pinentry-curses]}"
+        makeWrapper $out/libexec/pinentry-vast $out/bin/vast-askpass \
+            --add-flags "--askpass" \
+            --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+    '';
     vastctl = callPackage ./packages/vastctl.nix {};
     quickshell = callPackage ./packages/quickshell.nix {};
     m3Shapes-pkgs = m3Shapes.packages.${stdenv.hostPlatform.system}.default;
@@ -108,6 +126,14 @@
 
             install -Dm755 ${vastPlugin}/bin/vast-share-picker $out/libexec/vast-share-picker
             makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+
+            install -Dm755 ${vastPlugin}/bin/pinentry-vast $out/libexec/pinentry-vast
+            makeWrapper $out/libexec/pinentry-vast $out/bin/pinentry-vast \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}" \
+                --suffix PATH : "${lib.makeBinPath [pinentry-curses]}"
+            makeWrapper $out/libexec/pinentry-vast $out/bin/vast-askpass \
+                --add-flags "--askpass" \
                 --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
 
             cp -r ${vastctl}/share/bash-completion $out/share/ 2>/dev/null || true
@@ -199,6 +225,7 @@ in {
         vastctl
         vastPlugin
         vast-share-picker
+        pinentry-vast
         app2unit
         runtimeDeps
         ;

@@ -179,10 +179,43 @@ in {
                 '';
             };
         };
+
+        pinentry = {
+            enable = lib.mkEnableOption "GPG Pinentry (pinentry-vast) integration with vast-shell";
+
+            package = lib.mkOption {
+                type = lib.types.package;
+                default = self.packages.${pkgs.stdenv.hostPlatform.system}.pinentry-vast;
+                description = "The pinentry-vast package providing pinentry-vast and vast-askpass";
+            };
+
+            sshAskpass = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Configure SSH_ASKPASS to prompt for SSH passphrases and confirmations via vast-shell";
+            };
+
+            sshAskpassRequire = lib.mkOption {
+                type = lib.types.enum ["prefer" "force" "never"];
+                default = "prefer";
+                description = ''
+                    Value exported to SSH_ASKPASS_REQUIRE when pinentry.sshAskpass is enabled.
+                    Defaults to "prefer" (uses TTY in interactive terminal sessions and vast-shell otherwise).
+                    Set to "force" to always prompt via vast-shell even from interactive terminal sessions.
+                '';
+            };
+        };
     };
 
     config = lib.mkIf cfg.enable {
-        environment.systemPackages = [cfg.package] ++ cfg.extraPackages;
+        environment.systemPackages = [cfg.package] ++ cfg.extraPackages ++ lib.optional cfg.pinentry.enable cfg.pinentry.package;
+
+        programs.gnupg.agent.pinentryPackage = lib.mkIf cfg.pinentry.enable (lib.mkDefault cfg.pinentry.package);
+
+        environment.sessionVariables = lib.mkIf (cfg.pinentry.enable && cfg.pinentry.sshAskpass) {
+            SSH_ASKPASS = "${cfg.pinentry.package}/bin/vast-askpass";
+            SSH_ASKPASS_REQUIRE = cfg.pinentry.sshAskpassRequire;
+        };
 
         programs.gpu-screen-recorder.enable = true;
 

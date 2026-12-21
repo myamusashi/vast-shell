@@ -19,6 +19,7 @@ import qs.Modules.DynamicIslandHost.Privacy
 import qs.Modules.DynamicIslandHost.Status
 import qs.Modules.Lock
 import qs.Modules.Overview
+import qs.Modules.Pinentry
 import qs.Modules.Polkit
 import qs.Modules.SharePicker
 import qs.Modules.SystemMonitor
@@ -34,6 +35,8 @@ ShellRoot {
     WallpaperLayer {}
 
     Polkit {}
+
+    Pinentry {}
 
     SharePicker {}
 

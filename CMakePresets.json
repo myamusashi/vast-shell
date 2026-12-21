@@ -117,6 +117,8 @@
         "tst_kdeconnectreceive",
         "tst_filechooser",
         "tst_sharepicker",
+        "tst_pinentry_protocol",
+        "tst_pinentry_manager",
         "tst_network_settings",
         "tst_sanitizer"
       ]
@@ -162,6 +164,8 @@
         "tst_kdeconnectreceive",
         "tst_filechooser",
         "tst_sharepicker",
+        "tst_pinentry_protocol",
+        "tst_pinentry_manager",
         "tst_network_settings",
         "tst_sanitizer",
         "tst_sanitizer_probe"

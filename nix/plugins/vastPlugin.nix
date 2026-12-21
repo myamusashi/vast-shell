@@ -97,6 +97,15 @@ in
                 echo "Patching $out/bin/vast-share-picker"
                 patchelf --set-rpath "$PICKER_DEPS" "$out/bin/vast-share-picker"
             fi
+
+            if [ -f "$out/bin/pinentry-vast" ]; then
+                PINENTRY_DEPS="${lib.makeLibraryPath [
+                    qt6.qtbase
+                    clangStdenv.cc.cc.lib
+                ]}"
+                echo "Patching $out/bin/pinentry-vast"
+                patchelf --set-rpath "$PINENTRY_DEPS" "$out/bin/pinentry-vast"
+            fi
         '';
 
         meta = with lib; {
