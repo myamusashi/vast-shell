@@ -26,7 +26,7 @@ func init() {
 		carapace.ActionValues("copy", "save", "save+copy"),
 	)
 	carapace.Gen(captureRegionCmd).PositionalCompletion(
-		carapace.ActionValues("copy", "save", "save+copy"),
+		carapace.ActionValues("copy", "save", "save+copy", "ocr"),
 	)
 	carapace.Gen(captureWindowCmd).PositionalCompletion(
 		carapace.ActionValues("copy", "save", "save+copy"),

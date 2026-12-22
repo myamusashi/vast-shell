@@ -6,6 +6,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Vast.Capture
 
+import qs.Core.Configs
 import qs.Core.States
 
 import "../../../../Services/Capture/captureUtils.js" as Utils
@@ -20,10 +21,15 @@ Scope {
     readonly property bool   freezeReady: internal.freezeReady
     readonly property bool   isInteracting: selectionController.interactionMode !== RegionSelectionController.EInteractionMode.Idle
     readonly property bool   isOpen: internal.isOpen
+    readonly property bool   ocrActive: ocrController.active
+    readonly property OcrTextSelectionController ocrController: ocrTextController
+    readonly property bool   ocrScanning: internal.ocrScanning
     readonly property string pendingAction: internal.pendingAction
 
     signal                   exported(string outputPath, string action)
     signal                   failed(string reason)
+    signal                   ocrNoTextDetected
+    signal                   ocrTextCopied(string text)
 
     function                 buildScreenDescriptors(): var {
         const list = [];
@@ -65,11 +71,12 @@ Scope {
         grabWatchdog.stop();
         if (internal.capturing)
             exporter.cancelBatch();
+        ocrTextController.clear();
         internal.reset();
     }
 
     function                 confirmCapture(actionOverride: string): void {
-        if (!internal.isOpen || !internal.freezeReady || internal.capturing || !selectionController.hasSelection)
+        if (!internal.isOpen || !internal.freezeReady || internal.capturing || internal.ocrScanning || !selectionController.hasSelection)
             return;
 
         const resolvedAction = actionOverride && actionOverride.length > 0 ? actionOverride : (internal.pendingAction || "save+copy");
@@ -95,8 +102,21 @@ Scope {
 
         selectionController.commitAndPersist();
 
-        const outPath = resolvedAction === "copy" ? Utils.tempCapturePath("png") : Utils.screenshotPath(root.screenshotDir);
-        exporter.beginBatch(selectionController.selectionX, selectionController.selectionY, selectionController.selectionWidth, selectionController.selectionHeight, outPath, resolvedAction);
+        const isOcr = resolvedAction === "ocr";
+        if (isOcr) {
+            const configured            = Configs.captureScreenVideo.ocrLanguages;
+            const languages             = configured && configured.length > 0 ? Array.from(configured) : ["eng"];
+            internal.ocrSelectionX      = selectionController.selectionX;
+            internal.ocrSelectionY      = selectionController.selectionY;
+            internal.ocrSelectionWidth  = selectionController.selectionWidth;
+            internal.ocrSelectionHeight = selectionController.selectionHeight;
+            internal.ocrScanning        = true;
+            ocrTextController.clear();
+            exporter.beginOcrBatch(selectionController.selectionX, selectionController.selectionY, selectionController.selectionWidth, selectionController.selectionHeight, languages);
+        } else {
+            const outPath = resolvedAction === "copy" ? Utils.tempCapturePath("png") : Utils.screenshotPath(root.screenshotDir);
+            exporter.beginBatch(selectionController.selectionX, selectionController.selectionY, selectionController.selectionWidth, selectionController.selectionHeight, outPath, resolvedAction);
+        }
 
         internal.capturing        = true;
         internal.pendingGrabCount = targets.length;
@@ -117,20 +137,62 @@ Scope {
                 if (internal.pendingGrabCount === 0) {
                     grabWatchdog.stop();
                     internal.capturing = false;
-                    root.close();
+                    if (!isOcr)
+                        root.close();
                     exporter.finalizeBatch();
                 }
             }, targetSize);
         }
     }
 
+    function                 copyOcrSelection(): void {
+        if (!ocrTextController.active)
+            return;
+        const text = ocrTextController.hasSelection ? ocrTextController.selectedText : ocrTextController.allText;
+        root.close();
+        if (text && text.trim().length > 0)
+            root.ocrTextCopied(text);
+    }
+
+    function                 exitOcrMode(): void {
+        internal.ocrScanning = false;
+        ocrTextController.clear();
+    }
+
     function                 handleDoubleClick(button: int, localX: real, localY: real, offsetX: int, offsetY: int): void {
-        if (button !== Qt.LeftButton || !selectionController.hasSelection)
+        if (button !== Qt.LeftButton || !selectionController.hasSelection || ocrTextController.active || internal.ocrScanning)
             return;
         const vx = Math.round(localX) + offsetX;
         const vy = Math.round(localY) + offsetY;
         if (selectionController.hitTest(vx, vy) === RegionSelectionController.EResizeHandle.Move)
             root.confirmCapture(internal.pendingAction);
+    }
+
+    function                 handleOcrDoubleClick(localX: real, localY: real, offsetX: int, offsetY: int): void {
+        ocrTextController.doubleClick(Math.round(localX) + offsetX, Math.round(localY) + offsetY);
+    }
+
+    function                 handleOcrPointerLeave(): void {
+        ocrTextController.pointerLeave();
+    }
+
+    function                 handleOcrPointerMove(localX: real, localY: real, offsetX: int, offsetY: int): bool {
+        const vx = Math.round(localX) + offsetX;
+        const vy = Math.round(localY) + offsetY;
+        ocrTextController.pointerMove(vx, vy);
+        return ocrTextController.isPointOverWord(vx, vy);
+    }
+
+    function                 handleOcrPointerPress(button: int, localX: real, localY: real, offsetX: int, offsetY: int): void {
+        if (button !== Qt.LeftButton)
+            return;
+        ocrTextController.pointerPress(Math.round(localX) + offsetX, Math.round(localY) + offsetY);
+    }
+
+    function                 handleOcrPointerRelease(button: int, localX: real, localY: real, offsetX: int, offsetY: int): void {
+        if (button !== Qt.LeftButton)
+            return;
+        ocrTextController.pointerRelease(Math.round(localX) + offsetX, Math.round(localY) + offsetY);
     }
 
     function                 handlePointerLeave(): void {
@@ -178,6 +240,12 @@ Scope {
         selectionController.nudge(dx, dy);
     }
 
+    function                 ocrWordsFor(offsetX: int, offsetY: int, screenWidth: real, screenHeight: real): var {
+        void ocrTextController.active;
+        void ocrTextController.revision;
+        return ocrTextController.wordsForScreen(offsetX, offsetY, Math.round(screenWidth), Math.round(screenHeight));
+    }
+
     function                 open(action: string): void {
         if (internal.isOpen)
             return;
@@ -215,6 +283,10 @@ Scope {
         }
     }
 
+    function                 selectAllOcrText(): void {
+        ocrTextController.selectAll();
+    }
+
     function                 unregisterScreenView(screenName: string): void {
         if (!internal.screenViews[screenName])
             return;
@@ -230,6 +302,11 @@ Scope {
         property bool   freezeReady: false
         property var    frozenScreenMap: ({})
         property bool   isOpen: false
+        property bool   ocrScanning: false
+        property int    ocrSelectionHeight: 0
+        property int    ocrSelectionWidth: 0
+        property int    ocrSelectionX: 0
+        property int    ocrSelectionY: 0
         property string pendingAction: "save+copy"
         property int    pendingGrabCount: 0
         property bool   pendingMoveDirty: false
@@ -238,13 +315,18 @@ Scope {
         property var    screenViews: ({})
 
         function        reset(): void {
-            capturing        = false;
-            freezeReady      = false;
-            frozenScreenMap  = ({});
-            isOpen           = false;
-            pendingGrabCount = 0;
-            pendingMoveDirty = false;
-            screenViews      = ({});
+            capturing          = false;
+            freezeReady        = false;
+            frozenScreenMap    = ({});
+            isOpen             = false;
+            ocrScanning        = false;
+            ocrSelectionHeight = 0;
+            ocrSelectionWidth  = 0;
+            ocrSelectionX      = 0;
+            ocrSelectionY      = 0;
+            pendingGrabCount   = 0;
+            pendingMoveDirty   = false;
+            screenViews        = ({});
         }
     }
 
@@ -252,11 +334,28 @@ Scope {
         id: selectionController
     }
 
+    OcrTextSelectionController {
+        id: ocrTextController
+    }
+
     RegionCaptureExporter {
         id: exporter
 
         onExported: (outputPath, action) => root.exported(outputPath, action)
-        onFailed: reason => root.failed(reason)
+        onFailed: reason => {
+            internal.ocrScanning = false;
+            root.failed(reason);
+        }
+        onOcrCompleted: (text, words) => {
+            if (!internal.isOpen || !internal.ocrScanning)
+                return;
+            internal.ocrScanning = false;
+            if ((!words || words.length === 0) && (!text || text.trim().length === 0)) {
+                root.ocrNoTextDetected();
+                return;
+            }
+            ocrTextController.loadWords(words, internal.ocrSelectionX, internal.ocrSelectionY, internal.ocrSelectionWidth, internal.ocrSelectionHeight, text);
+        }
     }
 
     Binding {

@@ -8,8 +8,10 @@ Scope {
     id: root
 
     property string activeCopyPath: ""
+    property string activeCopyText: ""
     property var    activeEncodeJob: null
     property var    copyQueue: []
+    property var    copyTextQueue: []
     property var    encodeQueue: []
     property bool   hasFfmpeg: true
     property string screenshotDir
@@ -52,6 +54,13 @@ Scope {
             removeAfter: Boolean(removeAfter)
         });
         startNextCopy();
+    }
+
+    function        copyText(text) {
+        if (!text || text.length === 0)
+            return;
+        copyTextQueue.push(text);
+        startNextCopyText();
     }
 
     function        enqueueEncodeJob(job) {
@@ -110,6 +119,14 @@ Scope {
         const script   = entry.removeAfter ? 'wl-copy --type image/png < "$1"; status=$?; rm -f "$1"; exit $status' : 'wl-copy --type image/png < "$1"';
         wlCopy.command = ["sh", "-c", script, "sh", activeCopyPath];
         wlCopy.running = true;
+    }
+
+    function        startNextCopyText() {
+        if (wlCopyText.running || copyTextQueue.length === 0)
+            return;
+        activeCopyText          = copyTextQueue.shift();
+        wlCopyText.stdinEnabled = true;
+        wlCopyText.running      = true;
     }
 
     function        startNextEncode() {
@@ -186,6 +203,29 @@ Scope {
             else
                 root.failed(qsTr("wl-copy exited with code %1").arg(code));
             root.startNextCopy();
+        }
+    }
+
+    Process {
+        id: wlCopyText
+
+        command: ["wl-copy", "--type", "text/plain;charset=utf-8"]
+        running: false
+        stdinEnabled: false
+        onStarted: {
+            write(root.activeCopyText);
+            stdinEnabled = false;
+        }
+
+        // qmllint disable
+        onExited: (code, status) => {
+            // qmllint enable
+            root.activeCopyText = "";
+            if (code === 0)
+                root.copied();
+            else
+                root.failed(qsTr("wl-copy exited with code %1").arg(code));
+            root.startNextCopyText();
         }
     }
 }

@@ -25,6 +25,8 @@ StyledRect {
     readonly property int  totalHeight: viewportSize + footerLabel.implicitHeight + framePadding * 3
     readonly property int  totalWidth: viewportSize + framePadding * 2
 
+    property string        footerText: ""
+    property bool          textMode: false
     property int           viewportSize: 128
     property int           zoomFactor: 4
 
@@ -65,7 +67,7 @@ StyledRect {
             height: root.loupeGeometry.innerH ?? 0
             hideSource: false
             live: false
-            smooth: false
+            smooth: root.textMode
             sourceItem: root.active ? root.frozenSource : null
             sourceRect: Qt.rect(root.loupeGeometry.srcX ?? 0, root.loupeGeometry.srcY ?? 0, root.loupeGeometry.srcW ?? 0, root.loupeGeometry.srcH ?? 0)
             width: root.loupeGeometry.innerW ?? 0
@@ -73,32 +75,69 @@ StyledRect {
             y: root.loupeGeometry.innerY ?? 0
         }
 
-        // Horizontal crosshair
+        // Horizontal crosshair (region pixel mode)
         Rectangle {
             color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.72)
             height: 1
+            visible: !root.textMode
             width: parent.width
             x: 0
             y: Math.floor(parent.height / 2)
         }
 
-        // Vertical crosshair
+        // Vertical crosshair (region pixel mode)
         Rectangle {
             color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.72)
             height: parent.height
+            visible: !root.textMode
             width: 1
             x: Math.floor(parent.width / 2)
             y: 0
         }
 
-        // Exact cursor pixel highlight box centered in the loupe
+        // Exact cursor pixel highlight box centered in the loupe (region pixel mode)
         Rectangle {
             anchors.centerIn: parent
             border.color: ColorsService.m3Colors.m3OnSurface
             border.width: 1
             color: "transparent"
             height: root.zoomFactor + 2
+            visible: !root.textMode
             width: root.zoomFactor + 2
+        }
+
+        // Subtle centered I-beam caret for legible text magnification
+        Item {
+            anchors.centerIn: parent
+            height: 26
+            visible: root.textMode
+            width: 10
+
+            Rectangle {
+                anchors.centerIn: parent
+                color: ColorsService.m3Colors.m3Primary
+                height: parent.height
+                radius: 1
+                width: 2
+            }
+
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                color: ColorsService.m3Colors.m3Primary
+                height: 2
+                radius: 1
+                width: parent.width
+            }
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: ColorsService.m3Colors.m3Primary
+                height: 2
+                radius: 1
+                width: parent.width
+            }
         }
     }
 
@@ -109,9 +148,12 @@ StyledRect {
         anchors.bottomMargin: root.framePadding
         anchors.horizontalCenter: parent.horizontalCenter
         color: ColorsService.m3Colors.m3OnSurface
-        font.family: Fonts.mono
+        elide: Text.ElideRight
+        font.family: root.textMode ? Fonts.sans : Fonts.mono
         font.pixelSize: Appearance.fonts.size.small
         font.weight: Font.Medium
-        text: root.showDimensions ? `${root.virtualCursorX},${root.virtualCursorY} • ${root.outputWidth}×${root.outputHeight}` : `${root.virtualCursorX}, ${root.virtualCursorY}`
+        horizontalAlignment: Text.AlignHCenter
+        text: root.footerText.length > 0 ? root.footerText : (root.showDimensions ? `${root.virtualCursorX},${root.virtualCursorY} • ${root.outputWidth}×${root.outputHeight}` : `${root.virtualCursorX}, ${root.virtualCursorY}`)
+        width: root.viewportSize
     }
 }

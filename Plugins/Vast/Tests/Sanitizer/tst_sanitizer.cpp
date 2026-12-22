@@ -38,6 +38,9 @@
 #include "../../Audio/AudioProfileFormat.hpp"
 #include "../../Audio/AudioProfilesWatcher.hpp"
 #include "../../Brightness/BrightnessManager.hpp"
+#include "../../Capture/OcrEngine.hpp"
+#include "../../Capture/OcrLanguageManager.hpp"
+#include "../../Capture/OcrTextSelectionController.hpp"
 #include "../../Capture/RegionCaptureExporter.hpp"
 #include "../../Capture/RegionSelectionController.hpp"
 #include "../../Clipboard/ClipboardContentClassifier.hpp"
@@ -358,6 +361,24 @@ void TestSanitizer::asyncJobCallerDestructionChurn() {
             vast::capture::CRegionCaptureExporter exporter;
             exporter.beginBatch(0, 0, 16, 16, dir.filePath(QStringLiteral("region_out_%1.png").arg(iter)), QStringLiteral("save"));
             exporter.cancelBatch();
+            exporter.beginOcrBatch(0, 0, 16, 16, {QStringLiteral("eng")});
+            exporter.cancelBatch();
+
+            vast::capture::COcrLanguageManager ocrLangs;
+            ocrLangs.setDirectoriesForTesting(dir.filePath(QStringLiteral("ocr_user_%1").arg(iter)), {});
+            vast::capture::COcrTextSelectionController ocrSel;
+            ocrSel.loadWords({QVariantMap{{QStringLiteral("text"), QStringLiteral("word")},
+                                          {QStringLiteral("x"), 0.1},
+                                          {QStringLiteral("y"), 0.1},
+                                          {QStringLiteral("width"), 0.3},
+                                          {QStringLiteral("height"), 0.3},
+                                          {QStringLiteral("lineIndex"), 0},
+                                          {QStringLiteral("paragraphIndex"), 0}}},
+                             0, 0, 100, 50, QStringLiteral("word"));
+            ocrSel.selectAll();
+            ocrSel.clear();
+            (void)vast::capture::COcrEngine::preprocessForOcr(QImage(32, 16, QImage::Format_ARGB32_Premultiplied));
+            (void)vast::capture::COcrEngine::normalizeRecognizedText(QStringLiteral("hello\r\n  world  "));
         }
     }
 

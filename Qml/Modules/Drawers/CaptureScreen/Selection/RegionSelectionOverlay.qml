@@ -19,6 +19,8 @@ Scope {
 
     signal                   exported(string outputPath, string action)
     signal                   failed(string reason)
+    signal                   ocrNoTextDetected
+    signal                   ocrTextCopied(string text)
 
     function                 open(action: string): void {
         session.open(action);
@@ -30,6 +32,8 @@ Scope {
         screenshotDir: root.screenshotDir
         onExported: (outputPath, action) => root.exported(outputPath, action)
         onFailed: reason => root.failed(reason)
+        onOcrNoTextDetected: root.ocrNoTextDetected()
+        onOcrTextCopied: text => root.ocrTextCopied(text)
     }
 
     Variants {
@@ -41,18 +45,21 @@ Scope {
 
             required property ShellScreen modelData
 
+            readonly property int         activeCursorX: session.ocrActive ? session.ocrController.cursorX : ctrl.cursorX
+            readonly property int         activeCursorY: session.ocrActive ? session.ocrController.cursorY : ctrl.cursorY
+            readonly property bool        activeHasCursor: session.ocrActive ? session.ocrController.hasCursor : ctrl.hasCursor
             readonly property point       badgePosition: hasSelectionOnScreen ? ctrl.computeBadgePosition(localSelectionRect, Qt.size(width, height), Qt.size(dimensionBadge.implicitWidth, dimensionBadge.implicitHeight)) : Qt.point(0, 0)
             readonly property RegionSelectionController ctrl: session.controller
-            readonly property bool        cursorOnThisScreen: ctrl.hasCursor && localCursorX >= 0 && localCursorX < width && localCursorY >= 0 && localCursorY < height
+            readonly property bool        cursorOnThisScreen: activeHasCursor && localCursorX >= 0 && localCursorX < width && localCursorY >= 0 && localCursorY < height
             readonly property bool        hasSelectionOnScreen: localSelectionRect.width > 0 && localSelectionRect.height > 0
             readonly property bool        isAnchorScreen: ctrl.toolbarAnchorScreen === modelData.name
-            readonly property int         localCursorX: ctrl.cursorX - offsetX
-            readonly property int         localCursorY: ctrl.cursorY - offsetY
+            readonly property int         localCursorX: activeCursorX - offsetX
+            readonly property int         localCursorY: activeCursorY - offsetY
             readonly property rect        localSelectionRect: session.localSelectionRectFor(offsetX, offsetY, width, height)
             readonly property var         loupeGeometry: ctrl.computeLoupeGeometry(localCursorX, localCursorY, Math.round(width), Math.round(height), cursorLoupe.totalWidth, cursorLoupe.viewportSize, cursorLoupe.totalHeight, cursorLoupe.zoomFactor)
             readonly property int         offsetX: Math.round(modelData.x)
             readonly property int         offsetY: Math.round(modelData.y)
-            readonly property bool        showLoupe: session.freezeReady && !session.capturing && cursorOnThisScreen && !actionToolbar.hovered && frozenView.hasContent && ctrl.interactionMode !== RegionSelectionController.EInteractionMode.Moving
+            readonly property bool        showLoupe: session.freezeReady && !session.capturing && !session.ocrScanning && cursorOnThisScreen && !actionToolbar.hovered && frozenView.hasContent && (session.ocrActive ? (session.ocrController.dragging || ocrSelectionLayer.hoveringWord) : ctrl.interactionMode !== RegionSelectionController.EInteractionMode.Moving)
             readonly property point       toolbarPosition: hasSelectionOnScreen ? ctrl.computeToolbarPosition(localSelectionRect, Qt.size(width, height), Qt.size(actionToolbar.implicitWidth, actionToolbar.implicitHeight), Qt.rect(badgePosition.x, badgePosition.y, dimensionBadge.implicitWidth, dimensionBadge.implicitHeight)) : Qt.point(0, 0)
 
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -121,12 +128,32 @@ Scope {
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     anchors.fill: parent
                     cursorShape: selectionWindow.ctrl.cursorShape
-                    hoverEnabled: true
+                    enabled: !session.ocrActive && !session.ocrScanning
+                    hoverEnabled: !session.ocrActive && !session.ocrScanning
                     onDoubleClicked: event => session.handleDoubleClick(event.button, event.x, event.y, selectionWindow.offsetX, selectionWindow.offsetY)
                     onExited: session.handlePointerLeave()
                     onPositionChanged: event => session.handlePointerMove(event.x, event.y, selectionWindow.offsetX, selectionWindow.offsetY)
                     onPressed: event => session.handlePointerPress(event.button, event.x, event.y, selectionWindow.offsetX, selectionWindow.offsetY)
                     onReleased: event => session.handlePointerRelease(event.button, event.x, event.y, selectionWindow.offsetX, selectionWindow.offsetY)
+                }
+
+                OcrTextSelectionLayer {
+                    id: ocrSelectionLayer
+
+                    anchors.fill: parent
+                    dragging: session.ocrController.dragging
+                    offsetX: selectionWindow.offsetX
+                    offsetY: selectionWindow.offsetY
+                    visible: session.ocrActive
+                    words: session.ocrWordsFor(selectionWindow.offsetX, selectionWindow.offsetY, selectionWindow.width, selectionWindow.height)
+                    onDoubleClickedPoint: (localX, localY) => session.handleOcrDoubleClick(localX, localY, selectionWindow.offsetX, selectionWindow.offsetY)
+                    onPointerLeft: session.handleOcrPointerLeave()
+                    onPointerMoved: (localX, localY) => {
+                        ocrSelectionLayer.hoveringWord = session.handleOcrPointerMove(localX, localY, selectionWindow.offsetX, selectionWindow.offsetY);
+                    }
+                    onPointerPressed: (button, localX, localY) => session.handleOcrPointerPress(button, localX, localY, selectionWindow.offsetX, selectionWindow.offsetY)
+                    onPointerReleased: (button, localX, localY) => session.handleOcrPointerRelease(button, localX, localY, selectionWindow.offsetX, selectionWindow.offsetY)
+                    onRightClicked: session.cancel()
                 }
 
                 StyledRect {
@@ -144,7 +171,7 @@ Scope {
                     implicitHeight: emptyHintText.implicitHeight + Appearance.padding.small * 2
                     implicitWidth: emptyHintText.implicitWidth + Appearance.padding.large * 2
                     radius: Appearance.rounding.full
-                    visible: !selectionWindow.ctrl.hasSelection && !session.isInteracting
+                    visible: session.ocrScanning || session.ocrActive || (!selectionWindow.ctrl.hasSelection && !session.isInteracting)
 
                     StyledText {
                         id: emptyHintText
@@ -153,7 +180,15 @@ Scope {
                         color: ColorsService.m3Colors.m3OnSurface
                         font.pixelSize: Appearance.fonts.size.small
                         font.weight: Font.Medium
-                        text: qsTr("Drag to select a region • Esc or Right-click to cancel")
+                        text: {
+                            if (session.ocrScanning)
+                                return qsTr("Scanning text…");
+                            if (session.ocrActive)
+                                return qsTr("Drag across text to select • Ctrl+C copy • Ctrl+A select all • Esc close");
+                            if (session.pendingAction === "ocr")
+                                return qsTr("Drag to select text region • Esc or Right-click to cancel");
+                            return qsTr("Drag to select a region • Esc or Right-click to cancel");
+                        }
                     }
                 }
 
@@ -170,28 +205,43 @@ Scope {
                 SelectionActionToolbar {
                     id: actionToolbar
 
+                    ocrActive: session.ocrActive
+                    ocrHasSelection: session.ocrController.hasSelection
+                    ocrScanning: session.ocrScanning
                     pendingAction: session.pendingAction
                     visible: selectionWindow.hasSelectionOnScreen && selectionWindow.isAnchorScreen && !session.isInteracting && !session.capturing
                     x: selectionWindow.toolbarPosition.x
                     y: selectionWindow.toolbarPosition.y
+                    onBackToRegionRequested: session.exitOcrMode()
                     onCancelled: session.cancel()
                     onConfirmed: chosenAction => session.confirmCapture(chosenAction)
+                    onCopyOcrRequested: session.copyOcrSelection()
                     onResetRequested: session.clearSelection()
+                    onSelectAllOcrRequested: session.selectAllOcrText()
                 }
 
                 CursorMagnifierLoupe {
                     id: cursorLoupe
 
                     active: selectionWindow.showLoupe
+                    footerText: {
+                        if (!session.ocrActive)
+                            return "";
+                        if (session.ocrController.dragging && session.ocrController.hasSelection)
+                            return qsTr("%1 words").arg(session.ocrController.selectedWordCount);
+                        return session.ocrController.hoveredWordText;
+                    }
                     frozenSource: frozenView
                     localCursorX: selectionWindow.localCursorX
                     localCursorY: selectionWindow.localCursorY
                     loupeGeometry: selectionWindow.loupeGeometry
                     outputHeight: selectionWindow.ctrl.outputPixelHeight
                     outputWidth: selectionWindow.ctrl.outputPixelWidth
-                    showDimensions: selectionWindow.ctrl.hasSelection && session.isInteracting
-                    virtualCursorX: selectionWindow.ctrl.cursorX
-                    virtualCursorY: selectionWindow.ctrl.cursorY
+                    showDimensions: !session.ocrActive && selectionWindow.ctrl.hasSelection && session.isInteracting
+                    textMode: session.ocrActive
+                    virtualCursorX: selectionWindow.activeCursorX
+                    virtualCursorY: selectionWindow.activeCursorY
+                    zoomFactor: session.ocrActive ? 3 : 4
                 }
 
                 Item {
@@ -200,14 +250,50 @@ Scope {
                     anchors.fill: parent
                     focus: session.isOpen
                     Component.onCompleted: forceActiveFocus()
-                    Keys.onDownPressed: event => session.nudge(0, (event.modifiers & Qt.ShiftModifier) ? 10 : 1)
-                    Keys.onEnterPressed: session.confirmCapture(session.pendingAction)
+                    Keys.onDownPressed: event => {
+                        if (!session.ocrActive && !session.ocrScanning)
+                            session.nudge(0, (event.modifiers & Qt.ShiftModifier) ? 10 : 1);
+                    }
+                    Keys.onEnterPressed: {
+                        if (session.ocrActive)
+                            session.copyOcrSelection();
+                        else
+                            session.confirmCapture(session.pendingAction);
+                    }
                     Keys.onEscapePressed: session.cancel()
-                    Keys.onLeftPressed: event => session.nudge((event.modifiers & Qt.ShiftModifier) ? -10 : -1, 0)
-                    Keys.onReturnPressed: session.confirmCapture(session.pendingAction)
-                    Keys.onRightPressed: event => session.nudge((event.modifiers & Qt.ShiftModifier) ? 10 : 1, 0)
-                    Keys.onSpacePressed: session.confirmCapture(session.pendingAction)
-                    Keys.onUpPressed: event => session.nudge(0, (event.modifiers & Qt.ShiftModifier) ? -10 : -1)
+                    Keys.onLeftPressed: event => {
+                        if (!session.ocrActive && !session.ocrScanning)
+                            session.nudge((event.modifiers & Qt.ShiftModifier) ? -10 : -1, 0);
+                    }
+                    Keys.onPressed: event => {
+                        if (!session.ocrActive)
+                            return;
+                        if ((event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_A) {
+                            session.selectAllOcrText();
+                            event.accepted = true;
+                        } else if ((event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_C) {
+                            session.copyOcrSelection();
+                            event.accepted = true;
+                        }
+                    }
+                    Keys.onReturnPressed: {
+                        if (session.ocrActive)
+                            session.copyOcrSelection();
+                        else
+                            session.confirmCapture(session.pendingAction);
+                    }
+                    Keys.onRightPressed: event => {
+                        if (!session.ocrActive && !session.ocrScanning)
+                            session.nudge((event.modifiers & Qt.ShiftModifier) ? 10 : 1, 0);
+                    }
+                    Keys.onSpacePressed: {
+                        if (!session.ocrActive)
+                            session.confirmCapture(session.pendingAction);
+                    }
+                    Keys.onUpPressed: event => {
+                        if (!session.ocrActive && !session.ocrScanning)
+                            session.nudge(0, (event.modifiers & Qt.ShiftModifier) ? -10 : -1);
+                    }
                 }
             }
         }

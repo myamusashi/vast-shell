@@ -96,6 +96,11 @@
         else if lib.hasPrefix "labwc" compositorName
         then "${lib.getExe cfg.greetd.compositorPackage} -S ${greeterLauncher}"
         else "${lib.getExe cfg.greetd.compositorPackage} -c ${greeterConfig}";
+
+    customOcrTessdata =
+        if cfg.ocrLanguages != null
+        then "${pkgs.tesseract.override {enableLanguages = cfg.ocrLanguages;}}/share/tessdata"
+        else null;
 in {
     options.programs.quickshell-shell = {
         enable = lib.mkEnableOption "quickshell shell";
@@ -122,6 +127,16 @@ in {
             type = lib.types.listOf lib.types.package;
             default = [];
             description = "Extra packages to make available to quickshell";
+        };
+
+        ocrLanguages = lib.mkOption {
+            type = lib.types.nullOr (lib.types.listOf lib.types.str);
+            default = null;
+            description = ''
+                Optional list of Tesseract OCR language codes (for example ["eng" "ind" "jpn"])
+                to expose via TESSDATA_PREFIX. When null, vast-shell uses its bundled default ("eng")
+                plus any languages downloaded on demand in Settings.
+            '';
         };
 
         greetd = {
@@ -212,10 +227,14 @@ in {
 
         programs.gnupg.agent.pinentryPackage = lib.mkIf cfg.pinentry.enable (lib.mkDefault cfg.pinentry.package);
 
-        environment.sessionVariables = lib.mkIf (cfg.pinentry.enable && cfg.pinentry.sshAskpass) {
-            SSH_ASKPASS = "${cfg.pinentry.package}/bin/vast-askpass";
-            SSH_ASKPASS_REQUIRE = cfg.pinentry.sshAskpassRequire;
-        };
+        environment.sessionVariables =
+            lib.optionalAttrs (cfg.pinentry.enable && cfg.pinentry.sshAskpass) {
+                SSH_ASKPASS = "${cfg.pinentry.package}/bin/vast-askpass";
+                SSH_ASKPASS_REQUIRE = cfg.pinentry.sshAskpassRequire;
+            }
+            // lib.optionalAttrs (customOcrTessdata != null) {
+                TESSDATA_PREFIX = customOcrTessdata;
+            };
 
         programs.gpu-screen-recorder.enable = true;
 
@@ -235,13 +254,15 @@ in {
                 ExecStart = "${cfg.package}/bin/vastctl daemon run";
                 Restart = "on-failure";
                 RestartSec = "5s";
-                Environment = [
-                    "WAYLAND_DISPLAY=wayland-1"
-                    "XDG_RUNTIME_DIR=/run/user/%U"
-                    "QT_QPA_PLATFORM=wayland"
-                    "DISPLAY=:0"
-                    "PATH=${cfg.package}/bin"
-                ];
+                Environment =
+                    [
+                        "WAYLAND_DISPLAY=wayland-1"
+                        "XDG_RUNTIME_DIR=/run/user/%U"
+                        "QT_QPA_PLATFORM=wayland"
+                        "DISPLAY=:0"
+                        "PATH=${cfg.package}/bin"
+                    ]
+                    ++ lib.optional (customOcrTessdata != null) "TESSDATA_PREFIX=${customOcrTessdata}";
             };
         };
 

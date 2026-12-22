@@ -22,10 +22,19 @@ var captureScreenCmd = &cobra.Command{
 
 var captureRegionCmd = &cobra.Command{
 	Use:   "region [action]",
-	Short: "Screenshot a selected region",
+	Short: "Screenshot or OCR a selected region (copy, save, save+copy, ocr)",
 	Args:  cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return ipcCallVoid("captureScreenImage", "region", actionOrDefault(args, "copy"))
+	},
+}
+
+var captureOcrCmd = &cobra.Command{
+	Use:   "ocr",
+	Short: "Extract text (OCR) from a selected region to clipboard",
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return ipcCallVoid("captureScreenImage", "ocr")
 	},
 }
 
@@ -43,4 +52,5 @@ func init() {
 	captureCmd.AddCommand(captureScreenCmd)
 	captureCmd.AddCommand(captureRegionCmd)
 	captureCmd.AddCommand(captureWindowCmd)
+	captureCmd.AddCommand(captureOcrCmd)
 }

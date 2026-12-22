@@ -16,6 +16,12 @@ StyledRect {
 
     readonly property bool   hovered: toolbarHover.hovered
     readonly property string primaryLabel: {
+        if (ocrScanning)
+            return qsTr("Scanning…");
+        if (ocrActive)
+            return ocrHasSelection ? qsTr("Copy Selected") : qsTr("Copy All");
+        if (pendingAction === "ocr")
+            return qsTr("Select Text");
         if (pendingAction === "copy")
             return qsTr("Copy");
         if (pendingAction === "save")
@@ -23,9 +29,16 @@ StyledRect {
         return qsTr("Capture");
     }
 
+    property bool            ocrActive: false
+    property bool            ocrHasSelection: false
+    property bool            ocrScanning: false
+
+    signal                   backToRegionRequested
     signal                   cancelled
     signal                   confirmed(string action)
+    signal                   copyOcrRequested
     signal                   resetRequested
+    signal                   selectAllOcrRequested
 
     border.color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.75)
     border.width: 1
@@ -69,7 +82,7 @@ StyledRect {
                     Layout.alignment: Qt.AlignVCenter
                     color: ColorsService.m3Colors.m3OnPrimary
                     font.pixelSize: Appearance.fonts.size.normal
-                    themedIcon: IconMap.check
+                    themedIcon: root.ocrActive ? IconMap.contentCopy : (root.pendingAction === "ocr" ? IconMap.documentScanner : IconMap.check)
                     type: Icon.Material
                 }
 
@@ -86,9 +99,15 @@ StyledRect {
                 id: primaryMouse
 
                 anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
+                cursorShape: root.ocrScanning ? Qt.BusyCursor : Qt.PointingHandCursor
+                enabled: !root.ocrScanning
                 hoverEnabled: true
-                onClicked: root.confirmed(root.pendingAction)
+                onClicked: {
+                    if (root.ocrActive)
+                        root.copyOcrRequested();
+                    else
+                        root.confirmed(root.pendingAction);
+                }
             }
         }
 
@@ -100,21 +119,49 @@ StyledRect {
         }
 
         ToolbarIconButton {
+            buttonEnabled: !root.ocrScanning
             icon.name: "content_copy"
-            tooltipText: qsTr("Copy to clipboard")
+            tooltipText: qsTr("Copy image to clipboard")
+            visible: !root.ocrActive
             onClicked: root.confirmed("copy")
         }
 
         ToolbarIconButton {
+            buttonEnabled: !root.ocrScanning
+            icon.name: "document_scanner"
+            tooltipText: qsTr("Select text (OCR)")
+            visible: !root.ocrActive
+            onClicked: root.confirmed("ocr")
+        }
+
+        ToolbarIconButton {
+            buttonEnabled: !root.ocrScanning
             icon.name: "save"
             tooltipText: qsTr("Save to file")
+            visible: !root.ocrActive
             onClicked: root.confirmed("save")
         }
 
         ToolbarIconButton {
+            buttonEnabled: !root.ocrScanning
             icon.name: "restart_alt"
             tooltipText: qsTr("Reset selection")
+            visible: !root.ocrActive
             onClicked: root.resetRequested()
+        }
+
+        ToolbarIconButton {
+            icon.name: "select_all"
+            tooltipText: qsTr("Select all text (Ctrl+A)")
+            visible: root.ocrActive
+            onClicked: root.selectAllOcrRequested()
+        }
+
+        ToolbarIconButton {
+            icon.name: "crop"
+            tooltipText: qsTr("Back to region selection")
+            visible: root.ocrActive
+            onClicked: root.backToRegionRequested()
         }
 
         ToolbarIconButton {

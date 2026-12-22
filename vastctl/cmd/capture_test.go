@@ -13,6 +13,8 @@ func TestCaptureActions(t *testing.T) {
 		{"window defaults to copy", []string{"captureScreenImage", "window"}, []string{"captureScreenImage", "window", "copy"}},
 		{"screen save", []string{"captureScreenImage", "screen", "save"}, []string{"captureScreenImage", "screen", "save"}},
 		{"region save+copy", []string{"captureScreenImage", "region", "save+copy"}, []string{"captureScreenImage", "region", "save+copy"}},
+		{"region ocr", []string{"captureScreenImage", "region", "ocr"}, []string{"captureScreenImage", "region", "ocr"}},
+		{"ocr shorthand", []string{"captureScreenImage", "ocr"}, []string{"captureScreenImage", "ocr"}},
 		{"window copy", []string{"captureScreenImage", "window", "copy"}, []string{"captureScreenImage", "window", "copy"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -38,4 +40,10 @@ func TestCaptureRejectsExtraArgs(t *testing.T) {
 			}
 		})
 	}
+	t.Run("ocr", func(t *testing.T) {
+		recordShell(t)
+		if _, err := runCLI(t, "capture", "ocr", "extra"); err == nil {
+			t.Fatal("extra arg on ocr must be rejected")
+		}
+	})
 }

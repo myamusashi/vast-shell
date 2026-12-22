@@ -236,6 +236,10 @@ Singleton {
         material: "dock_to_bottom"
         phosphor: "tabs"
     }
+    readonly property IconPair documentScanner: IconPair {
+        material: "document_scanner"
+        phosphor: "scan"
+    }
     readonly property IconPair doorOpen: IconPair {
         material: "door_open"
         phosphor: "door-open"
@@ -607,6 +611,10 @@ Singleton {
     readonly property IconPair select: IconPair {
         material: "select"
         phosphor: "selection"
+    }
+    readonly property IconPair selectAll: IconPair {
+        material: "select_all"
+        phosphor: "selection-all"
     }
     readonly property IconPair selectWindow2: IconPair {
         material: "select_window_2"

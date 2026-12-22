@@ -6,6 +6,8 @@
 #include <qqmlintegration.h>
 #include <qrect.h>
 #include <qstring.h>
+#include <qstringlist.h>
+#include <qvariant.h>
 
 #include "CaptureTypes.hpp"
 
@@ -36,6 +38,7 @@ namespace vast::capture {
         [[nodiscard]] static bool   writePng(const QImage& image, const QString& outputPath, QString* errorMessage = nullptr);
 
         Q_INVOKABLE void            beginBatch(int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QString& outputPath, const QString& action);
+        Q_INVOKABLE void            beginOcrBatch(int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QStringList& languages);
         Q_INVOKABLE bool            addGrabResult(QObject* grabResult, int screenX, int screenY, int screenWidth, int screenHeight);
         Q_INVOKABLE void            finalizeBatch();
         Q_INVOKABLE void            cancelBatch();
@@ -43,17 +46,20 @@ namespace vast::capture {
       Q_SIGNALS:
         void exportingChanged();
         void exported(const QString& outputPath, const QString& action);
+        void ocrCompleted(const QString& text, const QVariantList& words);
         void failed(const QString& reason);
 
       private:
         void                 setExporting(bool value);
 
         bool                 mBatchActive   = false;
+        bool                 mOcrMode       = false;
         bool                 mExporting     = false;
         int                  mActiveExports = 0;
         QRect                mSelectionRect;
         QString              mOutputPath;
         QString              mAction;
+        QStringList          mOcrLanguages;
         QList<SGrabbedSlice> mSlices;
     };
 

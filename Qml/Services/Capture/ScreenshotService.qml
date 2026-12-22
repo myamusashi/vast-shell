@@ -27,6 +27,10 @@ Singleton {
         internal.getMonitors(callback);
     }
 
+    function                 ocrSelection() {
+        internal.screenshotSelection("ocr");
+    }
+
     function                 screenshotAllOutputs(action) {
         internal.screenshotAllOutputs(action);
     }
@@ -74,6 +78,10 @@ Singleton {
     }
 
     IpcHandler {
+
+        function ocr(): void {
+            root.ocrSelection();
+        }
 
         function region(action: string): void {
             root.screenshotSelection(action);

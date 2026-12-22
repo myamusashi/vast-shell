@@ -1,14 +1,57 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
+import Vast.Capture
 
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Components.Base
 import qs.Components.Button
 import qs.Services.Capture
+import qs.Services.Notifications
+import qs.Services.Theme
 
 import "../Components"
 
 SettingsPageBase {
+    id: root
+
+    function activeOcrLanguageList(): var {
+        const raw = Configs.captureScreenVideo.ocrLanguages;
+        return raw && raw.length > 0 ? Array.from(raw) : ["eng"];
+    }
+
+    function isOcrLanguageEnabled(code: string): bool {
+        return activeOcrLanguageList().indexOf(code) >= 0;
+    }
+
+    function removeOcrLanguage(code: string): void {
+        if (!OcrLanguageManager.removeLanguage(code))
+            return;
+        let next = activeOcrLanguageList().filter(entry => entry !== code);
+        if (next.length === 0) {
+            const installed = OcrLanguageManager.installedLanguages;
+            next            = installed.length > 0 ? [installed[0]] : ["eng"];
+        }
+        Configs.captureScreenVideo.ocrLanguages = next;
+    }
+
+    function toggleOcrLanguage(code: string, enabled: bool): void {
+        let next = activeOcrLanguageList();
+        if (enabled) {
+            if (next.indexOf(code) < 0)
+                next.push(code);
+        } else {
+            if (next.length <= 1) {
+                ToastService.show(qsTr("At least one OCR language must remain enabled."), qsTr("OCR"), "dialog-warning", 2500);
+                return;
+            }
+            next = next.filter(entry => entry !== code);
+        }
+        Configs.captureScreenVideo.ocrLanguages = next;
+    }
+
     pageTitle: qsTr("Screen Recorder")
 
     SettingsCard {
@@ -188,6 +231,111 @@ SettingsPageBase {
                 onCheckedChanged: {
                     Configs.captureScreenVideo.lowPower = checked;
                     ScreenRecorderService.lowPower      = checked;
+                }
+            }
+        }
+    }
+
+    SettingsCard {
+        searchKeywords: ["ocr", "text", "tesseract", "language", "screenshot"]
+        title: qsTr("OCR (Text Recognition)")
+
+        Connections {
+
+            function onDownloadFailed(code: string, reason: string): void {
+                ToastService.show(qsTr("Failed to download %1: %2").arg(code).arg(reason), qsTr("OCR"), "dialog-error", 4000);
+            }
+
+            function onDownloadFinished(code: string): void {
+                ToastService.show(qsTr("Installed OCR language pack: %1").arg(code), qsTr("OCR"), "dialog-information", 2500);
+            }
+
+            target: OcrLanguageManager
+        }
+
+        SettingRow {
+            description: qsTr("Active: %1 • Downloaded packs are stored in %2").arg(root.activeOcrLanguageList().join(" + ")).arg(OcrLanguageManager.userTessdataDir)
+            label: qsTr("Recognition Languages")
+
+            FloatingButton {
+                color: "transparent"
+                elevated: false
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
+                icon.name: "refresh"
+                size: "compact"
+                tooltipText: qsTr("Rescan installed languages")
+                onClicked: OcrLanguageManager.refresh()
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: Appearance.spacing.small
+
+            Repeater {
+                model: OcrLanguageManager.languages
+                delegate: SettingRow {
+                    id: languageRow
+
+                    required property var    modelData
+
+                    readonly property bool   downloading: Boolean(modelData.downloading)
+                    readonly property bool   installed: Boolean(modelData.installed)
+                    readonly property string languageCode: String(modelData.code)
+                    readonly property bool   removable: Boolean(modelData.removable)
+
+                    description: {
+                        if (downloading) {
+                            const percent = Math.round(Number(modelData.progress || 0) * 100);
+                            return percent > 0 ? qsTr("Downloading… %1%").arg(percent) : qsTr("Downloading…");
+                        }
+                        if (modelData.bundled)
+                            return qsTr("%1 • Bundled").arg(languageCode);
+                        if (installed)
+                            return qsTr("%1 • Downloaded").arg(languageCode);
+                        return qsTr("%1 • Not installed").arg(languageCode);
+                    }
+                    label: String(modelData.name)
+
+                    FloatingButton {
+                        color: "transparent"
+                        elevated: false
+                        icon.color: ColorsService.m3Colors.m3Error
+                        icon.name: "delete"
+                        size: "compact"
+                        tooltipText: qsTr("Remove downloaded language pack")
+                        visible: languageRow.removable && !languageRow.downloading
+                        onClicked: root.removeOcrLanguage(languageRow.languageCode)
+                    }
+
+                    FloatingButton {
+                        color: "transparent"
+                        elevated: false
+                        icon.color: ColorsService.m3Colors.m3Error
+                        icon.name: "close"
+                        size: "compact"
+                        tooltipText: qsTr("Cancel download")
+                        visible: languageRow.downloading
+                        onClicked: OcrLanguageManager.cancelDownload(languageRow.languageCode)
+                    }
+
+                    FloatingButton {
+                        color: "transparent"
+                        elevated: false
+                        icon.color: ColorsService.m3Colors.m3Primary
+                        icon.name: "download"
+                        size: "compact"
+                        tooltipText: qsTr("Download language pack")
+                        visible: !languageRow.installed && !languageRow.downloading
+                        onClicked: OcrLanguageManager.downloadLanguage(languageRow.languageCode)
+                    }
+
+                    StyledSwitch {
+                        checked: root.isOcrLanguageEnabled(languageRow.languageCode)
+                        enabled: !checked || root.activeOcrLanguageList().length > 1
+                        visible: languageRow.installed
+                        onToggled: root.toggleOcrLanguage(languageRow.languageCode, checked)
+                    }
                 }
             }
         }

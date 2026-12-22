@@ -108,6 +108,16 @@ Scope {
         notify(qsTr("Screenshot Failed"), reason, "critical", "dialog-error", qsTr("Screenshot"));
     }
 
+    function                 notifyOcrCopied(text): void {
+        const singleLine = text.replace(/\s+/g, " ").trim();
+        const preview    = singleLine.length > 140 ? singleLine.slice(0, 140) + "…" : singleLine;
+        notify(qsTr("Text Copied (OCR)"), preview, "normal", "edit-copy", qsTr("OCR"), []);
+    }
+
+    function                 notifyOcrEmpty(): void {
+        notify(qsTr("OCR"), qsTr("No text detected in selected region."), "normal", "dialog-information", qsTr("OCR"), []);
+    }
+
     function                 notifySaved(path): void {
         notify(qsTr("Screenshot Saved"), path, "normal", path, qsTr("Screenshot"), [
             {
@@ -350,6 +360,11 @@ Scope {
                 saver.copyFile(path, action === "copy");
         }
         onFailed: reason => root.notifyFailed(reason)
+        onOcrNoTextDetected: root.notifyOcrEmpty()
+        onOcrTextCopied: text => {
+            saver.copyText(text);
+            root.notifyOcrCopied(text);
+        }
     }
 
     Timer {

@@ -1,5 +1,8 @@
 #include "RegionCaptureExporter.hpp"
 
+#include "OcrEngine.hpp"
+#include "OcrLanguageManager.hpp"
+
 #include <algorithm>
 #include <cmath>
 
@@ -139,7 +142,19 @@ namespace vast::capture {
         mSelectionRect = QRect(selectionX, selectionY, selectionWidth, selectionHeight);
         mOutputPath    = outputPath;
         mAction        = action.isEmpty() ? QStringLiteral("save+copy") : action;
-        mBatchActive   = true;
+        mOcrLanguages.clear();
+        mOcrMode     = false;
+        mBatchActive = true;
+    }
+
+    void CRegionCaptureExporter::beginOcrBatch(int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QStringList& languages) {
+        mSlices.clear();
+        mSelectionRect = QRect(selectionX, selectionY, selectionWidth, selectionHeight);
+        mOutputPath.clear();
+        mAction       = QStringLiteral("ocr");
+        mOcrLanguages = languages;
+        mOcrMode      = true;
+        mBatchActive  = true;
     }
 
     bool CRegionCaptureExporter::addGrabResult(QObject* grabResult, int screenX, int screenY, int screenWidth, int screenHeight) {
@@ -167,16 +182,20 @@ namespace vast::capture {
             return;
         }
 
-        mBatchActive            = false;
-        const auto    slices    = std::move(mSlices);
-        const QRect   selection = mSelectionRect;
-        const QString outPath   = mOutputPath;
-        const QString action    = mAction;
+        mBatchActive                   = false;
+        const bool        ocrMode      = mOcrMode;
+        const auto        slices       = std::move(mSlices);
+        const QRect       selection    = mSelectionRect;
+        const QString     outPath      = mOutputPath;
+        const QString     action       = mAction;
+        const QStringList ocrLanguages = mOcrLanguages;
 
+        mOcrMode = false;
         mSlices.clear();
         mSelectionRect = {};
         mOutputPath.clear();
         mAction.clear();
+        mOcrLanguages.clear();
 
         if (slices.isEmpty() || selection.width() <= 0 || selection.height() <= 0) {
             Q_EMIT failed(QStringLiteral("No screens captured."));
@@ -186,6 +205,61 @@ namespace vast::capture {
         ++mActiveExports;
         setExporting(true);
         const QPointer<CRegionCaptureExporter> self(this);
+
+        if (ocrMode) {
+            const QString     userDir    = COcrLanguageManager::defaultUserTessdataDir();
+            const QStringList systemDirs = COcrLanguageManager::defaultSystemTessdataDirs();
+
+            QThreadPool::globalInstance()->start([self, slices, selection, ocrLanguages, userDir, systemDirs]() {
+                const QImage composited = compositeRegion(slices, selection);
+                SOcrResult   ocrResult;
+                if (composited.isNull()) {
+                    ocrResult.errorMessage = QStringLiteral("Failed to composite captured region.");
+                } else {
+                    QString       resolveErr;
+                    const QString tessdataDir = COcrLanguageManager::resolveTessdataDir(ocrLanguages, userDir, systemDirs, &resolveErr);
+                    if (tessdataDir.isEmpty())
+                        ocrResult.errorMessage = resolveErr.isEmpty() ? QStringLiteral("OCR language data not found.") : resolveErr;
+                    else
+                        ocrResult = COcrEngine::recognize(composited, ocrLanguages, tessdataDir);
+                }
+
+                QCoreApplication* app = QCoreApplication::instance();
+                if (app == nullptr)
+                    return;
+
+                QMetaObject::invokeMethod(
+                    app,
+                    [self, ocrResult]() {
+                        auto* target = self.data();
+                        if (target == nullptr)
+                            return;
+                        if (target->mActiveExports > 0)
+                            --target->mActiveExports;
+                        target->setExporting(target->mActiveExports > 0);
+                        if (ocrResult.success) {
+                            QVariantList wordList;
+                            wordList.reserve(ocrResult.words.size());
+                            for (const SOcrWordBox& word : ocrResult.words) {
+                                wordList.push_back(QVariantMap{
+                                    {QStringLiteral("text"), word.text},
+                                    {QStringLiteral("x"), word.normalizedRect.x()},
+                                    {QStringLiteral("y"), word.normalizedRect.y()},
+                                    {QStringLiteral("width"), word.normalizedRect.width()},
+                                    {QStringLiteral("height"), word.normalizedRect.height()},
+                                    {QStringLiteral("lineIndex"), word.lineIndex},
+                                    {QStringLiteral("paragraphIndex"), word.paragraphIndex},
+                                });
+                            }
+                            Q_EMIT target->ocrCompleted(ocrResult.text, wordList);
+                        } else {
+                            Q_EMIT target->failed(ocrResult.errorMessage);
+                        }
+                    },
+                    Qt::QueuedConnection);
+            });
+            return;
+        }
 
         QThreadPool::globalInstance()->start([self, slices, selection, outPath, action]() {
             const QImage composited = compositeRegion(slices, selection);
@@ -220,10 +294,12 @@ namespace vast::capture {
 
     void CRegionCaptureExporter::cancelBatch() {
         mBatchActive = false;
+        mOcrMode     = false;
         mSlices.clear();
         mSelectionRect = {};
         mOutputPath.clear();
         mAction.clear();
+        mOcrLanguages.clear();
     }
 
     void CRegionCaptureExporter::setExporting(bool value) {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <qimage.h>
+#include <qlist.h>
 #include <qrect.h>
 #include <qsize.h>
 #include <qstring.h>
@@ -25,6 +26,25 @@ namespace vast::capture {
         QString outputPath;
         QString action;
         QString errorMessage;
+    };
+
+    struct SOcrWordBox {
+        QString text;
+        QRectF  normalizedRect;
+        int     lineIndex      = 0;
+        int     paragraphIndex = 0;
+    };
+
+    struct SOcrResult {
+        bool               success = false;
+        QString            text;
+        QList<SOcrWordBox> words;
+        QString            errorMessage;
+    };
+
+    struct SOcrLanguageSpec {
+        QString code;
+        QString displayName;
     };
 
 } // namespace vast::capture

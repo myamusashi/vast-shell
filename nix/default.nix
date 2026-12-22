@@ -18,6 +18,8 @@
     pinentry-curses,
     polkit,
     hyprland,
+    tesseract,
+    ocrLanguages ? ["eng"],
     qt6,
     callPackage,
     version ? "0.1.0",
@@ -25,6 +27,9 @@
 }: let
     app2unit = callPackage ./packages/app2unit.nix {};
     vastPlugin = callPackage ./plugins/vastPlugin.nix {};
+    ocrTesseract = tesseract.override {
+        enableLanguages = ocrLanguages;
+    };
     vast-share-picker =
         runCommand "vast-share-picker-${version}" {
             nativeBuildInputs = [makeWrapper];
@@ -156,6 +161,7 @@
                 "''${wrapperDirectoryArguments[@]}" \
                 --set VAST_SHELL_VERSION ${version} \
                 --set VAST_SHELL_REVISION ${revision} \
+                --set-default TESSDATA_PREFIX "${ocrTesseract}/share/tessdata" \
                 --set QT_MEDIA_BACKEND ffmpeg \
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \
@@ -173,6 +179,7 @@
                 "''${wrapperDirectoryArguments[@]}" \
                 --set VAST_SHELL_VERSION ${version} \
                 --set VAST_SHELL_REVISION ${revision} \
+                --set-default TESSDATA_PREFIX "${ocrTesseract}/share/tessdata" \
                 --set QT_MEDIA_BACKEND ffmpeg \
                 --set-default QT_FFMPEG_DECODING_HW_DEVICE_TYPES vaapi \
                 --set-default QT_FFMPEG_ENCODING_HW_DEVICE_TYPES vaapi \

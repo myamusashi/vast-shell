@@ -8,11 +8,18 @@
     mold,
     pipewire,
     ddcutil,
+    tesseract,
+    leptonica,
+    libarchive,
+    curl,
     pkg-config,
     wayland,
     wayland-scanner,
     fetchFromGitHub,
 }: let
+    tesseractLib = tesseract.override {
+        enableLanguages = [];
+    };
     material-color-utilities = fetchFromGitHub {
         owner = "material-foundation";
         repo = "material-color-utilities";
@@ -61,6 +68,8 @@ in
             mold
             pipewire
             ddcutil
+            tesseractLib
+            leptonica
             wayland
         ];
 
@@ -81,6 +90,10 @@ in
                 qt6.qtdeclarative
                 pipewire
                 ddcutil
+                tesseractLib
+                leptonica
+                libarchive
+                curl
                 wayland
             ]}"
 
@@ -91,18 +104,18 @@ in
 
             if [ -f "$out/bin/vast-share-picker" ]; then
                 PICKER_DEPS="${lib.makeLibraryPath [
-                    qt6.qtbase
-                    clangStdenv.cc.cc.lib
-                ]}"
+                qt6.qtbase
+                clangStdenv.cc.cc.lib
+            ]}"
                 echo "Patching $out/bin/vast-share-picker"
                 patchelf --set-rpath "$PICKER_DEPS" "$out/bin/vast-share-picker"
             fi
 
             if [ -f "$out/bin/pinentry-vast" ]; then
                 PINENTRY_DEPS="${lib.makeLibraryPath [
-                    qt6.qtbase
-                    clangStdenv.cc.cc.lib
-                ]}"
+                qt6.qtbase
+                clangStdenv.cc.cc.lib
+            ]}"
                 echo "Patching $out/bin/pinentry-vast"
                 patchelf --set-rpath "$PINENTRY_DEPS" "$out/bin/pinentry-vast"
             fi
