@@ -17,6 +17,7 @@ Singleton {
     property string        lastError: ""
     property string        queuedMode: ""
     property string        queuedScheme: ""
+    property bool          queuedTinted: false
     property string        queuedWallpaper: ""
     property list<string>  renderCommand: []
     property bool          renderPending: false
@@ -25,6 +26,7 @@ Singleton {
         queuedWallpaper = "";
         queuedMode      = "";
         queuedScheme    = "";
+        queuedTinted    = false;
     }
 
     function               hasQueuedRender(): bool {
@@ -38,8 +40,7 @@ Singleton {
             return;
         }
         renderPending = false;
-        const mode    = Configs.colors.isDarkMode ? "dark" : "light";
-        requestRender(Paths.currentWallpaper, mode, Configs.colors.scheme);
+        requestRender(Paths.currentWallpaper, ColorsService.configuredMode, Configs.colors.scheme, Configs.colors.tintedSurfaces);
     }
 
     function               reportRenderFailure() {
@@ -47,7 +48,7 @@ Singleton {
         ToastService.show(qsTr("Template render failed"), qsTr("Templates"), "error", 5000);
     }
 
-    function               requestRender(wallpaper: string, mode: string, scheme: string) {
+    function               requestRender(wallpaper: string, mode: string, scheme: string, tinted: bool) {
         if (wallpaper === "")
             return;
         const templates = TemplateConfigs.templates;
@@ -57,9 +58,10 @@ Singleton {
             queuedWallpaper = wallpaper;
             queuedMode      = mode;
             queuedScheme    = scheme;
+            queuedTinted    = tinted;
             return;
         }
-        startRender(wallpaper, mode, scheme);
+        startRender(wallpaper, mode, scheme, tinted);
     }
 
     function               resolvedOutputPath(template): string {
@@ -87,12 +89,15 @@ Singleton {
         const wallpaper = queuedWallpaper;
         const mode      = queuedMode;
         const scheme    = queuedScheme;
+        const tinted    = queuedTinted;
         clearQueuedRender();
-        startRender(wallpaper, mode, scheme);
+        startRender(wallpaper, mode, scheme, tinted);
     }
 
-    function               startRender(wallpaper: string, mode: string, scheme: string) {
+    function               startRender(wallpaper: string, mode: string, scheme: string, tinted: bool) {
         const command = ["vastctl", "colors", "render", "--wallpaper", wallpaper, "--mode", mode, "--scheme", scheme];
+        if (tinted)
+            command.push("--tinted");
         if (Configs.colors.useStaticColors)
             // The shell shows the palette of the file, so the templates
             // are rendered with it and not with the generated one.
@@ -139,11 +144,19 @@ Singleton {
 
     Connections {
 
+        function onColorModeChanged(): void {
+            root.render();
+        }
+
         function onIsDarkModeChanged(): void {
             root.render();
         }
 
         function onSchemeChanged(): void {
+            root.render();
+        }
+
+        function onTintedSurfacesChanged(): void {
             root.render();
         }
 

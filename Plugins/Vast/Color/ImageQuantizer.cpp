@@ -21,6 +21,7 @@
 #include "cpp/utils/utils.h"
 
 using material_color_utilities::Argb;
+using material_color_utilities::LstarFromArgb;
 using material_color_utilities::QuantizeCelebi;
 using material_color_utilities::QuantizerResult;
 using material_color_utilities::RankedSuggestions;
@@ -197,7 +198,7 @@ namespace {
 
 } // namespace
 
-Argb quantizeImage(const QString& imagePath, int bitmapSize) {
+SImageAnalysis analyzeImage(const QString& imagePath, int bitmapSize) {
     QImageReader reader(imagePath);
     reader.setAutoTransform(true);
 
@@ -206,7 +207,7 @@ Argb quantizeImage(const QString& imagePath, int bitmapSize) {
 
     QImage image = reader.read();
     if (image.isNull())
-        return 0;
+        return {};
 
     // PIL converts L/P modes to RGB.
     if (image.format() == QImage::Format_Indexed8 || image.format() == QImage::Format_Grayscale8)
@@ -254,19 +255,37 @@ Argb quantizeImage(const QString& imagePath, int bitmapSize) {
 
     std::vector<Argb> pixels;
     pixels.reserve(static_cast<size_t>(image.width()) * static_cast<size_t>(image.height()));
+    double weightedLstar   = 0.0;
+    double totalWeight     = 0.0;
+    double unweightedLstar = 0.0;
     for (int y = 0; y < image.height(); y++) {
         const auto line = std::span<const QRgb>(reinterpret_cast<const QRgb*>(image.constScanLine(y)), static_cast<size_t>(image.width()));
-        for (const QRgb px : line)
-            pixels.push_back(0xFF000000u | static_cast<Argb>(px & 0xFFFFFF));
+        for (const QRgb px : line) {
+            const Argb   opaque = 0xFF000000u | static_cast<Argb>(px & 0xFFFFFF);
+            const double lstar  = LstarFromArgb(opaque);
+            pixels.push_back(opaque);
+            unweightedLstar += lstar;
+            const int alpha = hasAlpha ? qAlpha(px) : 255;
+            if (alpha > 0) {
+                const double weight = static_cast<double>(alpha) / 255.0;
+                weightedLstar += lstar * weight;
+                totalWeight += weight;
+            }
+        }
     }
 
     const QuantizerResult quantized = QuantizeCelebi(pixels, 128);
     if (quantized.color_to_count.empty())
-        return 0;
+        return {};
 
     const std::vector<Argb> ranked = RankedSuggestions(quantized.color_to_count);
     if (ranked.empty())
-        return 0;
+        return {};
 
-    return ranked.front();
+    const double meanTone = totalWeight > 0.0 ? (weightedLstar / totalWeight) : (!pixels.empty() ? unweightedLstar / static_cast<double>(pixels.size()) : 50.0);
+    return {.sourceColor = ranked.front(), .meanTone = meanTone, .isDark = meanTone < 50.0};
+}
+
+Argb quantizeImage(const QString& imagePath, int bitmapSize) {
+    return analyzeImage(imagePath, bitmapSize).sourceColor;
 }

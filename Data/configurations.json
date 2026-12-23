@@ -85,9 +85,11 @@
 		"width": 300
 	},
 	"colors": {
+		"colorMode": "dark",
 		"isDarkMode": true,
 		"scheme": "tonal-spot",
 		"staticColorsPath": "$HOME/.config/vast-shell/colors.json",
+		"tintedSurfaces": false,
 		"useStaticColors": false
 	},
 	"dock": {

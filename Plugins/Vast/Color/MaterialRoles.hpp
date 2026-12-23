@@ -139,9 +139,10 @@ struct SMaterialToneDeltaPair {
 // delegates and memoize per instance (mirroring DynamicColor.hct_cache).
 struct MaterialScheme {
     material_color_utilities::Hct sourceColor{0xFF000000u};
-    EMaterialVariant              variant       = EMaterialVariant::TonalSpot;
-    bool                          isDark        = true;
-    double                        contrastLevel = 0.0;
+    EMaterialVariant              variant        = EMaterialVariant::TonalSpot;
+    bool                          isDark         = true;
+    double                        contrastLevel  = 0.0;
+    bool                          tintedSurfaces = false;
 
     SMaterialPalette              primaryPalette;
     SMaterialPalette              secondaryPalette;
@@ -155,7 +156,7 @@ struct MaterialScheme {
     // resolves under the 2021 spec.
     bool spec2025 = false;
 
-    explicit MaterialScheme(const material_color_utilities::Hct& sourceColorHct, EMaterialVariant schemeVariant, bool dark, double contrast);
+    explicit MaterialScheme(const material_color_utilities::Hct& sourceColorHct, EMaterialVariant schemeVariant, bool dark, double contrast, bool tinted = false);
 
     // Variant used by the 2025 fixed roles: same palettes, light mode and
     // zero contrast (mirrors _primary_fixed_tone_2025's temporary scheme).

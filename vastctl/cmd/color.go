@@ -26,7 +26,15 @@ var colorGenerateCmd = &cobra.Command{
 	Short: "Generate a palette from an image file",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		output, err := ipc.Call("color", "generate", args[0], colorMode, colorScheme)
+		tinted, err := cmd.Flags().GetBool("tinted")
+		if err != nil {
+			return err
+		}
+		action := "generate"
+		if tinted {
+			action = "generateTinted"
+		}
+		output, err := ipc.Call("color", action, args[0], colorMode, colorScheme)
 		if err != nil {
 			return err
 		}
@@ -39,11 +47,19 @@ var colorFromCmd = &cobra.Command{
 	Short: "Generate a palette from a hex color (#RRGGBB)",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
+		tinted, err := cmd.Flags().GetBool("tinted")
+		if err != nil {
+			return err
+		}
 		hex := args[0]
 		if !strings.HasPrefix(hex, "#") {
 			hex = "#" + hex
 		}
-		output, err := ipc.Call("color", "generateFromColor", hex, colorMode, colorScheme)
+		action := "generateFromColor"
+		if tinted {
+			action = "generateFromColorTinted"
+		}
+		output, err := ipc.Call("color", action, hex, colorMode, colorScheme)
 		if err != nil {
 			return err
 		}
@@ -69,8 +85,9 @@ func writeColorOut(cmd *cobra.Command, output string) error {
 }
 
 func init() {
-	colorCmd.PersistentFlags().StringVar(&colorMode, "mode", "dark", "Color mode: dark or light")
+	colorCmd.PersistentFlags().StringVar(&colorMode, "mode", "dark", "Color mode: dark, light, or auto")
 	colorCmd.PersistentFlags().StringVar(&colorScheme, "scheme", "tonal-spot", "Material scheme (tonal-spot, neutral, vibrant, expressive, fruit-salad, monochrome, rainbow, fidelity, content)")
+	colorCmd.PersistentFlags().Bool("tinted", false, "Infuse dark and light surfaces with the primary color")
 	colorCmd.PersistentFlags().StringVar(&colorOut, "out", "", "Write JSON to file instead of stdout")
 	colorCmd.AddCommand(colorGenerateCmd)
 	colorCmd.AddCommand(colorFromCmd)

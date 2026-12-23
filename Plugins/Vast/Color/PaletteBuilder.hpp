@@ -15,6 +15,8 @@ struct SMaterialPaletteResult {
     QString                        error;
     int                            imageWidth  = 0;
     int                            imageHeight = 0;
+    bool                           isDark      = true;
+    double                         meanTone    = 50.0;
 };
 
 inline QVariantMap colorsToVariantMap(const QMap<QString, QString>& colors) {
@@ -24,5 +26,7 @@ inline QVariantMap colorsToVariantMap(const QMap<QString, QString>& colors) {
     return map;
 }
 
-SMaterialPaletteResult buildPalette(const QString& imagePath, const QString& mode, const QString& scheme, bool smart, int bitmapSize = 128, double contrastLevel = 0.0);
-SMaterialPaletteResult buildPaletteFromColor(const QString& colorHex, const QString& mode, const QString& scheme, bool smart = false, double contrastLevel = 0.0);
+SMaterialPaletteResult buildPalette(const QString& imagePath, const QString& mode, const QString& scheme, bool smart, int bitmapSize = 128, double contrastLevel = 0.0,
+                                    bool tintedSurfaces = false);
+SMaterialPaletteResult buildPaletteFromColor(const QString& colorHex, const QString& mode, const QString& scheme, bool smart = false, double contrastLevel = 0.0,
+                                             bool tintedSurfaces = false);

@@ -21,6 +21,10 @@ type paletteSource interface {
 	Palette(wallpaper, mode, scheme string) (map[string]string, error)
 }
 
+type resolvedPaletteSource interface {
+	PaletteWithMode(wallpaper, mode, scheme string) (map[string]string, string, error)
+}
+
 type Renderer struct {
 	ConfigPath string
 	Source     paletteSource
@@ -53,11 +57,11 @@ func (r *Renderer) Render(options RenderOptions) error {
 	if err != nil {
 		return err
 	}
-	roles, err := r.loadPalette(wallpaper, options)
+	roles, resolvedMode, err := r.loadPalette(wallpaper, options)
 	if err != nil {
 		return err
 	}
-	values := variables{Mode: options.Mode, Image: wallpaper}
+	values := variables{Mode: resolvedMode, Image: wallpaper}
 
 	var failures []error
 	for _, entry := range selected {
@@ -82,41 +86,60 @@ func (r *Renderer) resolveWallpaper(options RenderOptions) (string, error) {
 	return wallpaper, nil
 }
 
-func (r *Renderer) loadPalette(wallpaper string, options RenderOptions) (palette, error) {
+func (r *Renderer) loadPalette(wallpaper string, options RenderOptions) (palette, string, error) {
 	if options.PalettePath != "" {
 		raw, err := parsePaletteFile(options.PalettePath)
 		if err != nil {
-			return palette{}, err
+			return palette{}, "", err
 		}
 		roles, err := buildPalette(raw)
 		if err != nil {
-			return palette{}, err
+			return palette{}, "", err
 		}
-		roles.modes = map[string]palette{options.Mode: roles}
-		return roles, nil
+		effectiveMode := options.Mode
+		if effectiveMode == "" || effectiveMode == "auto" {
+			effectiveMode = "dark"
+		}
+		roles.modes = map[string]palette{effectiveMode: roles}
+		return roles, effectiveMode, nil
 	}
-	raw, err := r.Source.Palette(wallpaper, options.Mode, options.Scheme)
+	var (
+		raw          map[string]string
+		resolvedMode string
+		err          error
+	)
+	if aware, ok := r.Source.(resolvedPaletteSource); ok {
+		raw, resolvedMode, err = aware.PaletteWithMode(wallpaper, options.Mode, options.Scheme)
+	} else {
+		raw, err = r.Source.Palette(wallpaper, options.Mode, options.Scheme)
+	}
 	if err != nil {
-		return palette{}, fmt.Errorf("generate the %s palette: %w", options.Mode, err)
+		return palette{}, "", fmt.Errorf("generate the %s palette: %w", options.Mode, err)
 	}
 	current, err := buildPalette(raw)
 	if err != nil {
-		return palette{}, err
+		return palette{}, "", err
+	}
+	effectiveMode := options.Mode
+	if resolvedMode == "dark" || resolvedMode == "light" {
+		effectiveMode = resolvedMode
+	} else if effectiveMode != "light" {
+		effectiveMode = "dark"
 	}
 	otherMode := "light"
-	if options.Mode == "light" {
+	if effectiveMode == "light" {
 		otherMode = "dark"
 	}
 	raw, err = r.Source.Palette(wallpaper, otherMode, options.Scheme)
 	if err != nil {
-		return palette{}, fmt.Errorf("generate the %s palette: %w", otherMode, err)
+		return palette{}, "", fmt.Errorf("generate the %s palette: %w", otherMode, err)
 	}
 	other, err := buildPalette(raw)
 	if err != nil {
-		return palette{}, err
+		return palette{}, "", err
 	}
-	current.modes = map[string]palette{options.Mode: current, otherMode: other}
-	return current, nil
+	current.modes = map[string]palette{effectiveMode: current, otherMode: other}
+	return current, effectiveMode, nil
 }
 
 func (r *Renderer) renderTemplate(entry template, roles palette, values variables) error {

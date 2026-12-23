@@ -169,9 +169,10 @@ Singleton {
     ColorMaterial {
         id: colorGenerator
 
-        darkMode: Configs.colors.isDarkMode
+        colorMode: ColorsService.modeEnum(ColorsService.configuredMode)
         scheme: ColorsService.schemeEnum(Configs.colors.scheme)
         source: ""
+        tintedSurfaces: Configs.colors.tintedSurfaces
         onErrorChanged: {
             if (error === "" || !root.pendingOperation)
                 return;

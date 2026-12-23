@@ -32,13 +32,17 @@ func colorRenderCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			tinted, err := cmd.Flags().GetBool("tinted")
+			if err != nil {
+				return err
+			}
 			configPath := templates.DefaultConfigPath()
 			if configPath == "" {
 				return errors.New("cannot locate the template list: the home directory is unknown")
 			}
 			renderer := templates.Renderer{
 				ConfigPath: configPath,
-				Source:     shellPaletteSource{},
+				Source:     shellPaletteSource{tinted: tinted},
 				Out:        os.Stdout,
 				Stderr:     os.Stderr,
 			}
@@ -57,22 +61,36 @@ func colorRenderCommand() *cobra.Command {
 	return command
 }
 
-type shellPaletteSource struct{}
+type shellPaletteSource struct {
+	tinted bool
+}
 
 func (shellPaletteSource) CurrentWallpaper() (string, error) {
 	return ipc.Call("img", "get")
 }
 
-func (shellPaletteSource) Palette(wallpaperPath, mode, scheme string) (map[string]string, error) {
+func (s shellPaletteSource) paletteAction() string {
+	if s.tinted {
+		return "generateTinted"
+	}
+	return "generate"
+}
+
+func (s shellPaletteSource) Palette(wallpaperPath, mode, scheme string) (map[string]string, error) {
+	colors, _, err := s.PaletteWithMode(wallpaperPath, mode, scheme)
+	return colors, err
+}
+
+func (s shellPaletteSource) PaletteWithMode(wallpaperPath, mode, scheme string) (map[string]string, string, error) {
 	image, err := wallpaper.PaletteImage(wallpaperPath)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
-	output, err := ipc.Call("color", "generate", image, mode, scheme)
+	output, err := ipc.Call("color", s.paletteAction(), image, mode, scheme)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
-	return templates.ParsePalette(output)
+	return templates.ParsePaletteWithMode(output)
 }
 
 func init() {

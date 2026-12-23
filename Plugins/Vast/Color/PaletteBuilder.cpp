@@ -68,15 +68,16 @@ namespace {
         return 0xFF000000u | rgb;
     }
 
-    SMaterialPaletteResult buildFromArgb(Argb argb, const QString& mode, const QString& scheme, bool smart, double contrastLevel) {
+    SMaterialPaletteResult buildFromArgb(Argb argb, bool darkmode, double meanTone, const QString& scheme, bool smart, double contrastLevel, bool tintedSurfaces) {
         SMaterialPaletteResult result;
-        const bool             darkmode = mode == QLatin1String("dark");
-        result.sourceColor              = argb;
-        result.sourceHct                = Hct(argb);
-        QString effectiveScheme         = scheme;
+        result.sourceColor      = argb;
+        result.sourceHct        = Hct(argb);
+        result.isDark           = darkmode;
+        result.meanTone         = meanTone;
+        QString effectiveScheme = scheme;
         if (smart && result.sourceHct.get_chroma() < 20)
             effectiveScheme = QStringLiteral("neutral");
-        const MaterialScheme materialScheme(result.sourceHct, variantFromScheme(effectiveScheme), darkmode, contrastLevel);
+        const MaterialScheme materialScheme(result.sourceHct, variantFromScheme(effectiveScheme), darkmode, contrastLevel, tintedSurfaces);
         for (int i = 0; i < static_cast<int>(MaterialRole::Count); i++) {
             const auto role = static_cast<MaterialRole>(i);
             result.colors.insert(materialRoleName(role), argbToHex(materialScheme.resolveHct(role).ToInt()));
@@ -94,27 +95,30 @@ namespace {
 
 } // namespace
 
-SMaterialPaletteResult buildPalette(const QString& imagePath, const QString& mode, const QString& scheme, bool smart, int bitmapSize, double contrastLevel) {
+SMaterialPaletteResult buildPalette(const QString& imagePath, const QString& mode, const QString& scheme, bool smart, int bitmapSize, double contrastLevel, bool tintedSurfaces) {
     if (bitmapSize <= 0) {
         SMaterialPaletteResult result;
         result.error = QStringLiteral("invalid bitmap size: %1").arg(bitmapSize);
         return result;
     }
-    const Argb argb = quantizeImage(imagePath, bitmapSize);
-    if (argb == 0) {
+    const SImageAnalysis analysis = analyzeImage(imagePath, bitmapSize);
+    if (analysis.sourceColor == 0) {
         SMaterialPaletteResult result;
         result.error = QStringLiteral("failed to decode image: %1").arg(imagePath);
         return result;
     }
-    return buildFromArgb(argb, mode, scheme, smart, contrastLevel);
+    const bool darkmode = mode == QLatin1String("auto") ? analysis.isDark : (mode == QLatin1String("dark"));
+    return buildFromArgb(analysis.sourceColor, darkmode, analysis.meanTone, scheme, smart, contrastLevel, tintedSurfaces);
 }
 
-SMaterialPaletteResult buildPaletteFromColor(const QString& colorHex, const QString& mode, const QString& scheme, bool smart, double contrastLevel) {
+SMaterialPaletteResult buildPaletteFromColor(const QString& colorHex, const QString& mode, const QString& scheme, bool smart, double contrastLevel, bool tintedSurfaces) {
     const Argb argb = parseColorHex(colorHex);
     if (argb == 0) {
         SMaterialPaletteResult result;
         result.error = QStringLiteral("invalid color, expected #RRGGBB: %1").arg(colorHex);
         return result;
     }
-    return buildFromArgb(argb, mode, scheme, smart, contrastLevel);
+    const double tone     = Hct(argb).get_tone();
+    const bool   darkmode = mode == QLatin1String("auto") ? (tone < 50.0) : (mode == QLatin1String("dark"));
+    return buildFromArgb(argb, darkmode, tone, scheme, smart, contrastLevel, tintedSurfaces);
 }

@@ -50,20 +50,26 @@ func buildPalette(raw map[string]string) (palette, error) {
 }
 
 func ParsePalette(payload string) (map[string]string, error) {
+	colors, _, err := ParsePaletteWithMode(payload)
+	return colors, err
+}
+
+func ParsePaletteWithMode(payload string) (map[string]string, string, error) {
 	var response struct {
 		Colors map[string]string `json:"colors"`
+		Mode   string            `json:"mode"`
 		Error  string            `json:"error"`
 	}
 	if err := json.Unmarshal([]byte(payload), &response); err != nil {
-		return nil, fmt.Errorf("parse the palette: %w", err)
+		return nil, "", fmt.Errorf("parse the palette: %w", err)
 	}
 	if response.Error != "" {
-		return nil, fmt.Errorf("the shell reported: %s", response.Error)
+		return nil, "", fmt.Errorf("the shell reported: %s", response.Error)
 	}
 	if len(response.Colors) == 0 {
-		return nil, fmt.Errorf("the shell returned no colors")
+		return nil, "", fmt.Errorf("the shell returned no colors")
 	}
-	return response.Colors, nil
+	return response.Colors, response.Mode, nil
 }
 
 func parsePaletteFile(path string) (map[string]string, error) {

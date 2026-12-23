@@ -61,9 +61,10 @@ Singleton {
     }
 
     ColorMaterial {
-        darkMode: Configs.colors.isDarkMode
+        darkMode: ColorsService.isDarkMode
         scheme: ColorsService.schemeEnum(Configs.colors.scheme)
         source: root.cachedPath
+        tintedSurfaces: Configs.colors.tintedSurfaces
         onColorsChanged: {
             if (ready)
                 root.colors = colors;

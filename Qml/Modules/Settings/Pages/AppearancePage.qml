@@ -65,16 +65,49 @@ Item {
             SettingsCard {
                 title: qsTr("Color System")
 
+                SettingRow {
+                    description: qsTr("Choose dark, light, or automatically adapt to wallpaper brightness.")
+                    label: qsTr("Color Mode:")
+
+                    ConnectedButtonGroup {
+                        readonly property int selectedIndex: model.findIndex(entry => entry.id === ColorsService.configuredMode)
+
+                        currentIndex: selectedIndex
+                        model: [
+                            {
+                                id: "dark",
+                                label: qsTr("Dark")
+                            },
+                            {
+                                id: "light",
+                                label: qsTr("Light")
+                            },
+                            {
+                                id: "auto",
+                                label: qsTr("Auto")
+                            }
+                        ]
+                        onClicked: index => {
+                            const chosen = model[index]?.id;
+                            if (!chosen)
+                                return;
+                            Configs.colors.colorMode = chosen;
+                            if (chosen !== "auto")
+                                Configs.colors.isDarkMode = chosen === "dark";
+                        }
+                    }
+                }
+
                 GridLayout {
-                    columns: 3
+                    columns: 2
 
                     SettingRow {
-                        description: qsTr("Use a dark color palette for the entire shell.")
-                        label: qsTr("Dark Mode:")
+                        description: qsTr("Infuse dark and light surfaces with the wallpaper's primary color.")
+                        label: qsTr("Tinted Surfaces:")
 
                         StyledSwitch {
-                            checked: Configs.colors.isDarkMode
-                            onCheckedChanged: Configs.colors.isDarkMode = checked
+                            checked: Configs.colors.tintedSurfaces
+                            onCheckedChanged: Configs.colors.tintedSurfaces = checked
                         }
                     }
 

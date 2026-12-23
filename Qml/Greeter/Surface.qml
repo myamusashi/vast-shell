@@ -145,9 +145,10 @@ WlSessionLockSurface {
     }
 
     ColorMaterial {
-        darkMode: Configs.colors.isDarkMode
+        colorMode: ColorsService.modeEnum(ColorsService.configuredMode)
         scheme: ColorsService.schemeEnum(Configs.colors.scheme)
         source: root.greeterColors.systemColorsLoaded ? "" : root.colorSource
+        tintedSurfaces: Configs.colors.tintedSurfaces
         onColorsChanged: {
             if (ready)
                 root.greeterColors.setDynamicPalette(colors);

@@ -15,7 +15,7 @@ vastctl
 ├── captureScreenImage screen / region / window [action]   # alias: capture
 ├── captureScreenVideo start / stop / toggle / status     # alias: record
 ├── clipboard list / status / remove <id> / clear / search <query>
-├── color generate <image-path>                           # --mode, --scheme, --out, --raw
+├── color generate <image-path>                           # --mode, --scheme, --tinted, --out, --raw
 │       from <hex-color>
 │       render                                           # --template, --wallpaper, --palette
 ├── volume system get / set [+|-]<%> / mute / unmute / toggle-mute
@@ -54,8 +54,9 @@ vastctl brightness set -5%
 | `toast open` | `-H`, `--header` | `vast-shell` | Toast header. |
 | `toast open` | `-i`, `--icon` | `notification-active` | Icon name or absolute image path. |
 | `toast open` | `-d`, `--duration` | `5000` | Display time in ms. |
-| `color` | `--mode` | `dark` | `dark` or `light`. |
+| `color` | `--mode` | `dark` | `dark`, `light`, or `auto`. |
 | `color` | `--scheme` | `tonal-spot` | Any of the nine Material schemes. |
+| `color` | `--tinted` | `false` | Infuse dark and light surfaces with the primary color. |
 | `color` | `--out` | stdout | Write the JSON result to a file. |
 | `color` | `--raw` | `false` | Skip the tree renderer (implied by `--out`). |
 | `color render` | `--template` | all enabled | Render only this template. |
@@ -184,4 +185,4 @@ qs -c <shell directory> ipc call <target> <function> # otherwise
 | `keylock` | `capslock(): bool`, `numlock(): bool` |
 | `dragAndDrop` | `start()`, `stop()`, `toggle()`, `status(): bool` |
 | `clipboardHistory` | `list(): string`, `status(): string`, `remove(id: int)`, `clear(): bool`, `search(query: string)` |
-| `color` | `generate(imagePath: string, mode: string, scheme: string): string`, `generateFromColor(colorHex: string, mode: string, scheme: string): string` |
+| `color` | `generate(imagePath: string, mode: string, scheme: string): string`, `generateTinted(imagePath: string, mode: string, scheme: string): string`, `generateFromColor(colorHex: string, mode: string, scheme: string): string`, `generateFromColorTinted(colorHex: string, mode: string, scheme: string): string` |

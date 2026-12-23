@@ -27,6 +27,55 @@ func (f fakeSource) Palette(wallpaper, mode, scheme string) (map[string]string, 
 	return f.colors, nil
 }
 
+type fakeModeAwareSource struct {
+	fakeSource
+	resolvedMode string
+}
+
+func (f fakeModeAwareSource) PaletteWithMode(wallpaper, mode, scheme string) (map[string]string, string, error) {
+	if mode == "auto" {
+		colors, err := f.Palette(wallpaper, f.resolvedMode, scheme)
+		return colors, f.resolvedMode, err
+	}
+	colors, err := f.Palette(wallpaper, mode, scheme)
+	return colors, mode, err
+}
+
+func TestRenderAutoModeResolvesEffectiveMode(t *testing.T) {
+	directory := t.TempDir()
+	input := filepath.Join(directory, "colors.conf.tmpl")
+	if err := os.WriteFile(input, []byte("mode={{mode}}\ncur={{colors.surface.hex}}\nlight={{colors.surface.light.hex}}\ndark={{colors.surface.dark.hex}}\n"), 0o644); err != nil {
+		t.Fatalf("write %s: %v", input, err)
+	}
+	config := filepath.Join(directory, "templates.json")
+	writeConfig(t, config, `{"templates":[{"name":"colors","input":"`+input+`","enabled":true}]}`)
+
+	renderer := Renderer{
+		ConfigPath: config,
+		Source: fakeModeAwareSource{
+			fakeSource: fakeSource{
+				wallpaper: "/wall.png",
+				modeColors: map[string]map[string]string{
+					"light": {"surface": "#eeeeee"},
+					"dark":  {"surface": "#111111"},
+				},
+			},
+			resolvedMode: "light",
+		},
+	}
+	if err := renderer.Render(RenderOptions{Mode: "auto", Scheme: "tonal-spot"}); err != nil {
+		t.Fatalf("Render: %v", err)
+	}
+	written, err := os.ReadFile(filepath.Join(directory, "colors.conf"))
+	if err != nil {
+		t.Fatalf("read rendered file: %v", err)
+	}
+	want := "mode=light\ncur=#eeeeee\nlight=#eeeeee\ndark=#111111\n"
+	if string(written) != want {
+		t.Fatalf("rendered = %q, want %q", string(written), want)
+	}
+}
+
 // TestResolveOutputPath pins the naming of the rendered file. A
 // template suffix is stripped, and a template without one keeps its
 // name and gains the rendered suffix.

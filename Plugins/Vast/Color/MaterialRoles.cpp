@@ -121,6 +121,65 @@ namespace {
         return scheme.variant == EMaterialVariant::Monochrome;
     }
 
+    double surfaceTintFactor(const MaterialScheme& scheme) {
+        if (!scheme.tintedSurfaces || isMonochrome(scheme))
+            return 0.0;
+        const double chroma = scheme.sourceColor.get_chroma();
+        if (chroma <= 4.0)
+            return 0.0;
+        return clampDouble(0.0, 1.0, (chroma - 4.0) / 44.0);
+    }
+
+    std::optional<double> tintedSurfaceTargetTone(MaterialRole role, bool isDark, bool spec2025) {
+        if (isDark) {
+            switch (role) {
+                case MaterialRole::SurfaceContainerLowest: return 6.0;
+                case MaterialRole::Background:
+                case MaterialRole::Surface:
+                case MaterialRole::SurfaceDim: return 9.0;
+                case MaterialRole::SurfaceContainerLow: return 12.0;
+                case MaterialRole::SurfaceContainer: return 15.0;
+                case MaterialRole::SurfaceContainerHigh: return 18.0;
+                case MaterialRole::SurfaceContainerHighest: return 21.0;
+                case MaterialRole::SurfaceVariant: return spec2025 ? std::optional(21.0) : std::nullopt;
+                case MaterialRole::SurfaceBright: return 24.0;
+                case MaterialRole::InverseSurface: return 94.0;
+                default: return std::nullopt;
+            }
+        }
+        switch (role) {
+            case MaterialRole::SurfaceContainerLowest: return 97.0;
+            case MaterialRole::Background:
+            case MaterialRole::Surface:
+            case MaterialRole::SurfaceBright: return 94.0;
+            case MaterialRole::SurfaceContainerLow: return 92.0;
+            case MaterialRole::SurfaceContainer: return 89.0;
+            case MaterialRole::SurfaceContainerHigh: return 86.0;
+            case MaterialRole::SurfaceContainerHighest:
+            case MaterialRole::SurfaceVariant: return 83.0;
+            case MaterialRole::SurfaceDim: return 80.0;
+            case MaterialRole::InverseSurface: return 12.0;
+            default: return std::nullopt;
+        }
+    }
+
+    bool isTintedSurfaceRole(MaterialRole role) {
+        switch (role) {
+            case MaterialRole::Background:
+            case MaterialRole::Surface:
+            case MaterialRole::SurfaceDim:
+            case MaterialRole::SurfaceBright:
+            case MaterialRole::SurfaceContainerLowest:
+            case MaterialRole::SurfaceContainerLow:
+            case MaterialRole::SurfaceContainer:
+            case MaterialRole::SurfaceContainerHigh:
+            case MaterialRole::SurfaceContainerHighest:
+            case MaterialRole::SurfaceVariant:
+            case MaterialRole::InverseSurface: return true;
+            default: return false;
+        }
+    }
+
 } // namespace
 
 namespace {
@@ -332,8 +391,8 @@ namespace {
 
 } // namespace
 
-MaterialScheme::MaterialScheme(const Hct& sourceColorHct, EMaterialVariant schemeVariant, bool dark, double contrast) :
-    sourceColor(sourceColorHct), variant(schemeVariant), isDark(dark), contrastLevel(contrast),
+MaterialScheme::MaterialScheme(const Hct& sourceColorHct, EMaterialVariant schemeVariant, bool dark, double contrast, bool tinted) :
+    sourceColor(sourceColorHct), variant(schemeVariant), isDark(dark), contrastLevel(contrast), tintedSurfaces(tinted),
     spec2025(schemeVariant == EMaterialVariant::TonalSpot || schemeVariant == EMaterialVariant::Neutral || schemeVariant == EMaterialVariant::Vibrant ||
              schemeVariant == EMaterialVariant::Expressive) {
 
@@ -343,10 +402,18 @@ MaterialScheme::MaterialScheme(const Hct& sourceColorHct, EMaterialVariant schem
     neutralPalette        = spec2025 ? neutralPalette2025(variant, sourceColor, isDark) : neutralPalette2021(variant, sourceColor);
     neutralVariantPalette = spec2025 ? neutralVariantPalette2025(variant, sourceColor, isDark) : neutralVariantPalette2021(variant, sourceColor);
     errorPalette          = spec2025 ? errorPalette2025(variant, sourceColor) : SMaterialPalette::fromHueAndChroma(25.0, 84.0);
+
+    const double tint = surfaceTintFactor(*this);
+    if (tint > 0.0) {
+        const double neutralChroma        = std::max(neutralPalette.chroma, (isDark ? 18.0 : 20.0) * tint);
+        const double neutralVariantChroma = std::max(neutralVariantPalette.chroma, (isDark ? 24.0 : 26.0) * tint);
+        neutralPalette                    = SMaterialPalette::fromHueAndChroma(primaryPalette.hue, neutralChroma);
+        neutralVariantPalette             = SMaterialPalette::fromHueAndChroma(primaryPalette.hue, neutralVariantChroma);
+    }
 }
 
 MaterialScheme MaterialScheme::withLightNoContrast() const {
-    MaterialScheme temp(sourceColor, variant, false, 0.0);
+    MaterialScheme temp(sourceColor, variant, false, 0.0, tintedSurfaces);
     temp.primaryPalette        = primaryPalette;
     temp.secondaryPalette      = secondaryPalette;
     temp.tertiaryPalette       = tertiaryPalette;
@@ -1824,9 +1891,16 @@ double MaterialScheme::resolveTone(MaterialRole role) const {
     if (const auto it = mToneCache.find(role); it != mToneCache.end())
         return it->second;
 
-    const SDynamicColorDef& def    = definition(role, spec2025);
-    const auto              toneOf = [this](MaterialRole r) { return resolveTone(r); };
-    double                  answer = 0.0;
+    const SDynamicColorDef& def = definition(role, spec2025);
+    if (const double tint = surfaceTintFactor(*this); tint > 0.0) {
+        if (const auto target = tintedSurfaceTargetTone(role, isDark, spec2025)) {
+            const double tinted = material_color_utilities::Lerp(def.rawTone(*this), *target, tint);
+            return mToneCache.emplace(role, tinted).first->second;
+        }
+    }
+
+    const auto toneOf = [this](MaterialRole r) { return resolveTone(r); };
+    double     answer = 0.0;
 
     if (!spec2025) {
         // 2021 delegate.
@@ -1995,10 +2069,29 @@ Hct MaterialScheme::resolveHct(MaterialRole role) const {
     const SMaterialPalette& palette = def.palette(*this);
     const double            tone    = resolveTone(role);
 
+    const bool              tinted = surfaceTintFactor(*this) > 0.0;
     Hct                     hct{0xFF000000u};
     if (spec2025) {
         const double chromaMultiplier = def.chromaMultiplier ? def.chromaMultiplier(*this) : 1.0;
-        hct                           = Hct(palette.hue, palette.chroma * chromaMultiplier, tone);
+        double       chroma           = palette.chroma * chromaMultiplier;
+        if (tinted) {
+            if (role == MaterialRole::OnSurface || role == MaterialRole::OnBackground)
+                chroma = std::min(chroma, 14.0);
+            else if (role == MaterialRole::OnSurfaceVariant)
+                chroma = std::min(chroma, 20.0);
+            else if (isTintedSurfaceRole(role))
+                chroma = std::min(chroma, 32.0);
+        }
+        hct = Hct(palette.hue, chroma, tone);
+    } else if (tinted && (role == MaterialRole::OnSurface || role == MaterialRole::OnBackground || role == MaterialRole::OnSurfaceVariant || isTintedSurfaceRole(role))) {
+        double chroma = palette.chroma;
+        if (role == MaterialRole::OnSurface || role == MaterialRole::OnBackground)
+            chroma = std::min(chroma, 14.0);
+        else if (role == MaterialRole::OnSurfaceVariant)
+            chroma = std::min(chroma, 20.0);
+        else
+            chroma = std::min(chroma, 32.0);
+        hct = Hct(palette.hue, chroma, tone);
     } else {
         hct = Hct(palette.tone(tone));
     }

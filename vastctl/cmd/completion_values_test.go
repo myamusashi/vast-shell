@@ -130,7 +130,7 @@ func TestHyprDispatchCompletionOffersShortcuts(t *testing.T) {
 func TestColorFlagCompletions(t *testing.T) {
 	recordShell(t)
 
-	for _, mode := range []string{"dark", "light"} {
+	for _, mode := range []string{"dark", "light", "auto"} {
 		got := completions(t, "color generate --mode ", "color", "generate", "--mode", "")
 		if !slices.Contains(got, mode) {
 			t.Errorf("--mode does not offer %q, got %q", mode, got)

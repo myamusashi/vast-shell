@@ -16,9 +16,17 @@ Singleton {
     id: root
 
     readonly property alias                  animatedMaterialColors: paletteAnimator.currentPalette
+    readonly property string                 configuredMode: {
+        const mode = Configs.colors.colorMode;
+        if (mode === "dark" || mode === "light" || mode === "auto")
+            return mode;
+        return Configs.colors.isDarkMode ? "dark" : "light";
+    }
     readonly property bool                   hasOverridePalette: overridePalette !== null && overridePalette !== undefined && Object.keys(overridePalette).length > 0
+    readonly property bool                   isDarkMode: configuredMode === "auto" ? materialColor.resolvedDarkMode : configuredMode === "dark"
     readonly property var                    m3Colors: hasOverridePalette ? overrideColors : (Configs.colors.useStaticColors ? staticColors : materialColors)
     readonly property GeneratedTemplateColors m3GeneratedColors: GeneratedTemplateColors {
+        isDarkMode: root.isDarkMode
         materialTemplateColors: root.materialTemplateColors
     }
     readonly property MaterialTemplateColors materialColors: MaterialTemplateColors {
@@ -62,6 +70,17 @@ Singleton {
 
     function                                 clamp01(x) {
         return Math.min(1, Math.max(0, x));
+    }
+
+    function                                 modeEnum(name) {
+        switch (name) {
+        case "light":
+            return ColorMaterial.Light;
+        case "auto":
+            return ColorMaterial.Auto;
+        default:
+            return ColorMaterial.Dark;
+        }
     }
 
     function                                 overlayColor(baseColor, targetColor, overlayOpacity) {
@@ -123,19 +142,28 @@ Singleton {
     ColorMaterial {
         id: materialColor
 
-        darkMode: Configs.colors.isDarkMode
+        colorMode: root.modeEnum(root.configuredMode)
         scheme: root.schemeEnum(Configs.colors.scheme)
         source: root.wallpaperSource !== "" ? `file://${root.wallpaperSource}` : ""
+        tintedSurfaces: Configs.colors.tintedSurfaces
     }
 
     IpcHandler {
 
         function generate(imagePath: string, mode: string, scheme: string): string {
-            return ColorPreview.generate(imagePath, mode, scheme);
+            return ColorPreview.generate(imagePath, mode, scheme, false);
         }
 
         function generateFromColor(colorHex: string, mode: string, scheme: string): string {
-            return ColorPreview.generateFromColor(colorHex, mode, scheme);
+            return ColorPreview.generateFromColor(colorHex, mode, scheme, false);
+        }
+
+        function generateFromColorTinted(colorHex: string, mode: string, scheme: string): string {
+            return ColorPreview.generateFromColor(colorHex, mode, scheme, true);
+        }
+
+        function generateTinted(imagePath: string, mode: string, scheme: string): string {
+            return ColorPreview.generate(imagePath, mode, scheme, true);
         }
 
         target: "color"

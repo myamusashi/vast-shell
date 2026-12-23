@@ -84,7 +84,9 @@ Switching `icons.type` applies without a restart. **Settings → Appearance → 
 
 | Key | Default | Description |
 |---|---|---|
-| `isDarkMode` | `true` | Use the dark palette instead of the light one. |
+| `colorMode` | `"dark"` | `dark`, `light`, or `auto` (detect dark/light mode from wallpaper brightness). Empty falls back to `isDarkMode`. |
+| `isDarkMode` | `true` | Legacy dark-mode toggle kept in sync with manual `dark`/`light` selections. |
+| `tintedSurfaces` | `false` | Infuse dark and light surfaces with the wallpaper's primary color across any scheme (scales down on greyscale wallpapers). |
 | `scheme` | `"tonal-spot"` | `vibrant`, `tonal-spot`, `expressive`, `monochrome`, `rainbow`, `fruit-salad`, `neutral`, `fidelity` or `content`. |
 | `useStaticColors` | `false` | Use a fixed palette instead of generating one. |
 | `staticColorsPath` | `~/.config/vast-shell/colors.json` | Static palette file. |
@@ -92,7 +94,7 @@ Switching `icons.type` applies without a restart. **Settings → Appearance → 
 Preview a palette without changing the running theme:
 
 ```sh
-vastctl color generate ~/Pictures/wallpapers/foo.png --mode dark --scheme tonal-spot
+vastctl color generate ~/Pictures/wallpapers/foo.png --mode auto --scheme tonal-spot --tinted
 ```
 
 #### Color templates

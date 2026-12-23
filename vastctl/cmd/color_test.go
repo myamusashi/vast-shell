@@ -28,6 +28,11 @@ func TestColorGenerate(t *testing.T) {
 			args: []string{"color", "generate", "/tmp/pic.png", "--scheme", "content"},
 			want: []string{"color", "generate", "/tmp/pic.png", "dark", "content"},
 		},
+		{
+			name: "auto mode and tinted surfaces",
+			args: []string{"color", "generate", "/tmp/pic.png", "--mode", "auto", "--tinted"},
+			want: []string{"color", "generateTinted", "/tmp/pic.png", "auto", "tonal-spot"},
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			runCall(t, tc.want, tc.args...)
@@ -45,6 +50,7 @@ func TestColorFromHex(t *testing.T) {
 		{"with a hash", []string{"color", "from", "#00ff00"}, []string{"color", "generateFromColor", "#00ff00", "dark", "tonal-spot"}},
 		{"a three-digit shorthand is not expanded here", []string{"color", "from", "abc"}, []string{"color", "generateFromColor", "#abc", "dark", "tonal-spot"}},
 		{"with a mode", []string{"color", "from", "ff0000", "--mode", "light"}, []string{"color", "generateFromColor", "#ff0000", "light", "tonal-spot"}},
+		{"with auto mode and tinted", []string{"color", "from", "ff0000", "--mode", "auto", "--tinted"}, []string{"color", "generateFromColorTinted", "#ff0000", "auto", "tonal-spot"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			runCall(t, tc.want, tc.args...)

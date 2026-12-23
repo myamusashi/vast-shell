@@ -5,9 +5,11 @@
 #include <qelapsedtimer.h>
 #include <qeventloop.h>
 #include <qfileinfo.h>
+#include <qimage.h>
 #include <qsignalspy.h>
 #include <qstring.h>
 #include <qstringlist.h>
+#include <qtemporarydir.h>
 #include <qtest.h>
 #include <qurl.h>
 #include <qvariant.h>
@@ -72,6 +74,9 @@ class TestColorMaterial : public QObject {
     void nonPositiveRescaleSizeClampsAndKeepsPaletteValid();
     void contrastLevelChangeKeepsPaletteValid();
     void smartToggleKeepsPaletteValid();
+    void colorModeAndDarkModeStaySynced();
+    void autoColorModeResolvesDarkAndLightImages();
+    void tintedSurfacesToggleChangesColors();
 
   private:
     QStringList mImages;
@@ -90,6 +95,9 @@ void TestColorMaterial::startsIdleAndUnready() {
     QCOMPARE(material.source(), QUrl());
     QCOMPARE(material.rescaleSize(), 128);
     QCOMPARE(material.darkMode(), true);
+    QCOMPARE(material.colorMode(), ColorMaterial::Dark);
+    QCOMPARE(material.tintedSurfaces(), false);
+    QCOMPARE(material.resolvedDarkMode(), true);
     QCOMPARE(material.scheme(), ColorMaterial::TonalSpot);
     QCOMPARE(material.contrastLevel(), 0.0);
     QCOMPARE(material.smart(), false);
@@ -300,6 +308,72 @@ void TestColorMaterial::smartToggleKeepsPaletteValid() {
     QVERIFY(material.ready());
     QVERIFY(material.error().isEmpty());
     QVERIFY(material.colors().contains(QStringLiteral("primary")));
+}
+
+void TestColorMaterial::colorModeAndDarkModeStaySynced() {
+    ColorMaterial material;
+    QSignalSpy    modeSpy(&material, &ColorMaterial::colorModeChanged);
+    QSignalSpy    darkSpy(&material, &ColorMaterial::darkModeChanged);
+    QSignalSpy    resolvedSpy(&material, &ColorMaterial::resolvedDarkModeChanged);
+
+    material.setColorMode(ColorMaterial::Light);
+    QCOMPARE(material.colorMode(), ColorMaterial::Light);
+    QCOMPARE(material.darkMode(), false);
+    QCOMPARE(material.resolvedDarkMode(), false);
+    QCOMPARE(modeSpy.count(), 1);
+    QCOMPARE(darkSpy.count(), 1);
+    QCOMPARE(resolvedSpy.count(), 1);
+
+    material.setDarkMode(true);
+    QCOMPARE(material.colorMode(), ColorMaterial::Dark);
+    QCOMPARE(material.darkMode(), true);
+    QCOMPARE(material.resolvedDarkMode(), true);
+    QCOMPARE(modeSpy.count(), 2);
+    QCOMPARE(darkSpy.count(), 2);
+    QCOMPARE(resolvedSpy.count(), 2);
+}
+
+void TestColorMaterial::autoColorModeResolvesDarkAndLightImages() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    auto makeImage = [&](const QString& name, const QColor& base, const QColor& accent) {
+        QImage image(64, 64, QImage::Format_RGB32);
+        image.fill(base);
+        for (int y = 0; y < 12; ++y)
+            for (int x = 0; x < 64; ++x)
+                image.setPixelColor(x, y, accent);
+        const QString path = dir.filePath(name);
+        image.save(path, "PNG");
+        return path;
+    };
+
+    const QString darkPath  = makeImage(QStringLiteral("dark.png"), QColor(0x18, 0x0C, 0x10), QColor(0xCC, 0x22, 0x44));
+    const QString lightPath = makeImage(QStringLiteral("light.png"), QColor(0xE8, 0xF2, 0xFF), QColor(0x22, 0x66, 0xCC));
+
+    ColorMaterial material;
+    material.setColorMode(ColorMaterial::Auto);
+    material.setSource(QUrl::fromLocalFile(darkPath));
+    QVERIFY2(spinUntil([&material] { return material.ready(); }), qPrintable(material.error()));
+    QCOMPARE(material.resolvedDarkMode(), true);
+    const QVariantMap darkColors = material.colors();
+
+    QSignalSpy        resolvedSpy(&material, &ColorMaterial::resolvedDarkModeChanged);
+    material.setSource(QUrl::fromLocalFile(lightPath));
+    QVERIFY2(waitForColorsChanged(material, darkColors), "switching from dark to light image in Auto mode did not change palette");
+    QCOMPARE(material.resolvedDarkMode(), false);
+    QCOMPARE(resolvedSpy.count(), 1);
+}
+
+void TestColorMaterial::tintedSurfacesToggleChangesColors() {
+    ColorMaterial material;
+    material.setSource(QUrl::fromLocalFile(mImages.first()));
+    QVERIFY(spinUntil([&material] { return material.ready(); }));
+    const QVariantMap plainColors = material.colors();
+
+    material.setTintedSurfaces(true);
+    QVERIFY2(waitForColorsChanged(material, plainColors), "tintedSurfaces toggle produced an identical palette");
+    QVERIFY(material.error().isEmpty());
 }
 
 QTEST_MAIN(TestColorMaterial)

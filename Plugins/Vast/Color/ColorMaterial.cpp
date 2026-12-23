@@ -34,6 +34,15 @@ namespace {
         return QStringLiteral("tonal-spot");
     }
 
+    QString modeToString(ColorMaterial::Mode mode) {
+        switch (mode) {
+            case ColorMaterial::Light: return QStringLiteral("light");
+            case ColorMaterial::Auto: return QStringLiteral("auto");
+            case ColorMaterial::Dark:
+            default: return QStringLiteral("dark");
+        }
+    }
+
 } // namespace
 
 ColorMaterial::ColorMaterial(QObject* parent) : QObject(parent) {
@@ -72,10 +81,56 @@ bool ColorMaterial::darkMode() const {
 }
 
 void ColorMaterial::setDarkMode(bool darkMode) {
-    if (mDarkMode == darkMode)
+    const Mode nextMode  = darkMode ? Dark : Light;
+    const bool darkDirty = mDarkMode != darkMode;
+    const bool modeDirty = mColorMode != nextMode;
+    if (!darkDirty && !modeDirty)
         return;
-    mDarkMode = darkMode;
-    Q_EMIT darkModeChanged();
+    mDarkMode  = darkMode;
+    mColorMode = nextMode;
+    if (darkDirty)
+        Q_EMIT darkModeChanged();
+    if (modeDirty)
+        Q_EMIT colorModeChanged();
+    if (mResolvedDarkMode != darkMode) {
+        mResolvedDarkMode = darkMode;
+        Q_EMIT resolvedDarkModeChanged();
+    }
+    scheduleRebuild();
+}
+
+ColorMaterial::Mode ColorMaterial::colorMode() const {
+    return mColorMode;
+}
+
+void ColorMaterial::setColorMode(Mode colorMode) {
+    if (mColorMode == colorMode)
+        return;
+    mColorMode = colorMode;
+    Q_EMIT colorModeChanged();
+    if (colorMode != Auto) {
+        const bool dark = colorMode == Dark;
+        if (mDarkMode != dark) {
+            mDarkMode = dark;
+            Q_EMIT darkModeChanged();
+        }
+        if (mResolvedDarkMode != dark) {
+            mResolvedDarkMode = dark;
+            Q_EMIT resolvedDarkModeChanged();
+        }
+    }
+    scheduleRebuild();
+}
+
+bool ColorMaterial::tintedSurfaces() const {
+    return mTintedSurfaces;
+}
+
+void ColorMaterial::setTintedSurfaces(bool tintedSurfaces) {
+    if (mTintedSurfaces == tintedSurfaces)
+        return;
+    mTintedSurfaces = tintedSurfaces;
+    Q_EMIT tintedSurfacesChanged();
     scheduleRebuild();
 }
 
@@ -129,6 +184,10 @@ QColor ColorMaterial::sourceColor() const {
     return mSourceColor;
 }
 
+bool ColorMaterial::resolvedDarkMode() const {
+    return mResolvedDarkMode;
+}
+
 bool ColorMaterial::ready() const {
     return mReady;
 }
@@ -154,18 +213,19 @@ void ColorMaterial::rebuild() {
         path = mSource.path();
 
     if (path.isEmpty()) {
-        applyResult({}, {}, QString());
+        applyResult({}, {}, QString(), mColorMode == Auto ? mResolvedDarkMode : (mColorMode == Dark));
         return;
     }
-    const QString                 mode          = mDarkMode ? QStringLiteral("dark") : QStringLiteral("light");
-    const QString                 scheme        = schemeToString(mScheme);
-    const int                     rescaleSize   = mRescaleSize;
-    const double                  contrastLevel = mContrastLevel;
-    const bool                    smart         = mSmart;
+    const QString                 mode           = modeToString(mColorMode);
+    const QString                 scheme         = schemeToString(mScheme);
+    const int                     rescaleSize    = mRescaleSize;
+    const double                  contrastLevel  = mContrastLevel;
+    const bool                    smart          = mSmart;
+    const bool                    tintedSurfaces = mTintedSurfaces;
 
     const QPointer<ColorMaterial> self(this);
-    vast::JobExecutor::instance().post([self, generation, path, mode, scheme, rescaleSize, contrastLevel, smart] {
-        const auto result = buildPalette(path, mode, scheme, smart, rescaleSize, contrastLevel);
+    vast::JobExecutor::instance().post([self, generation, path, mode, scheme, rescaleSize, contrastLevel, smart, tintedSurfaces] {
+        const auto result = buildPalette(path, mode, scheme, smart, rescaleSize, contrastLevel, tintedSurfaces);
         auto*      app    = QCoreApplication::instance();
         if (!app)
             return;
@@ -173,31 +233,37 @@ void ColorMaterial::rebuild() {
         QMetaObject::invokeMethod(
             app,
             [self, generation, result] {
-                if (self.isNull() || generation != self->mGeneration)
+                ColorMaterial* const target = self.data();
+                if (!target || generation != target->mGeneration)
                     return;
-                self->applyResult(colorsToVariantMap(result.colors), QColor(result.colors.value(QStringLiteral("sourceColor"))), result.error);
+                const bool effectiveDark = result.error.isEmpty() ? result.isDark : (target->mColorMode == Auto ? target->mResolvedDarkMode : (target->mColorMode == Dark));
+                target->applyResult(colorsToVariantMap(result.colors), QColor(result.colors.value(QStringLiteral("sourceColor"))), result.error, effectiveDark);
             },
             Qt::QueuedConnection);
     });
 }
 
-void ColorMaterial::applyResult(const QVariantMap& colors, const QColor& sourceColor, const QString& error) {
+void ColorMaterial::applyResult(const QVariantMap& colors, const QColor& sourceColor, const QString& error, bool resolvedDarkMode) {
     const bool ready = !colors.isEmpty() && error.isEmpty();
 
-    const bool colorsDirty      = mColors != colors;
-    const bool sourceColorDirty = mSourceColor != sourceColor;
-    const bool readyDirty       = mReady != ready;
-    const bool errorDirty       = mError != error;
+    const bool colorsDirty           = mColors != colors;
+    const bool sourceColorDirty      = mSourceColor != sourceColor;
+    const bool resolvedDarkModeDirty = mResolvedDarkMode != resolvedDarkMode;
+    const bool readyDirty            = mReady != ready;
+    const bool errorDirty            = mError != error;
 
-    mColors      = colors;
-    mSourceColor = sourceColor;
-    mReady       = ready;
-    mError       = error;
+    mColors           = colors;
+    mSourceColor      = sourceColor;
+    mResolvedDarkMode = resolvedDarkMode;
+    mReady            = ready;
+    mError            = error;
 
     if (colorsDirty)
         Q_EMIT colorsChanged();
     if (sourceColorDirty)
         Q_EMIT sourceColorChanged();
+    if (resolvedDarkModeDirty)
+        Q_EMIT resolvedDarkModeChanged();
     if (readyDirty)
         Q_EMIT readyChanged();
     if (errorDirty)

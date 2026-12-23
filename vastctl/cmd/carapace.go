@@ -17,7 +17,7 @@ func emptyOnErr(err error) bool { return err != nil }
 
 func init() {
 	carapace.Gen(colorCmd).FlagCompletion(carapace.ActionMap{
-		"mode":   carapace.ActionValues("dark", "light"),
+		"mode":   carapace.ActionValues("dark", "light", "auto"),
 		"scheme": carapace.ActionValues(colorSchemes...),
 	})
 	carapace.Gen(colorGenerateCmd).PositionalCompletion(carapace.ActionFiles(".png", ".jpg", ".jpeg", ".webp"))
