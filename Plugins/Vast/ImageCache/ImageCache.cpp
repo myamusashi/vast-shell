@@ -119,7 +119,7 @@ std::expected<QString, ImageCacheError> ImageCache::saveProviderImage(const QStr
     const qsizetype hostStart  = 8;
     const qsizetype slashAfter = qsUrl.indexOf(u'/', hostStart);
     if (slashAfter < 0)
-        return {};
+        return std::unexpected(ImageCacheError::InvalidUrl);
 
     const QString providerName = qsUrl.mid(hostStart, slashAfter - hostStart);
     const QString imageId      = qsUrl.mid(slashAfter + 1);

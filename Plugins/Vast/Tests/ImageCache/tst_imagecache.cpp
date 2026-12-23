@@ -72,6 +72,7 @@ class TestImageCache : public QObject {
     void evictLetsAPreloadRunAgain();
 
     void saveProviderImageRejectsANonImageUrl();
+    void saveProviderImageRejectsUrlWithoutPathSlash();
     void saveProviderImageRejectsAnUnknownProvider();
     void saveProviderImageRejectsANonImageProvider();
     void saveProviderImageRejectsANullProviderImage();
@@ -246,6 +247,13 @@ void TestImageCache::evictLetsAPreloadRunAgain() {
 
 void TestImageCache::saveProviderImageRejectsANonImageUrl() {
     const auto result = cache()->saveProviderImage(QStringLiteral("http://example.invalid/x.png"), QStringLiteral("tst-key-http"));
+
+    QVERIFY(!result.has_value());
+    QCOMPARE(result.error(), ImageCacheError::InvalidUrl);
+}
+
+void TestImageCache::saveProviderImageRejectsUrlWithoutPathSlash() {
+    const auto result = cache()->saveProviderImage(QStringLiteral("image://qstest"), QStringLiteral("tst-key-noslash"));
 
     QVERIFY(!result.has_value());
     QCOMPARE(result.error(), ImageCacheError::InvalidUrl);

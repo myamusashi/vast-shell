@@ -95,6 +95,11 @@ namespace {
 } // namespace
 
 SMaterialPaletteResult buildPalette(const QString& imagePath, const QString& mode, const QString& scheme, bool smart, int bitmapSize, double contrastLevel) {
+    if (bitmapSize <= 0) {
+        SMaterialPaletteResult result;
+        result.error = QStringLiteral("invalid bitmap size: %1").arg(bitmapSize);
+        return result;
+    }
     const Argb argb = quantizeImage(imagePath, bitmapSize);
     if (argb == 0) {
         SMaterialPaletteResult result;

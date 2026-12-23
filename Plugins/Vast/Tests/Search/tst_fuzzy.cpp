@@ -143,6 +143,7 @@ class TestFuzzy : public QObject {
     void exactMatchOutranksPartial();
     void multiWordAveragesAcrossWords();
     void typoFallbackFindsNonSubsequence();
+    void typoFallbackCountsFinalCharacterMatch();
     void cachedEncodingMatchesStringApi();
     void multiFieldPrefersPrimaryWhenDecisive();
     void secondaryFieldOnlyCountsWhenPrimaryFails();
@@ -470,6 +471,16 @@ void TestFuzzy::typoFallbackFindsNonSubsequence() {
     QVERIFY(!vast::fzy::hasMatch(QStringLiteral("firefoz"), QStringLiteral("firefox")));
     const double typo = vast::FuzzyMatcher::fuzzyScore(QStringLiteral("firefoz"), QStringLiteral("firefox"));
     QVERIFY2(typo > 0.0, "the typo fallback must still produce a positive score");
+}
+
+void TestFuzzy::typoFallbackCountsFinalCharacterMatch() {
+    // Regression for Levenshtein row swap: matching on the final character
+    // ("ab" vs "xb", or middle-substitution "firexox" vs end-substitution
+    // "firefoz") must read the final DP row rather than the penultimate one.
+    QVERIFY(vast::FuzzyMatcher::fuzzyScore(QStringLiteral("ab"), QStringLiteral("xb")) > 0.0);
+    const double middleSub = vast::FuzzyMatcher::fuzzyScore(QStringLiteral("firexox"), QStringLiteral("firefox"));
+    const double endSub    = vast::FuzzyMatcher::fuzzyScore(QStringLiteral("firefoz"), QStringLiteral("firefox"));
+    QCOMPARE(middleSub, endSub);
 }
 
 void TestFuzzy::cachedEncodingMatchesStringApi() {

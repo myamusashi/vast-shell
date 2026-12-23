@@ -425,8 +425,7 @@ void AudioProfilesWatcher::poll() {
                 .readable    = formatProfileName(nm),
             });
         }
-        mCards->upsertCard(entry);
-        changed = true;
+        changed |= mCards->upsertCard(entry);
     }
     if (!app->mRemovedIds.empty()) {
         for (const uint32_t id : app->mRemovedIds)

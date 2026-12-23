@@ -47,7 +47,7 @@ QHash<int, QByteArray> AudioCardsModel::roleNames() const {
 }
 
 bool AudioCardsModel::upsertCard(const CardEntry& entry) {
-    auto it = std::ranges::find_if(mCards, [entry](const AudioCard* card) { return card->deviceId() == entry.deviceId; });
+    auto it = std::ranges::find_if(mCards, [id = entry.deviceId](const AudioCard* card) { return card->deviceId() == id; });
 
     if (it == mCards.end()) {
         const int row = static_cast<int>(mCards.size());

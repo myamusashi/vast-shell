@@ -249,6 +249,8 @@ namespace vast {
 
     [[nodiscard]] QChar ClipboardContentClassifier::normalizeSearchChar(QChar c) {
         const QChar lower = c.toLower();
+        if (lower.unicode() < 0x00A0)
+            return lower;
         return searchAccentLookup().value(lower, lower);
     }
 

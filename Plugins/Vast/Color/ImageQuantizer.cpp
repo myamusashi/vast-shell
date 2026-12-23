@@ -120,42 +120,41 @@ namespace {
         return (tmp + (tmp >> 8)) >> 8;
     }
 
-    template <typename T>
-    T& at(std::span<T> s, size_t i) {
-        if (i >= s.size())
-            throw std::out_of_range("span index out of range");
-        return s[i];
-    }
-
     // Separable bicubic resample, fixed-point port of Pillow's
     // _ImagingResample{Horizontal,Vertical}_8bpc. When processAlpha is set the
     // alpha band is resampled alongside RGB (needed for premultiplied input).
     QImage resizeBicubic(const QImage& source, int newWidth, int newHeight, const bool PROCESS_ALPHA) {
-        const QImage in = source.convertToFormat(PROCESS_ALPHA ? QImage::Format_ARGB32 : QImage::Format_RGB32);
+        const QImage in   = source.convertToFormat(PROCESS_ALPHA ? QImage::Format_ARGB32 : QImage::Format_RGB32);
+        const auto   inW  = static_cast<size_t>(in.width());
+        const auto   outW = static_cast<size_t>(newWidth);
+        const auto   outH = static_cast<size_t>(newHeight);
 
         // Horizontal pass.
         QImage mid(newWidth, in.height(), QImage::Format_RGB32);
         {
             const SResizeWeights wx = makeWeights(in.width(), newWidth);
             for (int y = 0; y < in.height(); y++) {
-                const auto srcLine = std::span<const QRgb>(reinterpret_cast<const QRgb*>(in.constScanLine(y)), static_cast<size_t>(in.width()));
-                auto       dstLine = std::span<QRgb>(reinterpret_cast<QRgb*>(mid.scanLine(y)), static_cast<size_t>(newWidth));
-                for (int x = 0; x < newWidth; x++) {
-                    const std::vector<int32_t>& taps = wx.weights.at(static_cast<size_t>(x));
-                    const int                   xmin = wx.mins.at(static_cast<size_t>(x));
-                    int32_t                     r    = K_ROUNDING_BIAS;
-                    int32_t                     g    = K_ROUNDING_BIAS;
-                    int32_t                     b    = K_ROUNDING_BIAS;
-                    int32_t                     a    = K_ROUNDING_BIAS;
+                const auto srcLine = std::span<const QRgb>(reinterpret_cast<const QRgb*>(in.constScanLine(y)), inW);
+                auto       dstLine = std::span<QRgb>(reinterpret_cast<QRgb*>(mid.scanLine(y)), outW);
+                for (size_t x = 0; x < outW; x++) {
+                    const std::vector<int32_t>& taps = wx.weights[x];
+                    const auto                  xmin = static_cast<size_t>(wx.mins[x]);
+                    Q_ASSERT(xmin <= srcLine.size() && taps.size() <= srcLine.size() - xmin);
+                    const auto window = srcLine.subspan(xmin, taps.size());
+                    int32_t    r      = K_ROUNDING_BIAS;
+                    int32_t    g      = K_ROUNDING_BIAS;
+                    int32_t    b      = K_ROUNDING_BIAS;
+                    int32_t    a      = K_ROUNDING_BIAS;
                     for (size_t i = 0; i < taps.size(); i++) {
-                        const QRgb px = at(srcLine, static_cast<size_t>(xmin) + i);
-                        r += static_cast<int32_t>(qRed(px)) * taps.at(i);
-                        g += static_cast<int32_t>(qGreen(px)) * taps.at(i);
-                        b += static_cast<int32_t>(qBlue(px)) * taps.at(i);
+                        const QRgb    px = window[i];
+                        const int32_t w  = taps[i];
+                        r += static_cast<int32_t>(qRed(px)) * w;
+                        g += static_cast<int32_t>(qGreen(px)) * w;
+                        b += static_cast<int32_t>(qBlue(px)) * w;
                         if (PROCESS_ALPHA)
-                            a += static_cast<int32_t>(qAlpha(px)) * taps.at(i);
+                            a += static_cast<int32_t>(qAlpha(px)) * w;
                     }
-                    at(dstLine, static_cast<size_t>(x)) = qRgba(clip8(r), clip8(g), clip8(b), PROCESS_ALPHA ? clip8(a) : 255);
+                    dstLine[x] = qRgba(clip8(r), clip8(g), clip8(b), PROCESS_ALPHA ? clip8(a) : 255);
                 }
             }
         }
@@ -163,27 +162,32 @@ namespace {
         // Vertical pass.
         QImage out(newWidth, newHeight, PROCESS_ALPHA ? QImage::Format_ARGB32 : QImage::Format_RGB32);
         {
-            const SResizeWeights wy = makeWeights(in.height(), newHeight);
-            for (int y = 0; y < newHeight; y++) {
-                auto                        dstLine = std::span<QRgb>(reinterpret_cast<QRgb*>(out.scanLine(y)), static_cast<size_t>(newWidth));
-                const std::vector<int32_t>& taps    = wy.weights.at(static_cast<size_t>(y));
-                const int                   ymin    = wy.mins.at(static_cast<size_t>(y));
-                for (int x = 0; x < newWidth; x++) {
+            const SResizeWeights               wy = makeWeights(in.height(), newHeight);
+            std::vector<std::span<const QRgb>> tapRows;
+            for (size_t y = 0; y < outH; y++) {
+                auto                        dstLine = std::span<QRgb>(reinterpret_cast<QRgb*>(out.scanLine(static_cast<int>(y))), outW);
+                const std::vector<int32_t>& taps    = wy.weights[y];
+                const int                   ymin    = wy.mins[y];
+                Q_ASSERT(ymin >= 0 && std::cmp_less_equal(static_cast<size_t>(ymin) + taps.size(), static_cast<size_t>(mid.height())));
+                tapRows.resize(taps.size());
+                for (size_t i = 0; i < taps.size(); i++)
+                    tapRows[i] = std::span<const QRgb>(reinterpret_cast<const QRgb*>(mid.constScanLine(ymin + static_cast<int>(i))), outW);
+
+                for (size_t x = 0; x < outW; x++) {
                     int32_t r = K_ROUNDING_BIAS;
                     int32_t g = K_ROUNDING_BIAS;
                     int32_t b = K_ROUNDING_BIAS;
                     int32_t a = K_ROUNDING_BIAS;
                     for (size_t i = 0; i < taps.size(); i++) {
-                        const auto    midLine = std::span<const QRgb>(reinterpret_cast<const QRgb*>(mid.constScanLine(ymin + static_cast<int>(i))), static_cast<size_t>(newWidth));
-                        const int32_t w       = taps.at(i);
-                        const QRgb    px      = at(midLine, static_cast<size_t>(x));
+                        const QRgb    px = tapRows[i][x];
+                        const int32_t w  = taps[i];
                         r += static_cast<int32_t>(qRed(px)) * w;
                         g += static_cast<int32_t>(qGreen(px)) * w;
                         b += static_cast<int32_t>(qBlue(px)) * w;
                         if (PROCESS_ALPHA)
                             a += static_cast<int32_t>(qAlpha(px)) * w;
                     }
-                    at(dstLine, static_cast<size_t>(x)) = qRgba(clip8(r), clip8(g), clip8(b), PROCESS_ALPHA ? clip8(a) : 255);
+                    dstLine[x] = qRgba(clip8(r), clip8(g), clip8(b), PROCESS_ALPHA ? clip8(a) : 255);
                 }
             }
         }

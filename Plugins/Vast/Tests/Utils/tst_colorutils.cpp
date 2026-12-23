@@ -239,12 +239,18 @@ void TestColorUtils::createTonalColorNearBaseToneKeepsChroma() {
 
 void TestColorUtils::createTonalColorStaysInGamutForExtremeTone() {
     // Gamut mapping reduces chroma rather than clipping components.
-    const QColor c = ColorUtils::createTonalColor(QColor::fromRgba(0xFFFF0000), 95.5);
+    const QColor c       = ColorUtils::createTonalColor(QColor::fromRgba(0xFFFF0000), 85.0);
+    const auto   redHct  = ColorUtils::rgbToHct(QColor::fromRgba(0xFFFF0000));
+    const QColor clamped = ColorUtils::hctToRgb(redHct.value(QStringLiteral("h")).toDouble(), redHct.value(QStringLiteral("c")).toDouble(), 85.0);
 
     QVERIFY(c.isValid());
-    QVERIFY(c.redF() >= 0.0F && c.redF() <= 1.0F);
-    QVERIFY(c.greenF() >= 0.0F && c.greenF() <= 1.0F);
-    QVERIFY(c.blueF() >= 0.0F && c.blueF() <= 1.0F);
+    QVERIFY2(c != clamped, "gamut mapping must reduce out-of-gamut chroma rather than returning channel-clamped RGB");
+
+    const QColor extreme = ColorUtils::createTonalColor(QColor::fromRgba(0xFFFF0000), 95.5);
+    QVERIFY(extreme.isValid());
+    QVERIFY(extreme.redF() >= 0.0F && extreme.redF() <= 1.0F);
+    QVERIFY(extreme.greenF() >= 0.0F && extreme.greenF() <= 1.0F);
+    QVERIFY(extreme.blueF() >= 0.0F && extreme.blueF() <= 1.0F);
 }
 
 QTEST_GUILESS_MAIN(TestColorUtils)

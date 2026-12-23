@@ -69,6 +69,7 @@ class TestColorMaterial : public QObject {
     void darkModeToggleChangesColors();
     void schemeChangeChangesColors();
     void rescaleSizeChangeKeepsPaletteValid();
+    void nonPositiveRescaleSizeClampsAndKeepsPaletteValid();
     void contrastLevelChangeKeepsPaletteValid();
     void smartToggleKeepsPaletteValid();
 
@@ -261,6 +262,19 @@ void TestColorMaterial::rescaleSizeChangeKeepsPaletteValid() {
     drain(K_DRAIN_MS);
     QVERIFY(material.ready());
     QVERIFY(!material.colors().isEmpty());
+    QVERIFY(material.error().isEmpty());
+    QVERIFY(material.colors().contains(QStringLiteral("primary")));
+}
+
+void TestColorMaterial::nonPositiveRescaleSizeClampsAndKeepsPaletteValid() {
+    ColorMaterial material;
+    material.setRescaleSize(0);
+    QCOMPARE(material.rescaleSize(), 1);
+    material.setRescaleSize(-32);
+    QCOMPARE(material.rescaleSize(), 1);
+
+    material.setSource(QUrl::fromLocalFile(mImages.first()));
+    QVERIFY2(spinUntil([&material] { return material.ready(); }), qPrintable(material.error()));
     QVERIFY(material.error().isEmpty());
     QVERIFY(material.colors().contains(QStringLiteral("primary")));
 }

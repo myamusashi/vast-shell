@@ -59,9 +59,10 @@ int ColorMaterial::rescaleSize() const {
 }
 
 void ColorMaterial::setRescaleSize(int rescaleSize) {
-    if (mRescaleSize == rescaleSize)
+    const int clamped = std::max(1, rescaleSize);
+    if (mRescaleSize == clamped)
         return;
-    mRescaleSize = rescaleSize;
+    mRescaleSize = clamped;
     Q_EMIT rescaleSizeChanged();
     scheduleRebuild();
 }
