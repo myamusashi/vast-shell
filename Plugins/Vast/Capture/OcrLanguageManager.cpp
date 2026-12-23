@@ -111,26 +111,26 @@ namespace vast::capture {
 
     QList<SOcrLanguageSpec> COcrLanguageManager::builtinCatalog() {
         return {
-            {QStringLiteral("eng"), QStringLiteral("English")},
-            {QStringLiteral("ind"), QStringLiteral("Indonesian")},
-            {QStringLiteral("jpn"), QStringLiteral("Japanese")},
-            {QStringLiteral("kor"), QStringLiteral("Korean")},
-            {QStringLiteral("chi_sim"), QStringLiteral("Chinese (Simplified)")},
-            {QStringLiteral("chi_tra"), QStringLiteral("Chinese (Traditional)")},
-            {QStringLiteral("deu"), QStringLiteral("German")},
-            {QStringLiteral("fra"), QStringLiteral("French")},
-            {QStringLiteral("spa"), QStringLiteral("Spanish")},
-            {QStringLiteral("por"), QStringLiteral("Portuguese")},
-            {QStringLiteral("ita"), QStringLiteral("Italian")},
-            {QStringLiteral("nld"), QStringLiteral("Dutch")},
-            {QStringLiteral("rus"), QStringLiteral("Russian")},
-            {QStringLiteral("ukr"), QStringLiteral("Ukrainian")},
-            {QStringLiteral("ara"), QStringLiteral("Arabic")},
-            {QStringLiteral("hin"), QStringLiteral("Hindi")},
-            {QStringLiteral("tha"), QStringLiteral("Thai")},
-            {QStringLiteral("vie"), QStringLiteral("Vietnamese")},
-            {QStringLiteral("pol"), QStringLiteral("Polish")},
-            {QStringLiteral("tur"), QStringLiteral("Turkish")},
+            {.code = QStringLiteral("eng"), .displayName = QStringLiteral("English")},
+            {.code = QStringLiteral("ind"), .displayName = QStringLiteral("Indonesian")},
+            {.code = QStringLiteral("jpn"), .displayName = QStringLiteral("Japanese")},
+            {.code = QStringLiteral("kor"), .displayName = QStringLiteral("Korean")},
+            {.code = QStringLiteral("chi_sim"), .displayName = QStringLiteral("Chinese (Simplified)")},
+            {.code = QStringLiteral("chi_tra"), .displayName = QStringLiteral("Chinese (Traditional)")},
+            {.code = QStringLiteral("deu"), .displayName = QStringLiteral("German")},
+            {.code = QStringLiteral("fra"), .displayName = QStringLiteral("French")},
+            {.code = QStringLiteral("spa"), .displayName = QStringLiteral("Spanish")},
+            {.code = QStringLiteral("por"), .displayName = QStringLiteral("Portuguese")},
+            {.code = QStringLiteral("ita"), .displayName = QStringLiteral("Italian")},
+            {.code = QStringLiteral("nld"), .displayName = QStringLiteral("Dutch")},
+            {.code = QStringLiteral("rus"), .displayName = QStringLiteral("Russian")},
+            {.code = QStringLiteral("ukr"), .displayName = QStringLiteral("Ukrainian")},
+            {.code = QStringLiteral("ara"), .displayName = QStringLiteral("Arabic")},
+            {.code = QStringLiteral("hin"), .displayName = QStringLiteral("Hindi")},
+            {.code = QStringLiteral("tha"), .displayName = QStringLiteral("Thai")},
+            {.code = QStringLiteral("vie"), .displayName = QStringLiteral("Vietnamese")},
+            {.code = QStringLiteral("pol"), .displayName = QStringLiteral("Polish")},
+            {.code = QStringLiteral("tur"), .displayName = QStringLiteral("Turkish")},
         };
     }
 
@@ -172,13 +172,13 @@ namespace vast::capture {
 
         // Fast path 1: all requested languages live together in one system directory (zero writes).
         for (const QString& sysDir : systemDirs) {
-            const bool allPresent = std::all_of(cleanCodes.cbegin(), cleanCodes.cend(), [&sysDir](const QString& code) { return hasUsableTrainedData(sysDir, code); });
+            const bool allPresent = std::ranges::all_of(cleanCodes, [&sysDir](const QString& code) { return hasUsableTrainedData(sysDir, code); });
             if (allPresent)
                 return sysDir;
         }
 
         // Fast path 2: all requested languages are already present in the user directory.
-        const bool allInUser = std::all_of(cleanCodes.cbegin(), cleanCodes.cend(), [&userDir](const QString& code) { return hasUsableTrainedData(userDir, code); });
+        const bool allInUser = std::ranges::all_of(cleanCodes, [&userDir](const QString& code) { return hasUsableTrainedData(userDir, code); });
         if (allInUser)
             return userDir;
 
@@ -202,7 +202,7 @@ namespace vast::capture {
             return {};
         }
 
-        QDir dir(userDir);
+        const QDir dir(userDir);
         if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Failed to create OCR data directory: %1").arg(userDir);
@@ -252,7 +252,7 @@ namespace vast::capture {
         if (mActiveDownloads.contains(trimmed))
             return;
 
-        QDir userDir(mUserTessdataDir);
+        const QDir userDir(mUserTessdataDir);
         if (!userDir.exists() && !userDir.mkpath(QStringLiteral("."))) {
             Q_EMIT downloadFailed(trimmed, QStringLiteral("Failed to create directory: %1").arg(mUserTessdataDir));
             return;
@@ -334,7 +334,7 @@ namespace vast::capture {
 
     void COcrLanguageManager::rebuildLanguageList() {
         QSet<QString> bundledSet;
-        for (const QString& sysDir : mSystemTessdataDirs) {
+        for (const QString& sysDir : std::as_const(mSystemTessdataDirs)) {
             const QStringList sysCodes = scanTrainedDataCodes(sysDir, false);
             for (const QString& code : sysCodes)
                 bundledSet.insert(code);
@@ -347,7 +347,7 @@ namespace vast::capture {
 
         QList<SOcrLanguageSpec> ordered = builtinCatalog();
         QSet<QString>           knownCodes;
-        for (const SOcrLanguageSpec& spec : ordered)
+        for (const SOcrLanguageSpec& spec : std::as_const(ordered))
             knownCodes.insert(spec.code);
 
         QStringList extras;
@@ -359,15 +359,17 @@ namespace vast::capture {
             if (!knownCodes.contains(code) && !extras.contains(code))
                 extras.push_back(code);
         }
-        std::sort(extras.begin(), extras.end());
+        std::ranges::sort(extras);
+        ordered.reserve(ordered.size() + extras.size());
         for (const QString& extra : extras)
             ordered.push_back(SOcrLanguageSpec{.code = extra, .displayName = extra.toUpper()});
 
         QVariantList nextLanguages;
         nextLanguages.reserve(ordered.size());
         QStringList nextInstalled;
+        nextInstalled.reserve(ordered.size());
 
-        for (const SOcrLanguageSpec& spec : ordered) {
+        for (const SOcrLanguageSpec& spec : std::as_const(ordered)) {
             const bool   bundled     = bundledSet.contains(spec.code);
             const bool   userOwned   = userOwnedSet.contains(spec.code);
             const bool   installed   = bundled || userOwned;
@@ -399,7 +401,7 @@ namespace vast::capture {
         if (it == mActiveDownloads.constEnd())
             return;
 
-        const std::shared_ptr<SActiveDownload> state = it.value();
+        const std::shared_ptr<SActiveDownload>& state = it.value();
         if (!state || state->aborted || state->reply == nullptr || !state->file)
             return;
 
@@ -427,7 +429,7 @@ namespace vast::capture {
         if (it == mActiveDownloads.constEnd())
             return;
 
-        const std::shared_ptr<SActiveDownload> state = it.value();
+        const std::shared_ptr<SActiveDownload>& state = it.value();
         if (!state || total <= 0)
             return;
 
@@ -439,14 +441,11 @@ namespace vast::capture {
     }
 
     void COcrLanguageManager::handleDownloadFinished(const QString& code) {
-        const auto it = mActiveDownloads.find(code);
-        if (it == mActiveDownloads.end())
+        const std::shared_ptr<SActiveDownload> state = mActiveDownloads.take(code);
+        if (!state)
             return;
 
-        const std::shared_ptr<SActiveDownload> state = it.value();
-        mActiveDownloads.erase(it);
-
-        if (!state || state->reply == nullptr) {
+        if (state->reply == nullptr) {
             rebuildLanguageList();
             return;
         }
@@ -497,13 +496,7 @@ namespace vast::capture {
     }
 
     void COcrLanguageManager::cleanupDownload(const QString& code, bool abortReply) {
-        const auto it = mActiveDownloads.find(code);
-        if (it == mActiveDownloads.end())
-            return;
-
-        const std::shared_ptr<SActiveDownload> state = it.value();
-        mActiveDownloads.erase(it);
-
+        const std::shared_ptr<SActiveDownload> state = mActiveDownloads.take(code);
         if (!state)
             return;
 

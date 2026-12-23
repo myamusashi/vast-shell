@@ -2,6 +2,7 @@
 
 #include <qbytearray.h>
 
+#include <algorithm>
 #include <limits>
 
 namespace vast {
@@ -18,11 +19,7 @@ namespace vast {
         constexpr QByteArrayView K_WS_END_SEP     = "[HE>]";
 
         [[nodiscard]] bool       containsControlLineBreak(const QString& value) {
-            for (const QChar ch : value) {
-                if (ch == QLatin1Char('\r') || ch == QLatin1Char('\n') || ch == QLatin1Char('\0'))
-                    return true;
-            }
-            return false;
+            return std::ranges::any_of(value, [](QChar ch) { return ch == QLatin1Char('\r') || ch == QLatin1Char('\n') || ch == QLatin1Char('\0'); });
         }
 
         [[nodiscard]] QString selectionPrefix(bool allowToken) {
@@ -44,7 +41,7 @@ namespace vast {
                 return false;
 
             const auto byteLen = static_cast<qsizetype>(len);
-            outValue           = QString::fromUtf8(bytes.constData() + valueStart, byteLen);
+            outValue           = QString::fromUtf8(QByteArrayView(bytes).sliced(valueStart, byteLen));
             cursor             = valueStart + byteLen;
             return true;
         }
@@ -169,6 +166,7 @@ namespace vast {
 
         const QByteArray bytes  = raw.toUtf8();
         qsizetype        cursor = 0;
+        QStringList      outputs;
 
         while (cursor < bytes.size()) {
             const qsizetype hnPos = bytes.indexOf(K_WS_NAME_SEP, cursor);
@@ -187,7 +185,7 @@ namespace vast {
                 break;
             cursor += K_WS_MONITOR_SEP.size();
 
-            QStringList outputs;
+            outputs.clear();
             if (bytes.mid(cursor, K_WS_END_SEP.size()) == K_WS_END_SEP) {
                 cursor += K_WS_END_SEP.size();
             } else {

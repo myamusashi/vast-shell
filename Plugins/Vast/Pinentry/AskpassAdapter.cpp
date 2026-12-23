@@ -41,7 +41,7 @@ namespace vast::pinentry {
 
         parsed.request.mode  = EPromptMode::Pin;
         parsed.request.title = QStringLiteral("SSH Authentication");
-        if (cleanPrompt.toLower().contains(QLatin1StringView("passphrase")))
+        if (cleanPrompt.contains(QLatin1StringView("passphrase"), Qt::CaseInsensitive))
             parsed.request.prompt = QStringLiteral("Passphrase:");
         else
             parsed.request.prompt = QStringLiteral("Password:");

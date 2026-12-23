@@ -28,8 +28,8 @@ namespace vast::pinentry {
             while (split < line.size() && line.at(split) != ' ' && line.at(split) != '\t')
                 ++split;
 
-            QByteArray     cmd  = line.first(split).toByteArray().toUpper();
-            QByteArrayView args = trimLeadingSpaces(line.sliced(split));
+            QByteArray           cmd  = line.first(split).toByteArray().toUpper();
+            const QByteArrayView args = trimLeadingSpaces(line.sliced(split));
             return {std::move(cmd), args};
         }
 
@@ -221,16 +221,16 @@ namespace vast::pinentry {
         if (data.isEmpty())
             return;
 
-        QByteArray           encoded = percentEncodeAssuanData(data);
-        CScopedByteArrayWipe encodedWipe(encoded);
+        QByteArray                 encoded = percentEncodeAssuanData(data);
+        const CScopedByteArrayWipe encodedWipe(encoded);
 
-        qsizetype            offset = 0;
+        qsizetype                  offset = 0;
         while (offset < encoded.size()) {
             const qsizetype chunkLen = qMin(K_ASSUAN_MAX_DATA_CHUNK, encoded.size() - offset);
             QByteArray      line;
             line.reserve(2 + chunkLen);
             line.append("D ");
-            line.append(encoded.constData() + offset, chunkLen);
+            line.append(QByteArrayView(encoded).sliced(offset, chunkLen));
             mWriteLine(line);
             cleanseByteArray(line);
             offset += chunkLen;
@@ -338,10 +338,10 @@ namespace vast::pinentry {
         req.timeoutSeconds = mTimeoutSeconds > 0 ? mTimeoutSeconds : mDefaultTimeoutSeconds;
         req.keyInfo        = mKeyInfo;
 
-        const auto      qualityFn = [this](QByteArrayView pinUtf8) -> std::optional<int> { return inquireQuality(pinUtf8); };
-        const auto      genPinFn  = [this]() -> std::optional<QByteArray> { return inquireGenPin(); };
+        const auto            qualityFn = [this](QByteArrayView pinUtf8) -> std::optional<int> { return inquireQuality(pinUtf8); };
+        const auto            genPinFn  = [this]() -> std::optional<QByteArray> { return inquireGenPin(); };
 
-        SPinentryResult result = mBackend.runPrompt(req, qualityFn, genPinFn);
+        const SPinentryResult result = mBackend.runPrompt(req, qualityFn, genPinFn);
 
         // One-shot prompt fields cleared after GETPIN completes (per official pinentry).
         mError.clear();
@@ -383,7 +383,7 @@ namespace vast::pinentry {
         req.timeoutSeconds = mTimeoutSeconds > 0 ? mTimeoutSeconds : mDefaultTimeoutSeconds;
         req.keyInfo        = mKeyInfo;
 
-        SPinentryResult result = mBackend.runPrompt(req, {}, {});
+        const SPinentryResult result = mBackend.runPrompt(req, {}, {});
         mError.clear();
         mNotOkLabel.clear();
 
@@ -409,7 +409,7 @@ namespace vast::pinentry {
         req.oneButton      = true;
         req.timeoutSeconds = mTimeoutSeconds > 0 ? mTimeoutSeconds : mDefaultTimeoutSeconds;
 
-        SPinentryResult result = mBackend.runPrompt(req, {}, {});
+        const SPinentryResult result = mBackend.runPrompt(req, {}, {});
         mError.clear();
 
         switch (result.status) {
@@ -423,10 +423,10 @@ namespace vast::pinentry {
     }
 
     std::optional<int> CAssuanSession::inquireQuality(QByteArrayView pinUtf8) {
-        QByteArray           encoded = percentEncodeAssuanData(pinUtf8);
-        CScopedByteArrayWipe encodedWipe(encoded);
+        QByteArray                 encoded = percentEncodeAssuanData(pinUtf8);
+        const CScopedByteArrayWipe encodedWipe(encoded);
 
-        QByteArray           inquireLine = "INQUIRE QUALITY";
+        QByteArray                 inquireLine = "INQUIRE QUALITY";
         if (!encoded.isEmpty()) {
             inquireLine.append(' ');
             inquireLine.append(encoded);
@@ -475,12 +475,12 @@ namespace vast::pinentry {
         return std::nullopt;
     }
 
-    QString CAssuanSession::decodeTextArg(QByteArrayView arg) const {
+    QString CAssuanSession::decodeTextArg(QByteArrayView arg) {
         const QByteArray decoded = percentDecodeAssuan(arg);
         return sanitizeDisplayText(QString::fromUtf8(decoded));
     }
 
-    QString CAssuanSession::decodeLabelArg(QByteArrayView arg) const {
+    QString CAssuanSession::decodeLabelArg(QByteArrayView arg) {
         const QByteArray decoded = percentDecodeAssuan(arg);
         return stripAcceleratorMnemonic(QString::fromUtf8(decoded));
     }

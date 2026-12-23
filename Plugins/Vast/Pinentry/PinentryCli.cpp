@@ -10,10 +10,13 @@
 #include <qsocketnotifier.h>
 #include <qstringlist.h>
 
+#include <algorithm>
+#include <array>
 #include <atomic>
 #include <csignal>
 #include <cstdio>
 #include <poll.h>
+#include <span>
 #include <string>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
@@ -21,15 +24,26 @@
 
 namespace {
 
-    constexpr int    K_CONNECT_TIMEOUT_MS = 1500;
+    constexpr int       K_CONNECT_TIMEOUT_MS = 1500;
 
-    int              gSignalPipe[2] = {-1, -1};
-    std::atomic<int> gSignalWriteFd{-1};
-    std::atomic<int> gLastSignal{0};
+    std::array<int, 2>& signalPipeFds() noexcept {
+        static std::array<int, 2> fds{-1, -1};
+        return fds;
+    }
 
-    void             handlePosixSignal(int signalNumber) {
-        gLastSignal.store(signalNumber, std::memory_order_release);
-        const int fd = gSignalWriteFd.load(std::memory_order_relaxed);
+    std::atomic<int>& signalWriteFd() noexcept {
+        static std::atomic<int> fd{-1};
+        return fd;
+    }
+
+    std::atomic<int>& lastSignal() noexcept {
+        static std::atomic<int> sig{0};
+        return sig;
+    }
+
+    void handlePosixSignal(int signalNumber) {
+        lastSignal().store(signalNumber, std::memory_order_release);
+        const int fd = signalWriteFd().load(std::memory_order_relaxed);
         if (fd < 0)
             return;
         const auto byte = static_cast<unsigned char>(signalNumber & 0xFF);
@@ -38,10 +52,14 @@ namespace {
     }
 
     [[nodiscard]] bool installSignalPipe() {
-        if (::socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0, gSignalPipe) != 0)
+        auto& fds = signalPipeFds();
+        (void)signalWriteFd();
+        (void)lastSignal();
+
+        if (::socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0, fds.data()) != 0)
             return false;
 
-        gSignalWriteFd.store(gSignalPipe[0], std::memory_order_release);
+        signalWriteFd().store(fds[0], std::memory_order_release);
 
         struct sigaction action{};
         action.sa_handler = handlePosixSignal;
@@ -49,11 +67,11 @@ namespace {
         action.sa_flags = SA_RESTART;
 
         if (::sigaction(SIGINT, &action, nullptr) != 0 || ::sigaction(SIGTERM, &action, nullptr) != 0 || ::sigaction(SIGHUP, &action, nullptr) != 0) {
-            gSignalWriteFd.store(-1, std::memory_order_release);
-            ::close(gSignalPipe[0]);
-            ::close(gSignalPipe[1]);
-            gSignalPipe[0] = -1;
-            gSignalPipe[1] = -1;
+            signalWriteFd().store(-1, std::memory_order_release);
+            ::close(fds[0]);
+            ::close(fds[1]);
+            fds[0] = -1;
+            fds[1] = -1;
             return false;
         }
         return true;
@@ -66,15 +84,16 @@ namespace {
         (void)::sigaction(SIGINT, &dfl, nullptr);
         (void)::sigaction(SIGTERM, &dfl, nullptr);
         (void)::sigaction(SIGHUP, &dfl, nullptr);
-        gSignalWriteFd.store(-1, std::memory_order_release);
+        signalWriteFd().store(-1, std::memory_order_release);
 
-        if (gSignalPipe[0] >= 0) {
-            ::close(gSignalPipe[0]);
-            gSignalPipe[0] = -1;
+        auto& fds = signalPipeFds();
+        if (fds[0] >= 0) {
+            ::close(fds[0]);
+            fds[0] = -1;
         }
-        if (gSignalPipe[1] >= 0) {
-            ::close(gSignalPipe[1]);
-            gSignalPipe[1] = -1;
+        if (fds[1] >= 0) {
+            ::close(fds[1]);
+            fds[1] = -1;
         }
     }
 
@@ -130,7 +149,7 @@ namespace {
         auto frame = vast::pinentry::encodeFrame(object);
         if (!frame)
             return;
-        vast::pinentry::CScopedByteArrayWipe frameWipe(*frame);
+        const vast::pinentry::CScopedByteArrayWipe frameWipe(*frame);
         socket.write(*frame);
         socket.flush();
     }
@@ -145,7 +164,7 @@ namespace {
             outcome.requestId = request.requestId;
             outcome.status    = vast::pinentry::EPromptStatus::Canceled;
 
-            if (gLastSignal.load(std::memory_order_acquire) != 0)
+            if (lastSignal().load(std::memory_order_acquire) != 0)
                 return outcome;
 
             QLocalSocket socket;
@@ -170,11 +189,12 @@ namespace {
             };
 
             QSocketNotifier* signalNotifier = nullptr;
-            if (gSignalPipe[1] >= 0) {
-                signalNotifier = new QSocketNotifier(gSignalPipe[1], QSocketNotifier::Read, &loop);
-                QObject::connect(signalNotifier, &QSocketNotifier::activated, &loop, [&]() {
+            const int        signalReadFd   = signalPipeFds()[1];
+            if (signalReadFd >= 0) {
+                signalNotifier = new QSocketNotifier(signalReadFd, QSocketNotifier::Read, &loop);
+                QObject::connect(signalNotifier, &QSocketNotifier::activated, &loop, [&, signalReadFd]() {
                     unsigned char sigByte = 0;
-                    const auto    res     = ::read(gSignalPipe[1], &sigByte, sizeof(sigByte));
+                    const auto    res     = ::read(signalReadFd, &sigByte, sizeof(sigByte));
                     (void)res;
                     socket.abort();
                     vast::pinentry::SPinentryResult canceled;
@@ -240,9 +260,9 @@ namespace {
                         QString    pinText = msg.value(QStringLiteral("pin")).toString();
                         QByteArray pinUtf8 = pinText.toUtf8();
                         vast::pinentry::cleanseQString(pinText);
-                        vast::pinentry::CScopedByteArrayWipe pinWipe(pinUtf8);
+                        const vast::pinentry::CScopedByteArrayWipe pinWipe(pinUtf8);
 
-                        const auto                           score = onQualityQuery(pinUtf8);
+                        const auto                                 score = onQualityQuery(pinUtf8);
                         if (stdinNotifier != nullptr)
                             stdinNotifier->setEnabled(true);
                         if (score)
@@ -257,8 +277,8 @@ namespace {
                         if (stdinNotifier != nullptr)
                             stdinNotifier->setEnabled(true);
                         if (generated) {
-                            vast::pinentry::CScopedByteArrayWipe genWipe(*generated);
-                            QString                              pinText = QString::fromUtf8(*generated);
+                            const vast::pinentry::CScopedByteArrayWipe genWipe(*generated);
+                            QString                                    pinText = QString::fromUtf8(*generated);
                             writeFrameAndWipe(socket, vast::pinentry::serializeGenPinResult(request.requestId, pinText));
                             vast::pinentry::cleanseQString(pinText);
                         }
@@ -309,37 +329,37 @@ namespace {
         (void)std::fflush(stdout);
     }
 
-    [[nodiscard]] bool isAskpassMode(int argc, char** argv) {
-        if (argc > 0 && argv[0] != nullptr) {
-            const QString exeName = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName();
+    [[nodiscard]] bool isAskpassMode(std::span<char* const> args) {
+        if (!args.empty() && args[0] != nullptr) {
+            const QString exeName = QFileInfo(QString::fromLocal8Bit(args[0])).fileName();
             if (exeName == QLatin1StringView("vast-askpass"))
                 return true;
         }
-        for (int i = 1; i < argc; ++i) {
-            if (QString::fromLocal8Bit(argv[i]) == QLatin1StringView("--askpass"))
+        for (std::size_t i = 1; i < args.size(); ++i) {
+            if (QString::fromLocal8Bit(args[i]) == QLatin1StringView("--askpass"))
                 return true;
         }
         return false;
     }
 
-    [[nodiscard]] QString resolveSocketPathFromArgs(int argc, char** argv) {
-        for (int i = 1; i + 1 < argc; ++i) {
-            if (QString::fromLocal8Bit(argv[i]) == QLatin1StringView("--socket"))
-                return QString::fromLocal8Bit(argv[i + 1]);
+    [[nodiscard]] QString resolveSocketPathFromArgs(std::span<char* const> args) {
+        for (std::size_t i = 1; i + 1 < args.size(); ++i) {
+            if (QString::fromLocal8Bit(args[i]) == QLatin1StringView("--socket"))
+                return QString::fromLocal8Bit(args[i + 1]);
         }
-        const QString envOverride = qEnvironmentVariable("VAST_PINENTRY_SOCKET");
+        QString envOverride = qEnvironmentVariable("VAST_PINENTRY_SOCKET");
         if (!envOverride.isEmpty())
             return envOverride;
         return vast::pinentry::defaultSocketPath();
     }
 
-    [[nodiscard]] int runAskpass(int argc, char** argv, const QString& socketPath) {
+    [[nodiscard]] int runAskpass(std::span<char* const> args, const QString& socketPath) {
         QStringList promptParts;
-        for (int i = 1; i < argc; ++i) {
-            const QString arg = QString::fromLocal8Bit(argv[i]);
+        for (std::size_t i = 1; i < args.size(); ++i) {
+            const QString arg = QString::fromLocal8Bit(args[i]);
             if (arg == QLatin1StringView("--askpass"))
                 continue;
-            if (arg == QLatin1StringView("--socket") && i + 1 < argc) {
+            if (arg == QLatin1StringView("--socket") && i + 1 < args.size()) {
                 ++i;
                 continue;
             }
@@ -365,15 +385,15 @@ namespace {
             (void)std::fflush(stdout);
         }
 
-        const int sig = gLastSignal.load(std::memory_order_acquire);
+        const int sig = lastSignal().load(std::memory_order_acquire);
         if (sig != 0)
             return 128 + sig;
         return outcome.exitCode;
     }
 
-    [[nodiscard]] int runAssuan(int argc, char** argv, const QString& socketPath) {
-        for (int i = 1; i < argc; ++i) {
-            const QString arg = QString::fromLocal8Bit(argv[i]);
+    [[nodiscard]] int runAssuan(std::span<char* const> args, char** rawArgv, const QString& socketPath) {
+        for (std::size_t i = 1; i < args.size(); ++i) {
+            const QString arg = QString::fromLocal8Bit(args[i]);
             if (arg == QLatin1StringView("--version")) {
                 std::puts("pinentry-vast 0.1.0");
                 return 0;
@@ -385,7 +405,7 @@ namespace {
         }
 
         if (shouldForceFallbackFromEnv() || !probeSocketReachable(socketPath))
-            return tryFallbackPinentry(argv);
+            return tryFallbackPinentry(rawArgv);
 
         CSocketPromptBackend           backend(socketPath, true);
         vast::pinentry::CAssuanSession session(backend, writeStdOutLine, readStdInLine, ::getpid());
@@ -396,12 +416,13 @@ namespace {
 } // namespace
 
 int main(int argc, char** argv) {
-    QCoreApplication app(argc, argv);
-    const bool       hasSignalPipe = installSignalPipe();
+    const QCoreApplication app(argc, argv);
+    const bool             hasSignalPipe = installSignalPipe();
     (void)hasSignalPipe;
 
-    const QString socketPath = resolveSocketPathFromArgs(argc, argv);
-    const int     exitCode   = isAskpassMode(argc, argv) ? runAskpass(argc, argv, socketPath) : runAssuan(argc, argv, socketPath);
+    const std::span<char* const> args(argv, static_cast<std::size_t>(std::max(0, argc)));
+    const QString                socketPath = resolveSocketPathFromArgs(args);
+    const int                    exitCode   = isAskpassMode(args) ? runAskpass(args, socketPath) : runAssuan(args, argv, socketPath);
 
     closeSignalPipe();
     return exitCode;

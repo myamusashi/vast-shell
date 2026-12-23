@@ -5,7 +5,11 @@
 #include <qjsonparseerror.h>
 #include <qstringview.h>
 
+#include <cstddef>
+#include <span>
+#include <string_view>
 #include <unistd.h>
+#include <utility>
 
 namespace vast::pinentry {
 
@@ -22,8 +26,8 @@ namespace vast::pinentry {
         }
 
         char upperHexDigit(unsigned int nibble) noexcept {
-            static constexpr const char* K_HEX = "0123456789ABCDEF";
-            return K_HEX[nibble & 0x0FU];
+            static constexpr std::string_view kHex = "0123456789ABCDEF";
+            return kHex[nibble & 0x0FU];
         }
 
     } // namespace
@@ -41,9 +45,9 @@ namespace vast::pinentry {
         if (mBuffer.size() < 4)
             return std::optional<QJsonObject>{std::nullopt};
 
-        const auto*   bytes = reinterpret_cast<const unsigned char*>(mBuffer.constData());
-        const quint32 frameLength =
-            (static_cast<quint32>(bytes[0]) << 24U) | (static_cast<quint32>(bytes[1]) << 16U) | (static_cast<quint32>(bytes[2]) << 8U) | static_cast<quint32>(bytes[3]);
+        const auto    bytes       = std::as_bytes(std::span<const char>(mBuffer.constData(), 4));
+        const quint32 frameLength = (std::to_integer<quint32>(bytes[0]) << 24U) | (std::to_integer<quint32>(bytes[1]) << 16U) | (std::to_integer<quint32>(bytes[2]) << 8U) |
+            std::to_integer<quint32>(bytes[3]);
 
         if (frameLength == 0 || frameLength > K_PINENTRY_MAX_FRAME_BYTES) {
             clear();
@@ -54,8 +58,8 @@ namespace vast::pinentry {
         if (mBuffer.size() < totalSize)
             return std::optional<QJsonObject>{std::nullopt};
 
-        QByteArray           payload = mBuffer.mid(4, static_cast<qsizetype>(frameLength));
-        CScopedByteArrayWipe payloadWipe(payload);
+        QByteArray                 payload = mBuffer.mid(4, static_cast<qsizetype>(frameLength));
+        const CScopedByteArrayWipe payloadWipe(payload);
 
         // Wipe consumed prefix in-place before shifting/removing so secrets do not linger in capacity.
         cleanseMemory(mBuffer.data(), static_cast<std::size_t>(totalSize));
@@ -218,10 +222,10 @@ namespace vast::pinentry {
     }
 
     std::expected<QByteArray, QString> encodeFrame(const QJsonObject& object) {
-        QByteArray           payload = QJsonDocument(object).toJson(QJsonDocument::Compact);
-        CScopedByteArrayWipe payloadWipe(payload);
+        QByteArray                 payload = QJsonDocument(object).toJson(QJsonDocument::Compact);
+        const CScopedByteArrayWipe payloadWipe(payload);
 
-        if (payload.isEmpty() || static_cast<quint64>(payload.size()) > K_PINENTRY_MAX_FRAME_BYTES)
+        if (payload.isEmpty() || std::cmp_greater(payload.size(), K_PINENTRY_MAX_FRAME_BYTES))
             return std::unexpected(QStringLiteral("Pinentry IPC frame exceeds maximum size"));
 
         const auto frameLength = static_cast<quint32>(payload.size());
@@ -266,7 +270,7 @@ namespace vast::pinentry {
             return std::unexpected(QStringLiteral("Unexpected pinentry message type"));
 
         const int version = object.value(QStringLiteral("version")).toInt(0);
-        if (version != static_cast<int>(K_PINENTRY_PROTOCOL_VERSION))
+        if (std::cmp_not_equal(version, K_PINENTRY_PROTOCOL_VERSION))
             return std::unexpected(QStringLiteral("Unsupported pinentry protocol version: %1").arg(version));
 
         const auto source = promptSourceFromString(object.value(QStringLiteral("source")).toString());

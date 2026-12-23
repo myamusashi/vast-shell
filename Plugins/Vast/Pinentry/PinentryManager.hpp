@@ -127,9 +127,9 @@ namespace vast::pinentry {
         void                                                   handleClientMessage(QLocalSocket* client, const QJsonObject& message);
 
         void                                                   activateNextPrompt();
-        void                                                   completeActivePrompt(SPinentryResult&& result);
-        void                                                   sendResultAndClose(QLocalSocket* client, const SPinentryResult& result);
-        void                                                   sendFrameToClient(QLocalSocket* client, const QJsonObject& object);
+        void                                                   completeActivePrompt(const SPinentryResult& result);
+        static void                                            sendResultAndClose(QLocalSocket* client, const SPinentryResult& result);
+        static void                                            sendFrameToClient(QLocalSocket* client, const QJsonObject& object);
         void                                                   abortAllPromptsLocked();
         void                                                   onTimeoutExpired();
 

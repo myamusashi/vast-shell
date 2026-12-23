@@ -41,8 +41,8 @@ namespace vast::capture {
         mWords.clear();
         mWords.reserve(normalizedWords.size());
 
-        const double selX = static_cast<double>(selectionX);
-        const double selY = static_cast<double>(selectionY);
+        const auto   selX = static_cast<double>(selectionX);
+        const auto   selY = static_cast<double>(selectionY);
         const double selW = static_cast<double>(std::max(1, selectionWidth));
         const double selH = static_cast<double>(std::max(1, selectionHeight));
 
@@ -263,12 +263,12 @@ namespace vast::capture {
     }
 
     int COcrTextSelectionController::hitTestWord(int vx, int vy, double expandPx) const {
-        const double px = static_cast<double>(vx);
-        const double py = static_cast<double>(vy);
+        const auto px = static_cast<double>(vx);
+        const auto py = static_cast<double>(vy);
 
-        int          bestIndex  = -1;
-        double       bestDistSq = std::numeric_limits<double>::max();
-        const int    count      = static_cast<int>(mWords.size());
+        int        bestIndex  = -1;
+        double     bestDistSq = std::numeric_limits<double>::max();
+        const int  count      = static_cast<int>(mWords.size());
 
         for (int i = 0; i < count; ++i) {
             const QRectF expanded = mWords.at(i).virtualRect.adjusted(-expandPx, -expandPx, expandPx, expandPx);
@@ -287,9 +287,9 @@ namespace vast::capture {
         if (mWords.isEmpty())
             return -1;
 
-        const double px    = static_cast<double>(vx);
-        const double py    = static_cast<double>(vy);
-        const int    count = static_cast<int>(mWords.size());
+        const auto px    = static_cast<double>(vx);
+        const auto py    = static_cast<double>(vy);
+        const int  count = static_cast<int>(mWords.size());
 
         // Prefer words on the same horizontal band (vertical overlap with cursor Y) before falling back to 2D distance.
         int    bestSameLineIndex = -1;

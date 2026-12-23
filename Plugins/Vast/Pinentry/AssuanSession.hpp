@@ -17,7 +17,12 @@ namespace vast::pinentry {
         using QualityCallback = std::function<std::optional<int>(QByteArrayView pinUtf8)>;
         using GenPinCallback  = std::function<std::optional<QByteArray>()>;
 
-        virtual ~IAssuanPromptBackend() = default;
+        IAssuanPromptBackend()                                       = default;
+        virtual ~IAssuanPromptBackend()                              = default;
+        IAssuanPromptBackend(const IAssuanPromptBackend&)            = delete;
+        IAssuanPromptBackend& operator=(const IAssuanPromptBackend&) = delete;
+        IAssuanPromptBackend(IAssuanPromptBackend&&)                 = delete;
+        IAssuanPromptBackend&   operator=(IAssuanPromptBackend&&)    = delete;
 
         virtual SPinentryResult runPrompt(const SPinentryRequest& request, const QualityCallback& onQualityQuery, const GenPinCallback& onGenPinQuery) = 0;
     };
@@ -33,31 +38,31 @@ namespace vast::pinentry {
         bool processLine(QByteArrayView rawLine);
 
       private:
-        void                      resetPromptState();
-        void                      sendOk(QByteArrayView message = {});
-        void                      sendError(int code, QByteArrayView message);
-        void                      sendData(QByteArrayView data);
-        void                      sendStatus(QByteArrayView keyword, QByteArrayView rest = {});
+        void                         resetPromptState();
+        void                         sendOk(QByteArrayView message = {});
+        void                         sendError(int code, QByteArrayView message);
+        void                         sendData(QByteArrayView data);
+        void                         sendStatus(QByteArrayView keyword, QByteArrayView rest = {});
 
-        void                      handleOption(QByteArrayView args);
-        void                      handleGetInfo(QByteArrayView args);
-        void                      handleGetPin();
-        void                      handleConfirm(bool oneButton);
-        void                      handleMessage();
+        void                         handleOption(QByteArrayView args);
+        void                         handleGetInfo(QByteArrayView args);
+        void                         handleGetPin();
+        void                         handleConfirm(bool oneButton);
+        void                         handleMessage();
 
-        std::optional<int>        inquireQuality(QByteArrayView pinUtf8);
-        std::optional<QByteArray> inquireGenPin();
-        std::optional<QByteArray> readInquireData();
+        std::optional<int>           inquireQuality(QByteArrayView pinUtf8);
+        std::optional<QByteArray>    inquireGenPin();
+        std::optional<QByteArray>    readInquireData();
 
-        [[nodiscard]] QString     decodeTextArg(QByteArrayView arg) const;
-        [[nodiscard]] QString     decodeLabelArg(QByteArrayView arg) const;
-        [[nodiscard]] QString     nextRequestId();
+        [[nodiscard]] static QString decodeTextArg(QByteArrayView arg);
+        [[nodiscard]] static QString decodeLabelArg(QByteArrayView arg);
+        [[nodiscard]] QString        nextRequestId();
 
-        IAssuanPromptBackend&     mBackend;
-        WriteLineFn               mWriteLine;
-        ReadLineFn                mReadLine;
-        pid_t                     mProcessId      = 0;
-        quint64                   mRequestCounter = 0;
+        IAssuanPromptBackend&        mBackend;
+        WriteLineFn                  mWriteLine;
+        ReadLineFn                   mReadLine;
+        pid_t                        mProcessId      = 0;
+        quint64                      mRequestCounter = 0;
 
         // Session-level options (survive RESET).
         QString mTtyName;

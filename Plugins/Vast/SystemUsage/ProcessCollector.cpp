@@ -102,12 +102,12 @@ namespace vast::sysusage {
         }
 
         [[nodiscard]] quint64 detectPageSizeBytes() noexcept {
-            const long raw = ::sysconf(_SC_PAGESIZE);
+            const auto raw = static_cast<qint64>(::sysconf(_SC_PAGESIZE));
             return raw > 0 ? static_cast<quint64>(raw) : DEFAULT_PAGE_SIZE_BYTES;
         }
 
         [[nodiscard]] quint64 detectClockTicksPerSecond() noexcept {
-            const long raw = ::sysconf(_SC_CLK_TCK);
+            const auto raw = static_cast<qint64>(::sysconf(_SC_CLK_TCK));
             return raw > 0 ? static_cast<quint64>(raw) : DEFAULT_CLOCK_TICKS_PER_SECOND;
         }
 

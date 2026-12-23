@@ -33,6 +33,7 @@ namespace vast::capture {
       public:
         explicit COcrTextSelectionController(QObject* parent = nullptr);
         ~COcrTextSelectionController() override = default;
+        Q_DISABLE_COPY_MOVE(COcrTextSelectionController)
 
         [[nodiscard]] bool isActive() const {
             return mActive;
@@ -74,20 +75,20 @@ namespace vast::capture {
             return mHoveredWordText;
         }
 
-        Q_INVOKABLE void         loadWords(const QVariantList& normalizedWords, int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QString& fullText);
-        Q_INVOKABLE void         clear();
-        Q_INVOKABLE void         clearTextSelection();
-        Q_INVOKABLE void         selectAll();
+        Q_INVOKABLE void loadWords(const QVariantList& normalizedWords, int selectionX, int selectionY, int selectionWidth, int selectionHeight, const QString& fullText);
+        Q_INVOKABLE void clear();
+        Q_INVOKABLE void clearTextSelection();
+        Q_INVOKABLE void selectAll();
 
-        Q_INVOKABLE void         pointerPress(int vx, int vy);
-        Q_INVOKABLE void         pointerMove(int vx, int vy);
-        Q_INVOKABLE void         pointerRelease(int vx, int vy);
-        Q_INVOKABLE void         pointerLeave();
-        Q_INVOKABLE void         doubleClick(int vx, int vy);
-        Q_INVOKABLE void         tripleClick(int vx, int vy);
+        Q_INVOKABLE void pointerPress(int vx, int vy);
+        Q_INVOKABLE void pointerMove(int vx, int vy);
+        Q_INVOKABLE void pointerRelease(int vx, int vy);
+        Q_INVOKABLE void pointerLeave();
+        Q_INVOKABLE void doubleClick(int vx, int vy);
+        Q_INVOKABLE void tripleClick(int vx, int vy);
 
-        Q_INVOKABLE bool         isPointOverWord(int vx, int vy) const;
-        Q_INVOKABLE QVariantList wordsForScreen(int screenX, int screenY, int screenWidth, int screenHeight) const;
+        [[nodiscard]] Q_INVOKABLE bool         isPointOverWord(int vx, int vy) const;
+        [[nodiscard]] Q_INVOKABLE QVariantList wordsForScreen(int screenX, int screenY, int screenWidth, int screenHeight) const;
 
       Q_SIGNALS:
         void stateChanged();

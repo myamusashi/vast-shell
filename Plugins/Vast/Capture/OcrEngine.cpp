@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <span>
 
 #include <qbytearray.h>
 #include <qcolor.h>
@@ -73,9 +74,9 @@ namespace vast::capture {
 
             std::uint64_t sum = 0;
             for (int y = 0; y < height; ++y) {
-                const uchar* row = gray.constScanLine(y);
-                for (int x = 0; x < width; ++x)
-                    sum += row[x];
+                const auto row = std::span<const uchar>(gray.constScanLine(y), static_cast<std::size_t>(width));
+                for (const uchar pixel : row)
+                    sum += pixel;
             }
 
             const std::uint64_t totalPixels = static_cast<std::uint64_t>(width) * static_cast<std::uint64_t>(height);
@@ -98,9 +99,9 @@ namespace vast::capture {
                 const int width  = gray.width();
                 const int height = gray.height();
                 for (int y = 0; y < height; ++y) {
-                    uchar* row = gray.scanLine(y);
-                    for (int x = 0; x < width; ++x)
-                        row[x] = static_cast<uchar>(255u - row[x]);
+                    const auto row = std::span<uchar>(gray.scanLine(y), static_cast<std::size_t>(width));
+                    for (uchar& pixel : row)
+                        pixel = static_cast<uchar>(255u - pixel);
                 }
             }
 
@@ -194,7 +195,7 @@ namespace vast::capture {
             return out;
         }
 
-        TessHandlePtr handle(TessBaseAPICreate());
+        const TessHandlePtr handle(TessBaseAPICreate());
         if (!handle) {
             out.errorMessage = QStringLiteral("Failed to allocate Tesseract OCR engine.");
             return out;
@@ -232,10 +233,10 @@ namespace vast::capture {
         const TessResultIterPtr iter(TessBaseAPIGetIterator(handle.get()));
         if (iter) {
             const TessPageIterator* pageIter = TessResultIteratorGetPageIteratorConst(iter.get());
-            const double            origW    = static_cast<double>(prep.originalSize.width());
-            const double            origH    = static_cast<double>(prep.originalSize.height());
+            const auto              origW    = static_cast<double>(prep.originalSize.width());
+            const auto              origH    = static_cast<double>(prep.originalSize.height());
             const double            scale    = prep.scaleFactor > 0.0 ? prep.scaleFactor : 1.0;
-            const double            pad      = static_cast<double>(prep.paddingPx);
+            const auto              pad      = static_cast<double>(prep.paddingPx);
 
             int                     lineIdx      = -1;
             int                     paragraphIdx = -1;

@@ -25,7 +25,7 @@ namespace vast::pinentry {
             if (dirPath.isEmpty())
                 return false;
 
-            QDir dir(dirPath);
+            const QDir dir(dirPath);
             if (!dir.exists() && !dir.mkpath(QStringLiteral(".")))
                 return false;
 
@@ -58,7 +58,7 @@ namespace vast::pinentry {
         ucred     cred{};
         socklen_t len = sizeof(cred);
         if (::getsockopt(socketDescriptor, SOL_SOCKET, SO_PEERCRED, &cred, &len) != 0)
-            return std::unexpected(QStringLiteral("SO_PEERCRED failed: %1").arg(QString::fromLocal8Bit(std::strerror(errno))));
+            return std::unexpected(QStringLiteral("SO_PEERCRED failed: %1").arg(qt_error_string(errno)));
 
         return cred.uid;
     }
@@ -235,7 +235,7 @@ namespace vast::pinentry {
         result.status    = EPromptStatus::Ok;
         result.pinUtf8   = pin.toUtf8();
         result.repeated  = repeated;
-        completeActivePrompt(std::move(result));
+        completeActivePrompt(result);
     }
 
     void CPinentryManager::confirmOk() {
@@ -245,7 +245,7 @@ namespace vast::pinentry {
         SPinentryResult result;
         result.requestId = mActivePrompt->request.requestId;
         result.status    = EPromptStatus::Ok;
-        completeActivePrompt(std::move(result));
+        completeActivePrompt(result);
     }
 
     void CPinentryManager::confirmNotOk() {
@@ -255,7 +255,7 @@ namespace vast::pinentry {
         SPinentryResult result;
         result.requestId = mActivePrompt->request.requestId;
         result.status    = EPromptStatus::NotConfirmed;
-        completeActivePrompt(std::move(result));
+        completeActivePrompt(result);
     }
 
     void CPinentryManager::cancel() {
@@ -265,7 +265,7 @@ namespace vast::pinentry {
         SPinentryResult result;
         result.requestId = mActivePrompt->request.requestId;
         result.status    = EPromptStatus::Canceled;
-        completeActivePrompt(std::move(result));
+        completeActivePrompt(result);
     }
 
     void CPinentryManager::requestQuality(const QString& pin) {
@@ -439,14 +439,14 @@ namespace vast::pinentry {
                 continue;
             }
 
-            mActivePrompt = std::move(next);
+            const auto& active = mActivePrompt.emplace(std::move(next));
             if (mQualityScore != 0) {
                 mQualityScore = 0;
                 Q_EMIT qualityScoreChanged();
             }
 
-            if (mActivePrompt->request.timeoutSeconds > 0)
-                mTimeoutTimer->start(mActivePrompt->request.timeoutSeconds * 1000);
+            if (active.request.timeoutSeconds > 0)
+                mTimeoutTimer->start(active.request.timeoutSeconds * 1000);
             else
                 mTimeoutTimer->stop();
 
@@ -456,7 +456,7 @@ namespace vast::pinentry {
         }
     }
 
-    void CPinentryManager::completeActivePrompt(SPinentryResult&& result) {
+    void CPinentryManager::completeActivePrompt(const SPinentryResult& result) {
         if (!mActivePrompt)
             return;
 
@@ -492,14 +492,14 @@ namespace vast::pinentry {
         auto frame = encodeFrame(object);
         if (!frame)
             return;
-        CScopedByteArrayWipe frameWipe(*frame);
+        const CScopedByteArrayWipe frameWipe(*frame);
         client->write(*frame);
         client->flush();
     }
 
     void CPinentryManager::abortAllPromptsLocked() {
         while (!mQueue.empty()) {
-            SPendingPrompt queued = std::move(mQueue.front());
+            const SPendingPrompt queued = std::move(mQueue.front());
             mQueue.pop_front();
             if (queued.socket == nullptr)
                 continue;
@@ -513,7 +513,7 @@ namespace vast::pinentry {
             SPinentryResult lockedResult;
             lockedResult.requestId = mActivePrompt->request.requestId;
             lockedResult.status    = EPromptStatus::Locked;
-            completeActivePrompt(std::move(lockedResult));
+            completeActivePrompt(lockedResult);
         }
     }
 
@@ -524,7 +524,7 @@ namespace vast::pinentry {
         SPinentryResult timeoutResult;
         timeoutResult.requestId = mActivePrompt->request.requestId;
         timeoutResult.status    = EPromptStatus::Timeout;
-        completeActivePrompt(std::move(timeoutResult));
+        completeActivePrompt(timeoutResult);
     }
 
 } // namespace vast::pinentry

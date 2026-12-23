@@ -11,15 +11,18 @@ namespace vast {
 
     namespace {
 
-        constexpr int    MIN_POLL_INTERVAL_MS   = 500;
-        constexpr int    WARMUP_SAMPLE_DELAY_MS = 500;
-        constexpr int    POST_ACTION_REFRESH_MS = 200;
+        constexpr int                   MIN_POLL_INTERVAL_MS   = 500;
+        constexpr int                   WARMUP_SAMPLE_DELAY_MS = 500;
+        constexpr int                   POST_ACTION_REFRESH_MS = 200;
 
-        const QList<int> CHANGED_PROCESS_ROLES{
-            ProcessModel::PidRole,         ProcessModel::ProgramNameRole,     ProcessModel::CommandRole,          ProcessModel::UserRole,
-            ProcessModel::StateRole,       ProcessModel::ThreadsRole,         ProcessModel::CpuPercentRole,       ProcessModel::CpuFormattedRole,
-            ProcessModel::MemoryBytesRole, ProcessModel::MemoryFormattedRole, ProcessModel::TimeCentisecondsRole, ProcessModel::TimePlusRole,
-        };
+        [[nodiscard]] const QList<int>& changedProcessRoles() {
+            static const QList<int> roles{
+                ProcessModel::PidRole,         ProcessModel::ProgramNameRole,     ProcessModel::CommandRole,          ProcessModel::UserRole,
+                ProcessModel::StateRole,       ProcessModel::ThreadsRole,         ProcessModel::CpuPercentRole,       ProcessModel::CpuFormattedRole,
+                ProcessModel::MemoryBytesRole, ProcessModel::MemoryFormattedRole, ProcessModel::TimeCentisecondsRole, ProcessModel::TimePlusRole,
+            };
+            return roles;
+        }
 
         [[nodiscard]] bool defaultDescendingFor(ProcessModel::SortColumn column) noexcept {
             switch (column) {
@@ -210,7 +213,7 @@ namespace vast {
     QVariantMap ProcessModel::findByPid(int pid) const {
         if (pid <= 0)
             return {};
-        for (const auto& entry : mAllProcesses) {
+        for (const auto& entry : std::as_const(mAllProcesses)) {
             if (entry.pid == pid)
                 return entryToVariantMap(entry);
         }
@@ -263,7 +266,7 @@ namespace vast {
         }
     }
 
-    void ProcessModel::applySnapshot(sysusage::SProcessSnapshot&& snapshot) {
+    void ProcessModel::applySnapshot(sysusage::SProcessSnapshot snapshot) {
         mCollectionInFlight = false;
         mCollectorState     = std::move(snapshot.nextState);
         mAllProcesses       = std::move(snapshot.processes);
@@ -306,7 +309,7 @@ namespace vast {
 
         QList<sysusage::SProcessEntry> nextVisible;
         nextVisible.reserve(mAllProcesses.size());
-        for (const auto& entry : mAllProcesses) {
+        for (const auto& entry : std::as_const(mAllProcesses)) {
             if (matchesFilter(entry, trimmedQuery))
                 nextVisible.append(entry);
         }
@@ -360,7 +363,7 @@ namespace vast {
                 continue;
             mVisibleProcesses[row] = nextVisible.at(row);
             const auto modelIndex  = index(static_cast<int>(row));
-            Q_EMIT dataChanged(modelIndex, modelIndex, CHANGED_PROCESS_ROLES);
+            Q_EMIT dataChanged(modelIndex, modelIndex, changedProcessRoles());
         }
 
         if (newSize > oldSize) {

@@ -33,6 +33,7 @@ namespace vast::capture {
       public:
         explicit COcrLanguageManager(QObject* parent = nullptr);
         ~COcrLanguageManager() override;
+        Q_DISABLE_COPY_MOVE(COcrLanguageManager)
 
         [[nodiscard]] QVariantList languages() const {
             return mLanguages;
@@ -53,14 +54,14 @@ namespace vast::capture {
         static void                  pruneDanglingSymlinks(const QString& userDir);
 
         // C++ test helpers (not exposed to QML).
-        void                setDirectoriesForTesting(const QString& userDir, const QStringList& systemDirs);
-        void                setDownloadBaseUrlForTesting(const QString& baseUrl);
+        void                              setDirectoriesForTesting(const QString& userDir, const QStringList& systemDirs);
+        void                              setDownloadBaseUrlForTesting(const QString& baseUrl);
 
-        Q_INVOKABLE void    refresh();
-        Q_INVOKABLE void    downloadLanguage(const QString& code);
-        Q_INVOKABLE void    cancelDownload(const QString& code);
-        Q_INVOKABLE bool    removeLanguage(const QString& code);
-        Q_INVOKABLE QString resolveTessdataDirFor(const QStringList& codes) const;
+        Q_INVOKABLE void                  refresh();
+        Q_INVOKABLE void                  downloadLanguage(const QString& code);
+        Q_INVOKABLE void                  cancelDownload(const QString& code);
+        Q_INVOKABLE bool                  removeLanguage(const QString& code);
+        [[nodiscard]] Q_INVOKABLE QString resolveTessdataDirFor(const QStringList& codes) const;
 
       Q_SIGNALS:
         void languagesChanged();

@@ -148,7 +148,7 @@ namespace vast {
         }
 
         Q_INVOKABLE void                      refresh();
-        Q_INVOKABLE void                      toggleSort(SortColumn column);
+        Q_INVOKABLE void                      toggleSort(vast::ProcessModel::SortColumn column);
         Q_INVOKABLE void                      clearSelection();
         [[nodiscard]] Q_INVOKABLE QVariantMap get(int row) const;
         [[nodiscard]] Q_INVOKABLE QVariantMap findByPid(int pid) const;
@@ -196,7 +196,7 @@ namespace vast {
         QList<sysusage::SProcessEntry>   mVisibleProcesses;
 
         void                             updateTimerState();
-        void                             applySnapshot(sysusage::SProcessSnapshot&& snapshot);
+        void                             applySnapshot(sysusage::SProcessSnapshot snapshot);
         void                             rebuildVisibleRows();
         void                             syncSelectedProcess();
         [[nodiscard]] bool               matchesFilter(const sysusage::SProcessEntry& entry, const QString& trimmedQuery) const;
