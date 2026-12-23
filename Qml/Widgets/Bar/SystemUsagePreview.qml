@@ -9,13 +9,17 @@ import qs.Services.Bar
 BarPopoverDrawer {
     id: root
 
-    boardHeight: BarPanelSizing.systemUsagePreviewHeight(root.monitor.height - root.barBottom - root.shadowPadding - GlobalStates.reservedBottomSpace)
+    readonly property real maxAvailableHeight: root.monitor.height - root.barBottom - root.shadowPadding - GlobalStates.reservedBottomSpace
+
+    boardHeight: BarPanelSizing.systemUsagePreviewHeight(root.maxAvailableHeight)
     boardWidth: BarPanelSizing.systemUsagePreviewWidth(root.monitor.width - 96)
     canShow: !GlobalStates.isSystemMonitorOpen && root.boardHeight > 0 && root.boardWidth > 0
     cutoutId: "systemUsagePreview"
-    windowHeight: root.boardHeight + root.shadowPadding
+    windowHeight: BarPanelSizing.systemUsagePreviewMaxHeight(root.maxAvailableHeight) + root.shadowPadding
     content: Component {
 
-        SystemUsagePreviewContent {}
+        SystemUsagePreviewContent {
+            active: root.showing
+        }
     }
 }

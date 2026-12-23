@@ -10,6 +10,7 @@ import qs.Services.Theme
 Rectangle {
     id: graph
 
+    property bool  active: GlobalStates.isSystemMonitorOpen
     property color fillColor: Qt.alpha(ColorsService.m3Colors.m3Green, 0.22)
     property color gridColor: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.35)
     property real  gridLines: 4
@@ -47,23 +48,17 @@ Rectangle {
     color: ColorsService.m3Colors.m3SurfaceContainer
     radius: Appearance.rounding.small
     Component.onCompleted: syncUniforms()
+    onActiveChanged: {
+        if (graph.visible && graph.active)
+            syncUniforms();
+    }
     onSamplesChanged: {
-        if (graph.visible && GlobalStates.isSystemMonitorOpen)
+        if (graph.visible && graph.active)
             syncUniforms();
     }
     onVisibleChanged: {
-        if (visible && GlobalStates.isSystemMonitorOpen)
+        if (visible && graph.active)
             syncUniforms();
-    }
-
-    Connections {
-
-        function onIsSystemMonitorOpenChanged(): void {
-            if (GlobalStates.isSystemMonitorOpen && graph.visible)
-                graph.syncUniforms();
-        }
-
-        target: GlobalStates
     }
 
     ShaderEffect {

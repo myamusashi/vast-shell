@@ -11,6 +11,7 @@ StyledRect {
     required property real value
 
     property alias         circleColor: indicatorEffect.activeColor
+    property alias         strokeWidth: indicatorEffect.strokeWidth
     property alias         text: styledText.text
     property real          textPadding: 20
     property alias         textSize: styledText.font.pixelSize
@@ -33,6 +34,11 @@ StyledRect {
         anchors.fill: parent
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/arcGauge.frag.qsb"
+        Behavior on progress {
+            NAnim {
+                duration: Appearance.animations.durations.normal
+            }
+        }
     }
 
     StyledText {

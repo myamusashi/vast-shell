@@ -15,11 +15,14 @@ CpuUsageGraph {
     required property int frequencyMegahertz
     required property int usagePercent
 
+    property bool         compact: false
+
     border.color: hoverHandler.hovered ? ColorsService.m3Colors.m3Green : ColorsService.m3Colors.m3OutlineVariant
     fillColor: Qt.alpha(ColorsService.m3Colors.m3Green, 0.24)
-    gridLines: 3
+    gridLines: root.compact ? 2 : 3
     lineColor: ColorsService.m3Colors.m3Green
-    lineWidth: 1.8
+    lineWidth: root.compact ? 1.5 : 1.8
+    radius: root.compact ? Math.max(6, Appearance.rounding.small - 4) : Appearance.rounding.small
     Behavior on border.color {
         CAnim {}
     }
@@ -36,17 +39,17 @@ CpuUsageGraph {
             right: parent.right
             rightMargin: Appearance.margin.small
             top: parent.top
-            topMargin: Appearance.margin.smaller
+            topMargin: root.compact ? 3 : Appearance.margin.smaller
         }
 
-        spacing: Appearance.spacing.smaller
+        spacing: root.compact ? 2 : Appearance.spacing.smaller
         z: 1
 
         StyledText {
             color: ColorsService.m3Colors.m3OnSurfaceVariant
-            font.pixelSize: Appearance.fonts.size.small
+            font.pixelSize: root.compact ? Math.max(9, Appearance.fonts.size.small - 2) : Appearance.fonts.size.small
             font.weight: Font.Medium
-            text: qsTr("CPU %1").arg(root.coreId)
+            text: root.compact ? qsTr("C%1").arg(root.coreId) : qsTr("CPU %1").arg(root.coreId)
         }
 
         Item {
@@ -56,7 +59,7 @@ CpuUsageGraph {
         StyledText {
             color: root.usagePercent > 0 ? ColorsService.m3Colors.m3OnSurface : ColorsService.m3Colors.m3OnSurfaceVariant
             font.family: Fonts.mono
-            font.pixelSize: Appearance.fonts.size.small
+            font.pixelSize: root.compact ? Math.max(9, Appearance.fonts.size.small - 2) : Appearance.fonts.size.small
             font.weight: Font.DemiBold
             text: `${root.usagePercent}%`
         }
@@ -75,7 +78,7 @@ CpuUsageGraph {
         implicitHeight: frequencyText.implicitHeight + 2
         implicitWidth: frequencyText.implicitWidth + 8
         radius: Appearance.rounding.small
-        visible: root.frequencyMegahertz > 0
+        visible: !root.compact && root.frequencyMegahertz > 0
         z: 1
 
         StyledText {

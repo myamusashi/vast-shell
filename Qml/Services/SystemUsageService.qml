@@ -27,11 +27,13 @@ Singleton {
         }
         return devices;
     }
+    readonly property bool   detailedRunning: GlobalStates.isSystemMonitorOpen || root.detailedConsumerCount > 0
     readonly property var    ethernetDevice: Networking.devices.values.find(device => device.type === DeviceType.Wired) ?? null
     readonly property string statusWiredInterface: ethernetDevice?.connected === true ? "connected" : "disconnected"
     readonly property string wiredInterface: ethernetDevice?.name ?? ""
     readonly property int    wiredLinkSpeed: ethernetDevice?.linkSpeed ?? 0
 
+    property int             detailedConsumerCount: 0
     property int             summaryConsumerCount: 0
 
     // Hardware & OS Info
@@ -116,7 +118,7 @@ Singleton {
     Binding {
         target: SystemUsageMonitor
         property: "running"
-        value: GlobalStates.isSettingsOpen || GlobalStates.isSystemMonitorOpen
+        value: GlobalStates.isSettingsOpen || root.detailedRunning
     }
 
     Binding {

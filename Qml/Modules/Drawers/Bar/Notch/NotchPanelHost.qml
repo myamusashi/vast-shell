@@ -173,6 +173,7 @@ Item {
         slotHeight: root.metrics.panelHeightFor("systemUsage")
         slotWidth: root.metrics.panelWidthFor("systemUsage")
         sourceComponent: SystemUsagePreviewContent {
+            active: root.controller.activePanel === "systemUsage"
             anchors.fill: parent
         }
     }
