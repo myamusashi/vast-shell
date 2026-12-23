@@ -17,17 +17,35 @@ ColumnLayout {
     id: root
 
     readonly property real maxCoreFrequencyMHz: {
+        void root.coreFrequencyRevision;
         let peak    = 3000;
-        const cores = SystemUsageService.cpuCores ?? [];
-        for (let index = 0; index < cores.length; index++) {
-            if (cores[index].freqMHz > peak)
-                peak = cores[index].freqMHz;
+        const cores = SystemUsageService.cpuCores;
+        const count = cores?.count ?? 0;
+        for (let index = 0; index < count; index++) {
+            const frequency = cores.get(index)?.freqMHz ?? 0;
+            if (frequency > peak)
+                peak = frequency;
         }
         return peak;
     }
 
+    property int           coreFrequencyRevision: 0
+
     Layout.fillWidth: true
     spacing: Appearance.spacing.large
+
+    Connections {
+
+        function onDataChanged(): void {
+            root.coreFrequencyRevision++;
+        }
+
+        function onModelReset(): void {
+            root.coreFrequencyRevision++;
+        }
+
+        target: SystemUsageService.cpuCores
+    }
 
     MonitorCard {
         title: qsTr("CPU & Thermals")
@@ -52,7 +70,7 @@ ColumnLayout {
                 StyledText {
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.small
-                    text: qsTr("%1 logical cores").arg((SystemUsageService.cpuCores ?? []).length)
+                    text: qsTr("%1 logical cores").arg(SystemUsageService.cpuCores?.count ?? 0)
                 }
             }
 
