@@ -5,6 +5,7 @@ import QtQuick.Layouts
 
 import qs.Components.Base
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services.Theme
 
 Item {
@@ -18,13 +19,14 @@ Item {
         return maxWidth;
     }
 
+    property bool          compact: false
     property int           currentIndex: 0
     property bool          fillWidth: false
     property var           model: []
     property var           reportedSegmentWidths: []
     property color         selectedColor: ColorsService.m3Colors.m3SecondaryContainer
     property color         selectedContentColor: ColorsService.m3Colors.m3OnSecondaryContainer
-    property int           textSize: Appearance.fonts.size.normal
+    property int           textSize: compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
     property color         unselectedColor: ColorsService.m3Colors.m3SurfaceContainerHigh
     property color         unselectedContentColor: ColorsService.m3Colors.m3OnSurfaceVariant
 
@@ -38,7 +40,7 @@ Item {
         reportedSegmentWidths = widths;
     }
 
-    implicitHeight: 32
+    implicitHeight: compact ? 30 : 32
     implicitWidth: segmentRow.implicitWidth
     opacity: enabled ? 1 : 0.38
 
@@ -58,28 +60,29 @@ Item {
     component Segment: Item {
         id: segment
 
-        required property int    index
-        required property var    modelData
+        required property int      index
+        required property var      modelData
 
-        readonly property color  contentColor: isSelected ? root.selectedContentColor : root.unselectedContentColor
-        readonly property bool   isFirst: index === 0
-        readonly property bool   isLast: index === root.model.length - 1
-        readonly property bool   isSelected: root.currentIndex === index
-        readonly property string label: typeof modelData === "string" ? modelData : (modelData.label ?? "")
-        readonly property real   preferredWidth: contentRow.implicitWidth + 32
-        readonly property string segmentIconName: typeof modelData === "string" ? "" : (modelData.icon ?? "")
-        readonly property real   targetInnerRadius: isSelected ? height * 0.5 : pressed ? 4 : 8
+        readonly property color    contentColor: isSelected ? root.selectedContentColor : root.unselectedContentColor
+        readonly property bool     isFirst: index === 0
+        readonly property bool     isLast: index === root.model.length - 1
+        readonly property bool     isSelected: root.currentIndex === index
+        readonly property string   label: typeof modelData === "string" ? modelData : (modelData.label ?? "")
+        readonly property real     preferredWidth: contentRow.implicitWidth + (root.compact ? 22 : 32)
+        readonly property string   segmentIconName: typeof modelData === "string" ? "" : (modelData.icon ?? "")
+        readonly property IconPair segmentThemedIcon: typeof modelData === "string" ? null : (modelData.themedIcon ?? null)
+        readonly property real     targetInnerRadius: isSelected ? height * 0.5 : pressed ? 4 : 8
 
-        property bool            hovered: segmentHoverHandler.hovered
-        property bool            pressed: segmentTapHandler.pressed
+        property bool              hovered: segmentHoverHandler.hovered
+        property bool              pressed: segmentTapHandler.pressed
 
-        function                 moveFocus(delta) {
+        function                   moveFocus(delta) {
             const target = segmentRepeater.itemAt(index + delta);
             if (target)
                 target.forceActiveFocus();
         }
 
-        function                 select() {
+        function                   select() {
             if (!root.enabled)
                 return;
             root.clicked(index);
@@ -164,14 +167,15 @@ Item {
             id: contentRow
 
             anchors.centerIn: parent
-            spacing: 8
+            spacing: root.compact ? 5 : 8
             width: Math.min(implicitWidth, Math.max(0, parent.width - 16))
 
             Icon {
                 color: segment.contentColor
-                font.pixelSize: Math.round(Appearance.fonts.size.large * 1.2)
+                font.pixelSize: root.compact ? Appearance.fonts.size.large : Math.round(Appearance.fonts.size.large * 1.2)
                 icon: segment.segmentIconName
-                visible: segment.segmentIconName !== ""
+                themedIcon: segment.segmentThemedIcon
+                visible: segment.segmentThemedIcon !== null || segment.segmentIconName !== ""
                 Behavior on color {
                     CAnim {}
                 }

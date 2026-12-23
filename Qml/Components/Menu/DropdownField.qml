@@ -13,6 +13,7 @@ Item {
 
     readonly property string displayText: ModelAdapter.displayText(model, currentIndex, textRole, placeholderText)
 
+    property bool            compact: false
     property int             currentIndex: -1
     property var             currentValue: null
     property var             disabledLabel: model => qsTr("N/A")
@@ -34,7 +35,7 @@ Item {
             currentIndex = index;
     }
 
-    implicitHeight: 48
+    implicitHeight: compact ? 30 : 48
     implicitWidth: 280
     Component.onCompleted: syncIndex()
     onCurrentValueChanged: syncIndex()
@@ -48,11 +49,11 @@ Item {
         border.color: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.5)
         border.width: 1
         color: ColorsService.m3Colors.m3Surface
-        radius: Appearance.rounding.normal
+        radius: root.compact ? 8 : Appearance.rounding.normal
     }
 
     RippleMouseArea {
-        layerRadius: Appearance.rounding.large
+        layerRadius: root.compact ? 8 : Appearance.rounding.large
         onClicked: {
             if (dropdownMenu.opened)
                 dropdownMenu.close();
@@ -63,8 +64,8 @@ Item {
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: Appearance.margin.normal
-            anchors.rightMargin: Appearance.margin.normal
+            anchors.leftMargin: root.compact ? Appearance.margin.smaller : Appearance.margin.normal
+            anchors.rightMargin: root.compact ? Appearance.margin.smaller : Appearance.margin.normal
             spacing: Appearance.spacing.small
 
             StyledText {
@@ -72,15 +73,15 @@ Item {
                 Layout.fillWidth: true
                 color: root.currentIndex < 0 ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3OnSurface
                 elide: Text.ElideRight
-                font.pixelSize: Appearance.fonts.size.normal
+                font.pixelSize: root.compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
                 font.weight: Font.Medium
                 text: root.displayText
             }
 
             Item {
                 Layout.alignment: Qt.AlignCenter
-                Layout.preferredHeight: 24
-                Layout.preferredWidth: 24
+                Layout.preferredHeight: root.compact ? 18 : 24
+                Layout.preferredWidth: root.compact ? 18 : 24
                 rotation: dropdownMenu.opened ? 180 : 0
                 transformOrigin: Item.Center
                 Behavior on rotation {
@@ -90,7 +91,7 @@ Item {
                 Icon {
                     anchors.centerIn: parent
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
-                    font.pixelSize: Appearance.fonts.size.extraLarge
+                    font.pixelSize: root.compact ? Appearance.fonts.size.larger : Appearance.fonts.size.extraLarge
                     horizontalAlignment: Text.AlignHCenter
                     themedIcon: IconMap.keyboardArrowDown
                 }

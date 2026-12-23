@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Components.Base
 import qs.Services.Theme
 
@@ -15,8 +16,8 @@ TextField {
     readonly property real          containerHeight: compact ? 32 : 56
     readonly property bool          counterVisible: showCharacterCounter && maximumLength < 32767
     readonly property bool          hasError: errorText.length > 0
-    readonly property bool          hasLeadingIcon: leadingIcon.name !== ""
-    readonly property bool          hasTrailingIcon: trailingIcon.name !== ""
+    readonly property bool          hasLeadingIcon: leadingIcon.themedIcon !== null || leadingIcon.name !== ""
+    readonly property bool          hasTrailingIcon: trailingIcon.themedIcon !== null || trailingIcon.name !== ""
     readonly property real          horizontalPadding: compact ? Appearance.padding.normal : Appearance.padding.large
     readonly property real          iconInset: compact ? Appearance.margin.small : Appearance.margin.larger
     readonly property real          iconSize: compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.5 // 24px
@@ -129,6 +130,7 @@ TextField {
         height: root.iconSize
         sourceComponent: Icon {
             icon: root.leadingIcon.name
+            themedIcon: root.leadingIcon.themedIcon
             color: root.leadingIcon.iconColor
             font.pixelSize: root.leadingIcon.size
         }
@@ -142,6 +144,7 @@ TextField {
         height: root.iconSize
         sourceComponent: Icon {
             icon: root.trailingIcon.name
+            themedIcon: root.trailingIcon.themedIcon
             color: root.trailingIcon.iconColor
             font.pixelSize: root.trailingIcon.size
         }
@@ -228,8 +231,9 @@ TextField {
     }
 
     component IconComponent: QtObject {
-        property color  iconColor: ColorsService.m3Colors.m3OnPrimary
-        property string name: ""
-        property double size: Appearance.fonts.size.extraLarge
+        property color    iconColor: ColorsService.m3Colors.m3OnPrimary
+        property string   name: ""
+        property double   size: Appearance.fonts.size.extraLarge
+        property IconPair themedIcon: null
     }
 }

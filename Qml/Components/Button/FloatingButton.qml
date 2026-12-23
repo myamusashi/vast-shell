@@ -8,14 +8,15 @@ import AnotherRipple
 import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services.Theme
 
 Item {
     id: root
 
-    readonly property int   actionButtonIconSize: size === "small" ? 16 : size === "large" ? 36 : 24
-    readonly property int   actionButtonRadius: size === "small" ? 12 : size === "regular" ? 12 : size === "large" ? 28 : 16
-    readonly property int   actionButtonSize: size === "small" ? 32 : size === "regular" ? 40 : size === "large" ? 96 : 56
+    readonly property int   actionButtonIconSize: size === "compact" ? 16 : size === "small" ? 16 : size === "large" ? 36 : 24
+    readonly property int   actionButtonRadius: size === "compact" ? 8 : size === "small" ? 12 : size === "regular" ? 12 : size === "large" ? 28 : 16
+    readonly property int   actionButtonSize: size === "compact" ? 30 : size === "small" ? 32 : size === "regular" ? 40 : size === "large" ? 96 : 56
     readonly property color backgroundColor: isInteractive || color.a === 0 ? color : Qt.alpha(color, 0.12)
     readonly property bool  isInteractive: enabled && buttonEnabled
     readonly property bool  keyboardFocused: activeFocus
@@ -24,6 +25,7 @@ Item {
     property bool           buttonEnabled: true
     property color          color: ColorsService.m3Colors.m3PrimaryContainer
     property string         disabledTooltipText: ""
+    property bool           elevated: size !== "compact"
     property bool           hovered: hoverHandler.hovered
     property IconComponent  icon: IconComponent {}
     property bool           pressed: tapHandler.pressed
@@ -105,7 +107,7 @@ Item {
     Elevation {
         level: root.hovered && !root.pressed ? 4 : 3
         radius: background.radius
-        visible: root.backgroundColor.a > 0 && root.isInteractive
+        visible: root.elevated && root.backgroundColor.a > 0 && root.isInteractive
     }
 
     ClippingRectangle {
@@ -170,6 +172,7 @@ Item {
         color: root.icon.color
         font.pixelSize: root.icon.size
         icon: root.icon.name
+        themedIcon: root.icon.themedIcon
         RotationAnimator on rotation {
             duration: Appearance.animations.durations.extraLarge
             easing.type: Easing.Linear
@@ -201,8 +204,9 @@ Item {
     }
 
     component IconComponent: QtObject {
-        property color  color: ColorsService.m3Colors.m3OnPrimaryContainer
-        property string name: ""
-        property int    size: root.actionButtonIconSize
+        property color    color: ColorsService.m3Colors.m3OnPrimaryContainer
+        property string   name: ""
+        property int      size: root.actionButtonIconSize
+        property IconPair themedIcon: null
     }
 }

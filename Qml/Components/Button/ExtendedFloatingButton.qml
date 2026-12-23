@@ -6,6 +6,7 @@ import AnotherRipple
 import Vast.Color
 
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Components.Base
 import qs.Services.Theme
 
@@ -13,28 +14,30 @@ Item {
     id: root
 
     readonly property color backgroundColor: enabled || color.a === 0 ? color : Qt.alpha(color, 0.12)
+    readonly property bool  hasIcon: icon.themedIcon !== null || icon.name !== ""
     readonly property bool  keyboardFocused: activeFocus
 
     property alias          backgroundRadius: background.radius
     property color          color: ColorsService.m3Colors.m3Primary
+    property bool           compact: false
     property bool           hovered: hoverHandler.hovered
     property IconComponent  icon: IconComponent {}
     property bool           keyboardFocusable: true
     property bool           outlined: false
-    property int            paddingBottom: 10
-    property int            paddingLeft: icon.name !== "" ? 16 : 24
-    property int            paddingRight: 24
-    property int            paddingTop: 10
+    property int            paddingBottom: compact ? 4 : 10
+    property int            paddingLeft: compact ? (hasIcon ? 10 : 12) : (hasIcon ? 16 : 24)
+    property int            paddingRight: compact ? 12 : 24
+    property int            paddingTop: compact ? 4 : 10
     property bool           pressed: tapHandler.pressed
     property color          rippleColor: ColorsService.m3Colors.m3OnPrimary
-    property int            spacing: 8
+    property int            spacing: compact ? 5 : 8
     property string         text: ""
     property color          textColor: ColorsService.m3Colors.m3OnPrimary
-    property int            textSize: Appearance.fonts.size.normal
+    property int            textSize: compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
 
     signal                  clicked
 
-    implicitHeight: 40
+    implicitHeight: compact ? 30 : 40
     implicitWidth: contentRow.implicitWidth + paddingLeft + paddingRight
 
     // qmllint disable
@@ -115,7 +118,7 @@ Item {
         border.color: root.outlined ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, root.enabled ? 1.0 : 0.38) : "transparent"
         border.width: root.outlined ? 1 : 0
         color: root.outlined ? "transparent" : root.backgroundColor
-        radius: Appearance.rounding.normal
+        radius: root.compact ? 8 : Appearance.rounding.normal
         transformOrigin: Item.Center
 
         SimpleRipple {
@@ -183,7 +186,8 @@ Item {
 
             font.pixelSize: root.icon.size
             icon: root.icon.name
-            visible: root.icon.name !== ""
+            themedIcon: root.icon.themedIcon
+            visible: root.hasIcon
             onColorBlendProgressChanged: {
                 if (!colorBlending)
                     return;
@@ -278,8 +282,9 @@ Item {
     }
 
     component IconComponent: QtObject {
-        property color  color: ColorsService.m3Colors.m3OnSurface
-        property string name: ""
-        property int    size: Appearance.fonts.size.large * 1.2
+        property color    color: ColorsService.m3Colors.m3OnSurface
+        property string   name: ""
+        property int      size: root.compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.2
+        property IconPair themedIcon: null
     }
 }
