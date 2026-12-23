@@ -632,6 +632,10 @@ Singleton {
         material: "settings_ethernet"
         phosphor: "network"
     }
+    readonly property IconPair showChart: IconPair {
+        material: "show_chart"
+        phosphor: "chart-line"
+    }
     readonly property IconPair shuffle: IconPair {
         material: "shuffle"
         phosphor: "shuffle"

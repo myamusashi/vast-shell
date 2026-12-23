@@ -11,6 +11,7 @@ Rectangle {
     id: root
 
     default property alias content: contentLayout.data
+    property alias         headerTrailing: headerTrailingRow.data
     property bool          showTitle: true
     property alias         title: titleText.text
 
@@ -38,13 +39,32 @@ Rectangle {
             top: parent.top
         }
 
-        StyledText {
-            id: titleText
+        RowLayout {
+            id: headerRow
 
-            color: ColorsService.m3Colors.m3Primary
-            font.pixelSize: Appearance.fonts.size.large
-            font.weight: Font.DemiBold
-            visible: root.showTitle && text !== ""
+            Layout.fillWidth: true
+            spacing: Appearance.spacing.normal
+            visible: (root.showTitle && titleText.text !== "") || headerTrailingRow.children.length > 0
+
+            StyledText {
+                id: titleText
+
+                Layout.alignment: Qt.AlignVCenter
+                Layout.fillWidth: true
+                color: ColorsService.m3Colors.m3Primary
+                elide: Text.ElideRight
+                font.pixelSize: Appearance.fonts.size.large
+                font.weight: Font.DemiBold
+                visible: root.showTitle && text !== ""
+            }
+
+            RowLayout {
+                id: headerTrailingRow
+
+                Layout.alignment: Qt.AlignVCenter
+                spacing: Appearance.spacing.small
+                visible: children.length > 0
+            }
         }
 
         ColumnLayout {

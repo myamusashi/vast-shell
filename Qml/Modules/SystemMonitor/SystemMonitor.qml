@@ -19,6 +19,7 @@ import "./Tabs"
 LazyLoader {
     id: monitorLoader
 
+    property int  computeGraphMode: 0
     property int  currentTab: 0
     property real railScrollPosition: 0
 
@@ -141,7 +142,10 @@ LazyLoader {
                         width: parent.width
 
                         ComputeTab {
+                            graphMode: monitorLoader.computeGraphMode
+                            refreshTrigger: monitorWindow.refreshCounter
                             visible: monitorLoader.currentTab === 0
+                            onGraphModeSelected: mode => monitorLoader.computeGraphMode = mode
                         }
 
                         TabLoader {
