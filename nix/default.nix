@@ -24,13 +24,14 @@
 }: let
     app2unit = callPackage ./packages/app2unit.nix {};
     vastPlugin = callPackage ./plugins/vastPlugin.nix {};
-    vast-share-picker = runCommand "vast-share-picker-${version}" {
-        nativeBuildInputs = [makeWrapper];
-    } ''
-        install -Dm755 ${vastPlugin}/bin/vast-share-picker $out/libexec/vast-share-picker
-        makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
-            --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
-    '';
+    vast-share-picker =
+        runCommand "vast-share-picker-${version}" {
+            nativeBuildInputs = [makeWrapper];
+        } ''
+            install -Dm755 ${vastPlugin}/bin/vast-share-picker $out/libexec/vast-share-picker
+            makeWrapper $out/libexec/vast-share-picker $out/bin/vast-share-picker \
+                --prefix QT_PLUGIN_PATH : "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+        '';
     vastctl = callPackage ./packages/vastctl.nix {};
     quickshell = callPackage ./packages/quickshell.nix {};
     m3Shapes-pkgs = m3Shapes.packages.${stdenv.hostPlatform.system}.default;
@@ -157,6 +158,27 @@
                 --prefix QT_PLUGIN_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
                 --suffix PATH : /run/current-system/sw/bin \
+
+            mkdir -p "$out/share/applications"
+            installDesktopLauncher() {
+                local desktopId="$1" name="$2" target="$3" categories="$4"
+                cat > "$out/share/applications/$desktopId.desktop" <<EOF
+            [Desktop Entry]
+            Type=Application
+            Name=$name
+            Exec=$out/bin/qs ipc --path $out/share/quickshell/Qml call $target open
+            Icon=org.quickshell
+            Terminal=false
+            StartupNotify=false
+            Categories=$categories
+            EOF
+            }
+
+            installDesktopLauncher vast-shell-settings "Vast Shell Settings" settings "Settings;DesktopSettings;"
+            installDesktopLauncher vast-shell-system-monitor "System Monitor" systemMonitor "System;Monitor;"
+
+            install -Dm644 ${quickshell}/share/icons/hicolor/scalable/apps/org.quickshell.svg \
+                "$out/share/icons/hicolor/scalable/apps/org.quickshell.svg"
 
             mkdir -p $out/${qt6.qtbase.qtQmlPrefix}
             if [ -d "${m3Shapes-pkgs}/${qt6.qtbase.qtQmlPrefix}" ]; then
