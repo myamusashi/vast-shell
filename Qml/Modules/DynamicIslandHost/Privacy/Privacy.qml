@@ -13,6 +13,14 @@ Scope {
     readonly property bool isPrivacyNodesEnabled: Configs.privacy.enablePrivacyIndicator && Configs.privacy.enablePrivacyIndicatorOnDynamicIsland
 
     Component {
+        id: cameraContent
+
+        PrivacyIslandContent {
+            kind: "camera"
+        }
+    }
+
+    Component {
         id: screenshareContent
 
         PrivacyIslandContent {
@@ -34,6 +42,12 @@ Scope {
         PrivacyIslandContent {
             kind: "audioOut"
         }
+    }
+
+    IslandHost {
+        content: root.isPrivacyNodesEnabled ? cameraContent : null
+        propertyName: root.isPrivacyNodesEnabled ? "cameraContent" : ""
+        service: root.isPrivacyNodesEnabled ? PrivacyService : null
     }
 
     IslandHost {

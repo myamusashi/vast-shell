@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Core.Configs
 import qs.Widgets.Bar
 import qs.Widgets.Bar.Tray
 import qs.Components.Drawer
@@ -63,6 +62,8 @@ RowLayout {
 
     PrivacyWidget {
         Layout.alignment: Qt.AlignVCenter
-        visible: Configs.privacy.enablePrivacyIndicator
+        monitor: root.monitor
+        notchController: root.notchController
+        screenBorder: root.screenBorder
     }
 }

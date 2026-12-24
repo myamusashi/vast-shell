@@ -141,6 +141,7 @@ Item {
         parentHoleHeight: root.parentHoleHeight
         parentHoleWidth: root.parentHoleWidth
         parentLeftInset: root.parentLeftInset
+        privacyContentHeight: panelHost.privacyContentHeight
         trayContentHeight: panelHost.trayContentHeight
         workspaceBoardHeight: panelHost.workspaceBoardHeight
         workspaceBoardWidth: panelHost.workspaceBoardWidth

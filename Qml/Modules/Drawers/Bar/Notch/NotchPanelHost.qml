@@ -10,6 +10,7 @@ import qs.Services.Bar
 import qs.Widgets.Bar
 import qs.Widgets.Bar.Audio
 import qs.Widgets.Bar.Mpris
+import qs.Widgets.Bar.Privacy
 import qs.Widgets.Bar.Record
 import qs.Widgets.Bar.Tray
 import qs.Widgets.Bar.Workspace
@@ -24,12 +25,13 @@ Item {
     required property var  metrics
 
     readonly property real notifContentHeight: notifSlot.loaderItem ? notifSlot.loaderItem.contentHeight : 0 // qmllint disable missing-property
+    readonly property real privacyContentHeight: privacySlot.loaderItem ? privacySlot.loaderItem.contentHeight : 0 // qmllint disable missing-property
     readonly property real trayContentHeight: traySlot.loaderItem ? traySlot.loaderItem.contentHeight : 0 // qmllint disable missing-property
     readonly property real workspaceBoardHeight: workspaceState.boardHeight
     readonly property real workspaceBoardWidth: workspaceState.boardWidth
 
     opacity: root.controller.isExpanded ? 1 : 0
-    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || recordSlot.visible || systemUsageSlot.visible || workspaceSlot.visible || audioSlot.visible
+    visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || privacySlot.visible || recordSlot.visible || systemUsageSlot.visible || workspaceSlot.visible || audioSlot.visible
     Behavior on opacity {
         NAnim {
             duration: Appearance.animations.durations.small
@@ -150,6 +152,17 @@ Item {
             active: root.controller.activePanel === "mpris"
             anchors.fill: parent
             bottomCornerRadius: root.activeCornerRadius
+        }
+    }
+
+    NotchPanelSlot {
+        id: privacySlot
+
+        isCurrent: root.controller.displayedPanel === "privacy"
+        slotHeight: root.metrics.panelHeightFor("privacy")
+        slotWidth: root.metrics.panelWidthFor("privacy")
+        sourceComponent: PrivacyPreviewContent {
+            anchors.fill: parent
         }
     }
 

@@ -16,18 +16,36 @@ RowLayout {
 
     property real                  islandRadius: Appearance.rounding.full
 
-    // "screenshare" | "audioIn" | "audioOut"
+    // "camera" | "screenshare" | "audioIn" | "audioOut"
     required property string       kind
 
     readonly property list<string> kindAppNames: {
+        if (kind === "camera")
+            return PrivacyService.cameraAppNames;
         if (kind === "audioIn")
             return PrivacyService.audioInAppNames;
         if (kind === "audioOut")
             return PrivacyService.audioOutAppNames;
         return PrivacyService.screenshareAppNames;
     }
-    readonly property string       kindIcon: kind === "audioIn" ? "mic" : kind === "audioOut" ? "volume_up" : "videocam"
-    readonly property string       kindLabel: kind === "audioIn" ? qsTr("Mic is on") : kind === "audioOut" ? qsTr("Speaker is on") : qsTr("Screen share is on")
+    readonly property IconPair     kindIcon: {
+        if (kind === "camera")
+            return IconMap.videocam;
+        if (kind === "audioIn")
+            return IconMap.mic;
+        if (kind === "audioOut")
+            return IconMap.volumeUp;
+        return IconMap.cast;
+    }
+    readonly property string       kindLabel: {
+        if (kind === "camera")
+            return qsTr("Camera is on");
+        if (kind === "audioIn")
+            return qsTr("Mic is on");
+        if (kind === "audioOut")
+            return qsTr("Speaker is on");
+        return qsTr("Screen share is on");
+    }
 
     implicitHeight: childrenRect.height + Appearance.spacing.normal
     implicitWidth: childrenRect.width + Appearance.spacing.large
@@ -51,7 +69,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         color: ColorsService.m3Colors.m3OnSurface
         font.pixelSize: Appearance.fonts.size.normal
-        icon: root.kindIcon
+        themedIcon: root.kindIcon
         type: Icon.Material
     }
 

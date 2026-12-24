@@ -11,6 +11,10 @@ Singleton {
 
     readonly property bool mprisLyricsVisible: LyricsService.lines.length > 0
     readonly property real mprisPreferredHeight: root.mprisLyricsVisible ? 268 : 180
+    readonly property real privacyPreviewEstimatedHeight: Math.min(root.privacyPreviewMaxPreferredHeight, Math.max(root.privacyPreviewMinPreferredHeight, 56 + PrivacyService.activeSections.length * 58 + PrivacyService.totalActiveStreams * 46))
+    readonly property real privacyPreviewMaxPreferredHeight: 420
+    readonly property real privacyPreviewMinPreferredHeight: 112
+    readonly property real privacyPreviewPreferredWidth: 360
     readonly property real recordPreferredHeight: 236
     readonly property int  systemUsagePreviewColumns: {
         const count = root.systemUsagePreviewCoreCount;
@@ -91,6 +95,21 @@ Singleton {
     function               notificationPopupWidth(holeWidth: real, maxWidth: real): real {
         const clamped = Math.max(0, maxWidth);
         return Math.round(Math.min(380, Math.min(clamped, Math.max(Math.min(300, clamped), holeWidth * 0.24))));
+    }
+
+    function               privacyPreviewHeight(contentHeight: real, maxHeight: real): real {
+        const clamped  = Math.max(0, maxHeight);
+        const measured = Math.ceil(contentHeight);
+        const target   = measured > 0 ? Math.max(root.privacyPreviewMinPreferredHeight, measured) : root.privacyPreviewEstimatedHeight;
+        return Math.round(Math.min(clamped, Math.min(root.privacyPreviewMaxPreferredHeight, target)));
+    }
+
+    function               privacyPreviewMaxHeight(maxHeight: real): real {
+        return Math.round(Math.min(Math.max(0, maxHeight), root.privacyPreviewMaxPreferredHeight));
+    }
+
+    function               privacyPreviewWidth(maxWidth: real): real {
+        return Math.round(Math.min(Math.max(0, maxWidth), root.privacyPreviewPreferredWidth));
     }
 
     function               recordPreviewHeight(maxHeight: real): real {

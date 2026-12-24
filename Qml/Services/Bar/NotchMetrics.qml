@@ -22,6 +22,7 @@ Scope {
     required property real   parentHoleHeight
     required property real   parentHoleWidth
     required property real   parentLeftInset
+    required property real   privacyContentHeight
     required property real   trayContentHeight
     required property real   workspaceBoardHeight
     required property real   workspaceBoardWidth
@@ -58,6 +59,8 @@ Scope {
             return BarPanelSizing.notificationPopupHeight(root.notifContentHeight, root.maxPanelHeight, Appearance.margin.normal * 2, 80);
         if (panelName === "mpris")
             return BarPanelSizing.mprisPreviewHeight(root.maxPanelHeight);
+        if (panelName === "privacy")
+            return BarPanelSizing.privacyPreviewHeight(root.privacyContentHeight, root.maxPanelHeight);
         if (panelName === "record")
             return BarPanelSizing.recordPreviewHeight(root.maxPanelHeight);
         if (panelName === "systemUsage")
@@ -103,6 +106,8 @@ Scope {
             return BarPanelSizing.notificationPopupWidth(root.parentHoleWidth, root.maxNotchWidth);
         if (panelName === "mpris")
             return BarPanelSizing.mprisPreviewWidth(root.maxNotchWidth);
+        if (panelName === "privacy")
+            return BarPanelSizing.privacyPreviewWidth(root.maxNotchWidth);
         if (panelName === "record")
             return BarPanelSizing.recordPreviewWidth(root.maxNotchWidth);
         if (panelName === "systemUsage")

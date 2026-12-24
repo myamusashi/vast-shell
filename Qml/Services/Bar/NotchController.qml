@@ -69,6 +69,8 @@ Scope {
             return root.trayMenu !== null;
         if (panelName === "mpris")
             return PlayersService.active !== null;
+        if (panelName === "privacy")
+            return PrivacyService.activeAppNames.length > 0;
         if (panelName === "record")
             return ScreenRecorderService.isRecording;
         if (panelName === "systemUsage")
@@ -116,6 +118,12 @@ Scope {
         if (!root.hoverAllowed())
             return;
         root.activateHoverPanel("notificationCenter", anchorX);
+    }
+
+    function                 enterPrivacy(anchorX: real): void {
+        if (!root.hoverAllowed() || !root.canShowHoverPanel("privacy"))
+            return;
+        root.activateHoverPanel("privacy", anchorX);
     }
 
     function                 enterRecord(anchorX: real): void {
@@ -191,6 +199,11 @@ Scope {
     function                 updateMprisAnchorX(anchorX: real): void {
         if (root.activeHoverPanel === "mpris")
             root.setPanelAnchorX("mpris", anchorX);
+    }
+
+    function                 updatePrivacyAnchorX(anchorX: real): void {
+        if (root.activeHoverPanel === "privacy")
+            root.setPanelAnchorX("privacy", anchorX);
     }
 
     function                 updateRecordAnchorX(anchorX: real): void {
