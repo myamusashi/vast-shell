@@ -1,97 +1,137 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell.Services.Notifications
 
 import qs.Components.Base
-import qs.Components.Feedback
 import qs.Core.Configs
-import qs.Services.Theme
+import qs.Services.Notifications
 
 Item {
     id: root
 
-    required property var notif
+    required property string appIcon
+    required property string appName
+    required property bool   expanded
+    required property string groupKey
+    required property string groupTitle
+    required property bool   isConversation
+    required property var    items
+    required property var    latestNotification
+    required property real   latestTimestamp
+    required property int    revision
+    required property int    stackCount
+    required property int    urgency
 
-    property bool         centered: false
-    property alias        contentLayout: contentLayout
-    property alias        iconLayout: iconLayout
-    property bool         isPopup: false
-    property alias        mouseArea: delegateMouseNotif
-    property real         timerDuration: 3000
-    property real         timerRemaining: timerDuration
-    property real         timerStartTime: 0
+    readonly property bool   isTimerPaused: notifHover.hovered || stackCard.pressed || stackCard.dragging || root.expanded || stackCard.anyReplyFocused
 
-    signal                entered
-    signal                exited
+    property bool            centered: false
+    property real            timerDuration: resolveTimeout()
+    property real            timerProgress: 1.0
+    property real            timerRemaining: timerDuration
+    property real            timerStartTime: 0
 
-    function              pauseTimer() {
-        if (timer.running) {
+    function                 pauseTimer(): void {
+        if (dismissTimer.running) {
             timerRemaining = Math.max(0, timerRemaining - (Date.now() - timerStartTime));
-            timer.stop();
+            dismissTimer.stop();
         }
-        if (borderAnimation.animation.running)
-            borderAnimation.animation.pause();
+        if (progressAnim.running && !progressAnim.paused)
+            progressAnim.pause();
     }
 
-    function              resetTimer() {
+    function                 resetTimer(): void {
+        timerDuration  = resolveTimeout();
         timerRemaining = timerDuration;
-        timer.interval = timerDuration;
-        timerStartTime = Date.now();
-        timer.restart();
-        borderAnimation.animation.restart();
-    }
+        timerProgress  = 1.0;
+        progressAnim.stop();
+        dismissTimer.stop();
 
-    function              resumeTimer() {
-        if (!timer.running && timerRemaining > 0) {
-            timer.interval = timerRemaining;
-            timerStartTime = Date.now();
-            timer.start();
+        if (!root.isTimerPaused) {
+            timerStartTime        = Date.now();
+            dismissTimer.interval = timerDuration;
+            dismissTimer.start();
+            progressAnim.from     = 1.0;
+            progressAnim.duration = timerDuration;
+            progressAnim.start();
         }
-        if (borderAnimation.animation.paused)
-            borderAnimation.animation.resume();
     }
 
-    clip: true
-    implicitHeight: innerRow.implicitHeight + 14
+    function                 resolveTimeout(): real {
+        const baseTimeout = Math.max(2000, Configs.notification.popupTimeout);
+        const appExpire   = root.latestNotification?.expireTimeout ?? -1;
+        let effective     = appExpire > 0 ? Math.max(2000, Math.min(30000, appExpire)) : baseTimeout;
+        if (root.urgency === NotificationUrgency.Critical)
+            effective = Math.max(effective * 2, 10000);
+        return effective;
+    }
+
+    function                 resumeTimer(): void {
+        if (root.isTimerPaused || timerRemaining <= 0)
+            return;
+
+        if (!dismissTimer.running) {
+            dismissTimer.interval = timerRemaining;
+            timerStartTime        = Date.now();
+            dismissTimer.start();
+        }
+        if (progressAnim.paused) {
+            progressAnim.resume();
+        } else if (!progressAnim.running) {
+            progressAnim.from     = timerProgress;
+            progressAnim.duration = timerRemaining;
+            progressAnim.start();
+        }
+    }
+
+    clip: false
+    implicitHeight: stackCard.implicitHeight
     implicitWidth: parent ? parent.width : 0
     x: parent ? parent.width : 0
-    Behavior on implicitHeight {
-        NAnim {
-            duration: Appearance.animations.durations.emphasized
-            easing.bezierCurve: Appearance.animations.curves.emphasized
-        }
+    onIsTimerPausedChanged: {
+        if (isTimerPaused)
+            pauseTimer();
+        else
+            resumeTimer();
     }
-    Behavior on implicitWidth {
-        NAnim {
-            duration: Appearance.animations.durations.emphasized
-            easing.bezierCurve: Appearance.animations.curves.emphasized
-        }
+    onRevisionChanged: {
+        if (revision > 1)
+            resetTimer();
     }
-    Component.onCompleted: {
-        slideInAnim.start();
-        timerStartTime = Date.now();
-        timer.start();
-    }
+    Component.onCompleted: slideInAnim.start()
     Component.onDestruction: {
+        dismissTimer.stop();
+        progressAnim.stop();
         slideInAnim.stop();
         slideOutAnim.stop();
-        swipeOutAnim.stop();
     }
     ListView.onPooled: {
+        dismissTimer.stop();
+        progressAnim.stop();
         slideInAnim.stop();
         slideOutAnim.stop();
-        borderAnimation.animation.stop();
     }
     ListView.onReused: {
-        x = parent.width;
+        x = parent ? parent.width : 0;
         slideInAnim.start();
-        resetTimer();
     }
 
     Timer {
-        id: timer
+        id: dismissTimer
 
         interval: root.timerDuration
         onTriggered: slideOutAnim.start()
+    }
+
+    NAnim {
+        id: progressAnim
+
+        duration: root.timerDuration
+        easing.type: Easing.Linear
+        from: 1.0
+        property: "timerProgress"
+        target: root
+        to: 0.0
     }
 
     NAnim {
@@ -99,11 +139,11 @@ Item {
 
         duration: Appearance.animations.durations.emphasized
         easing.bezierCurve: Appearance.animations.curves.emphasized
-        from: root.parent.width
+        from: root.parent ? root.parent.width : 0
         property: "x"
         target: root
         to: 0
-        onFinished: borderAnimation.animation.start()
+        onFinished: root.resetTimer()
     }
 
     NAnim {
@@ -113,146 +153,60 @@ Item {
         easing.bezierCurve: Appearance.animations.curves.emphasizedAccel
         property: "x"
         target: root
-        to: root.parent.width
-        onFinished: {
-            if (root.isPopup)
-                root.notif.popup = false;
-            root.notif.unlock(root);
-        }
+        to: root.parent ? root.parent.width : 0
+        onFinished: NotificationsService.dismissPopupGroup(root.groupKey)
     }
 
-    NAnim {
-        id: swipeOutAnim
+    Item {
+        id: cardContainer
 
-        duration: Appearance.animations.durations.small
-        easing.bezierCurve: Appearance.animations.curves.standardAccel
-        property: "x"
-        target: root
-        onFinished: {
-            root.notif.unlock(root);
-            root.notif.close();
-        }
-    }
-
-    StyledRect {
-        id: wrapperRect
-
-        color: root.notif.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainer
-        radius: Appearance.rounding.normal
+        implicitHeight: stackCard.implicitHeight
 
         anchors {
-            fill: parent
+            left: parent.left
             leftMargin: root.centered ? 0 : 10
+            right: parent.right
+            top: parent.top
         }
 
         HoverHandler {
             id: notifHover
         }
 
-        Connections {
+        NotificationStackCard {
+            id: stackCard
 
-            function onHoveredChanged() {
-                if (notifHover.hovered) {
-                    root.pauseTimer();
-                } else if (!delegateMouseNotif.pressed && !delegateMouseNotif.drag.active) {
-                    root.resumeTimer();
-                }
+            appIcon: root.appIcon
+            appName: root.appName
+            expanded: root.expanded
+            groupKey: root.groupKey
+            groupTitle: root.groupTitle
+            isConversation: root.isConversation
+            items: root.items
+            latestNotification: root.latestNotification
+            latestTimestamp: root.latestTimestamp
+            showTimer: true
+            stackCount: root.stackCount
+            swipeEnabled: true
+            timerPaused: root.isTimerPaused
+            timerProgress: root.timerProgress
+            urgency: root.urgency
+            width: parent.width
+            onDismissGroupRequested: {
+                dismissTimer.stop();
+                progressAnim.stop();
+                NotificationsService.closeGroup(root.groupKey);
             }
-
-            target: notifHover
+            onDismissItemRequested: item => {
+                if (item)
+                    item.close();
+            }
+            onSwipedOut: {
+                dismissTimer.stop();
+                progressAnim.stop();
+                NotificationsService.closeGroup(root.groupKey);
+            }
+            onToggleExpandRequested: NotificationsService.popupStackModel.toggleExpanded(root.groupKey)
         }
-
-        Connections {
-
-            function onReplyFocusedChanged() {
-                if (contentLayout.replyFocused)
-                    root.pauseTimer();
-                else if (!notifHover.hovered && !delegateMouseNotif.pressed && !delegateMouseNotif.drag.active)
-                    root.resumeTimer();
-            }
-
-            target: contentLayout
-        }
-
-        RippleMouseArea {
-            id: delegateMouseNotif
-
-            onPressed: root.pauseTimer()
-            onReleased: {
-                if (!notifHover.hovered && !drag.active)
-                    root.resumeTimer();
-            }
-
-            drag {
-                axis: Drag.XAxis
-                maximumX: root.width
-                minimumX: -root.width
-                target: root
-                onActiveChanged: {
-                    if (drag.active) {
-                        root.pauseTimer();
-                        return;
-                    }
-                    if (Math.abs(root.x) > root.width * 0.45) {
-                        swipeOutAnim.to = root.x > 0 ? root.width : -root.width;
-                        swipeOutAnim.start();
-                    } else {
-                        root.x = 0;
-                        if (!notifHover.hovered)
-                            root.resumeTimer();
-                    }
-                }
-            }
-        }
-
-        Row {
-            id: innerRow
-
-            spacing: Appearance.spacing.smaller
-
-            anchors {
-                left: parent.left
-                leftMargin: Appearance.margin.smaller
-                right: parent.right
-                rightMargin: Appearance.margin.smaller
-                top: parent.top
-                topMargin: Appearance.margin.smaller
-            }
-
-            NotificationIcon {
-                id: iconLayout
-
-                modelData: root.notif
-            }
-
-            NotificationContent {
-                id: contentLayout
-
-                modelData: root.notif
-                width: parent.width - iconLayout.width - parent.spacing
-            }
-        }
-    }
-
-    Rectangle {
-        anchors.fill: wrapperRect
-        color: "transparent"
-        radius: wrapperRect.radius
-
-        border {
-            color: ColorsService.m3Colors.m3OutlineVariant
-            width: 2.0
-        }
-    }
-
-    BorderProgress {
-        id: borderAnimation
-
-        anchors.fill: wrapperRect
-        animationDuration: root.timerDuration
-        borderColor: root.notif.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
-        borderWidth: 2.0
-        progress: 1.0
-        radius: wrapperRect.radius
     }
 }

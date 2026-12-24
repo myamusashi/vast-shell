@@ -1,17 +1,15 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
-import Quickshell.Services.Notifications
-import Quickshell.Widgets
+import QtQuick.Layouts
 
 import qs.Components.Base
-import qs.Components.Tooltip
+import qs.Components.Button
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Modules.Drawers.Notifications.Components
 import qs.Services.Notifications
 import qs.Services.Theme
-import qs.Core.Utils
 
 StyledRect {
     id: centerRoot
@@ -21,23 +19,36 @@ StyledRect {
     color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainer, 0.4)
     radius: Appearance.rounding.normal
 
-    Row {
-        id: headerButtons
+    RowLayout {
+        id: headerBar
 
-        height: 50
+        height: 44
         spacing: Appearance.spacing.small
 
         anchors {
-            horizontalCenter: parent.horizontalCenter
+            left: parent.left
+            leftMargin: Appearance.margin.normal
+            right: parent.right
+            rightMargin: Appearance.margin.normal
             top: parent.top
-            topMargin: 10
+            topMargin: 8
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            color: ColorsService.m3Colors.m3OnSurface
+            elide: Text.ElideRight
+            font.pixelSize: Appearance.fonts.size.large
+            font.weight: Font.DemiBold
+            text: NotificationsService.centerStackModel.totalNotificationCount > 0 ? qsTr("Notifications (%1)").arg(NotificationsService.centerStackModel.totalNotificationCount) : qsTr("Notifications")
         }
 
         StyledRect {
-            anchors.verticalCenter: parent.verticalCenter
+            Layout.alignment: Qt.AlignVCenter
             color: ColorsService.m3Colors.m3SurfaceContainer
             implicitHeight: 30
-            implicitWidth: Math.ceil(clearMetrics.advanceWidth(textClear.text)) + 32
+            implicitWidth: Math.ceil(clearMetrics.advanceWidth(textClear.text)) + 28
+            opacity: NotificationsService.centerStackModel.totalNotificationCount > 0 ? 1.0 : 0.45
 
             FontMetrics {
                 id: clearMetrics
@@ -50,47 +61,35 @@ StyledRect {
 
                 anchors.centerIn: parent
                 color: ColorsService.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large
+                font.pixelSize: Appearance.fonts.size.medium
+                font.weight: Font.Medium
                 text: qsTr("Clear all")
             }
 
             RippleMouseArea {
                 anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
+                cursorShape: NotificationsService.centerStackModel.totalNotificationCount > 0 ? Qt.PointingHandCursor : Qt.ArrowCursor
+                enabled: NotificationsService.centerStackModel.totalNotificationCount > 0
                 hoverEnabled: true
                 onClicked: NotificationsService.clearAll()
             }
         }
 
-        StyledRect {
+        FloatingButton {
             id: dndButton
 
-            anchors.verticalCenter: parent.verticalCenter
-            color: ColorsService.m3Colors.m3SurfaceContainer
-            implicitHeight: 30
-            implicitWidth: 30
-
-            Icon {
-                id: iconDnD
-
-                anchors.centerIn: parent
-                color: ColorsService.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large
-                themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : IconMap.notificationsActive
-                type: Icon.Material
-            }
-
-            RippleMouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                hoverEnabled: true
-                onClicked: NotificationsService.dnd = !NotificationsService.dnd
-            }
-
-            Tooltip {
-                anchorItem: dndButton
-                text: NotificationsService.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
-            }
+            Layout.alignment: Qt.AlignVCenter
+            Layout.preferredHeight: 30
+            Layout.preferredWidth: 30
+            backgroundRadius: Appearance.rounding.normal
+            color: NotificationsService.dnd ? ColorsService.m3Colors.m3TertiaryContainer : ColorsService.m3Colors.m3SurfaceContainer
+            elevated: false
+            icon.color: NotificationsService.dnd ? ColorsService.m3Colors.m3OnTertiaryContainer : ColorsService.m3Colors.m3OnSurface
+            icon.size: Appearance.fonts.size.large
+            icon.themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : IconMap.notificationsActive
+            size: "compact"
+            tooltipText: NotificationsService.dnd ? qsTr("Disable Do Not Disturb") : qsTr("Enable Do Not Disturb")
+            onClicked: NotificationsService.dnd = !NotificationsService.dnd
         }
     }
 
@@ -108,139 +107,100 @@ StyledRect {
                 id: notifListView
 
                 boundsBehavior: Flickable.StopAtBounds
-                cacheBuffer: 200
+                cacheBuffer: 240
+                model: NotificationsService.centerStackModel
                 spacing: Appearance.spacing.small
-                delegate: WrapperItem {
-                    id: root
+                delegate: Item {
+                    id: delegateRoot
 
-                    required property var modelData
+                    required property string appIcon
+                    required property string appName
+                    required property bool   expanded
+                    required property string groupKey
+                    required property string groupTitle
+                    required property int    index
+                    required property bool   isConversation
+                    required property var    items
+                    required property var    latestNotification
+                    required property real   latestTimestamp
+                    required property int    revision
+                    required property int    stackCount
+                    required property int    urgency
 
-                    clip: true
-                    implicitHeight: Math.max(iconLayout.implicitHeight, contentLayout.implicitHeight) + 20
-                    implicitWidth: notifListView.width
-                    leftMargin: 10
+                    implicitHeight: stackCard.implicitHeight
+                    width: notifListView.width
 
-                    NAnim {
-                        id: swipeOutAnim
+                    NotificationStackCard {
+                        id: stackCard
 
-                        duration: Appearance.animations.durations.small
-                        property: "x"
-                        target: root
-                        onFinished: {
-                            fadeOutAnim.start();
+                        appIcon: delegateRoot.appIcon
+                        appName: delegateRoot.appName
+                        expanded: delegateRoot.expanded
+                        groupKey: delegateRoot.groupKey
+                        groupTitle: delegateRoot.groupTitle
+                        isConversation: delegateRoot.isConversation
+                        items: delegateRoot.items
+                        latestNotification: delegateRoot.latestNotification
+                        latestTimestamp: delegateRoot.latestTimestamp
+                        showDismissButton: true
+                        showTimer: false
+                        stackCount: delegateRoot.stackCount
+                        swipeEnabled: true
+                        urgency: delegateRoot.urgency
+                        width: delegateRoot.width
+                        onDismissGroupRequested: NotificationsService.closeGroup(delegateRoot.groupKey)
+                        onDismissItemRequested: item => {
+                            if (item)
+                                item.close();
                         }
-                    }
-
-                    NAnim {
-                        id: fadeOutAnim
-
-                        duration: Appearance.animations.durations.small
-                        from: 1.0
-                        property: "opacity"
-                        target: root
-                        to: 0.0
-                    }
-
-                    SpringAnimation {
-                        id: springBackAnim
-
-                        damping: 0.3
-                        property: "x"
-                        spring: 2
-                        target: root
-                        to: 0
-                    }
-
-                    Timer {
-                        id: closeTimer
-
-                        interval: swipeOutAnim.duration + fadeOutAnim.duration
-                        onTriggered: root.modelData.close()
-                    }
-
-                    WrapperRectangle {
-                        clip: true
-                        color: root.modelData.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3ErrorContainer : ColorsService.m3Colors.m3SurfaceContainer
-                        margin: Appearance.margin.small
-                        radius: Appearance.rounding.normal
-
-                        border {
-                            color: root.modelData.urgency === NotificationUrgency.Critical ? ColorsService.m3Colors.m3Error : "transparent"
-                            width: root.modelData.urgency === NotificationUrgency.Critical ? 1 : 0
-                        }
-
-                        Item {
-
-                            RippleMouseArea {
-                                id: delegateMouseNotif
-
-                                anchors.fill: parent
-                                hoverEnabled: true
-
-                                drag {
-                                    axis: Drag.XAxis
-                                    maximumX: root.width
-                                    minimumX: -root.width
-                                    target: root
-                                    onActiveChanged: {
-                                        if (drag.active)
-                                            return;
-                                        const swipeThreshold = root.width * 0.35;
-
-                                        if (Math.abs(root.x) > swipeThreshold) {
-                                            swipeOutAnim.to = root.x > 0 ? root.width * 1.2 : -root.width * 1.2;
-                                            swipeOutAnim.start();
-                                            closeTimer.start();
-                                        } else {
-                                            springBackAnim.start();
-                                        }
-                                    }
-                                }
-                            }
-
-                            Row {
-                                spacing: Appearance.spacing.smaller
-
-                                anchors {
-                                    fill: parent
-                                    leftMargin: Appearance.margin.small
-                                    rightMargin: Appearance.margin.small
-                                    topMargin: Appearance.margin.small
-                                }
-
-                                NotificationIcon {
-                                    id: iconLayout
-
-                                    modelData: root.modelData
-                                }
-
-                                NotificationContent {
-                                    id: contentLayout
-
-                                    modelData: root.modelData
-                                    width: parent.width - iconLayout.width - parent.spacing
-                                }
-                            }
-                        }
+                        onSwipedOut: NotificationsService.closeGroup(delegateRoot.groupKey)
+                        onToggleExpandRequested: NotificationsService.centerStackModel.toggleExpanded(delegateRoot.groupKey)
                     }
                 }
-                model: ScriptModel {
-                    values: [...NotificationsService.notClosed]
+                displaced: Transition {
+
+                    NAnim {
+                        duration: Appearance.animations.durations.small
+                        easing.bezierCurve: Appearance.animations.curves.emphasizedDecel
+                        properties: "y"
+                    }
+                }
+                move: Transition {
+
+                    NAnim {
+                        duration: Appearance.animations.durations.small
+                        easing.bezierCurve: Appearance.animations.curves.emphasizedDecel
+                        properties: "y"
+                    }
                 }
 
                 anchors {
                     fill: parent
+                    leftMargin: 10
                     rightMargin: 10
                 }
             }
 
-            StyledText {
+            ColumnLayout {
                 anchors.centerIn: parent
-                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                font.pixelSize: Appearance.fonts.size.medium
-                opacity: 0.6
-                text: qsTr("No notifications")
-                visible: NotificationsService.notClosed.length === 0
+                spacing: Appearance.spacing.small
+                visible: NotificationsService.centerStackModel.totalNotificationCount === 0
+
+                Icon {
+                    Layout.alignment: Qt.AlignHCenter
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
+                    font.pixelSize: Appearance.fonts.size.extraLarge * 1.2
+                    opacity: 0.6
+                    themedIcon: NotificationsService.dnd ? IconMap.notificationsOff : IconMap.notificationsNone
+                }
+
+                StyledText {
+                    Layout.alignment: Qt.AlignHCenter
+                    color: ColorsService.m3Colors.m3OnSurfaceVariant
+                    font.pixelSize: Appearance.fonts.size.medium
+                    opacity: 0.6
+                    text: NotificationsService.dnd ? qsTr("Do Not Disturb is on") : qsTr("No notifications")
+                }
             }
         }
 
@@ -249,8 +209,8 @@ StyledRect {
             bottomMargin: 10
             left: parent.left
             right: parent.right
-            top: headerButtons.bottom
-            topMargin: Appearance.margin.normal
+            top: headerBar.bottom
+            topMargin: Appearance.margin.small
         }
     }
 }

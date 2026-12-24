@@ -174,7 +174,8 @@
 	},
 	"notification": {
 		"maximumNotification": 100,
-		"maximumNotificationAge": 604800000
+		"maximumNotificationAge": 604800000,
+		"popupTimeout": 5000
 	},
 	"overview": {
 		"alpha": 0.5,

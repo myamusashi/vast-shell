@@ -4,49 +4,58 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.Components.Base
-import qs.Core.Configs
-import qs.Core.States
-import qs.Core.Utils
 import qs.Components.Button
 import qs.Components.Tooltip
-import qs.Components.Input
+import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services.Theme
 
 Column {
     id: root
 
-    required property var  modelData
+    required property var    modelData
 
-    readonly property bool hasActions: (root.modelData?.actions?.length ?? 0) > 0
-    readonly property bool hasInlineReply: root.modelData?.hasInlineReply ?? false
-
-    property bool          isReplying: false
-    property bool          isShowMoreBody: false
-    property bool          replyFocused: false
-
-    function               syncInlineReplyFocus(): void {
-        const hasReply = root.hasInlineReply;
-        if (root.replyFocused && hasReply)
-            GlobalStates.inlineReplyOwner = root;
-        else if (GlobalStates.inlineReplyOwner === root)
-            GlobalStates.inlineReplyOwner = null;
+    readonly property string bodyContent: {
+        const cleaned = root.modelData?.displayBody ?? "";
+        if (cleaned !== "")
+            return cleaned;
+        return root.modelData?.body ?? "";
     }
+    readonly property string headerLabel: {
+        const appName    = root.modelData?.appDisplayName || root.modelData?.appName || qsTr("Notification");
+        const groupTitle = root.modelData?.groupTitle ?? "";
+        if (root.compactHeader) {
+            if (root.modelData?.isConversation && (root.modelData?.senderName ?? "") !== "")
+                return root.modelData.senderName;
+            return root.modelData?.summary || appName;
+        }
+        if (root.modelData?.isConversation && groupTitle !== "" && groupTitle.toLowerCase() !== appName.toLowerCase())
+            return appName + " · " + groupTitle;
+        return appName;
+    }
+    readonly property bool   replyFocused: actionsBar.replyFocused
+    readonly property string summaryLine: {
+        if (root.compactHeader) {
+            if (root.modelData?.isConversation && (root.modelData?.senderName ?? "") !== "")
+                return "";
+            return "";
+        }
+        if (root.modelData?.isConversation && (root.modelData?.senderName ?? "") !== "") {
+            const sender = root.modelData.senderName;
+            const group  = root.modelData.groupTitle ?? "";
+            if (group !== "" && sender.toLowerCase() !== group.toLowerCase())
+                return sender;
+        }
+        return root.modelData?.summary ?? "";
+    }
+
+    property bool            compactHeader: false
+    property bool            isShowMoreBody: false
+    property bool            showDismissButton: false
+
+    signal                   dismissRequested
 
     spacing: 4
-    Component.onDestruction: {
-        if (GlobalStates.inlineReplyOwner === root)
-            GlobalStates.inlineReplyOwner = null;
-    }
-    onHasInlineReplyChanged: {
-        if (!hasInlineReply)
-            isReplying = false;
-        syncInlineReplyFocus();
-    }
-    onModelDataChanged: {
-        isReplying = false;
-        syncInlineReplyFocus();
-    }
-    onReplyFocusedChanged: syncInlineReplyFocus()
 
     RowLayout {
         spacing: Appearance.spacing.small
@@ -56,11 +65,11 @@ Column {
             id: appNameText
 
             Layout.fillWidth: true
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
+            color: root.compactHeader ? ColorsService.m3Colors.m3OnSurface : ColorsService.m3Colors.m3OnSurfaceVariant
             elide: Text.ElideRight
-            font.pixelSize: Appearance.fonts.size.small
-            font.weight: Font.Medium
-            text: root.modelData.appName
+            font.pixelSize: root.compactHeader ? Appearance.fonts.size.medium : Appearance.fonts.size.small
+            font.weight: root.compactHeader ? Font.DemiBold : Font.Medium
+            text: root.headerLabel
 
             Tooltip {
                 anchorItem: appNameText
@@ -82,12 +91,12 @@ Column {
             Layout.preferredWidth: implicitWidth
             color: ColorsService.m3Colors.m3OnSurfaceVariant
             font.pixelSize: Appearance.fonts.size.small
-            Component.onCompleted: text = FormatTimeUtils.formatRelativeTime(root.modelData.time)
+            text: root.modelData?.time ? FormatTimeUtils.formatRelativeTime(root.modelData.time) : ""
 
             Timer {
                 interval: 60000
                 repeat: true
-                running: root.visible
+                running: root.visible && Boolean(root.modelData?.time)
                 onTriggered: timeText.text = FormatTimeUtils.formatRelativeTime(root.modelData.time)
             }
 
@@ -103,11 +112,30 @@ Column {
             Layout.preferredWidth: 24
             backgroundRadius: 6
             color: "transparent"
+            elevated: false
             icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
-            icon.name: root.isShowMoreBody ? "expand_less" : "expand_more"
             icon.size: Appearance.fonts.size.large
+            icon.themedIcon: root.isShowMoreBody ? IconMap.expandLess : IconMap.expandMore
+            size: "compact"
             tooltipText: root.isShowMoreBody ? qsTr("Show less") : qsTr("Show more")
+            visible: root.bodyContent !== ""
             onClicked: root.isShowMoreBody = !root.isShowMoreBody
+        }
+
+        FloatingButton {
+            Layout.alignment: Qt.AlignVCenter
+            Layout.preferredHeight: 24
+            Layout.preferredWidth: 24
+            backgroundRadius: 6
+            color: "transparent"
+            elevated: false
+            icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
+            icon.size: Appearance.fonts.size.normal
+            icon.themedIcon: IconMap.close
+            size: "compact"
+            tooltipText: qsTr("Dismiss")
+            visible: root.showDismissButton
+            onClicked: root.dismissRequested()
         }
     }
 
@@ -119,7 +147,8 @@ Column {
         font.pixelSize: Appearance.fonts.size.medium
         font.weight: Font.DemiBold
         maximumLineCount: 2
-        text: root.modelData.summary
+        text: root.summaryLine
+        visible: text !== ""
         width: parent.width
         wrapMode: Text.Wrap
 
@@ -134,189 +163,18 @@ Column {
         color: ColorsService.m3Colors.m3OnSurfaceVariant
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.small
-        maximumLineCount: root.isShowMoreBody ? 0 : 1
-        text: root.modelData.body || ""
+        maximumLineCount: root.isShowMoreBody ? 0 : 2
+        text: root.bodyContent
         textFormat: Text.StyledText
+        visible: text !== ""
         width: parent.width
         wrapMode: Text.Wrap
     }
 
-    Column {
-        topPadding: 4
-        visible: root.hasActions || root.hasInlineReply
+    NotificationActionsBar {
+        id: actionsBar
+
+        modelData: root.modelData
         width: parent.width
-
-        RowLayout {
-            id: actionsRow
-
-            spacing: 6
-            visible: !root.isReplying
-            width: parent.width
-
-            Repeater {
-                model: root.modelData?.actions
-                delegate: StyledRect {
-                    id: actionButton
-
-                    required property int index
-                    required property var modelData
-
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 28
-                    Layout.preferredWidth: 0
-                    color: actionMouse.containsMouse ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3SurfaceContainerHigh
-                    radius: 8
-
-                    RippleMouseArea {
-                        id: actionMouse
-
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        hoverEnabled: true
-                        onClicked: actionButton.modelData.invoke()
-                    }
-
-                    StyledText {
-                        id: actionLabel
-
-                        color: ColorsService.m3Colors.m3OnBackground
-                        elide: Text.ElideRight
-                        font.pixelSize: Appearance.fonts.size.small
-                        font.weight: Font.Medium
-                        horizontalAlignment: Text.AlignHCenter
-                        text: actionButton.modelData.text
-
-                        anchors {
-                            left: parent.left
-                            leftMargin: Appearance.padding.small
-                            right: parent.right
-                            rightMargin: Appearance.padding.small
-                            verticalCenter: parent.verticalCenter
-                        }
-                    }
-
-                    Tooltip {
-                        anchorItem: actionButton
-                        enabled: actionLabel.truncated
-                        text: actionButton.modelData.text ?? ""
-                    }
-                }
-            }
-
-            StyledRect {
-                id: replyButton
-
-                Layout.fillWidth: true
-                Layout.preferredHeight: 28
-                Layout.preferredWidth: 0
-                color: replyMouse.containsMouse ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3SurfaceContainerHigh
-                radius: 8
-                visible: root.hasInlineReply
-
-                RippleMouseArea {
-                    id: replyMouse
-
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    hoverEnabled: true
-                    onClicked: root.isReplying = true
-                }
-
-                StyledText {
-                    color: ColorsService.m3Colors.m3OnBackground
-                    elide: Text.ElideRight
-                    font.pixelSize: Appearance.fonts.size.small
-                    font.weight: Font.Medium
-                    horizontalAlignment: Text.AlignHCenter
-                    text: qsTr("Reply")
-
-                    anchors {
-                        left: parent.left
-                        leftMargin: Appearance.padding.small
-                        right: parent.right
-                        rightMargin: Appearance.padding.small
-                        verticalCenter: parent.verticalCenter
-                    }
-                }
-            }
-        }
-
-        Loader {
-            id: replyLoader
-
-            active: root.isReplying && root.hasInlineReply
-            visible: active
-            width: parent.width
-            onActiveChanged: {
-                if (!active)
-                    root.replyFocused = false;
-            }
-            sourceComponent: RowLayout {
-                id: replyRow
-
-                function sendReply(): void {
-                    const text = replyField.text.trim();
-                    if (text === "")
-                        return;
-                    root.modelData.sendInlineReply(text);
-                    replyField.text = "";
-                    root.isReplying = false;
-                }
-
-                spacing: 6
-                Component.onCompleted: replyField.forceActiveFocus()
-
-                FloatingButton {
-                    id: backButton
-
-                    Layout.preferredHeight: 28
-                    Layout.preferredWidth: 28
-                    backgroundRadius: 8
-                    color: ColorsService.m3Colors.m3SurfaceContainerHigh
-                    icon.color: ColorsService.m3Colors.m3OnBackground
-                    icon.name: "arrow_back"
-                    icon.size: Appearance.fonts.size.large
-                    tooltipText: qsTr("Cancel reply")
-                    onClicked: root.isReplying = false
-                }
-
-                MaterialTextField {
-                    id: replyField
-
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 0
-                    compact: true
-                    outlined: true
-                    placeholderText: root.modelData.inlineReplyPlaceholder !== "" ? root.modelData.inlineReplyPlaceholder : qsTr("Reply…")
-                    onAccepted: replyRow.sendReply()
-                    onActiveFocusChanged: root.replyFocused = activeFocus
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_Escape) {
-                            event.accepted  = true;
-                            root.isReplying = false;
-                        }
-                    }
-                }
-
-                FloatingButton {
-                    id: sendButton
-
-                    Layout.preferredHeight: 28
-                    Layout.preferredWidth: 28
-                    backgroundRadius: 8
-                    buttonEnabled: replyField.text.trim().length > 0
-                    color: ColorsService.m3Colors.m3SurfaceContainerHigh
-                    disabledTooltipText: qsTr("Type a message to reply")
-                    icon.color: Qt.alpha(ColorsService.m3Colors.m3OnBackground, replyField.text.trim().length > 0 ? 1 : 0.4)
-                    icon.name: "send"
-                    icon.size: Appearance.fonts.size.large
-                    tooltipText: qsTr("Send reply")
-                    onClicked: {
-                        if (replyField.text.trim().length > 0)
-                            replyRow.sendReply();
-                    }
-                }
-            }
-        }
     }
 }

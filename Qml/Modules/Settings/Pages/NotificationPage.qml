@@ -39,5 +39,19 @@ SettingsPageBase {
                 onMoved: Configs.notification.maximumNotificationAge = value * 86400000
             }
         }
+
+        SettingRow {
+            description: qsTr("Default duration before notification popups automatically dismiss.")
+            label: qsTr("Popup Timeout (Seconds):")
+
+            StyledSlider {
+                Layout.preferredWidth: 200
+                from: 2
+                stepSize: 1
+                to: 15
+                value: Math.round(Configs.notification.popupTimeout / 1000)
+                onMoved: Configs.notification.popupTimeout = value * 1000
+            }
+        }
     }
 }

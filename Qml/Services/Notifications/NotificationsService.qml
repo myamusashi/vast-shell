@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Vast.ImageCache
+import Vast.Notifications
 
 import qs.Core.Configs
 import qs.Core.Utils
@@ -13,14 +14,23 @@ import qs.Services.Notifications
 Singleton {
     id: root
 
+    readonly property NotificationStackModel centerStackModel: centerModel
     readonly property int                    maxNotificationAge: Math.max(86400000, Configs.notification.maximumNotificationAge)
     readonly property int                    maxNotifications: Math.max(1, Configs.notification.maximumNotification)
     readonly property list<NotificationItem> notClosed: notifications.filter(notif => !notif.closed)
-    readonly property list<NotificationItem> popups: notifications.filter(notif => notif.popup)
+    readonly property list<NotificationItem> popups: notifications.filter(notif => notif.popup && !notif.closed)
+    readonly property NotificationStackModel popupStackModel: popupModel
 
     property alias                           dnd: persistentProps.dnd
     property bool                            loaded: false
+    property int                             nextUidCounter: 1
     property list<NotificationItem>          notifications: []
+
+    function                                 allocateUid(): string {
+        const uid = "notif-" + root.nextUidCounter;
+        root.nextUidCounter++;
+        return uid;
+    }
 
     function                                 cleanupOldNotifications() {
         const now              = Date.now();
@@ -40,6 +50,24 @@ Singleton {
     function                                 clearAll() {
         for (const notif of notifications.slice())
             notif.close();
+        popupModel.clear();
+        centerModel.clear();
+    }
+
+    function                                 closeGroup(groupKey: string): void {
+        const items = centerModel.itemsForGroup(groupKey).slice();
+        for (const item of items) {
+            if (item)
+                item.close();
+        }
+    }
+
+    function                                 dismissPopupGroup(groupKey: string): void {
+        const items = popupModel.itemsForGroup(groupKey).slice();
+        for (const item of items) {
+            if (item)
+                item.dismissPopup();
+        }
     }
 
     function                                 enforceNotificationLimit(reserveSlots) {
@@ -69,6 +97,41 @@ Singleton {
         }
     }
 
+    function                                 removeFromStacks(notif: NotificationItem): void {
+        if (!notif || notif.uid === "")
+            return;
+        popupModel.removeNotification(notif.uid);
+        centerModel.removeNotification(notif.uid);
+    }
+
+    function                                 syncNotification(notif: NotificationItem): void {
+        if (!notif || notif.uid === "")
+            return;
+        if (notif.closed) {
+            removeFromStacks(notif);
+            return;
+        }
+
+        const ts               = notif.time ? notif.time.getTime() : Date.now();
+        const effectiveAppName = notif.appDisplayName !== "" ? notif.appDisplayName : notif.appName;
+
+        centerModel.upsertNotification(notif, notif.uid, notif.groupKey, effectiveAppName, notif.appIcon, notif.groupTitle, notif.isConversation, notif.urgency, ts);
+        if (notif.popup)
+            popupModel.upsertNotification(notif, notif.uid, notif.groupKey, effectiveAppName, notif.appIcon, notif.groupTitle, notif.isConversation, notif.urgency, ts);
+        else
+            popupModel.removeNotification(notif.uid);
+    }
+
+    function                                 syncPopupState(notif: NotificationItem): void {
+        if (!notif || notif.uid === "")
+            return;
+        if (notif.closed || !notif.popup) {
+            popupModel.removeNotification(notif.uid);
+            return;
+        }
+        syncNotification(notif);
+    }
+
     onMaxNotificationAgeChanged: {
         if (loaded)
             cleanupOldNotifications();
@@ -82,12 +145,21 @@ Singleton {
             saveTimer.restart();
     }
 
+    NotificationStackModel {
+        id: popupModel
+    }
+
+    NotificationStackModel {
+        id: centerModel
+    }
+
     Timer {
         id: saveTimer
 
         interval: 2000
         onTriggered: {
-            storage.setText(JSON.stringify(root.notClosed.map(notif => {
+            const persistent = root.notClosed.filter(notif => !notif.isTransient);
+            storage.setText(JSON.stringify(persistent.map(notif => {
                 let persistentImage = notif.image ?? "";
 
                 if (persistentImage.startsWith("image://")) {
@@ -103,6 +175,14 @@ Singleton {
                     body: notif.body,
                     appIcon: notif.appIcon,
                     appName: notif.appName,
+                    appKey: notif.appKey,
+                    appDisplayName: notif.appDisplayName,
+                    groupKey: notif.groupKey,
+                    groupTitle: notif.groupTitle,
+                    senderName: notif.senderName,
+                    displayBody: notif.displayBody,
+                    isConversation: notif.isConversation,
+                    category: notif.category,
                     image: persistentImage,
                     desktopEntry: notif.desktopEntry,
                     expireTimeout: notif.expireTimeout,
@@ -159,12 +239,15 @@ Singleton {
             root.enforceNotificationLimit(1);
 
             const comp = notifComponent.createObject(root, {
+                uid: root.allocateUid(),
                 popup: !persistentProps.dnd,
                 notification: notif
             });
 
-            if (comp)
+            if (comp) {
                 root.notifications = [comp, ...root.notifications];
+                root.syncNotification(comp);
+            }
         }
     }
 
@@ -205,23 +288,33 @@ Singleton {
                     const stableUrl = raw.startsWith("image://") ? "" : raw;
 
                     const notif     = notifComponent.createObject(root, {
+                        uid: root.allocateUid(),
                         time: new Date(notifData.time),
-                        idNotif: notifData.id,
-                        summary: notifData.summary,
-                        body: notifData.body,
-                        appIcon: notifData.appIcon,
-                        appName: notifData.appName,
+                        idNotif: notifData.id ?? "",
+                        summary: notifData.summary ?? "",
+                        body: notifData.body ?? "",
+                        appIcon: notifData.appIcon ?? "",
+                        appName: notifData.appName ?? "",
+                        appKey: notifData.appKey ?? "",
+                        appDisplayName: notifData.appDisplayName ?? "",
+                        groupKey: notifData.groupKey ?? "",
+                        groupTitle: notifData.groupTitle ?? "",
+                        senderName: notifData.senderName ?? "",
+                        displayBody: notifData.displayBody ?? "",
+                        isConversation: Boolean(notifData.isConversation),
+                        category: notifData.category ?? "",
                         image: stableUrl,
-                        desktopEntry: notifData.desktopEntry,
-                        expireTimeout: notifData.expireTimeout,
-                        urgency: notifData.urgency,
-                        resident: notifData.resident,
-                        hasActionIcons: notifData.hasActionIcons,
-                        actions: notifData.actions
+                        desktopEntry: notifData.desktopEntry ?? "",
+                        expireTimeout: notifData.expireTimeout ?? 5000,
+                        urgency: notifData.urgency ?? NotificationUrgency.Normal,
+                        resident: Boolean(notifData.resident),
+                        hasActionIcons: Boolean(notifData.hasActionIcons),
+                        actions: notifData.actions ?? []
                     });
 
                     if (notif) {
                         root.notifications.push(notif);
+                        root.syncNotification(notif);
                         loadedCount++;
                     }
 
@@ -255,6 +348,8 @@ Singleton {
 
     Component.onDestruction: {
         cleanupTimer.stop();
+        popupModel.clear();
+        centerModel.clear();
         for (const notif of notifications.slice()) {
             try {
                 notif.closeQuiet();

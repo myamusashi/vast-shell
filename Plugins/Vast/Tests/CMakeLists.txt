@@ -18,6 +18,7 @@ set(VAST_TEST_SUBDIRS
     Lyrics
     MaterialColor
     Network
+    Notifications
     Pinentry
     Sanitizer
     Search
