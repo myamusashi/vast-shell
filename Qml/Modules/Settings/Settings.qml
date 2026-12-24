@@ -310,10 +310,33 @@ LazyLoader {
             return list;
         }
 
+        function              applyPendingSettingsPage(): void {
+            const target = GlobalStates.pendingSettingsPage;
+            if (!target || target.length === 0)
+                return;
+            const match                      = settingsWindow.pageDescriptors.find(item => item.sourcePageLabel === target);
+            GlobalStates.pendingSettingsPage = "";
+            if (!match)
+                return;
+            settingsLoader.currentPage = match.pageIndex;
+            // Wait a frame so NavigationRail binds currentIndex before ensuring visibility.
+            Qt.callLater(() => navRail.ensureCurrentItemVisible());
+        }
+
         color: GlobalStates.drawerColors
         minimumSize: Qt.size(860, 520)
         title: "settings window"
+        Component.onCompleted: settingsWindow.applyPendingSettingsPage()
         onClosed: GlobalStates.isSettingsOpen = false
+
+        Connections {
+
+            function onPendingSettingsPageChanged() {
+                settingsWindow.applyPendingSettingsPage();
+            }
+
+            target: GlobalStates
+        }
 
         Shortcut {
             sequences: ["Ctrl+K", "Ctrl+F"]

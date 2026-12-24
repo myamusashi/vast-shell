@@ -51,8 +51,8 @@ Singleton {
     property alias           isSystemMonitorOpen: panel.isSystemMonitorOpen
     property alias           isWallpaperSwitcherOpen: panel.isWallpaperSwitcherOpen
     property alias           isWeatherPanelOpen: panel.isWeatherPanelOpen
-    property bool            isWifiScannerOpen: true
     property string          launcherQuery: ""
+    property string          pendingSettingsPage: ""
     property var             pendingShareFiles: []
     property string          previewWallpaper: ""
     property alias           reservedBottomSpace: panel.reservedBottomSpace
@@ -76,6 +76,11 @@ Singleton {
 
     function                 openPanel(name): void {
         panel.openPanel(name);
+    }
+
+    function                 openSettingsPage(sourceLabel: string): void {
+        root.pendingSettingsPage = sourceLabel;
+        root.openPanel("settings");
     }
 
     function                 pauseOSD(name): void {

@@ -29,11 +29,23 @@ Singleton {
     readonly property bool   isActive: status === HotspotService.Status.Active
 
     property string          password: ""
+    property bool            pendingRestart: false
     property string          ssid: ""
     property int             status: HotspotService.Status.Inactive
 
     // Prefer a connected ethernet device as upstream
     readonly property string upstreamInterface: SystemUsageService.wiredInterface
+
+    function                 restart() {
+        if (status === HotspotService.Status.Starting || status === HotspotService.Status.Stopping)
+            return;
+        if (isActive) {
+            pendingRestart = true;
+            stop();
+        } else {
+            start();
+        }
+    }
 
     function                 setError(msg) {
         errorMessage = msg;
@@ -74,7 +86,6 @@ Singleton {
     }
 
     Component.onCompleted: {
-        ToastService.show(qsTr("Upstream Interface: %1").arg(upstreamInterface), qsTr("Hotspot"), "network-wireless-hotspot-symbolic", 3000);
         queryStatus.running = true;
     }
 
@@ -150,9 +161,10 @@ Singleton {
                 root.setError("Failed to bring up hotspot: " + stdStartHotspot.text);
                 return;
             }
-            root.status = HotspotService.Status.Active;
-            console.info("[Hotspot] Active on", root.hotspotInterface, "| SSID:", root.ssid);
-            ToastService.show(qsTr("[Hotspot] Active on %1 | SSID: %2").arg(root.hotspotInterface).arg(root.ssid), qsTr("Hotspot"), "network-wireless-hotspot-symbolic", 3000);
+            root.status      = HotspotService.Status.Active;
+            const activeSsid = root.ssid || "Quickshell";
+            console.info("[Hotspot] Active on", root.hotspotInterface, "| SSID:", activeSsid);
+            ToastService.show(qsTr("[Hotspot] Active on %1 | SSID: %2").arg(root.hotspotInterface).arg(activeSsid), qsTr("Hotspot"), "network-wireless-hotspot-symbolic", 3000);
         }
     }
 
@@ -173,6 +185,11 @@ Singleton {
             }
             root.status = HotspotService.Status.Inactive;
             console.info("[Hotspot] Hotspot stopped");
+            if (root.pendingRestart) {
+                root.pendingRestart = false;
+                root.start();
+                return;
+            }
             ToastService.show(qsTr("Hotspot stopped"), qsTr("Hotspot"), "network-wireless-hotspot-symbolic", 3000);
         }
     }

@@ -67,7 +67,7 @@ ScrollView {
             id: wifiTile
 
             detailName: "wifi"
-            emphasized: QuickSettingsIndicators.connectedWifiNetwork !== null
+            emphasized: QuickSettingsIndicators.wifiEmphasized
             glyph: QuickSettingsIndicators.wifiIcon
             selected: root.activeWidget === detailName
             statusText: QuickSettingsIndicators.wifiStatus

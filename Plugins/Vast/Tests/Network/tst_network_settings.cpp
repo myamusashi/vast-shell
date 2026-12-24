@@ -1,3 +1,4 @@
+#include "../../Network/NetworkDeviceInspector.hpp"
 #include "../../Network/NetworkSettingsCodec.hpp"
 
 #include <qbytearray.h>
@@ -39,6 +40,8 @@ class tst_NetworkSettings final : public QObject {
     void testBuildWritePatchAndNullSemantics();
     void testManualIpv4AndWritePatchPreservesUint32Types();
     void testValidateFormState();
+    void testFrequencyBandAndChannel();
+    void testHiddenNetworkValidationAndSettings();
 };
 
 void tst_NetworkSettings::testIpv4ValidationAndCodec() {
@@ -298,6 +301,53 @@ void tst_NetworkSettings::testValidateFormState() {
     eth.insert(QStringLiteral("mtu"), QStringLiteral("50"));
     badMtu.insert(QStringLiteral("ethernet"), eth);
     QCOMPARE(codec.validateFormState(badMtu, false).value(QStringLiteral("code")).toString(), QStringLiteral("mtuOutOfRange"));
+}
+
+void tst_NetworkSettings::testFrequencyBandAndChannel() {
+    CNetworkDeviceInspector inspector(nullptr, QDBusConnection(QStringLiteral("invalid-test-bus")));
+
+    QCOMPARE(inspector.frequencyToBand(2412), QStringLiteral("2.4 GHz"));
+    QCOMPARE(inspector.frequencyToChannel(2412), 1);
+    QCOMPARE(inspector.frequencyToChannel(2437), 6);
+    QCOMPARE(inspector.frequencyToChannel(2484), 14);
+
+    QCOMPARE(inspector.frequencyToBand(5180), QStringLiteral("5 GHz"));
+    QCOMPARE(inspector.frequencyToChannel(5180), 36);
+    QCOMPARE(inspector.frequencyToChannel(5745), 149);
+
+    QCOMPARE(inspector.frequencyToBand(5955), QStringLiteral("6 GHz"));
+    QCOMPARE(inspector.frequencyToChannel(5955), 1);
+    QCOMPARE(inspector.frequencyToChannel(5935), 2);
+    QCOMPARE(inspector.frequencyToChannel(6175), 45);
+
+    QCOMPARE(inspector.frequencyToBand(0), QString());
+    QCOMPARE(inspector.frequencyToChannel(0), 0);
+}
+
+void tst_NetworkSettings::testHiddenNetworkValidationAndSettings() {
+    CNetworkDeviceInspector inspector(nullptr, QDBusConnection(QStringLiteral("invalid-test-bus")));
+
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QString(), QStringLiteral("CorpHidden"), QStringLiteral("none"), QString()), QStringLiteral("noInterface"));
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("   "), QStringLiteral("none"), QString()), QStringLiteral("emptySsid"));
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QString(33, u'a'), QStringLiteral("none"), QString()), QStringLiteral("ssidTooLong"));
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("Hidden"), QStringLiteral("wep"), QString()), QStringLiteral("unsupportedSecurity"));
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("Hidden"), QStringLiteral("wpa-psk"), QStringLiteral("short")),
+             QStringLiteral("invalidPsk"));
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("Hidden"), QStringLiteral("wpa-psk"), QStringLiteral("correcthorse")), QString());
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("Hidden"), QStringLiteral("sae"), QString(64, u'a')), QString());
+    QCOMPARE(inspector.validateHiddenNetworkRequest(QStringLiteral("wlan0"), QStringLiteral("Hidden"), QStringLiteral("none"), QString()), QString());
+
+    const NmConnectionSettings wpaSettings =
+        inspector.buildHiddenConnectionSettings(QStringLiteral("wlan0"), QStringLiteral(" LabHidden "), QStringLiteral("wpa-psk"), QStringLiteral("secretpass1"));
+    QCOMPARE(wpaSettings.value(QStringLiteral("connection")).value(QStringLiteral("id")).toString(), QStringLiteral("LabHidden"));
+    QCOMPARE(wpaSettings.value(QStringLiteral("connection")).value(QStringLiteral("interface-name")).toString(), QStringLiteral("wlan0"));
+    QCOMPARE(wpaSettings.value(QStringLiteral("802-11-wireless")).value(QStringLiteral("ssid")).toByteArray(), QByteArray("LabHidden"));
+    QCOMPARE(wpaSettings.value(QStringLiteral("802-11-wireless")).value(QStringLiteral("hidden")).toBool(), true);
+    QCOMPARE(wpaSettings.value(QStringLiteral("802-11-wireless-security")).value(QStringLiteral("key-mgmt")).toString(), QStringLiteral("wpa-psk"));
+    QCOMPARE(wpaSettings.value(QStringLiteral("802-11-wireless-security")).value(QStringLiteral("psk")).toString(), QStringLiteral("secretpass1"));
+
+    const NmConnectionSettings openSettings = inspector.buildHiddenConnectionSettings(QStringLiteral("wlan0"), QStringLiteral("OpenHidden"), QStringLiteral("none"), QString());
+    QVERIFY(!openSettings.contains(QStringLiteral("802-11-wireless-security")));
 }
 
 QTEST_MAIN(tst_NetworkSettings)

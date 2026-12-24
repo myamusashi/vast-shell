@@ -14,7 +14,7 @@ Item {
     required property string   widget
 
     readonly property real     contentMargin: Appearance.margin.normal
-    readonly property bool     interactionOpen: (popup?.visible ?? false) || (wifiPage?.passwordDialog.active ?? false)
+    readonly property bool     interactionOpen: (popup?.visible ?? false) || (wifiPage?.passwordDialog.active ?? false) || (wifiPage?.forgetDialog.active ?? false) || (wifiPage?.hiddenDialog.active ?? false)
     readonly property Popup    popup: (detailLoader.item as QuickMediaPlayerCard)?.detailPopup ?? null
     readonly property Item     popupMaskItem: popup?.visible && popup.popupType === Popup.Item ? popup.contentItem?.parent ?? null : null
     readonly property WifiList wifiPage: detailLoader.item as WifiList
@@ -22,7 +22,7 @@ Item {
     function                   dismissOverlays(): void {
         root.popup?.close();
         if (root.wifiPage)
-            root.wifiPage.passwordDialog.network = null;
+            root.wifiPage.dismissDialogs();
     }
 
     implicitHeight: Math.min(maximumHeight, detailLoader.implicitHeight + contentMargin * 2)

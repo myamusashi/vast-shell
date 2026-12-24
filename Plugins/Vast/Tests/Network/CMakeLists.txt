@@ -4,6 +4,7 @@ add_executable(tst_network_settings
 
 target_link_libraries(tst_network_settings PRIVATE
     Qt6::Core
+    Qt6::DBus
     Qt6::Qml
     Qt6::Test
     vast-network
