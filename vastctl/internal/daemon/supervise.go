@@ -51,7 +51,7 @@ func Supervise(cfg Config) error {
 	_ = ClearState()
 
 	cmd := exec.Command(cfg.Bin, cfg.Args...)
-	cmd.Env = withDefaultLoggingRules(os.Environ())
+	cmd.Env = withResolvedIconTheme(withDefaultLoggingRules(os.Environ()))
 	cmd.Stdout = firstWriter(cfg.Stdout, cfg.LogFile)
 	cmd.Stderr = firstWriter(cfg.Stderr, cfg.LogFile)
 
