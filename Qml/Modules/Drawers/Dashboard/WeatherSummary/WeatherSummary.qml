@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import M3Shapes
 
 import qs.Components.Base
 import qs.Components.Button
@@ -13,7 +12,15 @@ import qs.Services.Theme
 import qs.Services.Weather
 
 ColumnLayout {
+    id: root
+
+    readonly property string todayIsoDate: Qt.formatDate(CelestialProgress.now, "yyyy-MM-dd")
+
+    property bool            showDaily: false
+
+    Layout.fillHeight: true
     Layout.fillWidth: true
+    onShowDailyChanged: forecastListView.positionViewAtBeginning()
 
     RowLayout {
         Layout.fillHeight: false
@@ -104,97 +111,87 @@ ColumnLayout {
     }
 
     Rectangle {
+        id: forecastContainer
+
         Layout.fillHeight: true
         Layout.fillWidth: true
+        clip: true
         color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.1)
         radius: Appearance.rounding.normal
 
-        ListView {
-            id: hourlyListView
-
-            readonly property real cardHeight: Math.max(100, Math.min(height - 8, 124))
-            readonly property real topSpaceRatio: 0.5
-
+        ColumnLayout {
             anchors.fill: parent
-            boundsBehavior: Flickable.StopAtBounds
-            cacheBuffer: 140
-            clip: true
-            leftMargin: Math.round(Math.max(0, (width - contentWidth) / 2))
-            orientation: ListView.Horizontal
-            spacing: 8
-            topMargin: Math.round(Math.max(0, (height - cardHeight) * topSpaceRatio))
-            delegate: StyledRect {
-                id: forecastCard
+            anchors.margins: Appearance.margin.normal
+            spacing: Appearance.spacing.small
 
-                required property var    modelData
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Appearance.spacing.small
 
-                readonly property string clockTime: {
-                    const rawTime = modelData.time || "";
-                    return FormatTimeUtils.convertTo12HourCompact(rawTime.split(" ")[1] || rawTime);
+                Icon {
+                    color: ColorsService.m3Colors.m3Primary
+                    font.pixelSize: Appearance.fonts.size.normal
+                    themedIcon: root.showDaily ? IconMap.calendarMonth : IconMap.schedule
+                    type: Icon.Material
                 }
-                readonly property int    humidity: parseInt(modelData.humidity) || 0
-                readonly property bool   isCurrentHour: WeatherService.isCurrentForecastHour(modelData)
-                readonly property int    temperature: parseInt(modelData.temperature) || 0
 
-                implicitHeight: hourlyListView.cardHeight
-                implicitWidth: 70
-                radius: Appearance.rounding.normal
+                StyledText {
+                    Layout.fillWidth: true
+                    color: ColorsService.m3Colors.m3OnSurface
+                    elide: Text.ElideRight
+                    font.pixelSize: Appearance.fonts.size.normal
+                    font.weight: Font.DemiBold
+                    text: qsTr("Forecast")
+                }
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    spacing: Appearance.spacing.small
+                ConnectedButtonGroup {
+                    id: forecastModeToggle
 
-                    Item {
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.preferredHeight: 34
-                        Layout.preferredWidth: 34
-
-                        Loader {
-                            active: forecastCard.isCurrentHour
-                            anchors.fill: parent
-                            anchors.rightMargin: 3
-                            sourceComponent: MaterialShape {
-                                color: ColorsService.m3Colors.m3Primary
-                                shape: MaterialShape.Cookie4Sided
-                            }
-                        }
-
-                        StyledText {
-                            anchors.centerIn: parent
-                            color: forecastCard.isCurrentHour ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
-                            font.pixelSize: Appearance.fonts.size.normal
-                            font.weight: Font.Bold
-                            text: `${forecastCard.temperature}°`
-                        }
-                    }
-
-                    StyledText {
-                        Layout.alignment: Qt.AlignHCenter
-                        color: ColorsService.m3Colors.m3Primary
-                        font.pixelSize: Appearance.fonts.size.small
-                        font.weight: Font.Bold
-                        text: `${forecastCard.humidity}%`
-                    }
-
-                    Icon {
-                        Layout.alignment: Qt.AlignHCenter
-                        color: ColorsService.m3Colors.m3Primary
-                        font.pixelSize: Math.round(Appearance.fonts.size.large * 1.35)
-                        icon: forecastCard.modelData.weatherIcon
-                        type: Icon.Weather
-                    }
-
-                    StyledText {
-                        Layout.alignment: Qt.AlignHCenter
-                        color: ColorsService.m3Colors.m3OnSurface
-                        font.pixelSize: Appearance.fonts.size.small
-                        font.weight: Font.Bold
-                        text: forecastCard.clockTime
-                    }
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.preferredHeight: 24
+                    compact: true
+                    currentIndex: root.showDaily ? 1 : 0
+                    model: [qsTr("Hourly"), qsTr("Daily")]
+                    textSize: Appearance.fonts.size.small
+                    onClicked: index => root.showDaily = index === 1
                 }
             }
-            model: ScriptModel {
-                values: WeatherService.hourlyFromNow(WeatherService.hourlyForecast)
+
+            Item {
+                id: forecastListArea
+
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+
+                ListView {
+                    id: forecastListView
+
+                    readonly property real cardWidth: 74
+                    readonly property real totalContentWidth: count > 0 ? (count * cardWidth + Math.max(0, count - 1) * spacing) : 0
+
+                    anchors.centerIn: parent
+                    boundsBehavior: Flickable.StopAtBounds
+                    cacheBuffer: 160
+                    clip: true
+                    height: forecastListArea.height
+                    interactive: totalContentWidth > forecastListArea.width
+                    orientation: ListView.Horizontal
+                    spacing: 6
+                    width: totalContentWidth > 0 ? Math.min(forecastListArea.width, totalContentWidth) : forecastListArea.width
+                    onInteractiveChanged: {
+                        if (!interactive)
+                            returnToBounds();
+                    }
+                    delegate: ForecastCard {
+                        daily: root.showDaily
+                        implicitHeight: forecastListView.height
+                        implicitWidth: forecastListView.cardWidth
+                        todayIsoDate: root.todayIsoDate
+                    }
+                    model: ScriptModel {
+                        values: root.showDaily ? WeatherService.dailyForecast : WeatherService.hourlyFromNow(WeatherService.hourlyForecast)
+                    }
+                }
             }
         }
     }
