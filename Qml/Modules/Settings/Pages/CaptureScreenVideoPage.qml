@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import Vast.Capture
 
 import qs.Core.Configs
-import qs.Core.Utils
+import qs.Core.Utils // qmllint disable unused-imports
 import qs.Components.Base
 import qs.Components.Button
 import qs.Services.Capture

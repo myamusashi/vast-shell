@@ -4,7 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-import qs.Core.Utils
+import qs.Core.Utils // qmllint disable unused-imports
 import qs.Services.Wallpaper
 
 Singleton {
