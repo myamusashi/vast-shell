@@ -26,7 +26,6 @@ readonly BUILD_DIR="/tmp/quickshell-build"
 # Revisions mirror the locked inputs in flake.lock.
 readonly M3SHAPES_REPO="https://github.com/soramanew/m3shapes.git"
 readonly M3SHAPES_REV="8a6fe8961749887d677700b6508e0c9249968b7e"
-readonly ANOTHER_RIPPLE_REV="d8b2a3b95d0515bc52e2143b786a87931841c840"
 
 check_root() {
 	[[ $EUID -eq 0 ]] || die "System-wide installation requires root. Run with sudo."
@@ -410,48 +409,6 @@ compile_shaders() {
 	done
 }
 
-build_another_ripple() {
-	local -r plugin="$QML_DIR/AnotherRipple/libAnotherRippleplugin.so"
-	[[ -f $plugin ]] && {
-		log "AnotherRipple already installed"
-		return 0
-	}
-
-	log "Building AnotherRipple..."
-	local -r src="$BUILD_DIR/Another-Ripple"
-	local -r install_base="$BUILD_DIR/anotherripple-install"
-
-	clone_or_checkout "https://github.com/myamusashi/Another-Ripple.git" "$src" "$ANOTHER_RIPPLE_REV"
-
-	local -r cmake_src="$src/AnotherRipple"
-	[[ -d $cmake_src ]] || die "AnotherRipple subdirectory not found in repo: $cmake_src"
-
-	CC=clang CXX=clang++ cmake -S "$cmake_src" -B "$src/build" -G Ninja \
-		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
-		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-		-DCMAKE_INSTALL_PREFIX="$install_base" \
-		-DINSTALL_QMLDIR="usr/lib/qt6/qml" \
-		-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold \
-		-DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=mold
-	ninja -C "$src/build"
-	ninja -C "$src/build" install
-
-	copy_qml_module "$install_base" "$QML_DIR/AnotherRipple" \
-		usr/lib/qt6/qml/AnotherRipple usr/lib/qt-6/qml/AnotherRipple \
-		lib/qt6/qml/AnotherRipple lib/qt-6/qml/AnotherRipple AnotherRipple ||
-		warn "AnotherRipple install tree not found under $install_base"
-
-	local qt_libs
-	qt_libs=$(qt_module_libdirs Qt6Core Qt6Qml)
-	for lib in \
-		"$QML_DIR/AnotherRipple/libAnotherRipple.so" \
-		"$QML_DIR/AnotherRipple/libAnotherRippleplugin.so"; do
-		[[ -f $lib ]] && { patchelf --set-rpath "$QML_DIR/AnotherRipple:$qt_libs" "$lib" || warn "patchelf failed on $lib"; }
-	done
-
-	[[ -f $plugin ]] || warn "AnotherRipple plugin not found after installation"
-}
-
 compile_translations() {
 	[[ -d $PROJECT_ROOT/translations ]] || return 0
 
@@ -616,7 +573,6 @@ main() {
 	build_quickshell
 	build_vast_plugin
 	build_m3shapes
-	build_another_ripple
 	build_vastctl
 	compile_shaders
 	compile_translations

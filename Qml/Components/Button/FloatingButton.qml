@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
-import AnotherRipple
 
 import qs.Components.Base
 import qs.Components.Tooltip
@@ -66,12 +65,14 @@ Item {
     ]
     Keys.onReturnPressed: event => {
         if (isInteractive) {
+            rippleEffect.burst(width * 0.5, height * 0.5);
             clicked();
             event.accepted = true;
         }
     }
     Keys.onSpacePressed: event => {
         if (isInteractive) {
+            rippleEffect.burst(width * 0.5, height * 0.5);
             clicked();
             event.accepted = true;
         }
@@ -123,20 +124,14 @@ Item {
             }
         }
 
-        SimpleRipple {
-            anchors.fill: parent
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
-            visible: root.isInteractive
-            onStop: rePaint()
-        }
+        RippleEffect {
+            id: rippleEffect
 
-        ParticleRipple {
             anchors.fill: parent
-            color: ColorsService.m3Colors.m3OutlineVariant
-            opacity: 0.5
-            particleCount: 2
+            color: root.icon.color
+            glitterStrength: 0.6
+            radius: background.radius
             visible: root.isInteractive
-            onStop: rePaint()
         }
     }
 
@@ -193,6 +188,13 @@ Item {
         id: tapHandler
 
         enabled: root.isInteractive
+        onCanceled: rippleEffect.cancel()
+        onPressedChanged: {
+            if (pressed)
+                rippleEffect.press(point.pressPosition.x, point.pressPosition.y);
+            else
+                rippleEffect.release();
+        }
         onTapped: root.clicked()
     }
 

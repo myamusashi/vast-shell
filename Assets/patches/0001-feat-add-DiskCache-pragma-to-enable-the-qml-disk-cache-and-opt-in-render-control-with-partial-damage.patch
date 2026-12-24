@@ -1874,7 +1874,7 @@ new file mode 100644
 index 0000000..8baaf2f
 --- /dev/null
 +++ b/src/window/damage.cpp
-@@ -0,0 +1,734 @@
+@@ -0,0 +1,732 @@
 +#include "damage.hpp"
 +#include <algorithm>
 +#include <array>
@@ -1957,9 +1957,7 @@ index 0000000..8baaf2f
 +};
 +
 +// Custom QSGMaterial vertex shaders whose geometry stays within vertex bounds (+1px AA margin for smooth shaders).
-+constexpr auto CUSTOM_SHADERS = std::array {
-+    ":/AnotherRipple/shaders/ripple.vert.qsb",
-+};
++constexpr auto CUSTOM_SHADERS = std::array<const char*, 0> {};
 +
 +constexpr auto SMOOTH_CUSTOM_SHADERS = std::array {
 +    ":/m3shapes/shaders/smoothshape.vert.qsb",

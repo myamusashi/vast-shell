@@ -3,10 +3,6 @@
 
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-        another-ripple = {
-            url = "github:myamusashi/Another-Ripple";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
         m3Shapes = {
             url = "github:soramanew/m3shapes";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -17,7 +13,6 @@
         self,
         nixpkgs,
         m3Shapes,
-        another-ripple,
     }: let
         version = "0.1.0";
         revision =
@@ -44,7 +39,7 @@
                 pkgs = pkgsFor system;
             in
                 pkgs.callPackage ./nix/default.nix {
-                    inherit another-ripple m3Shapes version revision;
+                    inherit m3Shapes version revision;
                 }
         );
 
@@ -56,17 +51,12 @@
             system: let
                 pkgs = pkgsFor system;
                 vastShell = pkgs.callPackage ./nix/default.nix {
-                    inherit
-                        another-ripple
-                        m3Shapes
-                        ;
-                    inherit version revision;
+                    inherit m3Shapes version revision;
                 };
                 qmlImports = import ./nix/qmllint-imports.nix {
                     inherit pkgs;
                     vastPlugin = vastShell.vastPlugin;
                     m3Shapes = m3Shapes.packages.${system}.default;
-                    anotherRipple = another-ripple.packages.${system}.default;
                 };
             in
                 qmlImports.derivation
@@ -76,17 +66,12 @@
             system: let
                 pkgs = pkgsFor system;
                 vastShell = pkgs.callPackage ./nix/default.nix {
-                    inherit
-                        another-ripple
-                        m3Shapes
-                        ;
-                    inherit version revision;
+                    inherit m3Shapes version revision;
                 };
                 qmlImports = import ./nix/qmllint-imports.nix {
                     inherit pkgs;
                     vastPlugin = vastShell.vastPlugin;
                     m3Shapes = m3Shapes.packages.${system}.default;
-                    anotherRipple = another-ripple.packages.${system}.default;
                 };
             in
                 qmlImports.searchPath

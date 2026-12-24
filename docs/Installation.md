@@ -94,7 +94,6 @@ Build these from source on every distro:
 | `quickshell` | https://github.com/quickshell-mirror/quickshell | Patched `unstable-10-22-2026-9b0f339b`. A PKGBUILD is in `packaging/arch/quickshell/`. |
 | `app2unit` | https://github.com/valpackett/app2unit | |
 | `m3shapes` | https://github.com/soramanew/m3shapes | Built into the Qt module path. |
-| `AnotherRipple` | https://github.com/myamusashi/Another-Ripple | |
 | Weather Icons font | https://github.com/erikflowers/weather-icons | |
 
 <details>

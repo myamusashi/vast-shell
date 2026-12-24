@@ -2,7 +2,6 @@
     pkgs,
     vastPlugin,
     m3Shapes,
-    anotherRipple,
 }: let
     prefix = pkgs.qt6.qtbase.qtQmlPrefix;
     quickshell = pkgs.callPackage ./packages/quickshell.nix {};
@@ -11,7 +10,6 @@
         quickshell
         vastPlugin
         m3Shapes
-        anotherRipple
         pkgs.qt6.qtmultimedia
         pkgs.qt6.qtdeclarative
         pkgs.qt6.qtwayland

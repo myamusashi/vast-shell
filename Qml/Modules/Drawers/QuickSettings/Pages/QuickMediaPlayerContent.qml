@@ -5,7 +5,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
-import AnotherRipple
 import Vast.Lyrics
 import Vast.Color
 
@@ -283,12 +282,12 @@ Item {
                             to: 1.0
                         }
 
-                        SimpleRipple {
+                        RippleEffect {
+                            id: rippleEffect
+
                             anchors.fill: parent
                             color: root.accentColor
-                            xClipRadius: itemBg.radius
-                            yClipRadius: itemBg.radius
-                            onStop: rePaint()
+                            radius: itemBg.radius
                         }
                     }
                     contentItem: Row {
@@ -317,10 +316,13 @@ Item {
                             text: PlayersService.playerName(playerDelegate.modelData)
                         }
                     }
+                    onCanceled: rippleEffect.cancel()
                     onClicked: {
                         PlayersService.manualIndex = index;
                         playerComboBox.popup.close();
                     }
+                    onPressed: rippleEffect.press(pressX - itemBg.x, pressY - itemBg.y)
+                    onReleased: rippleEffect.release()
                 }
                 popup: Popup {
                     id: playerPopup

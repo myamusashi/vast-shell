@@ -9,7 +9,6 @@
     gawk,
     libnotify,
     gpu-screen-recorder,
-    another-ripple,
     m3Shapes,
     util-linux,
     wl-clipboard,
@@ -58,7 +57,6 @@
     vastctl = callPackage ./packages/vastctl.nix {};
     quickshell = callPackage ./packages/quickshell.nix {};
     m3Shapes-pkgs = m3Shapes.packages.${stdenv.hostPlatform.system}.default;
-    another-ripple-pkg = another-ripple.packages.${stdenv.hostPlatform.system}.default;
 
     runtimeDeps = [
         findutils
@@ -150,7 +148,6 @@
               $out/bin/vastctl \
                 "''${wrapperDirectoryArguments[@]}" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
-                --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix PATH : ${lib.makeBinPath (runtimeDeps ++ [app2unit])} \
                 --suffix PATH : ${lib.makeBinPath [qt6.qtdeclarative]} \
@@ -168,7 +165,6 @@
                 --prefix QT_LOGGING_RULES ";" "qt.qpa.wayland.textinput.warning=false" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QT_PLUGIN_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
@@ -186,7 +182,6 @@
                 --prefix QT_LOGGING_RULES ";" "qt.qpa.wayland.textinput.warning=false" \
                 --prefix QML2_IMPORT_PATH : "$out/lib/qt-${qt6.qtbase.version}/qml" \
                 --prefix QML2_IMPORT_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}" \
-                --prefix QML2_IMPORT_PATH : "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QML2_IMPORT_PATH : "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" \
                 --prefix QT_PLUGIN_PATH : "${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
                 --prefix PATH : ${lib.makeBinPath runtimeDeps} \
@@ -216,9 +211,6 @@
             mkdir -p $out/${qt6.qtbase.qtQmlPrefix}
             if [ -d "${m3Shapes-pkgs}/${qt6.qtbase.qtQmlPrefix}" ]; then
               cp -r ${m3Shapes-pkgs}/${qt6.qtbase.qtQmlPrefix}/* $out/${qt6.qtbase.qtQmlPrefix}
-            fi
-            if [ -d "${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}" ]; then
-              cp -r ${another-ripple-pkg}/${qt6.qtbase.qtQmlPrefix}/* $out/${qt6.qtbase.qtQmlPrefix}
             fi
             if [ -d "${vastPlugin}/${qt6.qtbase.qtQmlPrefix}" ]; then
               cp -r ${vastPlugin}/${qt6.qtbase.qtQmlPrefix}/* $out/${qt6.qtbase.qtQmlPrefix}

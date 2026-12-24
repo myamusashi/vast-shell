@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import AnotherRipple
 import Vast.Color
 
 import qs.Core.Configs
@@ -94,18 +93,21 @@ Item {
     ]
     Keys.onEnterPressed: event => {
         if (enabled) {
+            rippleEffect.burst(width * 0.5, height * 0.5);
             clicked();
             event.accepted = true;
         }
     }
     Keys.onReturnPressed: event => {
         if (enabled) {
+            rippleEffect.burst(width * 0.5, height * 0.5);
             clicked();
             event.accepted = true;
         }
     }
     Keys.onSpacePressed: event => {
         if (enabled) {
+            rippleEffect.burst(width * 0.5, height * 0.5);
             clicked();
             event.accepted = true;
         }
@@ -121,12 +123,13 @@ Item {
         radius: root.compact ? 8 : Appearance.rounding.normal
         transformOrigin: Item.Center
 
-        SimpleRipple {
+        RippleEffect {
+            id: rippleEffect
+
             anchors.fill: parent
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
-            xClipRadius: background.radius
-            yClipRadius: background.radius
-            onStop: rePaint()
+            color: root.rippleColor
+            radius: background.radius
+            visible: root.enabled
         }
     }
 
@@ -278,6 +281,13 @@ Item {
         id: tapHandler
 
         enabled: root.enabled
+        onCanceled: rippleEffect.cancel()
+        onPressedChanged: {
+            if (pressed)
+                rippleEffect.press(point.pressPosition.x, point.pressPosition.y);
+            else
+                rippleEffect.release();
+        }
         onTapped: root.clicked()
     }
 

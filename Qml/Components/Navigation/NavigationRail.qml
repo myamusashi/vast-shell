@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Core.Configs
@@ -10,26 +9,27 @@ import qs.Services.Theme
 Item {
     id: root
 
-    readonly property real expandedWidth: 220
+    readonly property real      compactWidth: 56 + Appearance.margin.normal * 2
+    readonly property real      expandedWidth: 220
 
-    property string        actionButtonIcon: ""
-    property string        actionButtonLabel: ""
-    property color         backgroundColor: ColorsService.m3Colors.m3SurfaceContainerLow
-    property int           currentIndex: 0
-    property Item          currentItem: null
-    property bool          expanded: true
-    property bool          initialized: false
-    property var           model: []
-    property real          scrollPosition: 0
+    property string             actionButtonIcon: ""
+    property string             actionButtonLabel: ""
+    property color              backgroundColor: ColorsService.m3Colors.m3SurfaceContainerLow
+    property int                currentIndex: 0
+    property NavigationRailItem currentItem: null
+    property bool               expanded: true
+    property bool               initialized: false
+    property var                model: []
+    property real               scrollPosition: 0
 
-    signal                 actionButtonTriggered
-    signal                 activated(int index)
+    signal                      actionButtonTriggered
+    signal                      activated(int index)
 
-    function               ensureCurrentItemVisible(): void {
+    function                    ensureCurrentItemVisible(): void {
         scrollItemIntoView(root.currentItem);
     }
 
-    function               scrollItemIntoView(item: Item): void {
+    function                    scrollItemIntoView(item: NavigationRailItem): void {
         if (!item || destinationsFlick.height <= 0 || destinationsFlick.contentHeight <= destinationsFlick.height)
             return;
 
@@ -45,7 +45,7 @@ Item {
 
         let targetY      = destinationsFlick.contentY;
         if (itemTop < viewTop) {
-            const headerMargin = item.index === 0 ? (Appearance.spacing.large * 2 + Appearance.fonts.size.large) : Appearance.spacing.large;
+            const headerMargin = item.firstInSection ? (Appearance.spacing.large * 2 + Appearance.fonts.size.large) : Appearance.spacing.large;
             targetY            = Math.max(0, itemTop - headerMargin);
         } else if (itemBottom > viewBottom) {
             targetY = Math.min(maxY, itemBottom - destinationsFlick.height + Appearance.spacing.large);
@@ -59,7 +59,7 @@ Item {
         }
     }
 
-    function               sectionBaseIndex(sectionIndex) {
+    function                    sectionBaseIndex(sectionIndex: int): int {
         let sum = 0;
         for (let i = 0; i < sectionIndex; i++)
             sum += model[i]?.items?.length ?? 0;
@@ -69,7 +69,10 @@ Item {
     Component.onCompleted: Qt.callLater(() => root.initialized = true)
     onScrollPositionChanged: destinationsFlick.restoreScroll()
     implicitHeight: parent ? parent.height : 480
-    implicitWidth: expandedWidth
+    implicitWidth: expanded ? expandedWidth : compactWidth
+    Behavior on implicitWidth {
+        NAnim {}
+    }
 
     StyledRect {
         anchors.fill: parent
@@ -98,89 +101,68 @@ Item {
             anchors.left: parent.left
             anchors.leftMargin: Appearance.margin.normal
             visible: active
-            sourceComponent: WrapperItem {
+            sourceComponent: Item {
                 id: actionButtonItem
 
                 implicitHeight: 56
-                states: [
-                    State {
-                        name: "compact"
-                        when: !root.expanded
+                implicitWidth: root.expanded ? railColumn.width - Appearance.margin.normal * 2 : 56
+                Behavior on implicitWidth {
+                    NAnim {}
+                }
 
-                        // qmllint disable Quick.property-changes-parsed
+                StyledRect {
+                    id: actionButtonBackground
 
-                        PropertyChanges {
-                            implicitWidth: 56
-                            target: actionButtonItem
-                        }
-                    },
-                    State {
-                        name: "expanded"
-                        when: root.expanded
+                    anchors.fill: parent
+                    color: ColorsService.m3Colors.m3PrimaryContainer
+                    radius: Appearance.rounding.large
+                }
 
-                        PropertyChanges {
-                            implicitWidth: railColumn.width - Appearance.margin.normal * 2
-                            target: actionButtonItem
-                        }
+                Icon {
+                    id: actionButtonLeadingIcon
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: ColorsService.m3Colors.m3OnPrimaryContainer
+                    font.pixelSize: Appearance.fonts.size.larger
+                    icon: root.actionButtonIcon
+                    x: root.expanded ? Appearance.margin.normal : Math.round((parent.width - width) / 2)
+                    Behavior on x {
+                        NAnim {}
                     }
-                    // qmllint enable Quick.property-changes-parsed
+                }
 
-
-                ]
-                transitions: Transition {
-
-                    ParallelAnimation {
-
-                        NAnim {
-                            properties: "implicitWidth"
-                        }
+                StyledText {
+                    anchors.left: actionButtonLeadingIcon.right
+                    anchors.leftMargin: Appearance.spacing.normal
+                    anchors.right: parent.right
+                    anchors.rightMargin: Appearance.margin.normal
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: ColorsService.m3Colors.m3OnPrimaryContainer
+                    elide: Text.ElideRight
+                    font.pixelSize: Appearance.fonts.size.normal
+                    font.weight: Font.Medium
+                    opacity: root.expanded ? 1 : 0
+                    text: root.actionButtonLabel
+                    visible: opacity > 0
+                    Behavior on opacity {
+                        NAnim {}
                     }
                 }
 
                 RippleMouseArea {
-                    layerRadius: Appearance.rounding.large
-                    layerRect.opacity: 0.0
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    layerColor: ColorsService.m3Colors.m3OnPrimaryContainer
+                    layerRadius: actionButtonBackground.radius
+                    rippleColor: ColorsService.m3Colors.m3OnPrimaryContainer
                     onClicked: root.actionButtonTriggered()
-
-                    StyledRect {
-                        anchors.fill: parent
-                        color: ColorsService.m3Colors.m3PrimaryContainer
-                        radius: Appearance.rounding.large
-
-                        Icon {
-                            id: actionButtonLeadingIcon
-
-                            anchors.left: parent.left
-                            anchors.leftMargin: Appearance.margin.normal
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: ColorsService.m3Colors.m3OnPrimaryContainer
-                            font.pixelSize: Appearance.fonts.size.larger
-                            icon: root.actionButtonIcon
-                        }
-
-                        StyledText {
-                            anchors.left: actionButtonLeadingIcon.right
-                            anchors.leftMargin: Appearance.spacing.normal
-                            anchors.right: parent.right
-                            anchors.rightMargin: Appearance.margin.normal
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: ColorsService.m3Colors.m3OnPrimaryContainer
-                            elide: Text.ElideRight
-                            font.pixelSize: Appearance.fonts.size.normal
-                            font.weight: Font.Medium
-                            opacity: root.expanded ? 1 : 0
-                            text: root.actionButtonLabel
-                            Behavior on opacity {
-                                NAnim {}
-                            }
-                        }
-                    }
                 }
             }
         }
 
         Item {
             height: Appearance.spacing.large + Appearance.spacing.normal - Appearance.spacing.small * 2
+            visible: actionButtonLoader.active
             width: 1
         }
 
@@ -227,8 +209,11 @@ Item {
             }
 
             WheelHandler {
-                target: destinationsFlick
                 onWheel: event => {
+                    if (destinationsFlick.contentHeight <= destinationsFlick.height) {
+                        event.accepted = false;
+                        return;
+                    }
                     scrollAnimation.stop();
                     const maxY                 = Math.max(0, destinationsFlick.contentHeight - destinationsFlick.height);
                     const nextY                = Math.max(0, Math.min(maxY, destinationsFlick.contentY - event.angleDelta.y));
@@ -260,7 +245,8 @@ Item {
                         Item {
                             id: sectionHeader
 
-                            height: sectionColumn.topGap + headerLabel.implicitHeight + Appearance.spacing.small
+                            height: root.expanded ? (sectionColumn.topGap + headerLabel.implicitHeight + Appearance.spacing.small) : (sectionColumn.index === 0 ? 0 : Appearance.spacing.small)
+                            visible: height > 0
                             width: parent.width
 
                             StyledText {
@@ -275,7 +261,14 @@ Item {
                                 elide: Text.ElideRight
                                 font.pixelSize: Appearance.fonts.size.large
                                 font.weight: Font.Medium
+                                opacity: root.expanded ? 1 : 0
                                 text: sectionColumn.modelData.label ?? ""
+                                visible: opacity > 0
+                                Behavior on opacity {
+                                    NAnim {
+                                        duration: Appearance.animations.durations.small
+                                    }
+                                }
                             }
                         }
 
@@ -290,12 +283,18 @@ Item {
                                 badgeDot: modelData.badgeDot ?? false
                                 badgeText: modelData.badgeText ?? ""
                                 expanded: root.expanded
+                                firstInSection: index === 0
                                 height: implicitHeight
                                 icon: modelData.icon ?? ""
                                 label: modelData.label ?? ""
                                 selected: sectionColumn.baseIndex + index === root.currentIndex
+                                themedIcon: modelData.themedIcon ?? null
                                 width: destinationsColumn.width - Appearance.margin.normal * 2
                                 x: Appearance.margin.normal
+                                Component.onCompleted: {
+                                    if (selected)
+                                        root.currentItem = railItem;
+                                }
                                 onSelectedChanged: {
                                     if (selected) {
                                         root.currentItem = railItem;
@@ -303,10 +302,7 @@ Item {
                                             root.scrollItemIntoView(railItem);
                                     }
                                 }
-                                onTriggered: {
-                                    root.currentIndex = sectionColumn.baseIndex + index;
-                                    root.activated(sectionColumn.baseIndex + index);
-                                }
+                                onTriggered: root.activated(sectionColumn.baseIndex + index)
                             }
                         }
                     }

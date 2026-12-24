@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "another-ripple": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1787626444,
-        "narHash": "sha256-h6XkjOs9RbVhQAqGTEx5bWuGC2lCSfdR7ezLdTiwdiY=",
-        "owner": "myamusashi",
-        "repo": "Another-Ripple",
-        "rev": "d8b2a3b95d0515bc52e2143b786a87931841c840",
-        "type": "github"
-      },
-      "original": {
-        "owner": "myamusashi",
-        "repo": "Another-Ripple",
-        "type": "github"
-      }
-    },
     "m3Shapes": {
       "inputs": {
         "nixpkgs": [
@@ -58,7 +38,6 @@
     },
     "root": {
       "inputs": {
-        "another-ripple": "another-ripple",
         "m3Shapes": "m3Shapes",
         "nixpkgs": "nixpkgs"
       }

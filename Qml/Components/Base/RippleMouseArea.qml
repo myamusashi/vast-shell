@@ -1,5 +1,4 @@
 import QtQuick
-import AnotherRipple
 
 import qs.Core.Configs
 import qs.Services.Theme
@@ -11,17 +10,19 @@ MouseArea {
     readonly property bool isPressed: area.enabled && area.visible && area.containsPress
 
     property real          clickOpacity: 0.2
+    property alias         glitterStrength: rippleEffect.glitterStrength
     property real          hoverOpacity: 0.08
     property alias         layerColor: stateLayer.color
     property alias         layerRadius: stateLayer.radius
     property alias         layerRect: stateLayer
+    property alias         rippleColor: rippleEffect.color
+    property alias         rippleOpacity: rippleEffect.rippleOpacity
 
     anchors.fill: parent
     hoverEnabled: true
-    Component.onCompleted: {
-        if (stateLayer.radius === 0)
-            stateLayer.radius = Appearance.rounding.small;
-    }
+    onCanceled: rippleEffect.cancel()
+    onPressed: mouse => rippleEffect.press(mouse.x, mouse.y)
+    onReleased: rippleEffect.release()
 
     HoverHandler {
         id: hoverHandler
@@ -35,6 +36,7 @@ MouseArea {
         anchors.fill: parent
         color: ColorsService.m3Colors.m3Primary
         opacity: area.isPressed ? area.clickOpacity : (area.isHovered ? area.hoverOpacity : 0)
+        radius: Appearance.rounding.small
         visible: opacity > 0
         Behavior on opacity {
             NAnim {
@@ -43,13 +45,11 @@ MouseArea {
         }
     }
 
-    SimpleRipple {
-        acceptEvent: false
+    RippleEffect {
+        id: rippleEffect
+
         anchors.fill: stateLayer
-        color: ColorsService.m3Colors.m3OnSurface
+        radius: stateLayer.radius
         visible: area.enabled
-        xClipRadius: stateLayer.radius
-        yClipRadius: stateLayer.radius
-        onStop: rePaint()
     }
 }
