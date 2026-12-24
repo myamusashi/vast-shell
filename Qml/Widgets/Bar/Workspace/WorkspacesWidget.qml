@@ -29,6 +29,7 @@ StyledRect {
         return "";
     }
     readonly property int          focusedWorkspace: HyprlandService.activeWsId
+    readonly property bool         hasUrgentWorkspace: HyprlandService.hasAnyUrgentWorkspace || HyprlandService.hasAnyUrgentToplevel
     readonly property real         iconSize: 11
     readonly property real         iconSpacing: 3
     readonly property var          previewToplevels: root.toplevelsByWorkspace[root.shownWorkspace] ?? []
@@ -73,6 +74,12 @@ StyledRect {
             root.notchController.updateWorkspaceToplevels(root.shownWorkspace, root.previewToplevels);
     }
 
+    UrgentColorPulse {
+        id: urgentPulse
+
+        running: root.hasUrgentWorkspace
+    }
+
     WorkspacePreview {
         dotHovered: !root.notchController && root.previewWorkspace > 0
         dotX: root.previewDotX
@@ -99,8 +106,14 @@ StyledRect {
                     const parsed = parseInt(id, 10);
                     return isNaN(parsed) ? max : Math.max(max, parsed);
                 }, 0);
+                const maxUrgent    = Object.keys(HyprlandService.workspacesByAddress).reduce((max, id) => {
+                    const parsed = parseInt(id, 10);
+                    if (isNaN(parsed) || !HyprlandService.isWorkspaceUrgent(HyprlandService.workspacesByAddress[id]))
+                        return max;
+                    return Math.max(max, parsed);
+                }, 0);
                 const minFromFocus = root.focusedWorkspace >= Configs.bar.visibleWorkspace ? root.focusedWorkspace : Configs.bar.visibleWorkspace;
-                return Math.max(Configs.bar.visibleWorkspace, minFromFocus, maxOccupied);
+                return Math.max(Configs.bar.visibleWorkspace, minFromFocus, maxOccupied, maxUrgent);
             }
             delegate: Item {
                 id: delegateRoot
@@ -110,14 +123,22 @@ StyledRect {
                 readonly property bool isActive: root.focusedWorkspace === delegateRoot.workspaceId
                 readonly property bool isEmpty: !delegateRoot.isOccupied && !delegateRoot.isActive
                 readonly property bool isOccupied: delegateRoot.toplevels.length > 0
+                readonly property bool isUrgent: HyprlandService.isWorkspaceAddressUrgent(String(delegateRoot.workspaceId))
                 readonly property real pillWidth: {
-                    if (delegateRoot.isEmpty)
+                    if (delegateRoot.isEmpty && !delegateRoot.isUrgent)
                         return 6;
                     if (delegateRoot.isActive)
                         return Math.max(24, iconRow.implicitWidth + 12);
                     return iconRow.implicitWidth > root.iconSize ? iconRow.implicitWidth + 8 : 16;
                 }
-                readonly property var  primaryToplevel: (root.toplevelsByWorkspace[delegateRoot.workspaceId] ?? [])[0] ?? null
+                readonly property var  primaryToplevel: {
+                    const list = root.toplevelsByWorkspace[delegateRoot.workspaceId] ?? [];
+                    for (let i = 0; i < list.length; i++) {
+                        if (HyprlandService.isToplevelUrgent(list[i]))
+                            return list[i];
+                    }
+                    return list[0] ?? null;
+                }
                 readonly property var  toplevels: root.workspaceToplevels[delegateRoot.workspaceId] ?? []
                 readonly property int  workspaceId: index + 1
 
@@ -159,12 +180,14 @@ StyledRect {
                     id: shapeIndicator
 
                     anchors.centerIn: parent
-                    color: delegateRoot.isEmpty ? ColorsService.m3Colors.m3OutlineVariant : (delegateRoot.isActive ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3PrimaryFixedDim)
-                    height: delegateRoot.isEmpty ? 6 : 16
-                    opacity: delegateRoot.isActive ? 1.0 : 0.5
+                    color: delegateRoot.isUrgent ? urgentPulse.color : (delegateRoot.isEmpty ? ColorsService.m3Colors.m3OutlineVariant : (delegateRoot.isActive ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3PrimaryFixedDim))
+                    height: (delegateRoot.isEmpty && !delegateRoot.isUrgent) ? 6 : 16
+                    opacity: (delegateRoot.isActive || delegateRoot.isUrgent) ? 1.0 : 0.5
                     radius: height / 2
                     width: delegateRoot.pillWidth
                     Behavior on color {
+                        enabled: !delegateRoot.isUrgent
+
                         CAnim {
                             duration: root.transitionDuration
                         }
@@ -214,6 +237,7 @@ StyledRect {
 
                                 readonly property string iconSource: IconUtils.iconForToplevel(toplevelDelegate.modelData)
                                 readonly property bool   isFocused: toplevelDelegate.modelData !== null && toplevelDelegate.modelData !== undefined && (toplevelDelegate.modelData.wayland?.activated === true || (root.focusedToplevelAddress !== "" && toplevelDelegate.modelData.address === root.focusedToplevelAddress))
+                                readonly property bool   isUrgent: HyprlandService.isToplevelUrgent(toplevelDelegate.modelData)
 
                                 implicitHeight: 16
                                 implicitWidth: root.iconSize
@@ -224,7 +248,7 @@ StyledRect {
                                     asynchronous: false
                                     backer.cache: true
                                     implicitSize: root.iconSize
-                                    opacity: toplevelDelegate.isFocused ? 1.0 : root.unfocusedIconOpacity
+                                    opacity: (toplevelDelegate.isFocused || toplevelDelegate.isUrgent) ? 1.0 : root.unfocusedIconOpacity
                                     source: toplevelDelegate.iconSource
                                     Behavior on opacity {
                                         NAnim {
@@ -249,7 +273,7 @@ StyledRect {
                 Tooltip {
                     anchorItem: delegateRoot
                     enabled: !delegateRoot.isOccupied
-                    text: delegateRoot.isActive ? qsTr("Workspace %1 (Active)").arg(delegateRoot.workspaceId) : qsTr("Workspace %1 · Empty").arg(delegateRoot.workspaceId)
+                    text: delegateRoot.isUrgent ? qsTr("Workspace %1 (Urgent)").arg(delegateRoot.workspaceId) : (delegateRoot.isActive ? qsTr("Workspace %1 (Active)").arg(delegateRoot.workspaceId) : qsTr("Workspace %1 · Empty").arg(delegateRoot.workspaceId))
                 }
             }
         }

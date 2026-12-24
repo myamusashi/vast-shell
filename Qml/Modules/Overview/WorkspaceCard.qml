@@ -9,6 +9,7 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Services
+import qs.Services.Hyprland
 import qs.Services.Theme
 import qs.Core.Utils
 
@@ -35,17 +36,28 @@ Item {
     required property string workspaceName
     required property var    workspaceToplevels
 
-    readonly property color  cardBorderColor: OverviewService.workspaceCardBorderColor(root.isDragOver, root.isKeyboardFocused, root.isSelected, root.isHovered)
-    readonly property int    cardBorderWidth: (root.isKeyboardFocused || root.isDragOver) ? 2 : 1
-    readonly property int    elevationLevel: (root.isKeyboardFocused || root.isDragOver) ? 3 : ((root.isSelected || root.isHovered) ? 2 : 1)
+    readonly property color  cardBorderColor: {
+        if (root.isDragOver)
+            return ColorsService.m3Colors.m3Tertiary;
+        if (root.isUrgent)
+            return root.urgentColor;
+        return OverviewService.workspaceCardBorderColor(root.isDragOver, root.isKeyboardFocused, root.isSelected, root.isHovered);
+    }
+    readonly property int    cardBorderWidth: (root.isKeyboardFocused || root.isDragOver || root.isUrgent) ? 2 : 1
+    readonly property int    elevationLevel: (root.isKeyboardFocused || root.isDragOver || root.isUrgent) ? 3 : ((root.isSelected || root.isHovered) ? 2 : 1)
     readonly property color  headerTextColor: {
         if (root.isDragOver)
             return ColorsService.m3Colors.m3Tertiary;
+        if (root.isUrgent)
+            return root.urgentColor;
         if (root.isMonitorActive || root.isKeyboardFocused)
             return ColorsService.m3Colors.m3Primary;
         return ColorsService.m3Colors.m3OnSurface;
     }
+    readonly property bool   isUrgent: !root.isNewWorkspaceCard && (HyprlandService.isWorkspaceAddressUrgent(root.workspaceAddress) || HyprlandService.hasUrgentToplevel(root.workspaceToplevels))
     readonly property string resolvedLabel: OverviewService.workspaceLabel(root.workspaceAddress, root.workspaceName, root.isNewWorkspaceCard)
+
+    property color           urgentColor: ColorsService.m3Colors.m3Red
 
     signal                   clicked(string workspaceAddress)
     signal                   doubleClicked(string workspaceAddress)
@@ -77,10 +89,10 @@ Item {
         }
 
         color: "transparent"
-        border.color: root.isDragOver ? Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35) : Qt.alpha(ColorsService.m3Colors.m3Primary, 0.28)
+        border.color: root.isDragOver ? Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35) : (root.isUrgent ? Qt.alpha(root.urgentColor, 0.35) : Qt.alpha(ColorsService.m3Colors.m3Primary, 0.28))
         border.width: 3
         radius: cardContainer.radius + 3
-        visible: root.isKeyboardFocused || root.isDragOver
+        visible: root.isKeyboardFocused || root.isDragOver || root.isUrgent
     }
 
     StyledRect {
@@ -93,6 +105,8 @@ Item {
         color: (root.isSelected || root.isKeyboardFocused) ? ColorsService.m3Colors.m3SurfaceContainerHighest : ColorsService.m3Colors.m3SurfaceContainerHigh
         radius: Appearance.rounding.small
         Behavior on border.color {
+            enabled: !root.isUrgent || root.isDragOver
+
             CAnim {
                 duration: Appearance.animations.durations.small
             }
@@ -136,7 +150,7 @@ Item {
                     Layout.fillWidth: true
                     color: root.headerTextColor
                     font.pixelSize: Appearance.fonts.size.small
-                    font.weight: (root.isDragOver || root.isMonitorActive || root.isKeyboardFocused) ? Font.DemiBold : Font.Medium
+                    font.weight: (root.isDragOver || root.isMonitorActive || root.isKeyboardFocused || root.isUrgent) ? Font.DemiBold : Font.Medium
                     text: root.resolvedLabel
                 }
 
@@ -157,11 +171,11 @@ Item {
                 }
 
                 StyledRect {
-                    color: ColorsService.m3Colors.m3Primary
+                    color: root.isUrgent ? root.urgentColor : ColorsService.m3Colors.m3Primary
                     implicitHeight: 6
                     implicitWidth: 6
                     radius: 3
-                    visible: !root.isNewWorkspaceCard && root.isMonitorActive
+                    visible: !root.isNewWorkspaceCard && (root.isMonitorActive || root.isUrgent)
                 }
             }
 
@@ -213,11 +227,12 @@ Item {
                             readonly property var      entry: DockService.entryForToplevel(modelData)
                             readonly property var      ipc: modelData?.lastIpcObject ?? null
                             readonly property bool     isDragged: root.draggedWindowAddress !== "" && root.draggedWindowAddress === (modelData?.address ?? "")
+                            readonly property bool     isUrgent: HyprlandService.isToplevelUrgent(modelData)
                             readonly property var      tileMetrics: OverviewService.miniTileMetrics(ipc, index, root.monitorX, root.monitorY, root.monitorWidth, root.monitorHeight)
                             readonly property Toplevel waylandHandle: modelData?.wayland ?? null // qmllint disable
 
-                            border.color: (miniTileMouseArea.containsMouse && root.allowTileDrag) ? ColorsService.m3Colors.m3Primary : Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.9)
-                            border.width: 1
+                            border.color: miniTile.isUrgent ? root.urgentColor : ((miniTileMouseArea.containsMouse && root.allowTileDrag) ? ColorsService.m3Colors.m3Primary : Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.9))
+                            border.width: miniTile.isUrgent ? 2 : 1
                             color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.9)
                             height: Math.max(18, Math.round(miniTileContainer.height * tileMetrics.height))
                             opacity: miniTile.isDragged ? 0.35 : 1.0
@@ -333,10 +348,10 @@ Item {
 
                 StyledRect {
                     anchors.centerIn: parent
-                    color: ColorsService.m3Colors.m3Primary
+                    color: root.isUrgent ? root.urgentColor : ColorsService.m3Colors.m3Primary
                     height: 4
                     radius: 2
-                    width: (!root.isNewWorkspaceCard && root.isMonitorActive) ? 28 : 0
+                    width: (!root.isNewWorkspaceCard && (root.isMonitorActive || root.isUrgent)) ? 28 : 0
                     Behavior on width {
                         NAnim {
                             duration: Appearance.animations.durations.small

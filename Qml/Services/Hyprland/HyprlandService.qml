@@ -22,6 +22,15 @@ Singleton {
     readonly property HyprlandMonitor   focusedMonitor: Hyprland.focusedMonitor
     readonly property HyprlandWorkspace focusedWorkspace: Hyprland.focusedWorkspace
     readonly property bool              focusedWsHasFullscreen: focusedWorkspace?.hasFullscreen ?? false
+    readonly property bool              hasAnyUrgentToplevel: hasUrgentToplevel(liveToplevels())
+    readonly property bool              hasAnyUrgentWorkspace: {
+        const list = root.workspaces.values ?? root.workspaces ?? [];
+        for (let i = 0; i < list.length; i++) {
+            if (list[i]?.urgent === true)
+                return true;
+        }
+        return false;
+    }
     readonly property var               monitors: Hyprland.monitors
     readonly property var               toplevels: Hyprland.toplevels
     readonly property var               toplevelsByWorkspace: {
@@ -47,6 +56,17 @@ Singleton {
         return acc;
     }
     readonly property var               workspaces: Hyprland.workspaces
+    readonly property var               workspacesByAddress: {
+        const acc  = {};
+        const list = root.workspaces.values ?? root.workspaces ?? [];
+        for (let i = 0; i < list.length; i++) {
+            const ws   = list[i];
+            const addr = workspaceAddress(ws);
+            if (addr !== "")
+                acc[addr] = ws;
+        }
+        return acc;
+    }
 
     property string                     lastActiveToplevelAddress: ""
     property var                        lastFocusedToplevel: ({})
@@ -66,6 +86,16 @@ Singleton {
         });
     }
 
+    function                            hasUrgentToplevel(toplevels: var): bool {
+        if (!toplevels)
+            return false;
+        for (let i = 0; i < toplevels.length; i++) {
+            if (toplevels[i]?.urgent === true)
+                return true;
+        }
+        return false;
+    }
+
     function                            isToplevelFloating(toplevel: var): bool {
         return toplevel?.lastIpcObject?.floating === true;
     }
@@ -81,6 +111,22 @@ Singleton {
         if (!toplevel)
             return false;
         return root.isToplevelFullscreen(toplevel) || toplevel.wayland?.maximized === true;
+    }
+
+    function                            isToplevelUrgent(toplevel: var): bool {
+        return toplevel?.urgent === true;
+    }
+
+    function                            isWorkspaceAddressUrgent(workspaceAddress: string): bool {
+        if (workspaceAddress === "")
+            return false;
+        if (isWorkspaceUrgent(root.workspacesByAddress[workspaceAddress]))
+            return true;
+        return hasUrgentToplevel(root.toplevelsByWorkspace[workspaceAddress] ?? []);
+    }
+
+    function                            isWorkspaceUrgent(workspace: var): bool {
+        return workspace?.urgent === true;
     }
 
     function                            monitorFor(screen: ShellScreen): HyprlandMonitor {

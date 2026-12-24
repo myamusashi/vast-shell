@@ -9,6 +9,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
+import qs.Services.Hyprland
 import qs.Services.Theme
 
 Item {
@@ -27,6 +28,7 @@ Item {
         }
         return false;
     }
+    readonly property bool   hasUrgentToplevel: isPinned ? DockService.hasUrgentToplevelForEntry(entryId) : HyprlandService.isToplevelUrgent(toplevel)
     readonly property int    runningCount: entryToplevels.length
     readonly property bool   showsDots: showsIndicator && !showsNumberBadge
     readonly property bool   showsIndicator: runningCount > 0
@@ -37,6 +39,7 @@ Item {
     property bool            hovered: false
     property real            iconSlot: 44
     property bool            isPinned: false
+    property color           urgentColor: ColorsService.m3Colors.m3Red
 
     signal                   activated
     signal                   contextMenuRequested(real anchorX, real anchorY)
@@ -59,9 +62,13 @@ Item {
     }
 
     StyledRect {
+        id: iconBackground
+
         anchors.fill: parent
         anchors.margins: Appearance.spacing.small
-        color: "transparent"
+        border.color: root.hasUrgentToplevel ? root.urgentColor : "transparent"
+        border.width: root.hasUrgentToplevel ? 1.5 : 0
+        color: root.hasUrgentToplevel ? Qt.alpha(root.urgentColor, 0.22) : "transparent"
         radius: Appearance.rounding.normal
 
         IconImage {
@@ -86,11 +93,12 @@ Item {
                 required property var  modelData
 
                 readonly property bool isFocused: modelData !== null && modelData !== undefined && (modelData.wayland?.activated === true || (DockService.focusedToplevelAddress !== "" && modelData.address === DockService.focusedToplevelAddress))
+                readonly property bool isUrgent: HyprlandService.isToplevelUrgent(modelData)
 
-                color: isFocused ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
+                color: isUrgent ? root.urgentColor : (isFocused ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant)
                 height: 4
                 radius: 2
-                width: isFocused ? 16 : 4
+                width: (isFocused || isUrgent) ? 16 : 4
                 Behavior on width {
                     NAnim {
                         duration: Appearance.animations.durations.small
@@ -101,13 +109,25 @@ Item {
     }
 
     StyledRect {
+        id: offWorkspaceUrgentIndicator
+
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: root.urgentColor
+        height: 4
+        radius: 2
+        visible: !root.showsIndicator && root.hasUrgentToplevel
+        width: 16
+    }
+
+    StyledRect {
         id: countBadge
 
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        border.color: root.hasFocusedToplevel ? "transparent" : ColorsService.m3Colors.m3OutlineVariant
-        border.width: root.hasFocusedToplevel ? 0 : 1
-        color: root.hasFocusedToplevel ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3SurfaceContainerHighest
+        border.color: (root.hasFocusedToplevel || root.hasUrgentToplevel) ? "transparent" : ColorsService.m3Colors.m3OutlineVariant
+        border.width: (root.hasFocusedToplevel || root.hasUrgentToplevel) ? 0 : 1
+        color: root.hasUrgentToplevel ? root.urgentColor : (root.hasFocusedToplevel ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3SurfaceContainerHighest)
         height: Math.max(14, Math.ceil(countBadgeText.implicitHeight) + 2)
         radius: Appearance.rounding.full
         visible: root.showsNumberBadge
@@ -117,7 +137,7 @@ Item {
             id: countBadgeText
 
             anchors.centerIn: parent
-            color: root.hasFocusedToplevel ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface
+            color: root.hasUrgentToplevel ? ColorsService.m3Colors.m3OnError : (root.hasFocusedToplevel ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnSurface)
             font.pixelSize: Math.max(9, Math.round(Appearance.fonts.size.small * 0.78))
             font.weight: Font.DemiBold
             text: String(root.runningCount)

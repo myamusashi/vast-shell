@@ -35,6 +35,18 @@ Singleton {
             return HyprlandService.lastActiveToplevelAddress;
         return "";
     }
+    readonly property var    liveToplevelsByEntryId: {
+        const acc = {};
+        for (const toplevel of HyprlandService.liveToplevels()) {
+            const entryId = entryForToplevel(toplevel)?.id ?? "";
+            if (entryId === "")
+                continue;
+            if (acc[entryId] === undefined)
+                acc[entryId] = [];
+            acc[entryId].push(toplevel);
+        }
+        return acc;
+    }
     readonly property real   pinnedContentWidth: pinnedEntries.length === 0 ? 0 : pinnedEntries.length * (effectiveIconSlot + Appearance.spacing.small * 2) + (pinnedEntries.length - 1) * Appearance.spacing.small
     readonly property var    pinnedEntries: {
         const ids = Configs.dock.pinnedApps ?? [];
@@ -77,18 +89,31 @@ Singleton {
     readonly property real   workspaceContentWidth: activeToplevels.length === 0 ? 0 : activeToplevels.length * (effectiveIconSlot + Appearance.spacing.small * 2) + (activeToplevels.length - 1) * Appearance.spacing.small
 
     function                 activatePinned(entry: var): void {
-        for (const toplevel of scopedToplevels) {
-            if (entryForToplevel(toplevel)?.id === entry.id) {
+        const scoped = scopedToplevelsForEntry(entry.id);
+        for (const toplevel of scoped) {
+            if (HyprlandService.isToplevelUrgent(toplevel)) {
                 focusToplevel(toplevel);
                 return;
             }
         }
         if (!Configs.dock.showAllWorkspaces) {
-            for (const toplevel of HyprlandService.liveToplevels()) {
-                if (entryForToplevel(toplevel)?.id === entry.id) {
+            const allForEntry = liveToplevelsByEntryId[entry.id] ?? [];
+            for (const toplevel of allForEntry) {
+                if (HyprlandService.isToplevelUrgent(toplevel)) {
                     focusToplevel(toplevel);
                     return;
                 }
+            }
+        }
+        if (scoped.length > 0) {
+            focusToplevel(scoped[0]);
+            return;
+        }
+        if (!Configs.dock.showAllWorkspaces) {
+            const allForEntry = liveToplevelsByEntryId[entry.id] ?? [];
+            if (allForEntry.length > 0) {
+                focusToplevel(allForEntry[0]);
+                return;
             }
         }
         launchEntry(entry);
@@ -121,6 +146,13 @@ Singleton {
         if (workspaceNumber > 0)
             WorkspacesState.switchWorkspace(workspaceNumber);
         toplevel?.wayland?.activate();
+    }
+
+    function                 hasUrgentToplevelForEntry(entryId: string): bool {
+        if (entryId === "")
+            return false;
+        const list = Configs.dock.showAllWorkspaces ? scopedToplevelsForEntry(entryId) : (liveToplevelsByEntryId[entryId] ?? []);
+        return HyprlandService.hasUrgentToplevel(list);
     }
 
     function                 isToplevelFloating(toplevel: var): bool {

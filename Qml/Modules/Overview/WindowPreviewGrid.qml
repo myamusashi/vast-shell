@@ -31,6 +31,8 @@ Item {
     readonly property var    gridMetrics: OverviewService.computeGridMetrics(root.toplevels.length, root.width - Appearance.margin.large * 2, root.height - Appearance.margin.large * 2, root.cardAspectRatio, root.cardSpacing)
     readonly property int    gridRows: gridMetrics.rows
 
+    property color           urgentColor: ColorsService.m3Colors.m3Red
+
     signal                   windowActivated(var toplevel)
     signal                   windowCloseRequested(var toplevel)
     signal                   windowDragEnded(real sceneX, real sceneY)
@@ -73,6 +75,7 @@ Item {
                 isKeyboardFocused: root.activeFocusZone === "grid" && root.focusedWindowIndex === index
                 isLocked: root.lockedWindowAddress !== "" && root.lockedWindowAddress === (modelData?.address ?? "")
                 toplevel: modelData
+                urgentColor: root.urgentColor
                 onActivated: toplevel => root.windowActivated(toplevel)
                 onCloseRequested: toplevel => root.windowCloseRequested(toplevel)
                 onDragEnded: (sceneX, sceneY) => root.windowDragEnded(sceneX, sceneY)

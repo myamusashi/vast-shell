@@ -36,6 +36,18 @@ Variants {
         }
         readonly property string          focusedCardWorkspaceAddress: OverviewService.workspaceAddressForCardIndex(panelWindow, panelWindow.focusedCardIndex)
         readonly property string          focusedCardWorkspaceLabel: OverviewService.workspaceLabelForCardIndex(panelWindow, panelWindow.focusedCardIndex)
+        readonly property bool            hasUrgentWorkspace: {
+            for (let i = 0; i < panelWindow.monitorWorkspaces.length; i++) {
+                if (HyprlandService.isWorkspaceAddressUrgent(panelWindow.monitorWorkspaces[i].address))
+                    return true;
+            }
+            const groups = Object.values(panelWindow.monitorToplevelsByWorkspace);
+            for (let i = 0; i < groups.length; i++) {
+                if (HyprlandService.hasUrgentToplevel(groups[i]))
+                    return true;
+            }
+            return false;
+        }
         readonly property bool            isTargetMonitor: OverviewService.isTargetMonitor(panelWindow.modelData.name)
         readonly property string          keyboardMoveTargetWorkspaceAddress: OverviewService.keyboardMoveTargetWorkspaceAddress(panelWindow)
         readonly property string          lockedSourceWorkspaceAddress: {
@@ -245,6 +257,12 @@ Variants {
             }
         }
 
+        UrgentColorPulse {
+            id: urgentPulse
+
+            running: panelWindow.isTargetMonitor && OverviewService.isOpen && panelWindow.hasUrgentWorkspace
+        }
+
         FocusScope {
             id: keyboardFocusScope
 
@@ -338,6 +356,7 @@ Variants {
                     opacity: contentLayer.openProgress
                     scale: 0.94 + 0.06 * contentLayer.openProgress
                     toplevels: panelWindow.workspaceToplevels
+                    urgentColor: urgentPulse.color
                     workspaceAddress: panelWindow.effectiveWorkspaceAddress
                     onWindowActivated: toplevel => OverviewService.activateToplevel(toplevel, panelWindow.effectiveWorkspaceAddress)
                     onWindowCloseRequested: toplevel => toplevel?.wayland?.close()
@@ -404,6 +423,7 @@ Variants {
                     opacity: contentLayer.openProgress
                     selectedWorkspaceAddress: panelWindow.selectedWorkspaceAddress
                     toplevelsByWorkspace: panelWindow.monitorToplevelsByWorkspace
+                    urgentColor: urgentPulse.color
                     transform: Translate {
                         y: (1.0 - contentLayer.openProgress) * 48
                     }

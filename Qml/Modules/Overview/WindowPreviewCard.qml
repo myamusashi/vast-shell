@@ -10,6 +10,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services
+import qs.Services.Hyprland
 import qs.Services.Theme
 import qs.Core.Utils
 
@@ -30,6 +31,8 @@ Item {
     readonly property color    cardBorderColor: {
         if (root.isLocked)
             return ColorsService.m3Colors.m3Tertiary;
+        if (root.isUrgent)
+            return root.urgentColor;
         if (root.isKeyboardFocused)
             return ColorsService.m3Colors.m3Primary;
         if (root.isHovered)
@@ -40,16 +43,20 @@ Item {
     readonly property color    headerBackgroundColor: {
         if (root.isLocked)
             return Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.24);
+        if (root.isUrgent)
+            return Qt.alpha(root.urgentColor, 0.24);
         if (root.isKeyboardFocused)
             return Qt.alpha(ColorsService.m3Colors.m3Primary, 0.2);
         return ColorsService.m3Colors.m3SurfaceContainerHighest;
     }
     readonly property string   iconPath: Quickshell.iconPath(desktopEntry?.icon ?? "", "application-x-executable")
+    readonly property bool     isUrgent: HyprlandService.isToplevelUrgent(root.toplevel)
     readonly property Toplevel waylandHandle: root.toplevel?.wayland ?? null // qmllint disable
     readonly property string   windowAddress: root.toplevel?.address ?? ""
     readonly property string   windowTitle: root.toplevel?.title ?? root.toplevel?.lastIpcObject?.title ?? ""
 
     property bool              dragging: false
+    property color             urgentColor: ColorsService.m3Colors.m3Red
 
     signal                     activated(var toplevel)
     signal                     closeRequested(var toplevel)
@@ -76,7 +83,7 @@ Item {
     }
 
     Elevation {
-        level: (root.isLocked || root.isKeyboardFocused) ? 3 : (root.isHovered ? 2 : 1)
+        level: (root.isLocked || root.isKeyboardFocused || root.isUrgent) ? 3 : (root.isHovered ? 2 : 1)
         radius: cardSurface.radius
     }
 
@@ -87,11 +94,11 @@ Item {
             margins: -3
         }
 
-        border.color: Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35)
+        border.color: root.isLocked ? Qt.alpha(ColorsService.m3Colors.m3Tertiary, 0.35) : Qt.alpha(root.urgentColor, 0.35)
         border.width: 3
         color: "transparent"
         radius: cardSurface.radius + 3
-        visible: root.isLocked
+        visible: root.isLocked || root.isUrgent
     }
 
     ClippingRectangle {
@@ -99,10 +106,12 @@ Item {
 
         anchors.fill: parent
         border.color: root.cardBorderColor
-        border.width: (root.isLocked || root.isKeyboardFocused) ? 2 : 1
+        border.width: (root.isLocked || root.isKeyboardFocused || root.isUrgent) ? 2 : 1
         color: ColorsService.m3Colors.m3SurfaceContainerHigh
         radius: Appearance.rounding.normal
         Behavior on border.color {
+            enabled: !root.isUrgent || root.isLocked
+
             CAnim {
                 duration: Appearance.animations.durations.small
             }
@@ -152,6 +161,15 @@ Item {
                             enabled: titleText.truncated && !root.dragging && !root.isDragged
                             text: root.windowTitle
                         }
+                    }
+
+                    StyledRect {
+                        Layout.alignment: Qt.AlignVCenter
+                        color: root.urgentColor
+                        implicitHeight: 6
+                        implicitWidth: 6
+                        radius: 3
+                        visible: root.isUrgent
                     }
 
                     StyledRect {

@@ -37,6 +37,8 @@ Item {
     readonly property real   maxStripWidth: Math.max(240, parent ? parent.width - Appearance.margin.large * 2 : 900)
     readonly property int    stripPadding: Appearance.padding.large
 
+    property color           urgentColor: ColorsService.m3Colors.m3Red
+
     signal                   newWorkspaceClicked
     signal                   toplevelDragEnded(real sceneX, real sceneY)
     signal                   toplevelDragMoved(real sceneX, real sceneY)
@@ -126,6 +128,7 @@ Item {
                         monitorWidth: root.monitorWidth
                         monitorX: root.monitorX
                         monitorY: root.monitorY
+                        urgentColor: root.urgentColor
                         wallpaperSource: ColorsService.wallpaperSource
                         workspaceAddress: modelData.address
                         workspaceName: modelData.name
@@ -160,6 +163,7 @@ Item {
                     monitorWidth: root.monitorWidth
                     monitorX: root.monitorX
                     monitorY: root.monitorY
+                    urgentColor: root.urgentColor
                     wallpaperSource: ""
                     workspaceAddress: root.nextWorkspaceAddress
                     workspaceName: ""

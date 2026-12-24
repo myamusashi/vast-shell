@@ -8,31 +8,40 @@ import Quickshell.Widgets
 import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
+import qs.Services.Hyprland
 import qs.Services.Theme
 
 StyledRect {
     id: cell
 
-    required property int index
-    required property var toplevel
+    required property int  index
+    required property var  toplevel
 
-    property bool         captureActive: false
-    property real         cellSize: 150
-    property bool         highlighted: false
-    property bool         interactive: false
-    property var          toplevelData: toplevel?.lastIpcObject
-    property Toplevel     waylandHandle: toplevel?.wayland ?? null // qmllint disable
+    readonly property bool isUrgent: HyprlandService.isToplevelUrgent(cell.toplevel)
 
-    signal                activated(int cellIndex)
-    signal                contextMenuRequested(var targetToplevel, real windowX, real windowY)
+    property bool          captureActive: false
+    property real          cellSize: 150
+    property bool          highlighted: false
+    property bool          interactive: false
+    property var           toplevelData: toplevel?.lastIpcObject
+    property Toplevel      waylandHandle: toplevel?.wayland ?? null // qmllint disable
 
-    border.color: ColorsService.m3Colors.m3OutlineVariant
-    border.width: 1
+    signal                 activated(int cellIndex)
+    signal                 contextMenuRequested(var targetToplevel, real windowX, real windowY)
+
+    border.color: cell.isUrgent ? urgentPulse.color : ColorsService.m3Colors.m3OutlineVariant
+    border.width: cell.isUrgent ? 2 : 1
     clip: true
     color: ColorsService.m3Colors.m3SurfaceContainerHigh
     implicitHeight: cellSize
     implicitWidth: cellSize
     radius: Appearance.rounding.small
+
+    UrgentColorPulse {
+        id: urgentPulse
+
+        running: cell.isUrgent
+    }
 
     ScreencopyView {
         anchors.centerIn: parent
@@ -46,8 +55,8 @@ StyledRect {
 
     StyledRect {
         anchors.fill: parent
-        color: ColorsService.m3Colors.m3Primary
-        opacity: cell.highlighted ? 0.16 : 0.0
+        color: cell.isUrgent ? urgentPulse.color : ColorsService.m3Colors.m3Primary
+        opacity: cell.highlighted ? 0.16 : (cell.isUrgent ? 0.12 : 0.0)
         radius: parent.radius
         visible: opacity > 0
         Behavior on opacity {

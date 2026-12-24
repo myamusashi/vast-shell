@@ -9,6 +9,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
 import qs.Services
+import qs.Services.Hyprland
 import qs.Services.Theme
 import qs.Core.Utils
 
@@ -18,6 +19,7 @@ Item {
     required property ShellScreen screen
 
     readonly property int         effectiveIconSlot: DockService.effectiveIconSlot
+    readonly property bool        hasUrgentToplevel: HyprlandService.hasAnyUrgentToplevel
 
     property var                  parentWindow: null
 
@@ -25,6 +27,12 @@ Item {
         fill: parent
         leftMargin: Appearance.margin.small
         rightMargin: Appearance.margin.small
+    }
+
+    UrgentColorPulse {
+        id: urgentPulse
+
+        running: root.hasUrgentToplevel
     }
 
     RowLayout {
@@ -80,6 +88,7 @@ Item {
                     iconSlot: root.effectiveIconSlot
                     isPinned: true
                     toplevel: null
+                    urgentColor: urgentPulse.color
                     x: isDragged ? pinnedTrack.draggedX : visualIndex * pinnedTrack.slotStep
                     y: 0
                     Behavior on x {
@@ -158,6 +167,7 @@ Item {
                     entry: toplevelEntry
                     toplevel: modelData
                     iconSlot: root.effectiveIconSlot
+                    urgentColor: urgentPulse.color
                     onActivated: DockService.focusToplevel(modelData)
                     onContextMenuRequested: (anchorX, anchorY) => {
                         dockPreview.closePopup();
