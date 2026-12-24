@@ -42,6 +42,18 @@ target_link_libraries(tst_bluetoothagent PRIVATE
     vast-bluetooth
 )
 
+add_executable(tst_bluetoothinspector
+    tst_bluetoothinspector.cpp
+)
+
+target_link_libraries(tst_bluetoothinspector PRIVATE
+    Qt6::Core
+    Qt6::DBus
+    Qt6::Qml
+    Qt6::Test
+    vast-bluetooth
+)
+
 add_executable(tst_kdeconnectshare
     tst_kdeconnectshare.cpp
 )
@@ -91,7 +103,7 @@ target_link_libraries(tst_sharepicker PRIVATE
     vast-portal-protocol
 )
 
-foreach(target IN ITEMS tst_colorutils tst_paletteanimator tst_bluetoothagent tst_kdeconnectshare tst_kdeconnectreceive tst_filechooser tst_sharepicker)
+foreach(target IN ITEMS tst_colorutils tst_paletteanimator tst_bluetoothagent tst_bluetoothinspector tst_kdeconnectshare tst_kdeconnectreceive tst_filechooser tst_sharepicker)
     vast_pch(${target})
     add_test(NAME ${target} COMMAND ${target} ${VAST_TEST_ARGS})
 endforeach()

@@ -45,7 +45,7 @@ def main():
             glyphs[family].append((name, value))
             if family == "material":
                 expected = re.sub(r"_([a-z0-9])", lambda m: m[1].upper(), value)
-                if expected in {"delete", "public"}:
+                if expected in {"delete", "print", "public"}:
                     expected += "Icon"  # Reserved QML identifiers.
                 if name != expected:
                     errors.append(f"{name}: expected ID {expected!r} for {value!r}")

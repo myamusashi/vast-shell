@@ -164,6 +164,8 @@ class TestBluetoothAgent : public QObject {
     void destroyingWithAPendingRequestRepliesRejectedInsteadOfAborting();
     void providePinCodeWithNoPendingRequestIsANoOp();
     void displayPasskeyEmitsWithoutStoringAPendingRequest();
+    void displayPinCodeEmitsWithoutStoringAPendingRequest();
+    void requestAuthorizationRoundTripsAcceptAndReject();
 
   private:
     [[nodiscard]] QDBusConnection& caller() {
@@ -285,8 +287,15 @@ void TestBluetoothAgent::adaptorExportsTheSevenAgentMethodNames() {
     const QMetaObject& meta = vast::BluetoothAgentAdaptor::staticMetaObject;
 
     const QStringList  want{
-        QStringLiteral("RequestPinCode"),   QStringLiteral("RequestPasskey"), QStringLiteral("DisplayPasskey"), QStringLiteral("RequestConfirmation"),
-        QStringLiteral("AuthorizeService"), QStringLiteral("Cancel"),         QStringLiteral("Release"),
+        QStringLiteral("RequestPinCode"),
+        QStringLiteral("DisplayPinCode"),
+        QStringLiteral("RequestPasskey"),
+        QStringLiteral("DisplayPasskey"),
+        QStringLiteral("RequestConfirmation"),
+        QStringLiteral("RequestAuthorization"),
+        QStringLiteral("AuthorizeService"),
+        QStringLiteral("Cancel"),
+        QStringLiteral("Release"),
     };
 
     QStringList have;
@@ -691,6 +700,50 @@ void TestBluetoothAgent::displayPasskeyEmitsWithoutStoringAPendingRequest() {
     // Informational only: BlueZ waits for no reply, so nothing is pending.
     QTRY_VERIFY_WITH_TIMEOUT(reply.isFinished(), kTimeoutMs);
     QVERIFY(!reply.isError());
+    QVERIFY(!mgr.busy());
+}
+
+void TestBluetoothAgent::displayPinCodeEmitsWithoutStoringAPendingRequest() {
+    REQUIRE_BUS();
+
+    auto& mgr = agent();
+    QTRY_VERIFY_WITH_TIMEOUT(mgr.active(), kTimeoutMs);
+
+    QDBusMessage call  = pathCall(QLatin1StringView("DisplayPinCode"), kDevicePath, {QStringLiteral("1234")});
+    auto         reply = caller().asyncCall(call, kTimeoutMs);
+    QSignalSpy   spy(&mgr, &vast::BluetoothAgentManager::pinCodeDisplayed);
+
+    QTRY_VERIFY_WITH_TIMEOUT(spy.count() == 1, kTimeoutMs);
+    QCOMPARE(spy.at(0).at(0).toString(), QString(kDevicePath));
+    QCOMPARE(spy.at(0).at(2).toString(), QStringLiteral("1234"));
+
+    QTRY_VERIFY_WITH_TIMEOUT(reply.isFinished(), kTimeoutMs);
+    QVERIFY(!reply.isError());
+    QVERIFY(!mgr.busy());
+}
+
+void TestBluetoothAgent::requestAuthorizationRoundTripsAcceptAndReject() {
+    REQUIRE_BUS();
+
+    auto& mgr = agent();
+    QTRY_VERIFY_WITH_TIMEOUT(mgr.active(), kTimeoutMs);
+    QSignalSpy spy(&mgr, &vast::BluetoothAgentManager::pairingAuthorizationRequested);
+
+    auto       acceptReply = caller().asyncCall(pathCall(QLatin1StringView("RequestAuthorization"), kDevicePath), kTimeoutMs);
+    QTRY_VERIFY_WITH_TIMEOUT(spy.count() == 1, kTimeoutMs);
+    QVERIFY(mgr.busy());
+    mgr.confirmPairing(QString(kDevicePath), true);
+    QTRY_VERIFY_WITH_TIMEOUT(acceptReply.isFinished(), kTimeoutMs);
+    QVERIFY(!acceptReply.isError());
+    QVERIFY(!mgr.busy());
+
+    auto rejectReply = caller().asyncCall(pathCall(QLatin1StringView("RequestAuthorization"), kDevicePath), kTimeoutMs);
+    QTRY_VERIFY_WITH_TIMEOUT(spy.count() == 2, kTimeoutMs);
+    QVERIFY(mgr.busy());
+    mgr.confirmPairing(QString(kDevicePath), false);
+    QTRY_VERIFY_WITH_TIMEOUT(rejectReply.isFinished(), kTimeoutMs);
+    QVERIFY(rejectReply.isError());
+    QCOMPARE(rejectReply.error().name(), QString(kRejected));
     QVERIFY(!mgr.busy());
 }
 

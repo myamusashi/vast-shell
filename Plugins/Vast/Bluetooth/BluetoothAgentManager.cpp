@@ -159,6 +159,12 @@ namespace vast {
         Q_EMIT pinCodeRequested(devicePath, resolveDeviceName(devicePath));
     }
 
+    void BluetoothAgentManager::handleDisplayPinCode(const QString& devicePath, const QString& pincode) {
+        qInfo() << "[Vast.BluetoothAgentManager] DisplayPinCode" << devicePath;
+        // Informational only, BlueZ does not wait on a reply for DisplayPinCode.
+        Q_EMIT pinCodeDisplayed(devicePath, resolveDeviceName(devicePath), pincode);
+    }
+
     void BluetoothAgentManager::handleRequestPasskey(const QString& devicePath, const QDBusMessage& msg) {
         qInfo() << "[Vast.BluetoothAgentManager] RequestPasskey" << devicePath;
         storePending(devicePath, msg);
@@ -177,6 +183,13 @@ namespace vast {
         storePending(devicePath, msg);
         Q_EMIT busyChanged();
         Q_EMIT confirmationRequested(devicePath, resolveDeviceName(devicePath), passkey);
+    }
+
+    void BluetoothAgentManager::handleRequestAuthorization(const QString& devicePath, const QDBusMessage& msg) {
+        qInfo() << "[Vast.BluetoothAgentManager] RequestAuthorization" << devicePath;
+        storePending(devicePath, msg);
+        Q_EMIT busyChanged();
+        Q_EMIT pairingAuthorizationRequested(devicePath, resolveDeviceName(devicePath));
     }
 
     void BluetoothAgentManager::handleAuthorizeService(const QString& devicePath, const QString& uuid, const QDBusMessage& msg) {

@@ -72,6 +72,10 @@ Singleton {
         material: "battery_full"
         phosphor: "battery-full"
     }
+    readonly property IconPair batteryLow: IconPair {
+        material: "battery_low"
+        phosphor: "battery-low"
+    }
     readonly property IconPair batteryStd: IconPair {
         material: "battery_std"
         phosphor: "battery-medium"
@@ -88,9 +92,13 @@ Singleton {
         material: "bluetooth"
         phosphor: "bluetooth"
     }
+    readonly property IconPair bluetoothAudio: IconPair {
+        material: "bluetooth_audio"
+        phosphor: "bluetooth-connected"
+    }
     readonly property IconPair bluetoothConnected: IconPair {
         material: "bluetooth_connected"
-        phosphor: "bluetooth"
+        phosphor: "bluetooth-connected"
     }
     readonly property IconPair bluetoothDisabled: IconPair {
         material: "bluetooth_disabled"
@@ -228,6 +236,10 @@ Singleton {
         material: "desktop_windows"
         phosphor: "desktop"
     }
+    readonly property IconPair devices: IconPair {
+        material: "devices"
+        phosphor: "devices"
+    }
     readonly property IconPair discoverTune: IconPair {
         material: "discover_tune"
         phosphor: "magic-wand"
@@ -247,6 +259,10 @@ Singleton {
     readonly property IconPair download: IconPair {
         material: "download"
         phosphor: "download-simple"
+    }
+    readonly property IconPair earbuds: IconPair {
+        material: "earbuds"
+        phosphor: "headphones"
     }
     readonly property IconPair edit: IconPair {
         material: "edit"
@@ -300,6 +316,14 @@ Singleton {
         material: "hd"
         phosphor: "film-reel"
     }
+    readonly property IconPair headphones: IconPair {
+        material: "headphones"
+        phosphor: "headphones"
+    }
+    readonly property IconPair headsetMic: IconPair {
+        material: "headset_mic"
+        phosphor: "headset"
+    }
     readonly property IconPair history: IconPair {
         material: "history"
         phosphor: "clock-counter-clockwise"
@@ -335,6 +359,10 @@ Singleton {
     readonly property IconPair key: IconPair {
         material: "key"
         phosphor: "key"
+    }
+    readonly property IconPair keyboard: IconPair {
+        material: "keyboard"
+        phosphor: "keyboard"
     }
     readonly property IconPair keyboardArrowDown: IconPair {
         material: "keyboard_arrow_down"
@@ -419,6 +447,10 @@ Singleton {
     readonly property IconPair monitor: IconPair {
         material: "monitor"
         phosphor: "monitor"
+    }
+    readonly property IconPair mouse: IconPair {
+        material: "mouse"
+        phosphor: "mouse-simple"
     }
     readonly property IconPair movie: IconPair {
         material: "movie"
@@ -536,6 +568,10 @@ Singleton {
         material: "power_settings_new"
         phosphor: "power"
     }
+    readonly property IconPair printIcon: IconPair {
+        material: "print"
+        phosphor: "printer"
+    }
     readonly property IconPair privacy: IconPair {
         material: "privacy"
         phosphor: "shield-check"
@@ -648,6 +684,10 @@ Singleton {
         material: "shutter_speed"
         phosphor: "aperture"
     }
+    readonly property IconPair signalCellularAlt: IconPair {
+        material: "signal_cellular_alt"
+        phosphor: "cell-signal-high"
+    }
     readonly property IconPair signalWifi0Bar: IconPair {
         material: "signal_wifi_0_bar"
         phosphor: "wifi-low"
@@ -720,6 +760,10 @@ Singleton {
         material: "table_rows"
         phosphor: "rows"
     }
+    readonly property IconPair tablet: IconPair {
+        material: "tablet"
+        phosphor: "device-tablet"
+    }
     readonly property IconPair terminal: IconPair {
         material: "terminal"
         phosphor: "terminal-window"
@@ -732,6 +776,10 @@ Singleton {
         material: "tune"
         phosphor: "faders"
     }
+    readonly property IconPair tv: IconPair {
+        material: "tv"
+        phosphor: "television"
+    }
     readonly property IconPair tvDisplays: IconPair {
         material: "tv_displays"
         phosphor: "broadcast"
@@ -739,6 +787,10 @@ Singleton {
     readonly property IconPair update: IconPair {
         material: "update"
         phosphor: "arrows-clockwise"
+    }
+    readonly property IconPair verifiedUser: IconPair {
+        material: "verified_user"
+        phosphor: "shield-check"
     }
     readonly property IconPair verticalAlignBottom: IconPair {
         material: "vertical_align_bottom"
@@ -808,6 +860,10 @@ Singleton {
         material: "warning"
         phosphor: "warning"
     }
+    readonly property IconPair watch: IconPair {
+        material: "watch"
+        phosphor: "watch"
+    }
     readonly property IconPair waterDrop: IconPair {
         material: "water_drop"
         phosphor: "drop"
@@ -859,7 +915,7 @@ Singleton {
 
         // Keep accepting raw strings from configuration and dynamic models.
         const key  = iconId.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
-        const pair = key === "delete" || key === "public" ? root[`${key}Icon`] : root[key];
+        const pair = key === "delete" || key === "print" || key === "public" ? root[`${key}Icon`] : root[key];
         return pair?.material === iconId ? pair.phosphor : iconId;
     }
 }

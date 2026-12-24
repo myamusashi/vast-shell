@@ -50,9 +50,11 @@ namespace vast {
 
         // Called by adaptor
         void handleRequestPinCode(const QString& devicePath, const QDBusMessage& msg);
+        void handleDisplayPinCode(const QString& devicePath, const QString& pincode);
         void handleRequestPasskey(const QString& devicePath, const QDBusMessage& msg);
         void handleDisplayPasskey(const QString& devicePath, quint32 passkey, quint16 entered);
         void handleRequestConfirmation(const QString& devicePath, quint32 passkey, const QDBusMessage& msg);
+        void handleRequestAuthorization(const QString& devicePath, const QDBusMessage& msg);
         void handleAuthorizeService(const QString& devicePath, const QString& uuid, const QDBusMessage& msg);
         void handleCancel();
         void handleRelease();
@@ -61,9 +63,11 @@ namespace vast {
         void activeChanged();
         void busyChanged();
         void pinCodeRequested(const QString& devicePath, const QString& deviceName);
+        void pinCodeDisplayed(const QString& devicePath, const QString& deviceName, const QString& pincode);
         void passkeyRequested(const QString& devicePath, const QString& deviceName);
         void passkeyDisplayed(const QString& devicePath, quint32 passkey, quint16 entered);
         void confirmationRequested(const QString& devicePath, const QString& deviceName, quint32 passkey);
+        void pairingAuthorizationRequested(const QString& devicePath, const QString& deviceName);
         void authorizationRequested(const QString& devicePath, const QString& deviceName, const QString& uuid);
         void pairingCancelled(const QString& devicePath);
 

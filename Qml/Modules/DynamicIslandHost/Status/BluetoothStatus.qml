@@ -17,21 +17,22 @@ Scope {
     property bool         sampled: false
     property var          snapshot: ({})
 
-    function              announce(before, after) {
+    function              announce(before, after): void {
         if (after.pairing && !before.pairing)
             StatusNotificationsService.notify("bluetooth_searching", qsTr("Pairing with %1").arg(after.name), "", "primary");
         else if (after.paired && !before.paired)
             StatusNotificationsService.notify("bluetooth", qsTr("%1 paired").arg(after.name), "", "success");
         else if (after.connected && !before.connected)
-            StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), after.name, "success");
+            StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), root.connectedBody(after), "success");
         else if (!after.connected && before.connected)
             StatusNotificationsService.notify("bluetooth_disabled", qsTr("Bluetooth disconnected"), after.name, "error");
     }
 
-    function              buildSnapshot() {
+    function              buildSnapshot(): var {
         const map = {};
         for (const device of root.devices) {
             map[device.address] = {
+                battery: device.batteryAvailable ? Math.max(0, Math.min(100, Math.round(device.battery * 100))) : -1,
                 connected: device.connected,
                 name: device.name || device.deviceName || device.address,
                 paired: device.paired,
@@ -41,15 +42,17 @@ Scope {
         return map;
     }
 
-    function              sample() {
+    function              connectedBody(entry): string {
+        return entry.battery >= 0 ? qsTr("%1 · %2%").arg(entry.name).arg(entry.battery) : entry.name;
+    }
+
+    function              sample(): void {
         root.snapshot = root.buildSnapshot();
         root.sampled  = true;
     }
 
-    function              sync() {
+    function              sync(): void {
         if (!root.sampled) {
-            // A host with no adapter enumerates an empty model forever, so the
-            // grace timer below is what guarantees the snapshot gets taken.
             if (root.devices.length > 0)
                 root.sample();
             return;
@@ -63,7 +66,7 @@ Scope {
             const before = previous[address];
             if (before === undefined) {
                 if (next[address].connected)
-                    StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), next[address].name, "success");
+                    StatusNotificationsService.notify("bluetooth_connected", qsTr("Bluetooth connected"), root.connectedBody(next[address]), "success");
                 continue;
             }
             root.announce(before, next[address]);
@@ -83,7 +86,12 @@ Scope {
 
         interval: 1500
         repeat: false
-        onTriggered: root.sync()
+        onTriggered: {
+            if (!root.sampled)
+                root.sample();
+            else
+                root.sync();
+        }
     }
 
     Connections {

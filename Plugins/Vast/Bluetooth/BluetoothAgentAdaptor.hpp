@@ -28,9 +28,11 @@ namespace vast {
         // it does not translate requestPinCode -> RequestPinCode.
         // NOLINTBEGIN(readability-identifier-naming)
         QString RequestPinCode(const QDBusObjectPath& device);
+        void    DisplayPinCode(const QDBusObjectPath& device, const QString& pincode);
         quint32 RequestPasskey(const QDBusObjectPath& device);
         void    DisplayPasskey(const QDBusObjectPath& device, quint32 passkey, quint16 entered);
         void    RequestConfirmation(const QDBusObjectPath& device, quint32 passkey);
+        void    RequestAuthorization(const QDBusObjectPath& device);
         void    AuthorizeService(const QDBusObjectPath& device, const QString& uuid);
         void    Cancel();
         void    Release();

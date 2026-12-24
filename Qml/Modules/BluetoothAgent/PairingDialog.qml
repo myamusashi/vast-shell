@@ -7,10 +7,11 @@ import Vast.Bluetooth
 
 import qs.Components.Base
 import qs.Components.Dialog
-import qs.Core.Configs
 import qs.Components.Input
-import qs.Services.Theme
+import qs.Core.Configs
 import qs.Core.Utils
+import qs.Services.Bluetooth
+import qs.Services.Theme
 
 Scope {
     id: root
@@ -22,15 +23,21 @@ Scope {
     property string currentUuid: ""
     property bool   displayActive: false
     property int    displayEntered: 0
+    property bool   displayIsPin: false
     property string displayPasskeyValue: ""
+    property string validationError: ""
 
-    function        clearState() {
-        currentMethod  = "";
-        currentPasskey = "";
-        currentUuid    = "";
+    function        clearState(): void {
+        root.currentMethod   = "";
+        root.currentPasskey  = "";
+        root.currentUuid     = "";
+        root.validationError = "";
     }
 
     function        nameForDisplay(): string {
+        const liveDevice = BluetoothService.deviceByPath(root.currentDevicePath);
+        if (liveDevice)
+            return BluetoothService.displayName(liveDevice);
         if (root.currentDeviceName && root.currentDeviceName.length > 0)
             return root.currentDeviceName;
         if (root.currentDevicePath.length > 0) {
@@ -40,6 +47,13 @@ Scope {
             return tail;
         }
         return qsTr("Unknown device");
+    }
+
+    function        serviceLabel(): string {
+        if (!root.currentUuid)
+            return "";
+        const friendly = BluetoothInspector.profileNameForUuid(root.currentUuid);
+        return friendly !== "" ? `${friendly} (${root.currentUuid})` : root.currentUuid;
     }
 
     DialogBox {
@@ -58,12 +72,12 @@ Scope {
 
                 property alias pinInput: pinField
 
-                function       cancel() {
+                function       cancel(): void {
                     if (root.currentMethod === "passkey")
                         BluetoothAgentManager.confirmPairing(root.currentDevicePath, false);
                     else if (root.currentMethod === "pin")
                         BluetoothAgentManager.providePinCode(root.currentDevicePath, "");
-                    else if (root.currentMethod === "confirmation")
+                    else if (root.currentMethod === "confirmation" || root.currentMethod === "pairingAuthorization")
                         BluetoothAgentManager.confirmPairing(root.currentDevicePath, false);
                     else if (root.currentMethod === "authorization")
                         BluetoothAgentManager.authorizeService(root.currentDevicePath, false);
@@ -73,11 +87,14 @@ Scope {
                     root.clearState();
                 }
 
-                function       submit() {
+                function       submit(): void {
                     if (root.currentMethod === "passkey") {
                         const raw = pinField.text.trim();
-                        if (!/^\d{1,6}$/.test(raw))
+                        if (!/^\d{1,6}$/.test(raw)) {
+                            root.validationError = qsTr("Enter a valid numeric passkey (up to 6 digits).");
+                            pinField.forceActiveFocus();
                             return;
+                        }
                         const n = parseInt(raw, 10);
                         BluetoothAgentManager.providePasskey(root.currentDevicePath, n);
                         pinField.text = "";
@@ -86,14 +103,17 @@ Scope {
                     }
                     if (root.currentMethod === "pin") {
                         const raw = pinField.text.trim();
-                        if (raw.length === 0)
+                        if (raw.length === 0) {
+                            root.validationError = qsTr("Enter a PIN code before confirming.");
+                            pinField.forceActiveFocus();
                             return;
+                        }
                         BluetoothAgentManager.providePinCode(root.currentDevicePath, raw);
                         pinField.text = "";
                         root.clearState();
                         return;
                     }
-                    if (root.currentMethod === "confirmation") {
+                    if (root.currentMethod === "confirmation" || root.currentMethod === "pairingAuthorization") {
                         BluetoothAgentManager.confirmPairing(root.currentDevicePath, true);
                         root.clearState();
                         return;
@@ -114,12 +134,17 @@ Scope {
                     font.pixelSize: Appearance.fonts.size.normal
                     horizontalAlignment: Text.AlignHCenter
                     text: {
-                        if (root.displayActive)
-                            return qsTr("Your phone shows passkey %1 (%2 digits entered)").arg(root.displayPasskeyValue).arg(root.displayEntered);
+                        if (root.displayActive) {
+                            if (root.displayIsPin)
+                                return qsTr("Enter PIN %1 on %2").arg(root.displayPasskeyValue).arg(root.nameForDisplay());
+                            return qsTr("Enter passkey %1 on %2 (%3 of 6 digits entered)").arg(root.displayPasskeyValue).arg(root.nameForDisplay()).arg(root.displayEntered);
+                        }
                         if (root.currentMethod === "confirmation")
                             return qsTr("Passkey %1 — does this match %2?").arg(root.currentPasskey).arg(root.nameForDisplay());
+                        if (root.currentMethod === "pairingAuthorization")
+                            return qsTr("Allow %1 to pair with this computer?").arg(root.nameForDisplay());
                         if (root.currentMethod === "authorization")
-                            return qsTr("Allow %1 to connect? %2").arg(root.nameForDisplay()).arg(root.currentUuid);
+                            return qsTr("Allow %1 to use %2?").arg(root.nameForDisplay()).arg(root.serviceLabel());
                         if (root.currentMethod === "passkey")
                             return qsTr("Enter 6-digit passkey for %1").arg(root.nameForDisplay());
                         if (root.currentMethod === "pin")
@@ -135,20 +160,34 @@ Scope {
                     Layout.fillWidth: true
                     placeholderText: root.currentMethod === "pin" ? qsTr("Enter PIN") : qsTr("Enter 6-digit passkey")
                     visible: root.currentMethod === "passkey" || root.currentMethod === "pin"
-                    Component.onCompleted: forceActiveFocus()
+                    Component.onCompleted: {
+                        if (visible)
+                            forceActiveFocus();
+                    }
                     onAccepted: bodyRoot.submit()
+                    onTextEdited: {
+                        if (root.validationError !== "")
+                            root.validationError = "";
+                    }
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    color: ColorsService.m3Colors.m3Error
+                    font.pixelSize: Appearance.fonts.size.small
+                    horizontalAlignment: Text.AlignHCenter
+                    text: root.validationError
+                    visible: root.validationError !== ""
+                    wrapMode: Text.Wrap
                 }
 
                 Connections {
 
                     function onAccepted() {
-                        if (root.currentMethod === "confirmation" || root.currentMethod === "authorization") {
+                        if (root.currentMethod === "confirmation" || root.currentMethod === "pairingAuthorization" || root.currentMethod === "authorization" || root.currentMethod === "passkey" || root.currentMethod === "pin")
                             bodyRoot.submit();
-                        } else if (root.currentMethod === "passkey" || root.currentMethod === "pin") {
-                            bodyRoot.submit();
-                        } else if (root.displayActive) {
+                        else if (root.displayActive)
                             root.displayActive = false;
-                        }
                     }
 
                     function onRejected() {
@@ -214,10 +253,14 @@ Scope {
                         font.pixelSize: Appearance.fonts.size.normal
                         horizontalAlignment: Text.AlignHCenter
                         text: {
-                            if (root.currentMethod === "confirmation" || root.displayActive)
+                            if (root.displayActive)
+                                return root.displayIsPin ? qsTr("Type this PIN on your Bluetooth device") : qsTr("Type this passkey on your Bluetooth device");
+                            if (root.currentMethod === "confirmation")
                                 return qsTr("Confirm the passkey matches your device");
                             if (root.currentMethod === "passkey" || root.currentMethod === "pin")
                                 return qsTr("Enter a passkey / PIN to pair");
+                            if (root.currentMethod === "pairingAuthorization")
+                                return qsTr("Confirm incoming pairing request");
                             if (root.currentMethod === "authorization")
                                 return qsTr("Allow this device to connect?");
                             return qsTr("Pairing requested");
@@ -236,6 +279,7 @@ Scope {
             root.currentDeviceName = deviceName;
             root.currentMethod     = "authorization";
             root.currentUuid       = uuid;
+            root.validationError   = "";
             root.displayActive     = false;
         }
 
@@ -244,6 +288,17 @@ Scope {
             root.currentDeviceName = deviceName;
             root.currentMethod     = "confirmation";
             root.currentPasskey    = String(passkey).padStart(6, "0");
+            root.validationError   = "";
+            root.displayActive     = false;
+        }
+
+        function onPairingAuthorizationRequested(devicePath, deviceName) {
+            root.currentDevicePath = devicePath;
+            root.currentDeviceName = deviceName;
+            root.currentMethod     = "pairingAuthorization";
+            root.currentPasskey    = "";
+            root.currentUuid       = "";
+            root.validationError   = "";
             root.displayActive     = false;
         }
 
@@ -255,8 +310,10 @@ Scope {
         }
 
         function onPasskeyDisplayed(devicePath, passkey, entered) {
+            root.currentDevicePath   = devicePath;
             root.displayPasskeyValue = String(passkey).padStart(6, "0");
             root.displayEntered      = entered;
+            root.displayIsPin        = false;
             root.displayActive       = true;
             displayTimer.restart();
         }
@@ -267,7 +324,18 @@ Scope {
             root.currentMethod     = "passkey";
             root.currentPasskey    = "";
             root.currentUuid       = "";
+            root.validationError   = "";
             root.displayActive     = false;
+        }
+
+        function onPinCodeDisplayed(devicePath, deviceName, pincode) {
+            root.currentDevicePath   = devicePath;
+            root.currentDeviceName   = deviceName;
+            root.displayPasskeyValue = pincode;
+            root.displayEntered      = 0;
+            root.displayIsPin        = true;
+            root.displayActive       = true;
+            displayTimer.restart();
         }
 
         function onPinCodeRequested(devicePath, deviceName) {
@@ -276,6 +344,7 @@ Scope {
             root.currentMethod     = "pin";
             root.currentPasskey    = "";
             root.currentUuid       = "";
+            root.validationError   = "";
             root.displayActive     = false;
         }
 
@@ -285,7 +354,7 @@ Scope {
     Timer {
         id: displayTimer
 
-        interval: 15000
+        interval: 20000
         repeat: false
         onTriggered: root.displayActive = false
     }

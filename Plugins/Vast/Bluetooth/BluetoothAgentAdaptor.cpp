@@ -24,6 +24,10 @@ namespace vast {
         return {};
     }
 
+    void BluetoothAgentAdaptor::DisplayPinCode(const QDBusObjectPath& device, const QString& pincode) {
+        mManager->handleDisplayPinCode(device.path(), pincode);
+    }
+
     quint32 BluetoothAgentAdaptor::RequestPasskey(const QDBusObjectPath& device) {
         if (!mManager->calledFromDBus()) {
             qWarning() << "[Vast.BluetoothAgentAdaptor] RequestPasskey not from D-Bus, ignoring" << device.path();
@@ -55,6 +59,20 @@ namespace vast {
             return;
         }
         mManager->handleRequestConfirmation(device.path(), passkey, msg);
+    }
+
+    void BluetoothAgentAdaptor::RequestAuthorization(const QDBusObjectPath& device) {
+        if (!mManager->calledFromDBus()) {
+            qWarning() << "[Vast.BluetoothAgentAdaptor] RequestAuthorization not from D-Bus, ignoring" << device.path();
+            return;
+        }
+        mManager->setDelayedReply(true);
+        const auto msg = mManager->message();
+        if (msg.type() == QDBusMessage::InvalidMessage) {
+            qWarning() << "[Vast.BluetoothAgentAdaptor] RequestAuthorization message invalid";
+            return;
+        }
+        mManager->handleRequestAuthorization(device.path(), msg);
     }
 
     void BluetoothAgentAdaptor::AuthorizeService(const QDBusObjectPath& device, const QString& uuid) {

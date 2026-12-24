@@ -55,10 +55,10 @@ ScrollView {
             id: bluetoothTile
 
             detailName: "bluetooth"
-            emphasized: BluetoothService.isPowered
-            glyph: BluetoothService.cardIcon
+            emphasized: BluetoothService.tileEmphasized
+            glyph: BluetoothService.tileIcon
             selected: root.activeWidget === detailName
-            statusText: BluetoothService.cardSubtitle
+            statusText: BluetoothService.tileStatus
             text: qsTr("Bluetooth")
             onClicked: root.widgetClicked(detailName)
         }

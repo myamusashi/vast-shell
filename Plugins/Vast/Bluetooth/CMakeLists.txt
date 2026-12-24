@@ -5,6 +5,8 @@ vast_module(vast-bluetooth
         BluetoothAgentAdaptor.cpp
         BluetoothAgentManager.hpp
         BluetoothAgentManager.cpp
+        BluetoothInspector.hpp
+        BluetoothInspector.cpp
     LIBRARIES
         Qt::DBus
 )

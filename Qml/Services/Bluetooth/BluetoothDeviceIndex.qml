@@ -5,51 +5,115 @@ import QtQuick
 import Quickshell
 
 Singleton {
+    id: root
 
-    function availableDevices(devices, adapter): var {
-        if (!adapter)
+    function availableDevices(devices, hideUnnamed: bool, busyActions, inspector, detailsRevision: int): var {
+        if (!devices || devices.length === 0)
             return [];
-        return [...devices].filter(d => d.adapter === adapter && !d.paired).sort((a, b) => {
-            const an = a.name || a.deviceName || "";
-            const bn = b.name || b.deviceName || "";
-            if (!!an !== !!bn)
-                return bn ? 1 : -1;
-            return (a.name || a.address).localeCompare(b.name || b.address);
+        // Touch detailsRevision so QML re-evaluates sorting when RSSI updates arrive.
+        void detailsRevision;
+        const busy = busyActions || ({});
+        const list = [];
+        for (let i = 0; i < devices.length; i++) {
+            const d = devices[i];
+            if (!d || d.blocked || d.paired)
+                continue;
+            const pairing = !!d.pairing || busy[d.dbusPath] === "pairing";
+            if (hideUnnamed && !pairing && root.isUnnamed(d))
+                continue;
+            list.push(d);
+        }
+
+        return list.sort((a, b) => {
+            const aPairing = (!!a.pairing || busy[a.dbusPath] === "pairing") ? 1 : 0;
+            const bPairing = (!!b.pairing || busy[b.dbusPath] === "pairing") ? 1 : 0;
+            if (aPairing !== bPairing)
+                return bPairing - aPairing;
+
+            const aUnnamed = root.isUnnamed(a) ? 1 : 0;
+            const bUnnamed = root.isUnnamed(b) ? 1 : 0;
+            if (aUnnamed !== bUnnamed)
+                return aUnnamed - bUnnamed;
+
+            if (inspector) {
+                const aHasRssi = inspector.hasDeviceRssi(a.dbusPath);
+                const bHasRssi = inspector.hasDeviceRssi(b.dbusPath);
+                if (aHasRssi !== bHasRssi)
+                    return bHasRssi ? 1 : -1;
+                if (aHasRssi && bHasRssi) {
+                    const aRssi = inspector.deviceRssi(a.dbusPath);
+                    const bRssi = inspector.deviceRssi(b.dbusPath);
+                    if (aRssi !== bRssi)
+                        return bRssi - aRssi;
+                }
+            }
+
+            return root.sortKey(a).localeCompare(root.sortKey(b));
         });
     }
 
-    function blockedDevices(devices, adapter): var {
-        if (!adapter)
+    function blockedDevices(devices): var {
+        if (!devices || devices.length === 0)
             return [];
-        return [...devices].filter(d => d.adapter === adapter && d.blocked);
+        return [...devices].filter(d => d && d.blocked).sort((a, b) => root.sortKey(a).localeCompare(root.sortKey(b)));
     }
 
-    function connectedCount(devices, adapter): int {
-        if (!adapter)
+    function connectedDevices(devices): var {
+        if (!devices || devices.length === 0)
+            return [];
+        return [...devices].filter(d => d && !d.blocked && d.connected).sort((a, b) => root.sortKey(a).localeCompare(root.sortKey(b)));
+    }
+
+    function hiddenUnnamedCount(devices, busyActions): int {
+        if (!devices || devices.length === 0)
             return 0;
-        let n = 0;
-        for (const d of devices)
-            if (d.adapter === adapter && d.connected)
-                n++;
-        return n;
+        const busy = busyActions || ({});
+        let count  = 0;
+        for (let i = 0; i < devices.length; i++) {
+            const d = devices[i];
+            if (!d || d.blocked || d.paired)
+                continue;
+            const pairing = !!d.pairing || busy[d.dbusPath] === "pairing";
+            if (!pairing && root.isUnnamed(d))
+                count++;
+        }
+        return count;
     }
 
-    function hasWhere(devices, adapter, key): bool {
-        if (!adapter)
+    function isUnnamed(device): bool {
+        if (!device)
+            return true;
+        const hwName = (device.deviceName || "").trim();
+        if (hwName.length > 0)
             return false;
-        for (const d of devices)
-            if (d.adapter === adapter && d[key])
-                return true;
-        return false;
+        const alias = (device.name || "").trim();
+        if (alias.length === 0)
+            return true;
+        return root.normalizeMac(alias) === root.normalizeMac(device.address);
     }
 
-    function pairedDevices(devices, adapter): var {
-        if (!adapter)
+    function normalizeMac(value): string {
+        return String(value || "").replace(/[:\-\s]/g, "").toLowerCase();
+    }
+
+    function pairedDevices(devices, busyActions): var {
+        if (!devices || devices.length === 0)
             return [];
-        return [...devices].filter(d => d.adapter === adapter && d.paired).sort((a, b) => {
+        const busy = busyActions || ({});
+        return [...devices].filter(d => d && !d.blocked && d.paired).sort((a, b) => {
             if (a.connected !== b.connected)
-                return b.connected - a.connected;
-            return (a.name || a.address).localeCompare(b.name || b.address);
+                return b.connected ? 1 : -1;
+            const aBusy = busy[a.dbusPath] ? 1 : 0;
+            const bBusy = busy[b.dbusPath] ? 1 : 0;
+            if (aBusy !== bBusy)
+                return bBusy - aBusy;
+            return root.sortKey(a).localeCompare(root.sortKey(b));
         });
+    }
+
+    function sortKey(device): string {
+        if (!device)
+            return "";
+        return String(device.name || device.deviceName || device.address || "").toLowerCase();
     }
 }
