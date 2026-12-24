@@ -4,11 +4,12 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-import qs.Components.Dialog
 import qs.Components.Base
+import qs.Components.Dialog
 import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Core.States
+import qs.Core.Utils
 import qs.Services
 import qs.Services.Theme
 
@@ -19,34 +20,42 @@ Item {
 
     readonly property var  actions: [
         {
-            "icon": "power_settings_circle",
+            "themedIcon": IconMap.powerSettingsCircle,
             "name": qsTr("Shutdown"),
             "action": "shutdown"
         },
         {
-            "icon": "restart_alt",
+            "themedIcon": IconMap.restartAlt,
             "name": qsTr("Reboot"),
             "action": "reboot"
         },
         {
-            "icon": "sleep",
+            "themedIcon": IconMap.sleep,
             "name": qsTr("Sleep"),
             "action": "suspend"
         },
         {
-            "icon": "door_open",
+            "themedIcon": IconMap.doorOpen,
             "name": qsTr("Logout"),
             "action": "logout"
         },
         {
-            "icon": "lock",
+            "themedIcon": IconMap.lock,
             "name": qsTr("Lockscreen"),
             "action": "lockscreen"
         }
     ]
+    readonly property int  buttonSize: 60
+    readonly property int  contentPadding: Appearance.padding.normal
     readonly property bool hasKeyboardFocus: opened && !showConfirmDialog && GlobalStates.keyboardFocusOwner === "session"
+    readonly property int  itemSpacing: Appearance.spacing.normal
+    readonly property int  preferredHeight: actions.length * buttonSize + Math.max(0, actions.length - 1) * itemSpacing + contentPadding * 2
+    readonly property int  preferredWidth: buttonSize + contentPadding * 2
+    readonly property real staggerSpan: Math.max(0.01, 1 - Math.max(0, actions.length - 1) * staggerStep)
+    readonly property real staggerStep: actions.length > 1 ? Math.min(0.1, 0.5 / (actions.length - 1)) : 0
 
     property int           currentIndex: 0
+    property real          openProgress: opened ? 1 : 0
     property string        pendingAction: ""
     property string        pendingActionName: ""
     property bool          showConfirmDialog: false
@@ -57,7 +66,7 @@ Item {
         if (!actionData)
             return;
         root.pendingAction         = actionData.action;
-        root.pendingActionName     = actionData.name + "?";
+        root.pendingActionName     = actionData.name;
         root.showConfirmDialog     = true;
         GlobalStates.isSessionOpen = false;
     }
@@ -71,7 +80,6 @@ Item {
     Loader {
         active: root.opened || root.visible
         anchors.fill: parent
-        asynchronous: true
         enabled: root.opened
         sourceComponent: FocusCage {
             id: focusCage
@@ -84,9 +92,8 @@ Item {
             ColumnLayout {
                 id: contentColumn
 
-                anchors.fill: parent
-                anchors.margins: 10
-                spacing: Appearance.spacing.normal
+                spacing: root.itemSpacing
+                width: root.buttonSize
                 Keys.onDownPressed: {
                     if (root.currentIndex < root.actions.length - 1)
                         root.currentIndex++;
@@ -99,6 +106,15 @@ Item {
                         root.currentIndex--;
                 }
 
+                anchors {
+                    bottom: parent.bottom
+                    bottomMargin: root.contentPadding
+                    left: parent.left
+                    leftMargin: root.contentPadding
+                    top: parent.top
+                    topMargin: root.contentPadding
+                }
+
                 Repeater {
                     id: repeater
 
@@ -106,35 +122,29 @@ Item {
                     delegate: StyledRect {
                         id: rectDelegate
 
-                        required property int index
-                        required property var modelData
+                        required property int  index
+                        required property var  modelData
 
-                        property int          animationDelay: GlobalStates.isSessionOpen ? (4 - rectDelegate.index) * 50 : rectDelegate.index * 50
-                        property real         animProgress: 0
-                        property bool         isHighlighted: mouseArea.containsMouse || (contentColumn.activeFocus && rectDelegate.index === root.currentIndex)
+                        readonly property real animProgress: 1 - Math.pow(1 - rawProgress, 2)
+                        readonly property bool isHighlighted: mouseArea.isHovered || (contentColumn.activeFocus && rectDelegate.index === root.currentIndex)
+                        readonly property real rawProgress: Math.max(0, Math.min(1, (root.openProgress - staggerStart) / root.staggerSpan))
+                        readonly property real staggerStart: (root.actions.length - 1 - rectDelegate.index) * root.staggerStep
 
                         Layout.alignment: Qt.AlignHCenter
                         Layout.fillHeight: true
-                        Layout.maximumHeight: 76
-                        Layout.preferredHeight: 70
-                        Layout.preferredWidth: 60
+                        Layout.maximumHeight: root.buttonSize
+                        Layout.minimumHeight: 36
+                        Layout.preferredHeight: root.buttonSize
+                        Layout.preferredWidth: root.buttonSize
                         color: isHighlighted ? Qt.alpha(ColorsService.m3Colors.m3Secondary, 0.2) : "transparent"
-                        Behavior on animProgress {
-                            NAnim {
+                        radius: Appearance.rounding.small
+                        Behavior on color {
+                            CAnim {
                                 duration: Appearance.animations.durations.small
                             }
                         }
                         transform: Translate {
-                            x: (1 - rectDelegate.animProgress) * 120
-                        }
-                        Component.onCompleted: rectDelegate.animProgress = 0
-
-                        Timer {
-                            id: animTimer
-
-                            interval: rectDelegate.animationDelay
-                            running: true
-                            onTriggered: rectDelegate.animProgress = GlobalStates.isSessionOpen ? 1 : 0
+                            x: Math.round((1 - rectDelegate.animProgress) * root.preferredWidth)
                         }
 
                         Icon {
@@ -142,36 +152,40 @@ Item {
 
                             anchors.centerIn: parent
                             color: ColorsService.m3Colors.m3Primary
-                            font.pixelSize: Math.min(Math.round(Appearance.fonts.size.large * 3), Math.max(24, Math.round(rectDelegate.height * 0.68)))
-                            icon: rectDelegate.modelData.icon
-                            scale: mouseArea.pressed ? 0.95 : 1.0
+                            font.pixelSize: Math.min(Math.round(Appearance.fonts.size.larger * 2.2), Math.max(24, Math.round(rectDelegate.height * 0.66)))
+                            scale: mouseArea.isPressed ? 0.92 : 1.0
+                            themedIcon: rectDelegate.modelData.themedIcon ?? null
                             Behavior on scale {
-                                NAnim {}
-                            }
-
-                            RippleMouseArea {
-                                id: mouseArea
-
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                hoverEnabled: true
-                                layerColor: "transparent"
-                                onClicked: {
-                                    root.currentIndex = rectDelegate.index;
-                                    root.requestAction(rectDelegate.modelData);
-                                }
-                                onEntered: {
-                                    if (root.hasKeyboardFocus && !contentColumn.activeFocus)
-                                        contentColumn.forceActiveFocus();
-                                    root.currentIndex = rectDelegate.index;
+                                NAnim {
+                                    duration: Appearance.animations.durations.small
                                 }
                             }
+                        }
 
-                            Tooltip {
-                                anchorItem: iconDelegate
-                                position: Edges.Left
-                                text: rectDelegate.modelData.name
+                        RippleMouseArea {
+                            id: mouseArea
+
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            hoverEnabled: true
+                            layerColor: "transparent"
+                            layerRadius: rectDelegate.radius
+                            onClicked: {
+                                root.currentIndex = rectDelegate.index;
+                                root.requestAction(rectDelegate.modelData);
                             }
+                            onEntered: {
+                                if (root.hasKeyboardFocus && !contentColumn.activeFocus)
+                                    contentColumn.forceActiveFocus();
+                                root.currentIndex = rectDelegate.index;
+                            }
+                        }
+
+                        Tooltip {
+                            anchorItem: rectDelegate
+                            enabled: root.opened
+                            position: Edges.Left
+                            text: rectDelegate.modelData.name
                         }
                     }
                 }

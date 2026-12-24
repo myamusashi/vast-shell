@@ -32,9 +32,11 @@ Item {
         id: drawerLayout
 
         hole: root.border.holeBounds
-        minimumVolumeWidth: volumeDrawer.baseWidth
         isFocusedMonitor: root.border.isFocusedMonitor
+        minimumVolumeWidth: volumeDrawer.baseWidth
         preferredCaptureHeight: captureDrawer.implicitHeight
+        preferredSessionHeight: sessionDrawer.preferredHeight
+        preferredSessionWidth: sessionDrawer.preferredWidth
         preferredVolumeWidth: volumeDrawer.preferredWidth
     }
 
@@ -131,6 +133,7 @@ Item {
         id: sessionDrawer
 
         height: drawerLayout.sessionBounds.height
+        openProgress: drawerLayout.sessionReveal
         opened: drawerLayout.sessionOpened
         visible: sessionMask.visible
         width: drawerLayout.sessionBounds.width

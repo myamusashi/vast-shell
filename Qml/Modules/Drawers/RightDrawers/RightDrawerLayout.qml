@@ -11,9 +11,11 @@ Scope {
     id: root
 
     required property rect hole
-    required property int  minimumVolumeWidth
     required property bool isFocusedMonitor
+    required property int  minimumVolumeWidth
     required property real preferredCaptureHeight
+    required property real preferredSessionHeight
+    required property real preferredSessionWidth
     required property real preferredVolumeWidth
 
     readonly property rect captureBounds: Qt.rect(mainBounds.x, holeBottom - captureHeight, mainWidth, captureHeight)
@@ -33,9 +35,10 @@ Scope {
     }
     readonly property real sectionCenter: sidesAttachedToMain ? mainBounds.y + mainHeight / 2 : Math.min(hole.y + hole.height / 2, mainBounds.y - standaloneSideHeight / 2)
     readonly property rect sessionBounds: sideBounds(sideAttachment.x, sessionWidth, sessionHeight)
-    readonly property int  sessionHeight: Math.round(Math.min(sideHeightLimit, Math.max(418, Math.min(540, hole.height * 0.55))))
+    readonly property int  sessionHeight: Math.round(Math.min(sideHeightLimit, preferredSessionHeight))
     readonly property bool sessionOpened: isFocusedMonitor && GlobalStates.isSessionOpen
-    readonly property int  sessionWidth: Math.round(Math.min(hole.width, 80 * reveal(sessionProgress)))
+    readonly property real sessionReveal: reveal(sessionProgress)
+    readonly property int  sessionWidth: Math.round(Math.min(hole.width, preferredSessionWidth * sessionReveal))
     readonly property rect sideAttachment: sidesAttachedToMain ? mainBounds : Qt.rect(holeRight, hole.y, 1, hole.height - captureHeight)
     readonly property real sideHeightLimit: Math.max(0, hole.height - 2 * filletRadius)
     readonly property bool sidesAttachedToMain: weatherReveal > 0 && mainWidth > 0 && mainHeight > 0
