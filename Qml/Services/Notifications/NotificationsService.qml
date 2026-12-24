@@ -104,6 +104,49 @@ Singleton {
         centerModel.removeNotification(notif.uid);
     }
 
+    function                                 saveNow(): void {
+        const persistent = root.notClosed.filter(notif => !notif.isTransient);
+        storage.setText(JSON.stringify(persistent.map(notif => {
+            let persistentImage = notif.image ?? "";
+
+            if (persistentImage.startsWith("image://") && !persistentImage.startsWith("image://icon/")) {
+                const key       = notif.imageCacheKey || ("notif-" + notif.idNotif);
+                const cached    = ImageCache.cachedPath(key);
+                persistentImage = cached || "";
+            }
+
+            return {
+                time: notif.time.getTime(),
+                id: notif.idNotif,
+                imageCacheKey: notif.imageCacheKey,
+                summary: notif.summary,
+                body: notif.body,
+                appIcon: notif.appIcon,
+                appName: notif.appName,
+                appKey: notif.appKey,
+                appDisplayName: notif.appDisplayName,
+                groupKey: notif.groupKey,
+                groupTitle: notif.groupTitle,
+                senderName: notif.senderName,
+                displayBody: notif.displayBody,
+                isConversation: notif.isConversation,
+                category: notif.category,
+                image: persistentImage,
+                desktopEntry: notif.desktopEntry,
+                expireTimeout: notif.expireTimeout,
+                urgency: notif.urgency,
+                resident: notif.resident,
+                hasActionIcons: notif.hasActionIcons,
+                actions: notif.actions
+            };
+        }), null, 2));
+    }
+
+    function                                 scheduleSave(): void {
+        if (root.loaded)
+            saveTimer.restart();
+    }
+
     function                                 syncNotification(notif: NotificationItem): void {
         if (!notif || notif.uid === "")
             return;
@@ -157,42 +200,7 @@ Singleton {
         id: saveTimer
 
         interval: 2000
-        onTriggered: {
-            const persistent = root.notClosed.filter(notif => !notif.isTransient);
-            storage.setText(JSON.stringify(persistent.map(notif => {
-                let persistentImage = notif.image ?? "";
-
-                if (persistentImage.startsWith("image://")) {
-                    const key       = "notif-" + notif.idNotif;
-                    const cached    = ImageCache.cachedPath(key);
-                    persistentImage = cached || "";
-                }
-
-                return {
-                    time: notif.time.getTime(),
-                    id: notif.idNotif,
-                    summary: notif.summary,
-                    body: notif.body,
-                    appIcon: notif.appIcon,
-                    appName: notif.appName,
-                    appKey: notif.appKey,
-                    appDisplayName: notif.appDisplayName,
-                    groupKey: notif.groupKey,
-                    groupTitle: notif.groupTitle,
-                    senderName: notif.senderName,
-                    displayBody: notif.displayBody,
-                    isConversation: notif.isConversation,
-                    category: notif.category,
-                    image: persistentImage,
-                    desktopEntry: notif.desktopEntry,
-                    expireTimeout: notif.expireTimeout,
-                    urgency: notif.urgency,
-                    resident: notif.resident,
-                    hasActionIcons: notif.hasActionIcons,
-                    actions: notif.actions
-                };
-            }), null, 2));
-        }
+        onTriggered: root.saveNow()
     }
 
     Timer {
@@ -281,16 +289,21 @@ Singleton {
                     if (notifAge > root.maxNotificationAge)
                         continue;
 
-                    // image:// URLs are provider-ephemeral and cannot survive a reload;
-                    // they should never appear in JSON after the saveTimer fix, but discard
-                    // any that slipped through from an older cache.
-                    const raw       = notifData.image ?? "";
-                    const stableUrl = raw.startsWith("image://") ? "" : raw;
+                    // Ephemeral image:// provider URLs (other than theme image://icon/)
+                    // cannot survive a reload; resolve local/cached URLs so missing temp
+                    // files recover from persistent cache or cleanly fall back to appIcon.
+                    const raw     = notifData.image ?? "";
+                    let stableUrl = "";
+                    if (raw.startsWith("image://icon/"))
+                        stableUrl = raw;
+                    else if (raw !== "" && !raw.startsWith("image://"))
+                        stableUrl = ImageCache.resolvePersistentSource(raw);
 
-                    const notif     = notifComponent.createObject(root, {
+                    const notif = notifComponent.createObject(root, {
                         uid: root.allocateUid(),
                         time: new Date(notifData.time),
                         idNotif: notifData.id ?? "",
+                        imageCacheKey: notifData.imageCacheKey ?? "",
                         summary: notifData.summary ?? "",
                         body: notifData.body ?? "",
                         appIcon: notifData.appIcon ?? "",
@@ -347,6 +360,10 @@ Singleton {
     }
 
     Component.onDestruction: {
+        if (root.loaded && saveTimer.running) {
+            saveTimer.stop();
+            root.saveNow();
+        }
         cleanupTimer.stop();
         popupModel.clear();
         centerModel.clear();

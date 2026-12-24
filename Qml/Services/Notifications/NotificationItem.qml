@@ -60,24 +60,9 @@ QtObject {
         }
 
         function onImageChanged() {
-            const raw = notif.notification.image ?? "";
-
-            if (!raw || raw === "") {
-                notif.image = "";
-                return;
-            }
-
-            if (raw.startsWith("image://")) {
-                if (raw.startsWith("image://icon//")) {
-                    notif.image = "file:///" + raw.slice("image://icon//".length);
-                } else if (raw.startsWith("image://icon/")) {
-                    notif.image = raw;
-                } else if (notif.notification && notif.notification.id) {
-                    notif.image = ImageCache.saveProviderImageQml(raw, "notif-" + notif.notification.id);
-                }
-            } else {
-                notif.image = raw;
-            }
+            const raw   = notif.notification.image ?? "";
+            notif.image = notif.resolveNotificationImage(raw);
+            NotificationsService.scheduleSave();
         }
 
         function onInlineReplyPlaceholderChanged() {
@@ -104,6 +89,17 @@ QtObject {
 
         target: notif.notification
     }
+    readonly property Connections imageCacheConnection: Connections {
+
+        function onPersistentSourceReady(source: string, fallbackKey: string, fileUrl: string): void {
+            if (fileUrl === "" || notif.pendingImageSource === "" || source !== notif.pendingImageSource)
+                return;
+            notif.image = fileUrl;
+            NotificationsService.scheduleSave();
+        }
+
+        target: ImageCache
+    }
     readonly property string      timeStr: FormatTimeUtils.formatCompactAge(Time.date.getTime() - time.getTime())
 
     property list<var>            actions: []
@@ -124,11 +120,13 @@ QtObject {
     property var                  hints: ({})
     property string               idNotif: ""
     property string               image: ""
+    property string               imageCacheKey: ""
     property string               inlineReplyPlaceholder: ""
     property bool                 isConversation: false
     property bool                 isTransient: false
     property var                  locks: new Set()
     property Notification         notification
+    property string               pendingImageSource: ""
     property bool                 popup: false
     property bool                 resident: false
     property string               senderName: ""
@@ -158,7 +156,9 @@ QtObject {
         NotificationsService.removeFromStacks(this);
         if (locks.size === 0 && NotificationsService.notifications.includes(this)) {
             NotificationsService.notifications = NotificationsService.notifications.filter(item => item !== this);
-            ImageCache.evictKey("notif-" + idNotif);
+            const evictTarget                  = imageCacheKey !== "" ? imageCacheKey : (idNotif !== "" ? "notif-" + idNotif : "");
+            if (evictTarget !== "")
+                ImageCache.evictKey(evictTarget);
             if (notification)
                 notification.dismiss();
             connection.target = null;
@@ -201,6 +201,37 @@ QtObject {
         return mapped;
     }
 
+    function                      resolveNotificationImage(raw: string): string {
+        notif.pendingImageSource = "";
+        if (!raw || raw === "")
+            return "";
+
+        if (raw.startsWith("image://icon//")) {
+            const localPath          = "/" + raw.slice("image://icon//".length);
+            notif.pendingImageSource = localPath;
+            return ImageCache.resolvePersistentSource(localPath) || ("file://" + localPath);
+        }
+
+        if (raw.startsWith("image://icon/"))
+            return raw;
+
+        if (raw.startsWith("image://")) {
+            const rawId = notif.notification?.id ?? notif.idNotif;
+            if (!rawId)
+                return "";
+            if (notif.imageCacheKey === "")
+                notif.imageCacheKey = "notif-" + rawId + "-" + notif.time.getTime();
+            return ImageCache.saveProviderImageQml(raw, notif.imageCacheKey);
+        }
+
+        if (raw.startsWith("http://") || raw.startsWith("https://") || raw.startsWith("file://") || raw.startsWith("/") || raw.startsWith("data:image/")) {
+            notif.pendingImageSource = raw;
+            return ImageCache.resolvePersistentSource(raw);
+        }
+
+        return raw;
+    }
+
     function                      sendInlineReply(text) {
         const trimmed = text.trim();
 
@@ -229,16 +260,7 @@ QtObject {
             return;
         }
 
-        const raw       = notification.image ?? "";
-        let cachedImage = raw;
-        if (raw.startsWith("image://")) {
-            if (raw.startsWith("image://icon//"))
-                cachedImage = "file:///" + raw.slice("image://icon//".length);
-            else if (raw.startsWith("image://icon/"))
-                cachedImage = raw;
-            else
-                cachedImage = ImageCache.saveProviderImageQml(raw, "notif-" + notification.id);
-        }
+        const raw              = notification.image ?? "";
 
         idNotif                = notification.id;
         summary                = notification.summary;
@@ -246,7 +268,7 @@ QtObject {
         appIcon                = notification.appIcon;
         appName                = notification.appName;
         desktopEntry           = notification.desktopEntry;
-        image                  = cachedImage;
+        image                  = resolveNotificationImage(raw);
         expireTimeout          = notification.expireTimeout;
         urgency                = notification.urgency;
         resident               = notification.resident;
@@ -262,5 +284,7 @@ QtObject {
     Component.onDestruction: {
         if (connection.target)
             connection.target = null;
+        if (imageCacheConnection.target)
+            imageCacheConnection.target = null;
     }
 }

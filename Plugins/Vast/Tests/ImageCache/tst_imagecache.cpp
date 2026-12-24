@@ -1,3 +1,4 @@
+#include <qbuffer.h>
 #include <qcoreapplication.h>
 #include <qdir.h>
 #include <qfile.h>
@@ -6,10 +7,12 @@
 #include <qqmlengine.h>
 #include <qquickimageprovider.h>
 #include <qsignalspy.h>
+#include <qstandardpaths.h>
 #include <qstring.h>
 #include <qstringlist.h>
 #include <qtest.h>
 #include <qtemporarydir.h>
+#include <qurl.h>
 
 #include <memory>
 
@@ -82,6 +85,12 @@ class TestImageCache : public QObject {
     void evictKeyOnAnUnknownKeyIsANoOp();
     void saveProviderImageQmlWrapsTheErrorAsAnEmptyString();
 
+    void resolvePersistentSourcePersistsLocalFileAcrossSourceDeletionAndRestart();
+    void resolvePersistentSourceDoesNotLeakFallbackAcrossDifferentTracks();
+    void resolvePersistentSourceRefreshesWhenLocalFileChanges();
+    void resolvePersistentSourceHandlesDataUriAndThemeIcons();
+    void resolvePersistentSourcePersistsProviderImages();
+
   private:
     [[nodiscard]] ImageCache* cache() const {
         return mCache;
@@ -109,6 +118,10 @@ class TestImageCache : public QObject {
 };
 
 void TestImageCache::initTestCase() {
+    QStandardPaths::setTestModeEnabled(true);
+    QDir(ImageCacheIndex::directory()).removeRecursively();
+    QDir(ImageCache::artCacheDir()).removeRecursively();
+
     mSource = std::make_unique<QTemporaryDir>();
     QVERIFY(mSource->isValid());
 
@@ -159,6 +172,8 @@ void TestImageCache::cleanupTestCase() {
     evictTestKeys();
     for (const QString& path : std::as_const(mCreated))
         QFile::remove(path);
+    QDir(ImageCacheIndex::directory()).removeRecursively();
+    QDir(ImageCache::artCacheDir()).removeRecursively();
 }
 
 void TestImageCache::copyAndPreloadRejectsAnUnreadablePath() {
@@ -331,6 +346,109 @@ void TestImageCache::evictKeyOnAnUnknownKeyIsANoOp() {
 void TestImageCache::saveProviderImageQmlWrapsTheErrorAsAnEmptyString() {
     // Notifs.qml:283: the error becomes an empty string, not the enum.
     QVERIFY(cache()->saveProviderImageQml(QStringLiteral("http://example.invalid/x.png"), QStringLiteral("tst-key-qml")).isEmpty());
+}
+
+void TestImageCache::resolvePersistentSourcePersistsLocalFileAcrossSourceDeletionAndRestart() {
+    const QString sourcePath = uniqueSource("persist-local", QSize(12, 12));
+    const QString sourceUrl  = QUrl::fromLocalFile(sourcePath).toString();
+    const QString trackKey   = QString::fromUtf8("Song A\0Artist A\0Album A", 23);
+
+    QSignalSpy    spy(cache(), &ImageCache::persistentSourceReady);
+    const QString immediate = cache()->resolvePersistentSource(sourceUrl, trackKey);
+    QCOMPARE(immediate, sourceUrl);
+
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 10000);
+    const QString persistedUrl = spy.at(0).at(2).toString();
+    QVERIFY(persistedUrl.startsWith(QStringLiteral("file://")));
+    const QString persistedPath = QUrl(persistedUrl).toLocalFile();
+    QVERIFY(persistedPath.startsWith(ImageCache::artCacheDir() + QLatin1Char('/')));
+    QVERIFY2(QFile::exists(persistedPath), qPrintable(persistedPath));
+
+    // Delete the original temporary file (simulating browser/player cleanup before shell restart).
+    QVERIFY(QFile::remove(sourcePath));
+    QVERIFY(!QFile::exists(sourcePath));
+
+    // Both URL lookup and empty-URL fallback lookup still resolve to the persisted copy.
+    QCOMPARE(cache()->resolvePersistentSource(sourceUrl, trackKey), persistedUrl);
+    QCOMPARE(cache()->resolvePersistentSource(QString(), trackKey), persistedUrl);
+
+    // Reloading the index from disk (simulating a fresh shell process after restart)
+    // still contains the persisted entry.
+    ImageCacheIndex reloaded(ImageCache::artCacheDir());
+    QVERIFY(reloaded.allPaths().contains(persistedUrl));
+}
+
+void TestImageCache::resolvePersistentSourceDoesNotLeakFallbackAcrossDifferentTracks() {
+    const QString sourcePath = uniqueSource("track-iso", QSize(10, 10));
+    const QString trackA     = QStringLiteral("Track One");
+    const QString trackB     = QStringLiteral("Track Two");
+
+    QSignalSpy    spy(cache(), &ImageCache::persistentSourceReady);
+    QVERIFY(!cache()->resolvePersistentSource(sourcePath, trackA).isEmpty());
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 10000);
+
+    // Track B with no art must NOT inherit Track A's artwork.
+    QVERIFY(cache()->resolvePersistentSource(QString(), trackB).isEmpty());
+}
+
+void TestImageCache::resolvePersistentSourceRefreshesWhenLocalFileChanges() {
+    const QString path = mSource->path() + QStringLiteral("/reused-cover.png");
+    {
+        QImage first(QSize(8, 8), QImage::Format_RGB32);
+        first.fill(QColor(200, 10, 10));
+        QVERIFY(first.save(path, "PNG"));
+    }
+
+    QSignalSpy spy(cache(), &ImageCache::persistentSourceReady);
+    QVERIFY(!cache()->resolvePersistentSource(path, QStringLiteral("reused-1")).isEmpty());
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 10000);
+    const QString firstCached = spy.at(0).at(2).toString();
+
+    // Overwrite the exact same file path with different dimensions/bytes.
+    {
+        QImage second(QSize(24, 24), QImage::Format_RGB32);
+        second.fill(QColor(10, 200, 10));
+        QVERIFY(second.save(path, "PNG"));
+    }
+
+    spy.clear();
+    QVERIFY(!cache()->resolvePersistentSource(path, QStringLiteral("reused-2")).isEmpty());
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 10000);
+    const QString secondCached = spy.at(0).at(2).toString();
+
+    QVERIFY(secondCached != firstCached);
+    QVERIFY(QFile::exists(QUrl(secondCached).toLocalFile()));
+}
+
+void TestImageCache::resolvePersistentSourceHandlesDataUriAndThemeIcons() {
+    QCOMPARE(cache()->resolvePersistentSource(QStringLiteral("image://icon/spotify")), QStringLiteral("image://icon/spotify"));
+
+    QImage img(QSize(6, 6), QImage::Format_RGB32);
+    img.fill(QColor(30, 140, 220));
+    QByteArray pngBytes;
+    QBuffer    buf(&pngBytes);
+    QVERIFY(buf.open(QIODevice::WriteOnly));
+    QVERIFY(img.save(&buf, "PNG"));
+
+    const QString dataUri = QStringLiteral("data:image/png;base64,") + QString::fromLatin1(pngBytes.toBase64());
+    QSignalSpy    spy(cache(), &ImageCache::persistentSourceReady);
+    QVERIFY(cache()->resolvePersistentSource(dataUri, QStringLiteral("data-track")).isEmpty());
+
+    QTRY_COMPARE_WITH_TIMEOUT(spy.count(), 1, 10000);
+    const QString persistedUrl = spy.at(0).at(2).toString();
+    QVERIFY(persistedUrl.startsWith(QStringLiteral("file://")));
+    QVERIFY(QFile::exists(QUrl(persistedUrl).toLocalFile()));
+    QCOMPARE(cache()->resolvePersistentSource(dataUri, QStringLiteral("data-track")), persistedUrl);
+}
+
+void TestImageCache::resolvePersistentSourcePersistsProviderImages() {
+    mProvider->setImage(QImage(mProviderImage));
+    const QString persistedUrl = cache()->resolvePersistentSource(QStringLiteral("image://qstest/ephemeral-1"), QStringLiteral("prov-track"));
+
+    QVERIFY(persistedUrl.startsWith(QStringLiteral("file://")));
+    QVERIFY(QUrl(persistedUrl).toLocalFile().startsWith(ImageCache::artCacheDir() + QLatin1Char('/')));
+    QVERIFY(QFile::exists(QUrl(persistedUrl).toLocalFile()));
+    QCOMPARE(cache()->resolvePersistentSource(QString(), QStringLiteral("prov-track")), persistedUrl);
 }
 
 QTEST_GUILESS_MAIN(TestImageCache)

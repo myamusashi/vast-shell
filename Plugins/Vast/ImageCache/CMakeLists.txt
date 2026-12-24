@@ -7,6 +7,7 @@ vast_module(vast-imagecache
         ImageCacheIndex.cpp
     LIBRARIES
         Qt::Gui
+        Qt::Network
         Qt::Quick
         vast-jobs
 )

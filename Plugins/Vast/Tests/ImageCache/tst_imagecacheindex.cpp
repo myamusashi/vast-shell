@@ -4,6 +4,8 @@
 #include <qjsondocument.h>
 #include <qjsonobject.h>
 #include <qlist.h>
+#include <qpair.h>
+#include <qstandardpaths.h>
 #include <qstring.h>
 #include <qtest.h>
 #include <qtemporarydir.h>
@@ -42,6 +44,9 @@ class TestImageCacheIndex : public QObject {
     void allPathsReturnsEveryValue();
     void indexPersistsAcrossInstances();
     void loadDropsEntriesWhoseFileIsMissing();
+    void loadDropsEntriesWhoseFileIsEmpty();
+    void insertBatchPersistsMultipleEntriesAtOnce();
+    void removeByValueDropsAllMatchingKeys();
     void loadIgnoresAJsonDocumentThatIsNotAnObject();
     void loadOnAMissingIndexFileYieldsAnEmptyIndex();
     void loadOnTruncatedJsonYieldsAnEmptyIndex();
@@ -60,6 +65,7 @@ class TestImageCacheIndex : public QObject {
 };
 
 void TestImageCacheIndex::initTestCase() {
+    QStandardPaths::setTestModeEnabled(true);
     mDir = std::make_unique<QTemporaryDir>();
     QVERIFY(mDir->isValid());
 }
@@ -228,10 +234,67 @@ void TestImageCacheIndex::indexFileLandsInsideTheInjectedDirectory() {
     QCOMPARE(reloaded.lookup(QStringLiteral("key")), ImageCacheIndex::toFileUrl(real));
 }
 
+void TestImageCacheIndex::loadDropsEntriesWhoseFileIsEmpty() {
+    const QString dir   = freshDir("emptyfile");
+    const QString empty = dir + QStringLiteral("/zero.png");
+    {
+        QFile file(empty);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.close();
+    }
+
+    QJsonObject object;
+    object.insert(QStringLiteral("zero"), ImageCacheIndex::toFileUrl(empty));
+    writeIndex(dir, QJsonDocument(object).toJson(QJsonDocument::Compact));
+
+    ImageCacheIndex index(dir);
+
+    QVERIFY(index.lookup(QStringLiteral("zero")).isEmpty());
+    QVERIFY(index.allPaths().isEmpty());
+}
+
+void TestImageCacheIndex::insertBatchPersistsMultipleEntriesAtOnce() {
+    const QString dir  = freshDir("batch");
+    const QString real = dir + QStringLiteral("/art.png");
+    {
+        QFile file(real);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("abc");
+        file.close();
+    }
+
+    const QString   url = ImageCacheIndex::toFileUrl(real);
+    ImageCacheIndex first(dir);
+    first.insertBatch({{QStringLiteral("u:1"), url}, {QStringLiteral("k:1"), url}});
+
+    ImageCacheIndex second(dir);
+    QCOMPARE(second.lookup(QStringLiteral("u:1")), url);
+    QCOMPARE(second.lookup(QStringLiteral("k:1")), url);
+}
+
+void TestImageCacheIndex::removeByValueDropsAllMatchingKeys() {
+    const QString   dir = freshDir("removebyval");
+    const QString   url = ImageCacheIndex::toFileUrl(QStringLiteral("/tmp/target.png"));
+    const QString   alt = ImageCacheIndex::toFileUrl(QStringLiteral("/tmp/other.png"));
+    ImageCacheIndex index(dir);
+    index.insertBatch({
+        {QStringLiteral("k1"), url},
+        {QStringLiteral("k2"), url},
+        {QStringLiteral("k3"), alt},
+    });
+
+    index.removeByValue(url);
+
+    QVERIFY(index.lookup(QStringLiteral("k1")).isEmpty());
+    QVERIFY(index.lookup(QStringLiteral("k2")).isEmpty());
+    QCOMPARE(index.lookup(QStringLiteral("k3")), alt);
+}
+
 void TestImageCacheIndex::staticDirectoryIsUnaffectedByInjection() {
     ImageCacheIndex index(freshDir("staticcheck"));
 
-    QCOMPARE(ImageCacheIndex::directory(), QStringLiteral("/tmp/vast-shell/notif-images"));
+    const QString   expected = QDir::cleanPath(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/vast-shell/notif-images"));
+    QCOMPARE(ImageCacheIndex::directory(), expected);
     QVERIFY(index.lookup(QStringLiteral("absent")).isEmpty());
 }
 

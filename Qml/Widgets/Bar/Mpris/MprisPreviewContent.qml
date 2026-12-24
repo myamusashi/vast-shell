@@ -40,12 +40,14 @@ Item {
         color: "transparent"
         topLeftRadius: 0
         topRightRadius: 0
-        visible: TrackArtService.cachedPath !== ""
+        visible: backgroundArtwork.status === Image.Ready
 
         Image {
+            id: backgroundArtwork
+
             anchors.fill: parent
             asynchronous: true
-            cache: false
+            cache: true
             fillMode: Image.PreserveAspectCrop
             source: TrackArtService.cachedPath.startsWith("/") ? "file://" + TrackArtService.cachedPath : TrackArtService.cachedPath
             sourceSize: Qt.size(360, 280)
@@ -103,17 +105,19 @@ Item {
                         color: root.dynOnSurface
                         font.pixelSize: Appearance.fonts.size.extraLarge
                         themedIcon: IconMap.musicNote
-                        visible: TrackArtService.cachedPath === ""
+                        visible: coverArtwork.status !== Image.Ready
                     }
 
                     Image {
+                        id: coverArtwork
+
                         anchors.fill: parent
                         asynchronous: true
-                        cache: false
+                        cache: true
                         fillMode: Image.PreserveAspectCrop
                         source: TrackArtService.cachedPath.startsWith("/") ? "file://" + TrackArtService.cachedPath : TrackArtService.cachedPath
                         sourceSize: Qt.size(96, 96)
-                        visible: TrackArtService.cachedPath !== ""
+                        visible: status === Image.Ready
                     }
                 }
             }

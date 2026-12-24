@@ -2,8 +2,8 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Vast.Color
+import Vast.ImageCache
 
 import qs.Core.Configs
 import qs.Services
@@ -31,33 +31,39 @@ Singleton {
     property string       cachedPath: ""
     property var          colors: fallbackColors
 
-    function              refresh() {
-        const url       = String(PlayersService.active?.trackArtUrl ?? "");
-        root.cachedPath = "";
-        if (url.startsWith("http"))
-            downloader.download(url);
-        else
-            root.cachedPath = url;
+    function              activeArtUrl(): string {
+        const player = PlayersService.active;
+        if (!player)
+            return "";
+        return String(player.trackArtUrl || player.metadata["mpris:artUrl"] || "");
+    }
+
+    function              activeTrackKey(): string {
+        const player = PlayersService.active;
+        if (!player)
+            return "";
+        const title  = String(player.trackTitle ?? "").trim();
+        const artist = String(player.trackArtist ?? "").trim();
+        const album  = String(player.trackAlbum ?? "").trim();
+        if (title === "" && artist === "" && album === "")
+            return "";
+        return `${title}\0${artist}\0${album}`;
+    }
+
+    function              refresh(): void {
+        const url      = root.activeArtUrl();
+        const trackKey = root.activeTrackKey();
+        if (url === "" && trackKey === "") {
+            root.cachedPath = "";
+            return;
+        }
+        root.cachedPath = ImageCache.resolvePersistentSource(url, trackKey);
     }
 
     Component.onCompleted: root.refresh()
-    onCachedPathChanged: root.colors = root.fallbackColors
-
-    Process {
-        id: downloader
-
-        property string targetPath: ""
-
-        function        download(url) {
-            const hash = Qt.md5(url);
-            targetPath = `/tmp/qs_art_${hash}.jpg`;
-            exec(["curl", "-sLz", targetPath, "-o", targetPath, url]);
-        }
-
-        onExited: function (exitCode, exitStatus) { // qmllint disable
-            if (exitStatus === 0 && exitCode === 0 && targetPath === `/tmp/qs_art_${Qt.md5(PlayersService.active?.trackArtUrl ?? "")}.jpg`)
-                root.cachedPath = targetPath;
-        }
+    onCachedPathChanged: {
+        if (root.cachedPath === "")
+            root.colors = root.fallbackColors;
     }
 
     ColorMaterial {
@@ -69,11 +75,33 @@ Singleton {
             if (ready)
                 root.colors = colors;
         }
+        onErrorChanged: {
+            if (error !== "")
+                root.colors = root.fallbackColors;
+        }
     }
 
     Connections {
 
-        function onIndexChanged() {
+        function onPersistentSourceReady(source: string, fallbackKey: string, fileUrl: string): void {
+            if (fileUrl === "")
+                return;
+            const currentUrl = root.activeArtUrl();
+            const currentKey = root.activeTrackKey();
+            if ((source !== "" && source === currentUrl) || (fallbackKey !== "" && fallbackKey === currentKey))
+                root.cachedPath = fileUrl;
+        }
+
+        target: ImageCache
+    }
+
+    Connections {
+
+        function onActiveChanged(): void {
+            root.refresh();
+        }
+
+        function onIndexChanged(): void {
             root.refresh();
         }
 
@@ -82,15 +110,35 @@ Singleton {
 
     Connections {
 
-        function onPostTrackChanged() {
+        function onMetadataChanged(): void {
             root.refresh();
         }
 
-        function onTrackArtUrlChanged() {
+        function onPostTrackChanged(): void {
             root.refresh();
         }
 
-        function onTrackChanged() {
+        function onReady(): void {
+            root.refresh();
+        }
+
+        function onTrackAlbumChanged(): void {
+            root.refresh();
+        }
+
+        function onTrackArtistChanged(): void {
+            root.refresh();
+        }
+
+        function onTrackArtUrlChanged(): void {
+            root.refresh();
+        }
+
+        function onTrackChanged(): void {
+            root.refresh();
+        }
+
+        function onTrackTitleChanged(): void {
             root.refresh();
         }
 
