@@ -44,24 +44,30 @@ Scope {
             mask: Region {}
             screen: FocusedMonitorState.hasPrimaryMonitor ? FocusedMonitorState.targetScreen : null
             HyprlandWindow.visibleMask: Region {
-                item: toastListView
+                item: toastRegion
             }
             BackgroundEffect.blurRegion: Region {
-                item: toastListView
+                item: toastRegion
             }
 
-            ListView {
-                id: toastListView
+            Item {
+                id: toastRegion
 
-                height: Math.ceil(Math.min(parent.height, contentHeight))
+                height: Math.ceil(Math.min(parent.height, toastListView.contentHeight))
 
                 anchors {
                     bottom: parent.bottom
                     left: parent.left
                     right: parent.right
                 }
+            }
 
-                cacheBuffer: implicitHeight
+            ListView {
+                id: toastListView
+
+                anchors.fill: parent
+                cacheBuffer: Math.ceil(height)
+                interactive: false
                 model: ToastService.model
                 spacing: Appearance.spacing.small
                 verticalLayoutDirection: ListView.BottomToTop
