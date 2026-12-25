@@ -30,10 +30,6 @@ Item {
 
     implicitHeight: Math.min(maximumHeight, detailLoader.implicitHeight + contentMargin * 2)
     visible: widget !== ""
-    onRevealedChanged: {
-        if (revealed && widget !== "")
-            fadeIn.restart();
-    }
 
     ScrollView {
         id: detailScroll
@@ -56,6 +52,11 @@ Item {
         contentWidth: Math.max(0, availableWidth)
         enabled: root.revealed
         opacity: root.revealed ? 1 : 0
+        Behavior on opacity {
+            NAnim {
+                duration: Appearance.animations.durations.expressiveFastEffects
+            }
+        }
 
         Loader {
             id: detailLoader

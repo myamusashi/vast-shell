@@ -16,6 +16,8 @@ FocusScope {
     required property ShellScreen  monitor
     required property bool         onFocusedMonitor
 
+    readonly property rect         activeTileBounds: activeTileWidget === "" ? Qt.rect(0, 0, 0, 0) : rail.tileBounds(activeTileWidget)
+    readonly property string       activeTileWidget: controller.selectedWidget !== "" ? controller.selectedWidget : controller.displayedWidget
     readonly property list<Item>   blurMaskItems: [railBody, panelClip]
     readonly property var          borderShadowCutouts: notch.borderShadowCutouts
     readonly property list<Item>   maskItems: details.popupMaskItem ? [edgeSensor, railBody, panelClip, details.popupMaskItem] : [edgeSensor, railBody, panelClip]
@@ -48,6 +50,8 @@ FocusScope {
         eligible: controller.eligible
         hole: root.border.holeBounds
         panelAnchorY: controller.displayedWidget === "" ? hole.top + panelMargin : railBody.y + rail.y + rail.tileCenter(controller.displayedWidget)
+        panelCloseHeight: root.activeTileBounds.height
+        panelCloseTop: root.activeTileBounds.height > 0 ? railBody.y + rail.y + root.activeTileBounds.y : 0
         panelContentHeight: details.implicitHeight
         panelOpen: controller.selectedWidget !== ""
         railContentHeight: rail.implicitHeight

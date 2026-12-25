@@ -23,13 +23,24 @@ ScrollView {
 
     signal                                widgetClicked(string widget)
 
-    function                              tileCenter(widget: string): real {
+    function                              tileBounds(widget: string): rect {
         const tile = root.tiles.find(tile => tile.detailName === widget);
         if (!tile)
-            return 0;
+            return Qt.rect(0, 0, 0, 0);
         // The layout is a direct child of the ScrollView's Flickable content item.
-        const center = widgetColumn.y + tile.y + tile.height / 2 - (root.viewport?.contentY ?? 0);
-        return (root.viewport?.y ?? 0) + Math.max(0, Math.min(center, root.viewport?.height ?? root.height));
+        const viewportY      = root.viewport?.y ?? 0;
+        const viewportHeight = root.viewport?.height ?? root.height;
+        const rawTop         = widgetColumn.y + tile.y - (root.viewport?.contentY ?? 0);
+        const clampedTop     = Math.max(0, Math.min(rawTop, viewportHeight));
+        const clampedBottom  = Math.max(clampedTop, Math.min(rawTop + tile.height, viewportHeight));
+        return Qt.rect(tile.x, viewportY + clampedTop, tile.width, clampedBottom - clampedTop);
+    }
+
+    function                              tileCenter(widget: string): real {
+        const bounds = root.tileBounds(widget);
+        if (bounds.height <= 0)
+            return 0;
+        return bounds.y + bounds.height / 2;
     }
 
     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
