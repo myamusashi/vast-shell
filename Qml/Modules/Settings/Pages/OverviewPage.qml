@@ -1,25 +1,23 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 
-import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.States
 
 import "../Components"
 
 SettingsPageBase {
-    pageTitle: qsTr("Overview Configuration")
 
     SettingsCard {
-        title: qsTr("Behavior & Appearance")
+        title: qsTr("Workspace behavior")
 
         SettingRow {
-            description: qsTr("Enable the fullscreen workspace and window overview.")
-            label: qsTr("Enable Workspace Overview:")
+            searchKey: "Enable Workspace Overview"
+            searchKeywords: ["Enable Workspace Overview"]
+            label: qsTr("Workspace overview")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.overview.enabled
                 onCheckedChanged: {
                     Configs.overview.enabled = checked;
@@ -30,20 +28,18 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Automatically close the overview after creating and switching to a new workspace.")
-            label: qsTr("Close on New Workspace:")
+            label: qsTr("Close on New Workspace")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.overview.closeOnNewWorkspace
                 onCheckedChanged: Configs.overview.closeOnNewWorkspace = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Automatically move overview focus to match the currently active workspace.")
-            label: qsTr("Follow Active Workspace:")
+            label: qsTr("Follow Active Workspace")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.overview.followActiveWorkspace
                 onCheckedChanged: Configs.overview.followActiveWorkspace = checked
             }
@@ -51,32 +47,33 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Show empty workspaces in the range up to the highest active or occupied workspace.")
-            label: qsTr("Show Empty Workspaces:")
+            label: qsTr("Show Empty Workspaces")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.overview.showEmptyWorkspaces
                 onCheckedChanged: Configs.overview.showEmptyWorkspaces = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Stream live window contents in the preview grid instead of capturing a single frame.")
-            label: qsTr("Live Window Previews:")
+            description: qsTr("Stream window contents instead of showing snapshots.")
+            label: qsTr("Live Window Previews")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.overview.live
                 onCheckedChanged: Configs.overview.live = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Background dimming opacity for the overview backdrop and workspace strip (0.1 to 1.0).")
-            label: qsTr("Background Dimming Alpha:")
+            searchKey: "Background Dimming Alpha"
+            searchKeywords: ["Background Dimming Alpha"]
+            label: qsTr("Background dimming")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                displayScale: 100
+                suffix: "%"
                 from: 0.1
-                popupDecimals: 1
                 stepSize: 0.1
                 to: 1.0
                 value: Configs.overview.alpha
@@ -85,29 +82,32 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Kawase blur strength applied to the overview background. Set to 0 to disable blur.")
-            label: qsTr("Blur Radius:")
+            description: qsTr("Set to zero to disable blur.")
+            label: qsTr("Blur Radius")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " px"
                 from: 0
-                showValuePopup: true
                 stepSize: 1
                 to: 64
                 value: Configs.overview.blurRadius
                 onMoved: Configs.overview.blurRadius = value
             }
         }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: qsTr("%1 passes · %2% scale").arg(Configs.overview.blurPasses).arg(Math.round(100 * Configs.overview.blurDownsampleScale))
+        title: qsTr("Behavior & Appearance")
 
         SettingRow {
-            description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
-            label: qsTr("Blur Passes:")
+            description: qsTr("More passes produce a smoother blur.")
+            label: qsTr("Blur Passes")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
                 enabled: Configs.overview.blurRadius > 0
                 from: 1
-                showValuePopup: true
                 snapEnabled: true
                 stepSize: 1
                 to: 4
@@ -117,15 +117,14 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Initial downsample scale for the Kawase blur (0.1 to 1.0). Lower values improve performance.")
-            label: qsTr("Blur Downsample Scale:")
+            description: qsTr("Lower values improve performance.")
+            label: qsTr("Blur Downsample Scale")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                displayScale: 100
+                suffix: "%"
                 enabled: Configs.overview.blurRadius > 0
                 from: 0.1
-                popupDecimals: 1
-                showValuePopup: true
                 stepSize: 0.1
                 to: 1.0
                 value: Configs.overview.blurDownsampleScale

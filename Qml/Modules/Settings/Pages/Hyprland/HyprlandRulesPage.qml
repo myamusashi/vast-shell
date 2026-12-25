@@ -8,7 +8,6 @@ import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Services.Hyprland
-import qs.Components.Input
 import qs.Services.Theme
 
 import "../../Components"
@@ -40,7 +39,7 @@ SettingsPageBase {
     property var           visibleRuleIds: []
 
     function               clearFilters(): void {
-        searchField.text       = "";
+        filterBar.text         = "";
         root.searchQuery       = "";
         root.statusFilterIndex = 0;
     }
@@ -191,43 +190,19 @@ SettingsPageBase {
             }
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: Appearance.spacing.small
+        HyprlandFilterBar {
+            id: filterBar
+
+            currentIndex: root.statusFilterIndex
+            expandTooltip: root.allVisibleExpanded ? qsTr("Collapse all shown rules") : qsTr("Expand all shown rules")
+            expanded: root.allVisibleExpanded
+            hasResults: root.visibleRuleIds.length > 0
+            model: root.statusFilterModel
+            placeholderText: root.searchPlaceholder
             visible: root.totalRuleCount > 0
-
-            MaterialTextField {
-                id: searchField
-
-                Layout.fillWidth: true
-                compact: true
-                leadingIcon.name: "search"
-                placeholderText: root.searchPlaceholder
-                trailingIcon.name: text !== "" ? "close" : ""
-                onTextChanged: root.searchQuery = text
-                onTrailingIconClicked: {
-                    text             = "";
-                    root.searchQuery = "";
-                }
-            }
-
-            ConnectedButtonGroup {
-                Layout.alignment: Qt.AlignVCenter
-                currentIndex: root.statusFilterIndex
-                model: root.statusFilterModel
-                onClicked: index => root.statusFilterIndex = index
-            }
-
-            FloatingButton {
-                Layout.alignment: Qt.AlignVCenter
-                buttonEnabled: root.visibleRuleIds.length > 0
-                color: ColorsService.m3Colors.m3SurfaceContainerHigh
-                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
-                icon.name: root.allVisibleExpanded ? "expand_less" : "expand_more"
-                size: "small"
-                tooltipText: root.allVisibleExpanded ? qsTr("Collapse all shown rules") : qsTr("Expand all shown rules")
-                onClicked: root.toggleExpandAll()
-            }
+            onExpansionToggled: root.toggleExpandAll()
+            onStatusSelected: index => root.statusFilterIndex = index
+            onTextChanged: root.searchQuery = text
         }
 
         StyledText {
@@ -249,6 +224,7 @@ SettingsPageBase {
             }
 
             ExtendedFloatingButton {
+                compact: true
                 outlined: true
                 text: qsTr("Clear filter")
                 textColor: ColorsService.m3Colors.m3OnSurface
@@ -314,6 +290,7 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: root.services.dirty
             outlined: true
             text: qsTr("Revert")
@@ -324,11 +301,13 @@ SettingsPageBase {
             }
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: root.services.dirty && root.services.valid
             text: qsTr("Apply")
             onClicked: root.services.apply()
         },
         ExtendedFloatingButton {
+            compact: true
             color: ColorsService.m3Colors.m3SecondaryContainer
             icon.name: "add"
             text: qsTr("Add rule")

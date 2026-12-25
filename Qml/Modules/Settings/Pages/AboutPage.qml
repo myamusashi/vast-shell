@@ -21,41 +21,10 @@ SettingsPageBase {
     readonly property string revision: Quickshell.env("VAST_SHELL_REVISION") || "unknown"
     readonly property string version: Quickshell.env("VAST_SHELL_VERSION") || "0.1.0"
 
-    ColumnLayout {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.fillWidth: true
-        spacing: Appearance.spacing.small
-
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            color: ColorsService.m3Colors.m3Primary
-            font.family: Fonts.mono
-            font.pixelSize: Appearance.fonts.size.small * 0.5
-            lineHeight: 1.0
-            text: Distro.ascii(SystemUsageService.osId, SystemUsageService.osIdLike)
-            textFormat: Text.PlainText
-            wrapMode: Text.NoWrap
-        }
-
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            color: ColorsService.m3Colors.m3OnSurface
-            font.bold: true
-            text: qsTr("Vast Shell (i don't have a icons)")
-        }
-
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
-            font.pixelSize: Appearance.fonts.size.normal
-            text: qsTr("A customizable desktop shell")
-        }
-
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
-            text: qsTr("Version %1").arg(root.version)
-        }
+    SettingsStatusRow {
+        heading: "Vast Shell · " + qsTr("Version %1").arg(root.version)
+        detail: qsTr("A customizable desktop shell")
+        themedIcon: IconMap.desktopWindows
     }
 
     SettingsCard {
@@ -101,10 +70,11 @@ SettingsPageBase {
                 spacing: Appearance.spacing.normal
 
                 StyledText {
-                    Layout.fillWidth: true
+                    Layout.maximumWidth: 220
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: Appearance.fonts.size.normal
                     text: systemInfoRow.modelData.label
+                    wrapMode: Text.Wrap
                 }
 
                 StyledText {
@@ -113,7 +83,7 @@ SettingsPageBase {
                     font.pixelSize: Appearance.fonts.size.normal
                     horizontalAlignment: Text.AlignRight
                     text: systemInfoRow.modelData.value || qsTr("Unknown")
-                    wrapMode: Text.WordWrap
+                    wrapMode: Text.Wrap
                 }
             }
         }
@@ -149,7 +119,7 @@ SettingsPageBase {
             }
 
             StyledText {
-                Layout.topMargin: Appearance.spacing.normal
+                Layout.topMargin: Appearance.margin.small
                 color: ColorsService.m3Colors.m3OnSurface
                 font.pixelSize: Appearance.fonts.size.normal
                 text: qsTr("Storage: %1 / %2").arg(SystemUsageService.formatKiB(SystemUsageService.diskUsed)).arg(SystemUsageService.formatKiB(SystemUsageService.diskTotal))

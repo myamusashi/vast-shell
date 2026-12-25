@@ -1,53 +1,54 @@
 import QtQuick
-import QtQuick.Layouts
 
-import qs.Components.Base
 import qs.Core.Configs
 
 import "../Components"
 
 SettingsPageBase {
-    pageTitle: qsTr("Top Bar Configuration")
 
     SettingsCard {
         title: qsTr("Layout & Behavior")
 
         SettingRow {
-            description: qsTr("Keep the top bar visible.")
-            label: qsTr("Always Open Bar:")
+            searchKey: "Always Open Bar"
+            searchKeywords: ["Always Open Bar"]
+            label: qsTr("Always show the bar")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.bar.alwaysOpenBar
                 onCheckedChanged: Configs.bar.alwaysOpenBar = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Automatically close the top bar when a window is open on the workspace and reveal it on top-edge hover. Does not reserve screen space.")
-            label: qsTr("Auto-Hide Bar:")
+            description: qsTr("Move the pointer to the top edge to show the bar.")
+            searchKey: "Auto-Hide Bar"
+            searchKeywords: ["Auto-Hide Bar"]
+            label: qsTr("Auto-hide the bar")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.bar.autoHideBar
                 onCheckedChanged: Configs.bar.autoHideBar = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Use a centered iPhone-style notch for the top bar and host drawers and previews inside it.")
-            label: qsTr("Compact Notch Style:")
+            description: qsTr("Center the bar controls and drawers in a notch.")
+            searchKey: "Compact Notch Style"
+            searchKeywords: ["Compact Notch Style"]
+            label: qsTr("Compact notch")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.bar.compactNotch
                 onCheckedChanged: Configs.bar.compactNotch = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Height of the top bar in pixels.")
-            label: qsTr("Bar Height:")
+            label: qsTr("Bar Height")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " px"
                 from: 20
                 stepSize: 1
                 to: 100
@@ -61,13 +62,12 @@ SettingsPageBase {
         title: qsTr("Workspace Display")
 
         SettingRow {
-            description: qsTr("How many workspace indicators are shown on the bar.")
-            label: qsTr("Number of Visible Workspaces:")
+            searchKey: "Number of Visible Workspaces"
+            searchKeywords: ["Number of Visible Workspaces"]
+            label: qsTr("Visible workspaces")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
                 from: 1
-                showValuePopup: true
                 snapEnabled: true
                 stepSize: 1
                 to: 15

@@ -24,8 +24,9 @@ Item {
     readonly property bool     menuPressed: menuTapHandler.pressed
     readonly property int      pressedInnerRadius: 4
     readonly property int      segmentCount: ModelAdapter.countOf(model)
-    readonly property int      segmentHeight: 40
+    readonly property int      segmentHeight: compact ? 32 : 40
 
+    property bool              compact: false
     property color             containerColor: ColorsService.m3Colors.m3SecondaryContainer
     property color             contentColor: ColorsService.m3Colors.m3OnSecondaryContainer
     property int               currentIndex: -1
@@ -40,7 +41,7 @@ Item {
     property bool              showScrollBar: false
     property string            text: ""
     property string            textRole: "text"
-    property int               textSize: Appearance.fonts.size.normal
+    property int               textSize: compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
 
     signal                     clicked
     signal                     menuItemActivated(int index)
@@ -66,7 +67,7 @@ Item {
         let w = mainRow.implicitWidth + Math.max(16, Math.round(effectiveHeight * 0.8));
         if (hasMenu)
             w += 2 + menuRow.implicitWidth + Math.max(8, Math.round(effectiveHeight * 0.4));
-        return w;
+        return compact ? Math.min(280, w) : w;
     }
     opacity: enabled ? 1 : 0.38
     Keys.onReturnPressed: event => {
@@ -120,7 +121,7 @@ Item {
         topLeftRadius: Appearance.rounding.full
         topRightRadius: root.mainPressed ? root.pressedInnerRadius : root.innerRadius
         width: {
-            if (root.leadingFillsWidth)
+            if (root.leadingFillsWidth || root.compact)
                 return root.width - (root.hasMenu ? 2 + menuSegment.width : 0);
             if (root.fillWidth)
                 return root.distributedSegmentWidth;
@@ -180,6 +181,7 @@ Item {
             id: mainRow
 
             anchors.centerIn: parent
+            width: root.compact ? Math.min(implicitWidth, Math.max(0, parent.width - 16)) : implicitWidth
             spacing: Math.max(4, Math.round(root.effectiveHeight * 0.2))
 
             Icon {
@@ -190,6 +192,7 @@ Item {
             }
 
             StyledText {
+                Layout.fillWidth: root.compact
                 color: root.contentColor
                 font.pixelSize: root.textSize
                 font.weight: Font.Medium
@@ -332,11 +335,11 @@ Item {
     component IconComponent: QtObject {
         property color  color: ColorsService.m3Colors.m3OnSecondaryContainer
         property string name: ""
-        property int    size: Appearance.fonts.size.large * 1.2
+        property int    size: root.compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.2
     }
     component MenuIconComponent: QtObject {
         property color  color: ColorsService.m3Colors.m3OnSecondaryContainer
         property string name: "keyboard_arrow_down"
-        property int    size: Appearance.fonts.size.large * 1.2
+        property int    size: root.compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.2
     }
 }

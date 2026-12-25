@@ -94,7 +94,7 @@ RowLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.58)
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.fonts.size.small
                 maximumLineCount: 1

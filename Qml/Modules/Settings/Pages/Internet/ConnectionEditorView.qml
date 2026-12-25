@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import Quickshell.Networking
 
@@ -335,13 +336,11 @@ Item {
             spacing: Appearance.spacing.normal
 
             FloatingButton {
+                size: "compact"
                 backgroundRadius: Appearance.rounding.normal
                 color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 icon.color: ColorsService.m3Colors.m3OnSurface
                 icon.name: "arrow_back"
-                icon.size: Appearance.fonts.size.large * 1.3
-                implicitHeight: 36
-                implicitWidth: 36
                 tooltipText: qsTr("Back to Network & Internet")
                 onClicked: root.requestBack()
             }
@@ -355,7 +354,7 @@ Item {
                     color: ColorsService.m3Colors.m3OnSurface
                     elide: Text.ElideRight
                     font.bold: true
-                    font.pixelSize: Appearance.fonts.size.extraLarge
+                    font.pixelSize: Math.round(22 * Appearance.fonts.size.scale)
                     text: root.connectionName.length > 0 ? root.connectionName : root.network.name
                 }
 
@@ -374,6 +373,7 @@ Item {
             }
 
             DropdownField {
+                compact: true
                 currentValue: root.selectedProfileIndex
                 model: root.profileModel
                 textRole: "display"
@@ -393,12 +393,16 @@ Item {
             boundsBehavior: Flickable.StopAtBounds
             clip: true
             contentHeight: editorCardsColumn.implicitHeight
+            contentWidth: width
+            ScrollBar.vertical: ScrollBar {
+                policy: ScrollBar.AsNeeded
+            }
 
             ColumnLayout {
                 id: editorCardsColumn
 
                 spacing: Appearance.spacing.normal
-                width: parent.width
+                width: editorFlickable.width
 
                 SettingsCard {
                     title: qsTr("General")
@@ -424,9 +428,7 @@ Item {
                         description: qsTr("Automatically activate this profile when available.")
                         label: qsTr("Connect automatically:")
 
-                        StyledSwitch {
-                            Layout.preferredHeight: 32
-                            Layout.preferredWidth: 52
+                        SettingsSwitch {
                             checked: root.autoconnectEnabled
                             onToggled: {
                                 root.autoconnectEnabled = checked;
@@ -457,6 +459,7 @@ Item {
                         label: qsTr("Metered connection:")
 
                         DropdownField {
+                            compact: true
                             currentValue: root.meteredMode
                             model: root.meteredModel
                             textRole: "display"
@@ -495,6 +498,7 @@ Item {
                         label: qsTr("Band:")
 
                         DropdownField {
+                            compact: true
                             currentValue: root.wirelessBand
                             model: root.bandModel
                             textRole: "display"
@@ -510,9 +514,7 @@ Item {
                         description: qsTr("Enable if the access point does not broadcast its SSID.")
                         label: qsTr("Hidden network:")
 
-                        StyledSwitch {
-                            Layout.preferredHeight: 32
-                            Layout.preferredWidth: 52
+                        SettingsSwitch {
                             checked: root.hiddenNetwork
                             onToggled: {
                                 root.hiddenNetwork = checked;
@@ -526,6 +528,7 @@ Item {
                         label: qsTr("MAC address mode:")
 
                         DropdownField {
+                            compact: true
                             currentValue: root.clonedMacAddress
                             model: root.macModeModel
                             textRole: "display"
@@ -543,6 +546,8 @@ Item {
                         visible: root.supportsPsk
 
                         StyledTextInput {
+                            Layout.preferredHeight: 32
+                            fontSize: Appearance.fonts.size.medium
                             Layout.preferredWidth: 280
                             autoFocus: false
                             passwordMode: true
@@ -563,6 +568,7 @@ Item {
                         label: qsTr("Saved secrets:")
 
                         ExtendedFloatingButton {
+                            compact: true
                             color: ColorsService.m3Colors.m3SurfaceContainerHigh
                             icon.color: ColorsService.m3Colors.m3OnSurface
                             icon.name: "lock_open_right"
@@ -582,9 +588,7 @@ Item {
                         description: qsTr("Automatically negotiate link speed and duplex settings.")
                         label: qsTr("Auto-negotiate:")
 
-                        StyledSwitch {
-                            Layout.preferredHeight: 32
-                            Layout.preferredWidth: 52
+                        SettingsSwitch {
                             checked: root.autoNegotiate
                             onToggled: {
                                 root.autoNegotiate = checked;
@@ -615,6 +619,7 @@ Item {
                         label: qsTr("MAC address mode:")
 
                         DropdownField {
+                            compact: true
                             currentValue: root.clonedMacAddress
                             model: root.macModeModel
                             textRole: "display"
@@ -652,11 +657,21 @@ Item {
             wrapMode: Text.WordWrap
         }
 
-        RowLayout {
+        GridLayout {
+            id: editorActions
+
+            readonly property real singleRowWidth: forgetButton.implicitWidth + resetButton.implicitWidth + saveButton.implicitWidth + (reconnectButton.visible ? reconnectButton.implicitWidth + columnSpacing : 0) + 3 * columnSpacing
+
             Layout.fillWidth: true
-            spacing: Appearance.spacing.small
+            columnSpacing: Appearance.spacing.small
+            columns: width >= singleRowWidth ? 5 : 2
+            rowSpacing: Appearance.spacing.small
 
             ExtendedFloatingButton {
+                id: forgetButton
+
+                Layout.alignment: Qt.AlignLeft
+                compact: true
                 color: ColorsService.m3Colors.m3ErrorContainer
                 icon.color: ColorsService.m3Colors.m3OnErrorContainer
                 icon.name: "delete"
@@ -667,9 +682,14 @@ Item {
 
             Item {
                 Layout.fillWidth: true
+                visible: editorActions.columns === 5
             }
 
             ExtendedFloatingButton {
+                id: resetButton
+
+                Layout.alignment: Qt.AlignRight
+                compact: true
                 color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 enabled: root.hasUnsavedChanges
                 icon.color: ColorsService.m3Colors.m3OnSurface
@@ -681,6 +701,10 @@ Item {
             }
 
             ExtendedFloatingButton {
+                id: reconnectButton
+
+                Layout.alignment: Qt.AlignRight
+                compact: true
                 color: ColorsService.m3Colors.m3SecondaryContainer
                 enabled: root.hasUnsavedChanges
                 icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
@@ -692,6 +716,10 @@ Item {
             }
 
             ExtendedFloatingButton {
+                id: saveButton
+
+                Layout.alignment: Qt.AlignRight
+                compact: true
                 color: ColorsService.m3Colors.m3Primary
                 enabled: root.hasUnsavedChanges
                 icon.color: ColorsService.m3Colors.m3OnPrimary

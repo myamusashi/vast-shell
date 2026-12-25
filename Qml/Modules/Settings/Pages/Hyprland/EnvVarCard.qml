@@ -9,6 +9,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Hyprland
 import qs.Services.Theme
+import qs.Modules.Settings.Components
 
 Rectangle {
     id: root
@@ -76,7 +77,7 @@ Rectangle {
                 tooltipText: qsTr("Entry #%1 — variables apply top to bottom").arg(root.entryOrderIndex + 1)
             }
 
-            StyledSwitch {
+            SettingsSwitch {
                 id: enabledSwitch
 
                 Layout.alignment: Qt.AlignVCenter

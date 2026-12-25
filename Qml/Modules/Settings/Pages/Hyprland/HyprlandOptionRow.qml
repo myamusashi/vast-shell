@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import qs.Components.Base
 import qs.Components.Button
 import qs.Components.Tooltip
 import qs.Core.Configs
@@ -213,6 +212,7 @@ SettingRow {
     }
 
     component EditorField: MaterialTextField {
+        compact: true
         placeholderText: ""
     }
     component SideField: EditorField {
@@ -225,7 +225,7 @@ SettingRow {
     Component {
         id: boolEditor
 
-        StyledSwitch {
+        SettingsSwitch {
             checked: root.currentValue === true
             onToggled: root.writeValue(checked)
         }
@@ -243,6 +243,7 @@ SettingRow {
         id: choiceGroupEditor
 
         ConnectedButtonGroup {
+            compact: true
             textSize: Appearance.fonts.size.small
             model: root.choices.map(choice => choice.label)
             currentIndex: root.choiceIndex()
@@ -254,6 +255,9 @@ SettingRow {
         id: choiceGridEditor
 
         ConnectedButtonGrid {
+            compact: true
+            implicitWidth: 260
+            outerRadius: Appearance.rounding.normal
             checkable: true
             checkedIndex: root.choiceIndex()
             model: root.choices.map(choice => {
@@ -268,7 +272,7 @@ SettingRow {
     Component {
         id: sliderEditor
 
-        StyledSlider {
+        SettingsSlider {
             Layout.preferredWidth: 220
             from: root.descriptor.min
             popupDecimals: root.sliderDecimals()
@@ -347,6 +351,7 @@ SettingRow {
         SplitButton {
             id: enumButton
 
+            compact: true
             text: root.currentEnumLabel()
             model: root.descriptor.values.map(value => {
                 return {
@@ -364,6 +369,7 @@ SettingRow {
         id: enumGroupEditor
 
         ConnectedButtonGroup {
+            compact: true
             textSize: Appearance.fonts.size.small
             model: root.descriptor.values.map(value => value === "" ? qsTr("Default") : value)
             currentIndex: root.enumIndex()
@@ -375,6 +381,9 @@ SettingRow {
         id: enumGridEditor
 
         ConnectedButtonGrid {
+            compact: true
+            implicitWidth: 260
+            outerRadius: Appearance.rounding.normal
             checkable: true
             checkedIndex: root.enumIndex()
             model: root.descriptor.values.map(value => {

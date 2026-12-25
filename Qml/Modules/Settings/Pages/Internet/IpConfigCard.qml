@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Components.Base
 import qs.Components.Menu
 import qs.Components.Input
 
@@ -131,6 +130,7 @@ SettingsCard {
         label: qsTr("Method:")
 
         DropdownField {
+            compact: true
             currentValue: root.addressMethod
             model: root.methodModel
             textRole: "display"
@@ -209,9 +209,7 @@ SettingsCard {
         label: qsTr("Ignore automatic DNS:")
         visible: root.supportsAutomaticDns
 
-        StyledSwitch {
-            Layout.preferredHeight: 32
-            Layout.preferredWidth: 52
+        SettingsSwitch {
             checked: root.ignoreAutomaticDns
             onToggled: {
                 root.ignoreAutomaticDns = checked;
@@ -225,9 +223,7 @@ SettingsCard {
         label: qsTr("Never use as default route:")
         visible: !root.isDisabled
 
-        StyledSwitch {
-            Layout.preferredHeight: 32
-            Layout.preferredWidth: 52
+        SettingsSwitch {
             checked: root.neverDefaultRoute
             onToggled: {
                 root.neverDefaultRoute = checked;
@@ -242,6 +238,7 @@ SettingsCard {
         visible: root.ipv6Mode && !root.isDisabled
 
         DropdownField {
+            compact: true
             currentValue: root.privacyMode
             model: root.privacyModel
             textRole: "display"

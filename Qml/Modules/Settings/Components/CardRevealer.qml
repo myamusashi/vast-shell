@@ -119,7 +119,12 @@ Scope {
                 targetItem.flash();
             }
         } else if (pendingView) {
-            scrollToItem(pendingItem(pendingView, pendingIndex));
+            const entry = pendingItem(pendingView, pendingIndex);
+            if (!pendingFlashed && entry instanceof SettingsEntryCard) {
+                pendingFlashed = true;
+                entry.expanded = true;
+            }
+            scrollToItem(entry);
         } else {
             return;
         }
@@ -131,6 +136,9 @@ Scope {
         const card = findCard(container, pendingTitle, pendingCardKey);
         if (!card || !card.visible)
             return null;
+
+        if (typeof card.expandForSearch === "function")
+            card.expandForSearch();
 
         if (pendingOptionLabel !== "" || pendingOptionKey !== "") {
             const row = findRow(card, pendingOptionLabel, pendingOptionKey);
@@ -166,7 +174,7 @@ Scope {
         if (!view || index < 0)
             return;
 
-        pendingTitle = "";
+        clearPending();
         pendingView  = view;
         pendingIndex = index;
         refreshPending();

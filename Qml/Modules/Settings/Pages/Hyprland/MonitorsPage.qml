@@ -125,6 +125,7 @@ SettingsPageBase {
             SplitButton {
                 id: historySplitButton
 
+                compact: true
                 enabled: root.historyModel.length > 0
                 icon.name: "history"
                 model: root.historyModel
@@ -156,6 +157,7 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: MonitorService.dirty
             outlined: true
             text: qsTr("Revert")
@@ -163,6 +165,7 @@ SettingsPageBase {
             onClicked: MonitorService.discardAll()
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: MonitorService.dirty
             text: qsTr("Apply")
             onClicked: MonitorService.apply()

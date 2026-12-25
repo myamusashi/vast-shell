@@ -10,11 +10,19 @@ import qs.Services.Theme
 Rectangle {
     id: root
 
+    property bool          collapsible: false
     default property alias content: contentLayout.data
+    property bool          expanded: false
     property string        searchKey: ""
     property list<string>  searchKeywords: []
     property bool          showTitle: true
+    property string        summary: ""
     property alias         title: titleText.text
+
+    function               expandForSearch(): void {
+        if (collapsible)
+            expanded = true;
+    }
 
     function               flash() {
         flashLoader.active = false;
@@ -23,8 +31,8 @@ Rectangle {
 
     Layout.fillWidth: true
     color: ColorsService.m3Colors.m3SurfaceContainerLow
-    implicitHeight: layout.implicitHeight + (Appearance.margin.large * 2)
-    radius: Appearance.rounding.large
+    implicitHeight: layout.implicitHeight + (Appearance.margin.larger * 2)
+    radius: Appearance.rounding.normal
 
     Elevation {
         anchors.fill: parent
@@ -77,11 +85,11 @@ Rectangle {
     ColumnLayout {
         id: layout
 
-        spacing: Appearance.spacing.larger
+        spacing: Appearance.spacing.smaller
 
         anchors {
             left: parent.left
-            margins: Appearance.margin.large
+            margins: Appearance.margin.larger
             right: parent.right
             top: parent.top
         }
@@ -89,17 +97,32 @@ Rectangle {
         StyledText {
             id: titleText
 
+            Layout.fillWidth: true
             color: ColorsService.m3Colors.m3Primary
+            wrapMode: Text.Wrap
             font.pixelSize: Appearance.fonts.size.large
             font.weight: Font.DemiBold
-            visible: root.showTitle && text !== ""
+            visible: root.showTitle && !root.collapsible && text !== ""
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            active: root.collapsible
+            visible: active
+            sourceComponent: SettingsSection {
+                text: root.title
+                summary: root.summary
+                checked: root.expanded
+                onToggled: root.expanded = checked
+            }
         }
 
         ColumnLayout {
             id: contentLayout
 
             Layout.fillWidth: true
-            spacing: Appearance.spacing.normal
+            visible: !root.collapsible || root.expanded
+            spacing: Appearance.spacing.small
         }
     }
 }

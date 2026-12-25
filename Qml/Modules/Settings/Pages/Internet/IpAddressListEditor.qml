@@ -81,6 +81,7 @@ ColumnLayout {
         }
 
         ExtendedFloatingButton {
+            compact: true
             color: ColorsService.m3Colors.m3SecondaryContainer
             icon.color: ColorsService.m3Colors.m3OnSecondaryContainer
             icon.name: "add"
@@ -109,6 +110,7 @@ ColumnLayout {
             required property string prefix
 
             Layout.fillWidth: true
+            Layout.topMargin: 8
             spacing: Appearance.spacing.small
 
             MaterialTextField {
@@ -132,13 +134,11 @@ ColumnLayout {
             }
 
             FloatingButton {
+                size: "compact"
                 backgroundRadius: Appearance.rounding.normal
                 color: "transparent"
                 icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
                 icon.name: "delete"
-                icon.size: Appearance.fonts.size.large * 1.3
-                implicitHeight: 32
-                implicitWidth: 32
                 tooltipText: qsTr("Remove address")
                 onClicked: root.removeAddress(addressRow.index)
             }

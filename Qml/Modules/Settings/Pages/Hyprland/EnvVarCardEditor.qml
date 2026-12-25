@@ -11,6 +11,7 @@ import qs.Services.Hyprland
 import qs.Components.Input
 import qs.Services.Theme
 import qs.Core.Utils
+import qs.Modules.Settings.Components
 
 ColumnLayout {
     id: root
@@ -246,14 +247,14 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.58)
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 text: qsTr("Calls hl.env(name, value, true) so systemd user services and D-Bus portals inherit this variable.")
                 wrapMode: Text.Wrap
             }
         }
 
-        StyledSwitch {
+        SettingsSwitch {
             Layout.alignment: Qt.AlignVCenter
             checked: root.entryDbus
             onToggled: EnvService.setEntryField(root.entryId, "dbus", checked)

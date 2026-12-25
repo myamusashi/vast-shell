@@ -19,21 +19,19 @@ SettingsPageBase {
 
     property bool videoUploadMode: false
 
-    pageTitle: qsTr("Greeter")
-
     SettingsCard {
         Layout.fillWidth: true
         title: qsTr("Greeter Wallpaper")
 
         SettingRow {
-            description: qsTr("Choose between video or static image for the login manager.")
-            label: qsTr("Wallpaper type:")
+            label: qsTr("Wallpaper type")
 
             SplitButton {
                 id: wallpaperButton
 
                 readonly property int selectedIndex: GreetConfigs.greeterConfig.useVideoWallpaper ? 0 : 1
 
+                compact: true
                 currentIndex: selectedIndex
                 icon.name: "wallpaper"
                 model: [
@@ -52,10 +50,10 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Select and upload a new greeter wallpaper file.")
-            label: qsTr("Upload wallpaper:")
+            label: qsTr("Upload wallpaper")
 
             ExtendedFloatingButton {
+                compact: true
                 icon.name: "image"
                 text: qsTr("Upload static")
                 textColor: ColorsService.m3Colors.m3OnSecondaryContainer
@@ -67,6 +65,7 @@ SettingsPageBase {
             }
 
             ExtendedFloatingButton {
+                compact: true
                 icon.name: "video_file"
                 text: qsTr("Upload video")
                 textColor: ColorsService.m3Colors.m3OnSecondaryContainer
@@ -91,46 +90,47 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Live preview of the current greeter wallpaper.")
-            label: qsTr("Preview:")
+            label: qsTr("Preview")
 
             ClippingRectangle {
-                implicitWidth: 320
-                implicitHeight: 180
+                implicitWidth: Math.round(implicitHeight * 16 / 9)
+                implicitHeight: Math.max(120, Math.min(220, Math.round(page.viewportHeight * 0.36)))
                 radius: Appearance.rounding.normal
 
                 Image {
+                    id: previewImage
+
                     anchors.fill: parent
                     asynchronous: true
                     cache: false
                     fillMode: Image.PreserveAspectCrop
                     source: GreeterWallpaper.colorSource(GreetConfigs.greeterConfig.useVideoWallpaper, GreetConfigs.greeterConfig.videoWallpaper, GreetConfigs.greeterConfig.staticWallpaper) + "?v=" + GreetConfigs.thumbnailVersion
-                    sourceSize: Qt.size(320, 180)
+                    sourceSize: Qt.size(400, 225)
                     visible: status === Image.Ready
                     onStatusChanged: {
                         if (status === Image.Error && GreetConfigs.greeterConfig.useVideoWallpaper)
                             GreetConfigs.regenerateVideoThumbnail();
                     }
+                }
 
-                    Rectangle {
-                        anchors.fill: parent
-                        color: ColorsService.m3Colors.m3SurfaceContainerHigh
-                        visible: !parent.visible
+                Rectangle {
+                    anchors.fill: parent
+                    color: ColorsService.m3Colors.m3SurfaceContainerHigh
+                    visible: !previewImage.visible
 
-                        Icon {
-                            anchors.centerIn: parent
-                            color: ColorsService.m3Colors.m3OnSurfaceVariant
-                            font.pixelSize: Appearance.fonts.size.extraLarge
-                            themedIcon: IconMap.image
-                        }
+                    Icon {
+                        anchors.centerIn: parent
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
+                        font.pixelSize: Appearance.fonts.size.extraLarge
+                        themedIcon: IconMap.image
+                    }
 
-                        StyledText {
-                            anchors.centerIn: parent
-                            anchors.verticalCenterOffset: 28
-                            color: ColorsService.m3Colors.m3OnSurfaceVariant
-                            font.pixelSize: Appearance.fonts.size.normal
-                            text: qsTr("Preview not available yet")
-                        }
+                    StyledText {
+                        anchors.centerIn: parent
+                        anchors.verticalCenterOffset: 28
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
+                        font.pixelSize: Appearance.fonts.size.normal
+                        text: qsTr("Preview not available yet")
                     }
                 }
             }

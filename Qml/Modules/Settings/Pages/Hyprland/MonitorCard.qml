@@ -65,20 +65,21 @@ Rectangle {
 
     Layout.fillWidth: true
     color: ColorsService.m3Colors.m3SurfaceContainerHighest
-    implicitHeight: contentColumn.implicitHeight + Appearance.margin.large * 2
+    implicitHeight: contentColumn.implicitHeight + Appearance.margin.normal * 2
     radius: Appearance.rounding.normal
     component EditorField: MaterialTextField {
+        compact: true
         placeholderText: ""
     }
 
     ColumnLayout {
         id: contentColumn
 
-        spacing: Appearance.spacing.normal
+        spacing: Appearance.spacing.small
 
         anchors {
             left: parent.left
-            margins: Appearance.margin.large
+            margins: Appearance.margin.normal
             right: parent.right
             top: parent.top
         }
@@ -126,6 +127,7 @@ Rectangle {
             }
 
             ExtendedFloatingButton {
+                compact: true
                 enabled: root.modified
                 outlined: true
                 text: qsTr("Revert")
@@ -141,6 +143,7 @@ Rectangle {
             SplitButton {
                 id: modeButton
 
+                compact: true
                 text: root.currentModeText()
                 model: root.availableModes.map(mode => {
                     return {
@@ -191,6 +194,7 @@ Rectangle {
             SplitButton {
                 id: transformButton
 
+                compact: true
                 text: root.transformLabels[root.entry.transform ?? 0] ?? qsTr("Normal")
                 model: root.transformLabels.map(label => {
                     return {
@@ -211,6 +215,7 @@ Rectangle {
             SplitButton {
                 id: bitdepthButton
 
+                compact: true
                 text: (root.entry.bitdepth ?? 8) === 10 ? qsTr("10-bit") : qsTr("8-bit")
                 model: [
                     {
@@ -233,6 +238,7 @@ Rectangle {
             SplitButton {
                 id: cmButton
 
+                compact: true
                 text: root.entry.cm ?? "srgb"
                 model: root.cmValues.map(value => {
                     return {
@@ -316,11 +322,9 @@ Rectangle {
             }
 
             FloatingButton {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 32
+                size: "compact"
                 backgroundRadius: Appearance.rounding.small
                 icon.name: "folder_open"
-                icon.size: Appearance.fonts.size.normal
                 tooltipText: qsTr("Browse ICC profile")
                 onClicked: iccFileDialog.openFileDialog()
             }
@@ -331,7 +335,7 @@ Rectangle {
             description: qsTr("Keep the bar, dock, volume, OSD, and shell drawers focused on this monitor on Apply. Only one monitor can be primary.")
             label: qsTr("Primary:")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: root.entry.primary === true
                 onToggled: MonitorService.setPrimary(root.modelData, checked)
             }
@@ -342,7 +346,7 @@ Rectangle {
             description: qsTr("Removes the monitor from the layout on Apply.")
             label: qsTr("Disabled:")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: root.entry.disabled === true
                 onToggled: root.setField("disabled", checked)
             }

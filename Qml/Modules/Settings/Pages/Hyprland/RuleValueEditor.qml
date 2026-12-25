@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Components.Base
 import qs.Components.Button
 import qs.Core.Configs
 import qs.Components.Input
+import qs.Modules.Settings.Components
 
 Loader {
     id: root
@@ -114,7 +114,7 @@ Loader {
     Component {
         id: boolEditor
 
-        StyledSwitch {
+        SettingsSwitch {
             checked: root.value === true
             onToggled: root.valueCommitted(checked)
         }
@@ -158,6 +158,7 @@ Loader {
         SplitButton {
             id: enumButton
 
+            compact: true
             text: root.currentEnumLabel()
             model: (root.descriptor.values ?? []).map(value => {
                 return {

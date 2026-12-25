@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Components.Button
 import qs.Components.Base
+import qs.Components.Button
 import qs.Core.Configs
 import qs.Components.Input
 import qs.Services.Theme
@@ -50,43 +50,40 @@ SettingsPageBase {
         }
     }
 
-    pageTitle: qsTr("Pipewire Privacy Nodes")
+    fillViewport: true
     Component.onCompleted: seedFromConfig()
 
     SettingsCard {
         title: qsTr("Privacy nodes")
 
         SettingRow {
-            description: qsTr("Show a privacy list or names through Dynamic Island")
-            label: qsTr("Enable privacy indicator")
+            searchKey: "Enable privacy indicator"
+            searchKeywords: ["Enable privacy indicator"]
+            label: qsTr("Show privacy indicator")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.privacy.enablePrivacyIndicator
                 onToggled: Configs.privacy.enablePrivacyIndicator = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Detect privacy indicator state through Dynamic Island")
-            label: qsTr("Privacy indicator in Dynamic Island")
+            searchKey: "Privacy indicator in Dynamic Island"
+            searchKeywords: ["Privacy indicator in Dynamic Island"]
+            label: qsTr("Show in Dynamic Island")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
-                checked: Configs.privacy.enablePrivacyIcon
-                onToggled: Configs.privacy.enablePrivacyIcon = checked
+            SettingsSwitch {
+                checked: Configs.privacy.enablePrivacyIndicatorOnDynamicIsland
+                onToggled: Configs.privacy.enablePrivacyIndicatorOnDynamicIsland = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Show an icon for privacy indicator in widgets or Dynamic Island")
-            label: qsTr("Show icon for privacy indicator")
+            searchKey: "Show icon for privacy indicator"
+            searchKeywords: ["Show icon for privacy indicator"]
+            label: qsTr("Show privacy icons")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.privacy.enablePrivacyIcon
                 onToggled: Configs.privacy.enablePrivacyIcon = checked
             }
@@ -94,30 +91,42 @@ SettingsPageBase {
     }
 
     SettingsCard {
-        title: qsTr("Privacy nodes block title")
+        Layout.fillHeight: true
+        searchKey: "Privacy nodes block title"
+        searchKeywords: ["Privacy nodes block title", "Name", "Value"]
+        title: qsTr("Blocked titles")
 
-        ListView {
-            id: listView
-
+        StyledText {
             Layout.fillWidth: true
-            Layout.preferredHeight: contentHeight
-            interactive: false
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
+            font.pixelSize: Appearance.fonts.size.medium
+            text: qsTr("No titles blocked.")
+            visible: blockedTitles.count === 0
+        }
+
+        Repeater {
+            id: blockedTitles
+
             model: root.privacyBlockListModel
-            spacing: Appearance.margin.normal
-            delegate: ColumnLayout {
+            delegate: SettingsEntryCard {
                 id: rootDelegate
 
                 required property int    index
                 required property string key
                 required property string value
 
-                uniformCellSizes: true
-                width: ListView.view.width
+                headingText: rootDelegate.key || qsTr("New title")
+                summary: rootDelegate.value
 
                 RowLayout {
-                    spacing: Appearance.margin.normal
+                    Layout.fillWidth: true
+                    spacing: Appearance.spacing.small
 
                     MaterialTextField {
+                        compact: true
+                        Layout.topMargin: 8
+                        outlined: true
+                        surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
                         Layout.fillWidth: true
                         Layout.preferredWidth: 0
                         label: qsTr("Name")
@@ -129,6 +138,10 @@ SettingsPageBase {
                     }
 
                     MaterialTextField {
+                        compact: true
+                        Layout.topMargin: 8
+                        outlined: true
+                        surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
                         Layout.fillWidth: true
                         Layout.preferredWidth: 0
                         label: qsTr("Value")
@@ -141,12 +154,11 @@ SettingsPageBase {
                 }
 
                 ExtendedFloatingButton {
+                    compact: true
                     Layout.alignment: Qt.AlignRight | Qt.AlignBottom
-                    Layout.preferredHeight: 40
-                    Layout.preferredWidth: 240
                     icon.color: ColorsService.m3Colors.m3Surface
                     icon.name: "delete"
-                    text: qsTr("Remove title blocked")
+                    text: qsTr("Remove")
                     textColor: ColorsService.m3Colors.m3Surface
                     onClicked: root.removeEntry(rootDelegate.index)
                 }
@@ -159,12 +171,13 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             outlined: true
-            text: qsTr("Add title blocked")
+            text: qsTr("Add title")
             textColor: ColorsService.m3Colors.m3OnSurface
             onClicked: {
                 root.addEntry();
-                root.revealItem(listView, listView.count - 1);
+                root.revealItem(blockedTitles, blockedTitles.count - 1);
             }
         }
     ]

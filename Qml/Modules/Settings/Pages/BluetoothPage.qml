@@ -73,7 +73,7 @@ SettingsPageBase {
             BluetoothService.unregisterUiSurface("settingsBluetooth");
     }
 
-    pageTitle: qsTr("Bluetooth")
+    fillViewport: true
     Component.onCompleted: root.syncUiSurface()
     Component.onDestruction: BluetoothService.unregisterUiSurface("settingsBluetooth")
     onVisibleChanged: root.syncUiSurface()
@@ -101,7 +101,8 @@ SettingsPageBase {
     }
 
     SettingsCard {
-        searchKeywords: ["MAC", "Alias", "Discoverable", "Pairable", "Timeout", "rfkill", "Adapter", "Agent"]
+        searchKeywords: ["rfkill", "Adapter"]
+        showTitle: false
         title: qsTr("Adapter")
 
         Progress {
@@ -135,13 +136,11 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Turn the Bluetooth adapter on or off.")
-            label: qsTr("Enable Bluetooth:")
+            description: BluetoothService.adapterAlias || BluetoothService.adapterSystemName
+            label: qsTr("Enable Bluetooth")
             visible: BluetoothService.adapterAvailable
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: BluetoothService.adapterEnabled
                 enabled: BluetoothService.canToggleAdapter
                 onToggled: BluetoothService.setEnabled(checked)
@@ -150,10 +149,11 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Choose which Bluetooth controller to manage.")
-            label: qsTr("Bluetooth adapter:")
+            label: qsTr("Bluetooth adapter")
             visible: BluetoothService.adapters.length > 1
 
             DropdownField {
+                compact: true
                 currentValue: BluetoothService.adapter ? BluetoothService.adapter.adapterId : ""
                 model: BluetoothService.adapterModel
                 textRole: "display"
@@ -165,10 +165,18 @@ SettingsPageBase {
                 }
             }
         }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: BluetoothService.adapterAlias || BluetoothService.adapterSystemName
+        searchKeywords: ["Alias", "Discoverable", "Pairable", "Timeout", "MAC", "Adapter", "Agent"]
+        title: qsTr("Adapter details")
+        visible: BluetoothService.adapterAvailable
 
         SettingRow {
             description: qsTr("Broadcast name shown to nearby Bluetooth devices.")
-            label: qsTr("Device name:")
+            label: qsTr("Device name")
             visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
             RowLayout {
@@ -186,26 +194,22 @@ SettingsPageBase {
                 }
 
                 FloatingButton {
+                    size: "compact"
                     backgroundRadius: Appearance.rounding.small
                     buttonEnabled: adapterAliasField.text.trim() !== (BluetoothService.adapterAlias || BluetoothService.adapterSystemName).trim()
                     color: ColorsService.m3Colors.m3SurfaceContainerHigh
                     icon.color: ColorsService.m3Colors.m3OnSurface
-                    icon.size: 18
                     icon.themedIcon: IconMap.check
-                    implicitHeight: 32
-                    implicitWidth: 32
                     tooltipText: qsTr("Apply adapter name")
                     onClicked: BluetoothService.setAdapterAlias(adapterAliasField.text)
                 }
 
                 FloatingButton {
+                    size: "compact"
                     backgroundRadius: Appearance.rounding.small
                     color: "transparent"
                     icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
-                    icon.size: 18
                     icon.themedIcon: IconMap.restartAlt
-                    implicitHeight: 32
-                    implicitWidth: 32
                     tooltipText: qsTr("Reset to system default")
                     visible: BluetoothService.adapterAlias !== "" && BluetoothService.adapterSystemName !== "" && BluetoothService.adapterAlias !== BluetoothService.adapterSystemName
                     onClicked: BluetoothService.setAdapterAlias("")
@@ -215,12 +219,10 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Allow nearby devices to discover this machine.")
-            label: qsTr("Discoverable:")
+            label: qsTr("Discoverable")
             visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: BluetoothService.discoverable
                 enabled: !BluetoothService.adapterTransitioning
                 onToggled: BluetoothService.setDiscoverable(checked)
@@ -229,7 +231,7 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Automatically turn off discoverability after this duration.")
-            label: qsTr("Discoverable timeout:")
+            label: qsTr("Discoverable timeout")
             visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
             DropdownField {
@@ -249,12 +251,10 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Allow nearby devices to request pairing.")
-            label: qsTr("Pairable:")
+            label: qsTr("Pairable")
             visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: BluetoothService.pairable
                 enabled: !BluetoothService.adapterTransitioning
                 onToggled: BluetoothService.setPairable(checked)
@@ -263,7 +263,7 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Automatically disable incoming pairing after this duration.")
-            label: qsTr("Pairable timeout:")
+            label: qsTr("Pairable timeout")
             visible: BluetoothService.adapterAvailable && BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
             DropdownField {
@@ -281,84 +281,62 @@ SettingsPageBase {
             }
         }
 
-        StyledRect {
+        RowLayout {
             Layout.fillWidth: true
-            color: Qt.alpha(ColorsService.m3Colors.m3SurfaceContainerHigh, 0.6)
-            implicitHeight: adapterDetailsLayout.implicitHeight + Appearance.margin.normal * 2
-            radius: Appearance.rounding.normal
-            visible: BluetoothService.adapterAvailable
+            spacing: Appearance.spacing.small
 
-            ColumnLayout {
-                id: adapterDetailsLayout
+            StyledText {
+                Layout.fillWidth: true
+                color: ColorsService.m3Colors.m3OnSurface
+                font.pixelSize: Appearance.fonts.size.small
+                font.weight: Font.DemiBold
+                text: qsTr("Hardware information")
+            }
 
-                anchors.fill: parent
-                anchors.margins: Appearance.margin.normal
-                spacing: Appearance.spacing.small
+            FloatingButton {
+                size: "compact"
+                backgroundRadius: Appearance.rounding.small
+                buttonEnabled: !BluetoothService.detailsRefreshing
+                color: "transparent"
+                icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
+                icon.themedIcon: IconMap.refresh
+                spinning: BluetoothService.detailsRefreshing
+                tooltipText: qsTr("Refresh adapter details")
+                onClicked: BluetoothService.refreshAdapterDetails()
+            }
+        }
 
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: Appearance.spacing.small
+        SettingsGrid {
 
-                    StyledText {
-                        Layout.fillWidth: true
-                        color: ColorsService.m3Colors.m3OnSurface
-                        font.pixelSize: Appearance.fonts.size.small
-                        font.weight: Font.DemiBold
-                        text: qsTr("Adapter details")
-                    }
+            DetailCell {
+                label: qsTr("Adapter ID")
+                value: BluetoothService.adapter?.adapterId || "—"
+            }
 
-                    FloatingButton {
-                        backgroundRadius: Appearance.rounding.small
-                        buttonEnabled: !BluetoothService.detailsRefreshing
-                        color: "transparent"
-                        icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
-                        icon.size: 16
-                        icon.themedIcon: IconMap.refresh
-                        implicitHeight: 24
-                        implicitWidth: 24
-                        spinning: BluetoothService.detailsRefreshing
-                        tooltipText: qsTr("Refresh adapter details")
-                        onClicked: BluetoothService.refreshAdapterDetails()
-                    }
-                }
+            DetailCell {
+                label: qsTr("Hardware address")
+                value: BluetoothService.adapterAddress || "—"
+            }
 
-                GridLayout {
-                    Layout.fillWidth: true
-                    columnSpacing: Appearance.spacing.large
-                    columns: 2
-                    rowSpacing: Math.round(Appearance.spacing.small * 0.6)
+            DetailCell {
+                label: qsTr("System name")
+                value: BluetoothService.adapterSystemName || "—"
+            }
 
-                    DetailCell {
-                        label: qsTr("Adapter ID")
-                        value: BluetoothService.adapter?.adapterId || "—"
-                    }
+            DetailCell {
+                label: qsTr("Pairing agent")
+                value: BluetoothService.agentActive ? qsTr("Active (KeyboardDisplay)") : qsTr("Inactive")
+            }
 
-                    DetailCell {
-                        label: qsTr("Hardware address")
-                        value: BluetoothService.adapterAddress || "—"
-                    }
+            DetailCell {
+                label: qsTr("Address type")
+                value: BluetoothService.adapterAddressType || "—"
+                visible: BluetoothService.adapterAddressType !== ""
+            }
 
-                    DetailCell {
-                        label: qsTr("System name")
-                        value: BluetoothService.adapterSystemName || "—"
-                    }
-
-                    DetailCell {
-                        label: qsTr("Pairing agent")
-                        value: BluetoothService.agentActive ? qsTr("Active (KeyboardDisplay)") : qsTr("Inactive")
-                    }
-
-                    DetailCell {
-                        label: qsTr("Address type")
-                        value: BluetoothService.adapterAddressType || "—"
-                        visible: BluetoothService.adapterAddressType !== ""
-                    }
-
-                    DetailCell {
-                        label: qsTr("D-Bus path")
-                        value: BluetoothService.adapter?.dbusPath || "—"
-                    }
-                }
+            DetailCell {
+                label: qsTr("D-Bus path")
+                value: BluetoothService.adapter?.dbusPath || "—"
             }
         }
     }
@@ -382,13 +360,11 @@ SettingsPageBase {
             }
 
             FloatingButton {
+                size: "compact"
                 backgroundRadius: Appearance.rounding.small
                 color: "transparent"
                 icon.color: ColorsService.m3Colors.m3OnSurfaceVariant
-                icon.size: 18
                 icon.themedIcon: IconMap.close
-                implicitHeight: 32
-                implicitWidth: 32
                 tooltipText: qsTr("Clear filter")
                 visible: root.deviceFilterText !== ""
                 onClicked: root.deviceFilterText = ""
@@ -478,6 +454,7 @@ SettingsPageBase {
                                     }
 
                                     ExtendedFloatingButton {
+                                        compact: true
                                         color: ColorsService.m3Colors.m3SurfaceContainerHighest
                                         icon.color: ColorsService.m3Colors.m3OnSurface
                                         icon.themedIcon: IconMap.edit
@@ -490,11 +467,9 @@ SettingsPageBase {
 
                                 SettingRow {
                                     description: qsTr("Allow this device to reconnect automatically without authorization prompts.")
-                                    label: qsTr("Trusted:")
+                                    label: qsTr("Trusted")
 
-                                    StyledSwitch {
-                                        Layout.preferredHeight: 30
-                                        Layout.preferredWidth: 48
+                                    SettingsSwitch {
                                         checked: !!(pairedItem.modelData?.trusted)
                                         onToggled: BluetoothService.setTrusted(pairedItem.modelData, checked)
                                     }
@@ -502,11 +477,9 @@ SettingsPageBase {
 
                                 SettingRow {
                                     description: qsTr("Allow this Bluetooth device to wake the computer from suspend.")
-                                    label: qsTr("Wake from suspend:")
+                                    label: qsTr("Wake from suspend")
 
-                                    StyledSwitch {
-                                        Layout.preferredHeight: 30
-                                        Layout.preferredWidth: 48
+                                    SettingsSwitch {
                                         checked: !!(pairedItem.modelData?.wakeAllowed)
                                         onToggled: BluetoothService.setWakeAllowed(pairedItem.modelData, checked)
                                     }
@@ -514,11 +487,9 @@ SettingsPageBase {
 
                                 SettingRow {
                                     description: qsTr("Reject incoming and outgoing connections for this device.")
-                                    label: qsTr("Block device:")
+                                    label: qsTr("Block device")
 
-                                    StyledSwitch {
-                                        Layout.preferredHeight: 30
-                                        Layout.preferredWidth: 48
+                                    SettingsSwitch {
                                         checked: !!(pairedItem.modelData?.blocked)
                                         onToggled: {
                                             if (checked)
@@ -528,12 +499,8 @@ SettingsPageBase {
                                     }
                                 }
 
-                                GridLayout {
-                                    Layout.fillWidth: true
+                                SettingsGrid {
                                     Layout.topMargin: Math.round(Appearance.spacing.small * 0.5)
-                                    columnSpacing: Appearance.spacing.large
-                                    columns: 2
-                                    rowSpacing: Math.round(Appearance.spacing.small * 0.6)
 
                                     DetailCell {
                                         label: qsTr("MAC address")
@@ -587,6 +554,7 @@ SettingsPageBase {
     SettingsCard {
         searchKeywords: ["Scan", "Discover", "Pair", "Nearby", "Unnamed", "RSSI"]
         showTitle: false
+        Layout.fillHeight: true
         title: qsTr("Available devices")
         visible: BluetoothService.adapterEnabled && !BluetoothService.adapterBlocked
 
@@ -608,6 +576,7 @@ SettingsPageBase {
             }
 
             ExtendedFloatingButton {
+                compact: true
                 color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 icon.color: BluetoothService.hideUnnamedDevices ? ColorsService.m3Colors.m3OnSurfaceVariant : ColorsService.m3Colors.m3Primary
                 icon.themedIcon: BluetoothService.hideUnnamedDevices ? IconMap.visibilityOff : IconMap.visibility
@@ -619,6 +588,7 @@ SettingsPageBase {
             }
 
             ExtendedFloatingButton {
+                compact: true
                 color: BluetoothService.isDiscovering ? ColorsService.m3Colors.m3PrimaryContainer : ColorsService.m3Colors.m3SurfaceContainerHigh
                 enabled: BluetoothService.canScan
                 icon.color: BluetoothService.isDiscovering ? ColorsService.m3Colors.m3OnPrimaryContainer : ColorsService.m3Colors.m3OnSurface
@@ -675,6 +645,8 @@ SettingsPageBase {
 
     SettingsCard {
         searchKeywords: ["Blocked", "Unblock"]
+        collapsible: true
+        summary: String(root.filteredBlockedDevices.length)
         title: qsTr("Blocked devices")
         visible: BluetoothService.hasBlocked
 

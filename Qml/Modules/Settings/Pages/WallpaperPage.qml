@@ -31,7 +31,6 @@ SettingsPageBase {
         return `file://${MediaKindUtils.videoThumbnailPathFor(path)}?v=${WallpaperService.thumbnailVersion}`;
     }
 
-    pageTitle: qsTr("Wallpaper Engine")
     Component.onCompleted: {
         WallpaperService.wallpaperType = MediaKindUtils.isVideo(Paths.currentWallpaper) ? 1 : 0;
         Qt.callLater(() => wallpaperCarousel.selectCurrentWallpaper());
@@ -39,25 +38,33 @@ SettingsPageBase {
 
     SettingsCard {
         Layout.fillWidth: true
+        showTitle: false
         title: qsTr("Wallpaper Picker")
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: Appearance.spacing.normal
-
-            Icon {
-                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                font.pixelSize: Appearance.fonts.size.large
-                themedIcon: IconMap.search
-            }
+            spacing: Appearance.spacing.small
 
             MaterialTextField {
+                compact: true
+                leadingIcon.size: Appearance.fonts.size.large
                 Layout.fillWidth: true
+                leadingIcon.themedIcon: IconMap.search
                 placeholderText: qsTr("Search wallpapers…")
                 Component.onCompleted: text = WallpaperFilesModel.searchQuery
                 onTextEdited: {
                     WallpaperFilesModel.searchQuery = text;
                     wallpaperCarousel.currentIndex  = 0;
+                }
+            }
+
+            ConnectedButtonGroup {
+                compact: true
+                currentIndex: WallpaperService.wallpaperType
+                model: [qsTr("Static"), qsTr("Video")]
+                onClicked: index => {
+                    WallpaperService.wallpaperType = index;
+                    Qt.callLater(() => wallpaperCarousel.selectCurrentWallpaper());
                 }
             }
         }
@@ -71,22 +78,11 @@ SettingsPageBase {
                 })
         }
 
-        ConnectedButtonGroup {
-            Layout.alignment: Qt.AlignHCenter
-            currentIndex: WallpaperService.wallpaperType
-            model: [qsTr("Static"), qsTr("Video")]
-            onClicked: index => {
-                WallpaperService.wallpaperType = index;
-                Qt.callLater(() => wallpaperCarousel.selectCurrentWallpaper());
-            }
-        }
-
         WallpaperCarousel {
             id: wallpaperCarousel
 
             Layout.fillWidth: true
-            Layout.minimumHeight: 180
-            Layout.preferredHeight: 200
+            Layout.preferredHeight: Math.max(160, Math.min(280, Math.round(root.viewportHeight * 0.36)))
             applyOnClick: true
             closeDrawerOnEscape: false
             controller: WallpaperService
@@ -96,8 +92,7 @@ SettingsPageBase {
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.alignment: Qt.AlignCenter
-            spacing: Appearance.spacing.normal
+            spacing: Appearance.spacing.small
 
             // qmlformat off
             readonly property list<color> palettePreviewColors: [
@@ -121,7 +116,7 @@ SettingsPageBase {
                     readonly property var   roleNames: [qsTr("Primary"), qsTr("Primary Container"), qsTr("Secondary"), qsTr("Secondary Container"), qsTr("Tertiary"), qsTr("Tertiary Container")]
 
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 24
+                    Layout.preferredHeight: 18
                     color: modelData
                     radius: Appearance.rounding.small
 
@@ -131,29 +126,23 @@ SettingsPageBase {
                     }
                 }
             }
-        }
 
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            color: ColorsService.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.small
-            text: wallpaperCarousel.count > 0 ? (wallpaperCarousel.currentIndex + 1) + " / " + wallpaperCarousel.count : "0 / 0"
-            visible: wallpaperCarousel.count > 0
-        }
+            StyledText {
+                Layout.leftMargin: Appearance.margin.small
+                color: ColorsService.m3Colors.m3OnSurface
+                font.pixelSize: Appearance.fonts.size.small
+                text: wallpaperCarousel.count > 0 ? (wallpaperCarousel.currentIndex + 1) + " / " + wallpaperCarousel.count : "0 / 0"
+                visible: wallpaperCarousel.count > 0
+            }
 
-        StyledText {
-            color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.5)
-            elide: Text.ElideRight
-            font.pixelSize: Appearance.fonts.size.small
-            text: qsTr("Browse and set a new wallpaper image or video.")
-        }
-
-        ExtendedFloatingButton {
-            icon.name: "image"
-            text: qsTr("Browse…")
-            textColor: ColorsService.m3Colors.m3OnSecondaryContainer
-            color: ColorsService.m3Colors.m3SecondaryContainer
-            onClicked: pickWallpaperDialog.openFileDialog()
+            ExtendedFloatingButton {
+                compact: true
+                icon.name: "image"
+                text: qsTr("Browse…")
+                textColor: ColorsService.m3Colors.m3OnSecondaryContainer
+                color: ColorsService.m3Colors.m3SecondaryContainer
+                onClicked: pickWallpaperDialog.openFileDialog()
+            }
         }
     }
 
@@ -161,23 +150,21 @@ SettingsPageBase {
         Layout.fillWidth: true
         title: qsTr("Image Sourcing")
 
-        GridLayout {
-            columns: 2
+        SettingsGrid {
 
             SettingRow {
-                description: qsTr("Show wallpaper.")
-                label: qsTr("Enable Wallpaper:")
+                label: qsTr("Enable Wallpaper")
 
-                StyledSwitch {
+                SettingsSwitch {
                     checked: Configs.wallpaper.enabledWallpaper
                     onCheckedChanged: Configs.wallpaper.enabledWallpaper = checked
                 }
             }
 
             SettingRow {
-                label: qsTr("Wallpaper Live Preview:")
+                label: qsTr("Wallpaper Live Preview")
 
-                StyledSwitch {
+                SettingsSwitch {
                     checked: Configs.wallpaper.livePreview
                     onCheckedChanged: Configs.wallpaper.livePreview = checked
                 }
@@ -185,13 +172,15 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Folder scanned for available wallpapers.")
-            label: qsTr("Wallpaper Directory Path:")
+            searchKey: "Wallpaper Directory Path"
+            searchKeywords: ["Wallpaper Directory Path"]
+            label: qsTr("Wallpaper folder")
 
             MaterialTextField {
                 id: wallpaperDirField
 
-                implicitWidth: 350
+                compact: true
+                Layout.preferredWidth: 280
                 text: Configs.wallpaper.wallpaperDir
                 onTextChanged: Configs.wallpaper.wallpaperDir = text
 
@@ -217,13 +206,13 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Number of wallpapers kept in the picker carousel.")
-            label: qsTr("Loaded Wallpaper Count:")
+            description: qsTr("Number of wallpapers to keep in the picker.")
+            searchKey: "Loaded Wallpaper Count"
+            searchKeywords: ["Loaded Wallpaper Count"]
+            label: qsTr("Carousel size")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
                 from: 1
-                showValuePopup: true
                 snapEnabled: true
                 stepSize: 1
                 to: 10
@@ -235,15 +224,19 @@ SettingsPageBase {
 
     SettingsCard {
         Layout.fillWidth: true
+        collapsible: true
+        summary: Configs.wallpaper.transition + " · " + Configs.wallpaper.transitionDuration + " ms"
         title: qsTr("Transitions & Performance")
 
         SettingRow {
-            description: qsTr("Animation used when switching wallpapers.")
-            label: qsTr("Transition Animation Mode:")
+            searchKey: "Transition Animation Mode"
+            searchKeywords: ["Transition Animation Mode"]
+            label: qsTr("Transition")
 
             SplitButton {
                 readonly property int selectedIndex: model.findIndex(entry => entry.display === Configs.wallpaper.transition)
 
+                compact: true
                 currentIndex: selectedIndex
                 icon.name: "transition_chop"
                 model: [
@@ -294,21 +287,24 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Reduce transition quality to improve performance on low-end hardware.")
-            label: qsTr("Transition Low Performance Priority:")
+            description: qsTr("Uses fewer resources on slower devices.")
+            searchKey: "Transition Low Performance Priority"
+            searchKeywords: ["Transition Low Performance Priority"]
+            label: qsTr("Reduce transition quality")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.wallpaper.transitionLowPerfMode
                 onCheckedChanged: Configs.wallpaper.transitionLowPerfMode = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Duration of the wallpaper switch animation in milliseconds.")
-            label: qsTr("Transition Duration (ms):")
+            searchKey: "Transition Duration (ms)"
+            searchKeywords: ["Transition Duration (ms)"]
+            label: qsTr("Duration")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " ms"
                 from: 100
                 stepSize: 50
                 to: 2000

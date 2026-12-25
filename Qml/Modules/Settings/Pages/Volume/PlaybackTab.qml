@@ -52,8 +52,8 @@ SettingsCard {
 
                 IconImage {
                     Layout.alignment: Qt.AlignVCenter
-                    Layout.preferredHeight: 48
-                    Layout.preferredWidth: 48
+                    Layout.preferredHeight: 32
+                    Layout.preferredWidth: 32
                     source: IconUtils.guessIconPath(streamDelegate.modelData)
                 }
 

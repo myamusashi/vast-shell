@@ -9,6 +9,7 @@ import qs.Components.Base
 import qs.Components.Tooltip
 import qs.Services.Audio
 import qs.Services.Theme
+import qs.Modules.Settings.Components
 
 ColumnLayout {
     id: root
@@ -45,7 +46,7 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: Appearance.spacing.normal
+        spacing: Appearance.spacing.small
 
         Loader {
             Layout.alignment: Qt.AlignVCenter
@@ -76,8 +77,8 @@ ColumnLayout {
             id: muteButton
 
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 36
+            Layout.preferredHeight: 32
+            Layout.preferredWidth: 32
             radius: Appearance.rounding.full
 
             Icon {
@@ -133,11 +134,10 @@ ColumnLayout {
         }
     }
 
-    StyledSlider {
+    SettingsSlider {
         id: volumeSlider
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 36
         from: 0
         popupValueFormat: v => AudioUtils.toPercent(v) + "%"
         stepSize: 0.01

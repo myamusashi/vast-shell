@@ -28,6 +28,7 @@ Item {
     readonly property string query: searchField.text.trim()
 
     property real            maxPopupHeight: 0
+    property real            popupWidth: width
     property int             selectedIndex: -1
 
     signal                   activated(int page, string cardKey, string cardTitle, string optionKey, string optionLabel)
@@ -256,50 +257,40 @@ Item {
         }
     }
 
-    RowLayout {
-        id: searchBox
+    MaterialTextField {
+        id: searchField
 
         anchors.fill: parent
-        spacing: Appearance.spacing.normal
-
-        Icon {
-            color: ColorsService.m3Colors.m3OnSurfaceVariant
-            font.pixelSize: Appearance.fonts.size.large
-            themedIcon: IconMap.search
+        compact: true
+        leadingIcon.size: Appearance.fonts.size.large
+        leadingIcon.themedIcon: IconMap.search
+        placeholderText: qsTr("Search settings…")
+        onAccepted: {
+            if (root.selectedIndex >= 0 && root.selectedIndex < searchModel.count)
+                root.activateIndex(root.selectedIndex);
         }
-
-        MaterialTextField {
-            id: searchField
-
-            Layout.fillWidth: true
-            placeholderText: qsTr("Search settings…")
-            onAccepted: {
-                if (root.selectedIndex >= 0 && root.selectedIndex < searchModel.count)
-                    root.activateIndex(root.selectedIndex);
-            }
-            Keys.onPressed: event => {
-                switch (event.key) {
-                case Qt.Key_Escape:
-                    if (root.query.length > 0 || searchModel.count > 0) {
-                        event.accepted = true;
-                        root.clear();
-                    }
-                    break;
-                case Qt.Key_Down:
+        Keys.onPressed: event => {
+            switch (event.key) {
+            case Qt.Key_Escape:
+                if (root.query.length > 0 || searchModel.count > 0) {
                     event.accepted = true;
-                    if (root.selectedIndex < searchModel.count - 1) {
-                        root.selectedIndex++;
-                        root.ensureSelectedVisible();
-                    }
-                    break;
-                case Qt.Key_Up:
-                    event.accepted = true;
-                    if (root.selectedIndex > 0) {
-                        root.selectedIndex--;
-                        root.ensureSelectedVisible();
-                    }
-                    break;
+                    root.clear();
                 }
+                break;
+            case Qt.Key_Down:
+                event.accepted = true;
+                if (root.selectedIndex < searchModel.count - 1) {
+                    root.selectedIndex++;
+                    root.ensureSelectedVisible();
+                }
+                break;
+            case Qt.Key_Up:
+                event.accepted = true;
+                if (root.selectedIndex > 0) {
+                    root.selectedIndex--;
+                    root.ensureSelectedVisible();
+                }
+                break;
             }
         }
     }
@@ -309,6 +300,7 @@ Item {
 
         readonly property real desiredHeight: resultsColumn.implicitHeight + (Appearance.margin.normal * 2)
 
+        anchors.right: parent.right
         anchors.top: parent.bottom
         anchors.topMargin: Appearance.spacing.small
         border.color: ColorsService.m3Colors.m3OutlineVariant
@@ -318,7 +310,7 @@ Item {
         height: Math.min(desiredHeight, root.availablePopupHeight)
         radius: Appearance.rounding.normal
         visible: root.query.length > 0 && (searchModel.count > 0 || !searchModel.indexing)
-        width: parent.width
+        width: root.popupWidth
 
         Flickable {
             id: resultsFlickable

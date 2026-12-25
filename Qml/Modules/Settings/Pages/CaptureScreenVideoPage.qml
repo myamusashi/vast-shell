@@ -6,7 +6,6 @@ import Vast.Capture
 
 import qs.Core.Configs
 import qs.Core.Utils // qmllint disable unused-imports
-import qs.Components.Base
 import qs.Components.Button
 import qs.Services.Capture
 import qs.Services.Notifications
@@ -52,168 +51,83 @@ SettingsPageBase {
         Configs.captureScreenVideo.ocrLanguages = next;
     }
 
-    pageTitle: qsTr("Screen Recorder")
-
     SettingsCard {
         title: qsTr("Recording")
 
-        GridLayout {
-            columns: 2
+        SettingRow {
+            description: qsTr("Target frames per second for screen recordings.")
+            label: qsTr("Frame Rate")
 
-            SettingRow {
-                description: qsTr("Target frames per second for screen recordings.")
-                label: qsTr("Frame Rate")
+            SplitButton {
+                readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.maxFps)
 
-                SplitButton {
-                    readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.maxFps)
-
-                    currentIndex: selectedIndex
-                    icon.name: "autofps_select"
-                    model: [
-                        {
-                            display: "30 FPS",
-                            value: 30
-                        },
-                        {
-                            display: "60 FPS",
-                            value: 60
-                        },
-                        {
-                            display: "120 FPS",
-                            value: 120
-                        }
-                    ]
-                    text: model[selectedIndex]?.display ?? ""
-                    textRole: "display"
-                    onMenuItemActivated: index => {
-                        Configs.captureScreenVideo.maxFps = model[index].value;
-                        ScreenRecorderService.maxFps      = model[index].value;
+                compact: true
+                currentIndex: selectedIndex
+                icon.name: "autofps_select"
+                model: [
+                    {
+                        display: "30 FPS",
+                        value: 30
+                    },
+                    {
+                        display: "60 FPS",
+                        value: 60
+                    },
+                    {
+                        display: "120 FPS",
+                        value: 120
                     }
-                }
-            }
-
-            SettingRow {
-                description: qsTr("Encoding quality preset for recordings. Higher presets increase sharpness and file size.")
-                label: qsTr("Quality")
-
-                SplitButton {
-                    readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.quality)
-
-                    currentIndex: selectedIndex
-                    icon.name: "shutter_speed"
-                    model: [
-                        {
-                            display: qsTr("Medium"),
-                            value: "medium"
-                        },
-                        {
-                            display: qsTr("High"),
-                            value: "high"
-                        },
-                        {
-                            display: qsTr("Very High"),
-                            value: "very_high"
-                        },
-                        {
-                            display: qsTr("Ultra"),
-                            value: "ultra"
-                        }
-                    ]
-                    text: model[selectedIndex]?.display ?? ""
-                    textRole: "display"
-                    onMenuItemActivated: index => {
-                        Configs.captureScreenVideo.quality = model[index].value;
-                        ScreenRecorderService.quality      = model[index].value;
-                    }
-                }
-            }
-
-            SettingRow {
-                description: qsTr("Encoder for the video stream.")
-                label: qsTr("Video Codec")
-
-                SplitButton {
-                    readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.videoCodec)
-
-                    currentIndex: selectedIndex
-                    icon.name: "hd"
-                    model: [
-                        {
-                            display: "Auto",
-                            value: ""
-                        },
-                        {
-                            display: "H.264",
-                            value: "h264"
-                        },
-                        {
-                            display: "HEVC",
-                            value: "hevc"
-                        },
-                        {
-                            display: "VP8",
-                            value: "vp8"
-                        },
-                        {
-                            display: "VP9",
-                            value: "vp9"
-                        },
-                        {
-                            display: "AV1",
-                            value: "av1"
-                        }
-                    ]
-                    text: model[selectedIndex]?.display ?? ""
-                    textRole: "display"
-                    onMenuItemActivated: index => {
-                        Configs.captureScreenVideo.videoCodec = model[index].value;
-                        ScreenRecorderService.videoCodec      = model[index].value;
-                    }
-                }
-            }
-
-            SettingRow {
-                description: qsTr("Encoder for the audio stream.")
-                label: qsTr("Audio Codec")
-
-                SplitButton {
-                    readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.audioCodec)
-
-                    currentIndex: selectedIndex
-                    icon.name: "hd"
-                    model: [
-                        {
-                            display: "Auto",
-                            value: ""
-                        },
-                        {
-                            display: "AAC",
-                            value: "aac"
-                        },
-                        {
-                            display: "MP3",
-                            value: "mp3"
-                        },
-                        {
-                            display: "Opus",
-                            value: "opus"
-                        }
-                    ]
-                    text: model[selectedIndex]?.display ?? ""
-                    textRole: "display"
-                    onMenuItemActivated: index => {
-                        Configs.captureScreenVideo.audioCodec = model[index].value;
-                        ScreenRecorderService.audioCodec      = model[index].value;
-                    }
+                ]
+                text: model[selectedIndex]?.display ?? ""
+                textRole: "display"
+                onMenuItemActivated: index => {
+                    Configs.captureScreenVideo.maxFps = model[index].value;
+                    ScreenRecorderService.maxFps      = model[index].value;
                 }
             }
         }
 
         SettingRow {
-            description: qsTr("Include the mouse cursor in the recording.")
+            description: qsTr("Higher quality produces larger files.")
+            label: qsTr("Quality")
+
+            SplitButton {
+                readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.quality)
+
+                compact: true
+                currentIndex: selectedIndex
+                icon.name: "shutter_speed"
+                model: [
+                    {
+                        display: qsTr("Medium"),
+                        value: "medium"
+                    },
+                    {
+                        display: qsTr("High"),
+                        value: "high"
+                    },
+                    {
+                        display: qsTr("Very High"),
+                        value: "very_high"
+                    },
+                    {
+                        display: qsTr("Ultra"),
+                        value: "ultra"
+                    }
+                ]
+                text: model[selectedIndex]?.display ?? ""
+                textRole: "display"
+                onMenuItemActivated: index => {
+                    Configs.captureScreenVideo.quality = model[index].value;
+                    ScreenRecorderService.quality      = model[index].value;
+                }
+            }
+        }
+
+        SettingRow {
             label: qsTr("Show Cursor")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.captureScreenVideo.showCursor
                 onCheckedChanged: {
                     Configs.captureScreenVideo.showCursor = checked;
@@ -226,7 +140,7 @@ SettingsPageBase {
             description: qsTr("Allow the GPU to enter a lower power state while recording (AMD only).")
             label: qsTr("Low Power Mode")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.captureScreenVideo.lowPower
                 onCheckedChanged: {
                     Configs.captureScreenVideo.lowPower = checked;
@@ -237,7 +151,95 @@ SettingsPageBase {
     }
 
     SettingsCard {
+        collapsible: true
+        summary: (Configs.captureScreenVideo.videoCodec || qsTr("Auto")) + " · " + (Configs.captureScreenVideo.audioCodec || qsTr("Auto"))
+        title: qsTr("Codecs")
+
+        SettingRow {
+            label: qsTr("Video Codec")
+
+            SplitButton {
+                readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.videoCodec)
+
+                compact: true
+                currentIndex: selectedIndex
+                icon.name: "hd"
+                model: [
+                    {
+                        display: "Auto",
+                        value: ""
+                    },
+                    {
+                        display: "H.264",
+                        value: "h264"
+                    },
+                    {
+                        display: "HEVC",
+                        value: "hevc"
+                    },
+                    {
+                        display: "VP8",
+                        value: "vp8"
+                    },
+                    {
+                        display: "VP9",
+                        value: "vp9"
+                    },
+                    {
+                        display: "AV1",
+                        value: "av1"
+                    }
+                ]
+                text: model[selectedIndex]?.display ?? ""
+                textRole: "display"
+                onMenuItemActivated: index => {
+                    Configs.captureScreenVideo.videoCodec = model[index].value;
+                    ScreenRecorderService.videoCodec      = model[index].value;
+                }
+            }
+        }
+
+        SettingRow {
+            label: qsTr("Audio Codec")
+
+            SplitButton {
+                readonly property int selectedIndex: model.findIndex(entry => entry.value === Configs.captureScreenVideo.audioCodec)
+
+                compact: true
+                currentIndex: selectedIndex
+                icon.name: "hd"
+                model: [
+                    {
+                        display: "Auto",
+                        value: ""
+                    },
+                    {
+                        display: "AAC",
+                        value: "aac"
+                    },
+                    {
+                        display: "MP3",
+                        value: "mp3"
+                    },
+                    {
+                        display: "Opus",
+                        value: "opus"
+                    }
+                ]
+                text: model[selectedIndex]?.display ?? ""
+                textRole: "display"
+                onMenuItemActivated: index => {
+                    Configs.captureScreenVideo.audioCodec = model[index].value;
+                    ScreenRecorderService.audioCodec      = model[index].value;
+                }
+            }
+        }
+    }
+
+    SettingsCard {
         searchKeywords: ["ocr", "text", "tesseract", "language", "screenshot"]
+        collapsible: true
+        summary: root.activeOcrLanguageList().join(" + ")
         title: qsTr("OCR (Text Recognition)")
 
         Connections {
@@ -330,7 +332,7 @@ SettingsPageBase {
                         onClicked: OcrLanguageManager.downloadLanguage(languageRow.languageCode)
                     }
 
-                    StyledSwitch {
+                    SettingsSwitch {
                         checked: root.isOcrLanguageEnabled(languageRow.languageCode)
                         enabled: !checked || root.activeOcrLanguageList().length > 1
                         visible: languageRow.installed

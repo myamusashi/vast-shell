@@ -75,7 +75,7 @@ SettingsPageBase {
         }
     }
 
-    pageTitle: qsTr("Color Templates")
+    fillViewport: true
     Component.onCompleted: seedFromConfig()
 
     Connections {
@@ -91,17 +91,19 @@ SettingsPageBase {
 
     SettingsCard {
         Layout.fillWidth: true
+        Layout.fillHeight: true
+        searchKeywords: ["Name", "Output", "Template", "Post hook", "Path of the template file", "Command that runs after the file is written"]
         title: qsTr("Templates")
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: Appearance.spacing.large
+            spacing: Appearance.spacing.normal
 
             StyledText {
                 Layout.fillWidth: true
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
-                text: qsTr("Templates are rendered with the palette of the current wallpaper. A template named colors.conf.tmpl or colors.conf.template is rendered into colors.conf next to it.")
+                text: qsTr("Templates use the current wallpaper palette. Leave Output blank to render beside the template.")
                 wrapMode: Text.WordWrap
             }
 
@@ -109,7 +111,7 @@ SettingsPageBase {
                 Layout.fillWidth: true
                 color: ColorsService.m3Colors.m3Error
                 font.pixelSize: Appearance.fonts.size.small
-                text: qsTr("A rendered file replaces the file that is already there. A file you edited by hand is lost when the template is rendered again.")
+                text: qsTr("Rendering replaces existing output files, including any manual edits.")
                 wrapMode: Text.WordWrap
             }
 
@@ -121,11 +123,20 @@ SettingsPageBase {
                 wrapMode: Text.WordWrap
             }
 
+            StyledText {
+                Layout.fillWidth: true
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
+                font.pixelSize: Appearance.fonts.size.medium
+                text: qsTr("No templates yet. Add a template to use wallpaper colors in other apps.")
+                visible: templateRepeater.count === 0
+                wrapMode: Text.Wrap
+            }
+
             Repeater {
                 id: templateRepeater
 
                 model: root.templateModel
-                delegate: Rectangle {
+                delegate: SettingsEntryCard {
                     id: templateDelegate
 
                     required property bool   templateEnabled
@@ -135,99 +146,98 @@ SettingsPageBase {
                     required property string outputPath
                     required property string postHook
 
-                    Layout.fillWidth: true
-                    color: ColorsService.m3Colors.m3SurfaceContainerHigh
-                    implicitHeight: content.implicitHeight + Appearance.margin.large * 2
-                    radius: Appearance.rounding.normal
+                    headingText: templateDelegate.name || qsTr("New template")
+                    summary: (templateDelegate.templateEnabled ? qsTr("On") : qsTr("Off")) + " · " + (templateDelegate.outputPath || templateDelegate.input)
 
-                    ColumnLayout {
-                        id: content
-
-                        spacing: Appearance.spacing.normal
-
-                        anchors {
-                            left: parent.left
-                            margins: Appearance.margin.large
-                            right: parent.right
-                            top: parent.top
-                        }
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
-
-                            MaterialTextField {
-                                Layout.fillWidth: true
-                                Layout.preferredWidth: 0
-                                label: qsTr("Name")
-                                text: templateDelegate.name
-                                onEditingFinished: root.saveField(templateDelegate.index, "name", text)
-                            }
-
-                            StyledSwitch {
-                                id: templateEnabledSwitch
-
-                                checked: templateDelegate.templateEnabled
-                                onCheckedChanged: root.saveField(templateDelegate.index, "templateEnabled", checked)
-
-                                Tooltip {
-                                    anchorItem: templateEnabledSwitch
-                                    text: templateDelegate.templateEnabled ? qsTr("Disable template") : qsTr("Enable template")
-                                }
-                            }
-
-                            FloatingButton {
-                                implicitHeight: 32
-                                implicitWidth: 32
-                                icon.name: "delete"
-                                tooltipText: qsTr("Delete template")
-                                onClicked: root.removeTemplate(templateDelegate.index)
-                            }
-                        }
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
-
-                            MaterialTextField {
-                                Layout.fillWidth: true
-                                Layout.preferredWidth: 0
-                                label: qsTr("Template")
-                                placeholderText: qsTr("Path of the template file")
-                                text: templateDelegate.input
-                                onEditingFinished: root.saveField(templateDelegate.index, "input", text)
-                            }
-
-                            FloatingButton {
-                                implicitHeight: 32
-                                implicitWidth: 32
-                                icon.name: "folder_open"
-                                tooltipText: qsTr("Browse template file")
-                                onClicked: {
-                                    root.browseIndex = templateDelegate.index;
-                                    templateFileDialog.openFileDialog();
-                                }
-                            }
-                        }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
 
                         MaterialTextField {
+                            compact: true
+                            Layout.topMargin: 8
+                            outlined: true
+                            surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
                             Layout.fillWidth: true
-                            label: qsTr("Output")
-                            placeholderText: qsTr("Rendered into: %1").arg(TemplateRenderService.resolvedOutputPath({
-                                input: templateDelegate.input,
-                                output_path: templateDelegate.outputPath
-                            }))
-                            text: templateDelegate.outputPath
-                            onEditingFinished: root.saveField(templateDelegate.index, "outputPath", text)
+                            Layout.preferredWidth: 0
+                            label: qsTr("Name")
+                            text: templateDelegate.name
+                            onEditingFinished: root.saveField(templateDelegate.index, "name", text)
                         }
 
-                        MaterialTextField {
-                            Layout.fillWidth: true
-                            label: qsTr("Post hook")
-                            placeholderText: qsTr("Command that runs after the file is written")
-                            text: templateDelegate.postHook
-                            onEditingFinished: root.saveField(templateDelegate.index, "postHook", text)
+                        SettingsSwitch {
+                            id: templateEnabledSwitch
+
+                            checked: templateDelegate.templateEnabled
+                            onCheckedChanged: root.saveField(templateDelegate.index, "templateEnabled", checked)
+
+                            Tooltip {
+                                anchorItem: templateEnabledSwitch
+                                text: templateDelegate.templateEnabled ? qsTr("Disable template") : qsTr("Enable template")
+                            }
                         }
+
+                        FloatingButton {
+                            size: "compact"
+                            icon.name: "delete"
+                            tooltipText: qsTr("Delete template")
+                            onClicked: root.removeTemplate(templateDelegate.index)
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
+
+                        MaterialTextField {
+                            compact: true
+                            Layout.topMargin: 8
+                            outlined: true
+                            surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 0
+                            label: qsTr("Template")
+                            placeholderText: qsTr("Path of the template file")
+                            text: templateDelegate.input
+                            onEditingFinished: root.saveField(templateDelegate.index, "input", text)
+                        }
+
+                        FloatingButton {
+                            size: "compact"
+                            icon.name: "folder_open"
+                            tooltipText: qsTr("Browse template file")
+                            onClicked: {
+                                root.browseIndex = templateDelegate.index;
+                                templateFileDialog.openFileDialog();
+                            }
+                        }
+                    }
+
+                    MaterialTextField {
+                        compact: true
+                        Layout.topMargin: 8
+                        outlined: true
+                        surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+                        Layout.fillWidth: true
+                        label: qsTr("Output")
+                        placeholderText: qsTr("Rendered into: %1").arg(TemplateRenderService.resolvedOutputPath({
+                            input: templateDelegate.input,
+                            output_path: templateDelegate.outputPath
+                        }))
+                        text: templateDelegate.outputPath
+                        onEditingFinished: root.saveField(templateDelegate.index, "outputPath", text)
+                    }
+
+                    MaterialTextField {
+                        compact: true
+                        Layout.topMargin: 8
+                        outlined: true
+                        surfaceColor: ColorsService.m3Colors.m3SurfaceContainerHigh
+                        Layout.fillWidth: true
+                        label: qsTr("Post hook")
+                        placeholderText: qsTr("Command that runs after the file is written")
+                        text: templateDelegate.postHook
+                        onEditingFinished: root.saveField(templateDelegate.index, "postHook", text)
                     }
                 }
             }
@@ -239,6 +249,7 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             icon.name: "add"
             text: qsTr("Add Template")
             textColor: ColorsService.m3Colors.m3OnSurface
@@ -249,6 +260,7 @@ SettingsPageBase {
             }
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: !TemplateRenderService.renderRunning
             icon.name: "refresh"
             text: qsTr("Render Now")

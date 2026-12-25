@@ -24,8 +24,6 @@ SettingsPageBase {
         return resolvedPath.startsWith("file://") ? resolvedPath : "file://" + resolvedPath;
     }
 
-    pageTitle: qsTr("Lockscreen")
-
     SettingsCard {
         title: qsTr("Preview")
 
@@ -35,7 +33,7 @@ SettingsPageBase {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 140
+                Layout.preferredHeight: Math.max(120, Math.min(220, Math.round(root.viewportHeight * 0.32)))
                 clip: true
                 color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 radius: Appearance.rounding.small
@@ -68,7 +66,7 @@ SettingsPageBase {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 140
+                Layout.preferredHeight: Math.max(120, Math.min(220, Math.round(root.viewportHeight * 0.32)))
                 clip: true
                 color: ColorsService.m3Colors.m3SurfaceContainerHigh
                 radius: Appearance.rounding.small
@@ -101,13 +99,12 @@ SettingsPageBase {
         title: qsTr("Background & Blur")
 
         SettingRow {
-            description: qsTr("Kawase blur strength applied to the lockscreen wallpaper. Set to 0 to disable blur.")
-            label: qsTr("Blur radius:")
+            description: qsTr("Set to zero to disable blur.")
+            label: qsTr("Blur radius")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " px"
                 from: 0
-                showValuePopup: true
                 stepSize: 1
                 to: 64
                 value: Configs.lockscreen.blurRadius
@@ -116,14 +113,12 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.")
-            label: qsTr("Blur passes:")
+            description: qsTr("More passes produce a smoother blur.")
+            label: qsTr("Blur passes")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
                 enabled: Configs.lockscreen.blurRadius > 0
                 from: 1
-                showValuePopup: true
                 snapEnabled: true
                 stepSize: 1
                 to: 4
@@ -134,11 +129,9 @@ SettingsPageBase {
 
         SettingRow {
             description: qsTr("Play live video wallpapers on the lockscreen instead of blurring the static thumbnail.")
-            label: qsTr("Play video wallpaper:")
+            label: qsTr("Play video wallpaper")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.lockscreen.playVideoWallpaper
                 onToggled: Configs.lockscreen.playVideoWallpaper = checked
             }

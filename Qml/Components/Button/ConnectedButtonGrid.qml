@@ -15,6 +15,7 @@ GridLayout {
     property color checkedColor: ColorsService.m3Colors.m3SecondaryContainer
     property int   checkedIndex: -1
     property color checkedTextColor: ColorsService.m3Colors.m3OnSecondaryContainer
+    property bool  compact: false
     property color hoverColor: Qt.alpha(ColorsService.m3Colors.m3SecondaryContainer, 0.45)
     property int   iconType: Icon.Weather
     property color idleColor: ColorsService.m3Colors.m3SurfaceContainerHigh
@@ -57,7 +58,7 @@ GridLayout {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             Layout.preferredWidth: 0
-            Layout.preferredHeight: Math.ceil(buttonContent.implicitHeight) + Appearance.spacing.large
+            Layout.preferredHeight: connectedGrid.compact ? Math.max(30, Math.ceil(buttonContent.implicitHeight) + Appearance.spacing.small) : Math.ceil(buttonContent.implicitHeight) + Appearance.spacing.large
             bottomLeftRadius: cornerRadius(isLastRow && isFirstColumn)
             bottomRightRadius: cornerRadius(isLastRow && isLastColumn)
             color: {

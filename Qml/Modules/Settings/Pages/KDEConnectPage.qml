@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Components.Base
 import qs.Components.Dialog.FileDialog
 import qs.Components.Input
@@ -19,52 +20,11 @@ SettingsPageBase {
 
     property string deviceIdToTransfer: ""
 
-    pageTitle: qsTr("KDE Connect")
+    fillViewport: true
 
-    SettingsCard {
-        title: qsTr("Device Discovery")
-
-        SettingRow {
-            description: qsTr("Periodically poll for KDE Connect devices on the network.")
-            label: qsTr("Enable Polling:")
-
-            StyledSwitch {
-                checked: Configs.kdeConnect.pollingEnabled
-                onCheckedChanged: Configs.kdeConnect.pollingEnabled = checked
-            }
-        }
-
-        SettingRow {
-            description: qsTr("How often to scan for devices, in seconds.")
-            label: qsTr("Poll Interval (s):")
-
-            MaterialTextField {
-                Layout.preferredWidth: 120
-                text: (Configs.kdeConnect.pollInterval / 1000).toString()
-                onTextChanged: {
-                    var parsed = parseInt(text);
-                    if (!isNaN(parsed) && parsed > 0)
-                        Configs.kdeConnect.pollInterval = parsed * 1000;
-                }
-            }
-        }
-    }
-
-    SettingsCard {
-        title: qsTr("Local Device")
-
-        SettingRow {
-            description: qsTr("Unique identifier of this device.")
-            label: qsTr("Device ID:")
-
-            StyledText {
-                Layout.maximumWidth: 300
-                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                elide: Text.ElideMiddle
-                font.pixelSize: Appearance.fonts.size.normal
-                text: KdeConnectService.myDeviceId || qsTr("Not detected")
-            }
-        }
+    SettingsStatusRow {
+        heading: qsTr("%1 paired · %2 available").arg(KdeConnectService.allDevices.length).arg(KdeConnectService.availableDevices.length)
+        themedIcon: IconMap.devices
     }
 
     SettingsCard {
@@ -101,6 +61,7 @@ SettingsPageBase {
     }
 
     SettingsCard {
+        Layout.fillHeight: true
         title: qsTr("Available Devices")
 
         ColumnLayout {
@@ -126,6 +87,59 @@ SettingsPageBase {
                     device: modelData
                     onActionTriggered: KdeConnectService.pair(modelData.id)
                 }
+            }
+        }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: Configs.kdeConnect.pollingEnabled ? qsTr("Every %1 s").arg(Configs.kdeConnect.pollInterval / 1000) : qsTr("Off")
+        title: qsTr("Device Discovery")
+
+        SettingRow {
+            searchKey: "Enable Polling"
+            searchKeywords: ["Enable Polling"]
+            label: qsTr("Scan for devices")
+
+            SettingsSwitch {
+                checked: Configs.kdeConnect.pollingEnabled
+                onCheckedChanged: Configs.kdeConnect.pollingEnabled = checked
+            }
+        }
+
+        SettingRow {
+            searchKey: "Poll Interval (s)"
+            searchKeywords: ["Poll Interval (s)"]
+            label: qsTr("Scan interval (seconds)")
+
+            MaterialTextField {
+                compact: true
+                Layout.preferredWidth: 120
+                text: (Configs.kdeConnect.pollInterval / 1000).toString()
+                onTextChanged: {
+                    var parsed = parseInt(text);
+                    if (!isNaN(parsed) && parsed > 0)
+                        Configs.kdeConnect.pollInterval = parsed * 1000;
+                }
+            }
+        }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: KdeConnectService.myDeviceId || qsTr("Not detected")
+        title: qsTr("Local Device")
+
+        SettingRow {
+            description: qsTr("Unique identifier of this device.")
+            label: qsTr("Device ID")
+
+            StyledText {
+                Layout.maximumWidth: 300
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
+                elide: Text.ElideMiddle
+                font.pixelSize: Appearance.fonts.size.normal
+                text: KdeConnectService.myDeviceId || qsTr("Not detected")
             }
         }
     }

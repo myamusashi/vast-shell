@@ -9,6 +9,7 @@ import qs.Components.Tooltip
 import qs.Core.Configs
 import qs.Services.Theme
 import qs.Core.Utils
+import qs.Modules.Settings.Components
 
 Rectangle {
     id: root
@@ -147,7 +148,7 @@ Rectangle {
                 tooltipText: qsTr("Rule #%1 — rules apply top to bottom, last match wins").arg(root.ruleOrderIndex + 1)
             }
 
-            StyledSwitch {
+            SettingsSwitch {
                 id: ruleEnabledSwitch
 
                 Layout.alignment: Qt.AlignVCenter

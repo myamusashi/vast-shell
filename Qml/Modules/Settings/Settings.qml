@@ -17,7 +17,7 @@ import "./Pages/Hyprland"
 LazyLoader {
     id: settingsLoader
 
-    readonly property int contentWidth: 640
+    readonly property int contentWidth: 760
 
     property int          currentPage: 0
     property real         railScrollPosition: 0
@@ -351,7 +351,7 @@ LazyLoader {
 
             Item {
                 anchors.fill: parent
-                anchors.margins: Appearance.margin.large
+                anchors.margins: Appearance.margin.larger
 
                 Rectangle {
                     id: sidebarArea
@@ -386,7 +386,7 @@ LazyLoader {
 
                     anchors.bottom: parent.bottom
                     anchors.left: sidebarArea.right
-                    anchors.leftMargin: Appearance.spacing.large
+                    anchors.leftMargin: Appearance.spacing.normal
                     anchors.top: parent.top
                     color: ColorsService.m3Colors.m3OutlineVariant
                     width: 1
@@ -397,7 +397,7 @@ LazyLoader {
 
                     anchors.bottom: parent.bottom
                     anchors.left: sidebarDivider.right
-                    anchors.leftMargin: Appearance.spacing.large
+                    anchors.leftMargin: Appearance.spacing.normal
                     anchors.right: parent.right
                     anchors.top: parent.top
                     color: "transparent"
@@ -426,14 +426,20 @@ LazyLoader {
                             }
                         }
 
-                        anchors.fill: parent
+                        anchors.bottom: parent.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.top: parent.top
+                        spacing: Appearance.spacing.normal
+                        width: Math.min(parent.width, settingsLoader.contentWidth)
 
-                        SettingsSearchField {
+                        SettingsPageHeader {
                             id: settingsSearchField
 
                             Layout.alignment: Qt.AlignVCenter
                             Layout.fillWidth: true
                             pageDescriptors: settingsWindow.pageDescriptors
+                            title: settingsLoader.currentPage < 22 ? (settingsWindow.pageDescriptors[settingsLoader.currentPage]?.pageLabel ?? "") : ""
+                            viewportHeight: pagesColumn.height
                             z: 2
                             onActivated: (page, cardKey, cardTitle, optionKey, optionLabel) => {
                                 settingsLoader.currentPage = page;

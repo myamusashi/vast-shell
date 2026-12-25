@@ -1,76 +1,75 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.Core.Configs
 import qs.Components.Button
-import qs.Components.Base
 
 import "../Components"
 
 SettingsPageBase {
-    pageTitle: qsTr("Media Player")
 
     SettingsCard {
         title: qsTr("Player Preferences")
 
         SettingRow {
-            description: qsTr("Fetch and display synchronized lyrics when available.")
-            label: qsTr("Enable lyrics in media player:")
+            searchKey: "Enable lyrics in media player"
+            searchKeywords: ["Enable lyrics in media player"]
+            label: qsTr("Show synchronized lyrics")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.mediaPlayer.showLyrics
                 onToggled: Configs.mediaPlayer.showLyrics = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Shift lyric timing in milliseconds (positive shows lyrics earlier, negative delays them).")
-            label: qsTr("Lyrics timing offset (%1 ms):").arg(Configs.mediaPlayer.lyricsOffsetMs)
+            description: qsTr("Positive values show lyrics earlier. Negative values delay them.")
+            label: qsTr("Lyrics timing offset (ms)")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " ms"
                 from: -1000
-                popupValueFormat: v => `${Math.round(v)} ms`
                 stepSize: 10
                 to: 1000
                 value: Configs.mediaPlayer.lyricsOffsetMs
                 onMoved: Configs.mediaPlayer.lyricsOffsetMs = Math.round(value)
             }
         }
+    }
+
+    SettingsCard {
+        title: qsTr("Playback & colors")
 
         SettingRow {
-            description: qsTr("Tint the player with colors extracted from the album cover.")
-            label: qsTr("Enable dynamic colors from cover art:")
+            searchKey: "Enable dynamic colors from cover art"
+            searchKeywords: ["Enable dynamic colors from cover art"]
+            label: qsTr("Use album colors")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.mediaPlayer.dynamicColorsCover
                 onToggled: Configs.mediaPlayer.dynamicColorsCover = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Follow the player that is currently playing instead of staying on the first one.")
-            label: qsTr("Auto-switch to the active player:")
+            searchKey: "Auto-switch to the active player"
+            searchKeywords: ["Auto-switch to the active player"]
+            label: qsTr("Follow the active player")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.mediaPlayer.autoSwitchActivePlayer
                 onToggled: Configs.mediaPlayer.autoSwitchActivePlayer = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Visual style for the playback progress slider.")
-            label: qsTr("Slider type:")
+            searchKey: "Slider type"
+            searchKeywords: ["Slider type"]
+            label: qsTr("Playback slider")
 
             ConnectedButtonGroup {
                 readonly property int selectedIndex: model.findIndex(entry => entry === Configs.mediaPlayer.sliderType)
 
+                compact: true
                 currentIndex: selectedIndex
                 model: ["Wavy", "WaveForm"]
                 onClicked: index => Configs.mediaPlayer.sliderType = model[index]

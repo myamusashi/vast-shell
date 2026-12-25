@@ -1,23 +1,21 @@
 import QtQuick
-import QtQuick.Layouts
 
 import qs.Core.Configs
-import qs.Components.Base
 
 import "../Components"
 
 SettingsPageBase {
-    pageTitle: qsTr("Notification configurations")
 
     SettingsCard {
         title: qsTr("Notification Limits")
 
         SettingRow {
-            description: qsTr("Maximum number of stored notifications to keep.")
-            label: qsTr("Maximum Notifications:")
+            description: qsTr("Maximum number of notifications to keep.")
+            searchKey: "Maximum Notifications"
+            searchKeywords: ["Maximum Notifications"]
+            label: qsTr("History limit")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
                 from: 10
                 stepSize: 10
                 to: 500
@@ -27,11 +25,13 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Auto-remove notifications older than this many days.")
-            label: qsTr("Maximum Notification Age (Days):")
+            description: qsTr("Older notifications are removed automatically.")
+            searchKey: "Maximum Notification Age (Days)"
+            searchKeywords: ["Maximum Notification Age (Days)"]
+            label: qsTr("Keep history for")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: value === 1 ? qsTr(" day") : qsTr(" days")
                 from: 1
                 stepSize: 1
                 to: 30
@@ -41,11 +41,12 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Default duration before notification popups automatically dismiss.")
-            label: qsTr("Popup Timeout (Seconds):")
+            searchKey: "Popup Timeout (Seconds)"
+            searchKeywords: ["Popup Timeout (Seconds)"]
+            label: qsTr("Popup duration")
 
-            StyledSlider {
-                Layout.preferredWidth: 200
+            SettingsValueSlider {
+                suffix: " s"
                 from: 2
                 stepSize: 1
                 to: 15

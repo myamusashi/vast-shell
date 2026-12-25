@@ -53,17 +53,19 @@ SettingsPageBase {
             });
     }
 
-    pageTitle: qsTr("Idle")
+    fillViewport: true
     Component.onCompleted: seedFromConfig()
 
     SettingsCard {
         title: qsTr("Idle Management")
 
         SettingRow {
-            description: qsTr("Enable automatic actions after periods of inactivity.")
-            label: qsTr("Enable Idle Detection:")
+            description: qsTr("Run actions after a period of inactivity.")
+            searchKey: "Enable Idle Detection"
+            searchKeywords: ["Enable Idle Detection"]
+            label: qsTr("Idle detection")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.idle.enabled
                 onCheckedChanged: Configs.idle.enabled = checked
             }
@@ -71,121 +73,124 @@ SettingsPageBase {
     }
 
     SettingsCard {
+        Layout.fillHeight: true
+        searchKeywords: ["Timeout (seconds)", "Command on Timeout", "Command on Resume", "resume"]
         title: qsTr("Timeouts")
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: Appearance.spacing.large
+            spacing: Appearance.spacing.normal
+
+            StyledText {
+                Layout.fillWidth: true
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
+                font.pixelSize: Appearance.fonts.size.medium
+                text: qsTr("No timeouts yet. Add a timeout to run a command when idle.")
+                visible: timeoutRepeater.count === 0
+                wrapMode: Text.Wrap
+            }
 
             Repeater {
                 id: timeoutRepeater
 
                 model: root.timeoutsModel
-                delegate: Rectangle {
+                delegate: SettingsEntryCard {
                     id: rootDelegate
 
                     required property int index
                     required property var modelData
 
-                    Layout.fillWidth: true
-                    color: ColorsService.m3Colors.m3SurfaceContainerHighest
-                    implicitHeight: content.implicitHeight + Appearance.margin.large * 2
-                    radius: Appearance.rounding.normal
+                    headingText: qsTr("After %1 s").arg(rootDelegate.modelData.timeoutSeconds)
+                    summary: rootDelegate.modelData.timeoutCommand
 
-                    ColumnLayout {
-                        id: content
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
 
-                        spacing: Appearance.spacing.normal
-
-                        anchors {
-                            left: parent.left
-                            margins: Appearance.margin.large
-                            right: parent.right
-                            top: parent.top
+                        StyledText {
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.normal
+                            text: qsTr("Timeout (seconds):")
                         }
 
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
+                        MaterialTextField {
+                            id: timeoutField
 
-                            StyledText {
-                                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                                font.pixelSize: Appearance.fonts.size.normal
-                                text: qsTr("Timeout (seconds):")
-                            }
-
-                            MaterialTextField {
-                                id: timeoutField
-
-                                Layout.preferredWidth: 80
-                                font.bold: true
-                                inputMethodHints: Qt.ImhDigitsOnly
-                                text: rootDelegate.modelData.timeoutSeconds
-                                onEditingFinished: {
-                                    let val = parseInt(text, 10);
-                                    if (isNaN(val) || val < 1)
-                                        val = 5;
-                                    text = val;
-                                    root.timeoutsModel.setProperty(rootDelegate.index, "timeoutSeconds", val);
-                                }
+                            compact: true
+                            Layout.preferredWidth: 80
+                            font.bold: true
+                            inputMethodHints: Qt.ImhDigitsOnly
+                            text: rootDelegate.modelData.timeoutSeconds
+                            onEditingFinished: {
+                                let val = parseInt(text, 10);
+                                if (isNaN(val) || val < 1)
+                                    val = 5;
+                                text = val;
+                                root.timeoutsModel.setProperty(rootDelegate.index, "timeoutSeconds", val);
                             }
                         }
+                    }
 
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
 
-                            StyledText {
-                                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                                font.pixelSize: Appearance.fonts.size.normal
-                                text: qsTr("Command on Timeout:")
-                            }
-
-                            MaterialTextField {
-                                id: onTimeoutField
-
-                                Layout.fillWidth: true
-                                placeholderText: qsTr("Command that runs when the timeout is reached")
-                                text: rootDelegate.modelData.timeoutCommand
-                                onEditingFinished: root.timeoutsModel.setProperty(rootDelegate.index, "timeoutCommand", text)
-                            }
+                        StyledText {
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.normal
+                            text: qsTr("Command on Timeout:")
                         }
 
-                        RowLayout {
+                        MaterialTextField {
+                            id: onTimeoutField
+
+                            compact: true
                             Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
+                            placeholderText: qsTr("Command that runs when the timeout is reached")
+                            text: rootDelegate.modelData.timeoutCommand
+                            onEditingFinished: root.timeoutsModel.setProperty(rootDelegate.index, "timeoutCommand", text)
+                        }
+                    }
 
-                            StyledText {
-                                color: ColorsService.m3Colors.m3OnSurfaceVariant
-                                font.pixelSize: Appearance.fonts.size.normal
-                                text: qsTr("Command on Resume:")
-                            }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
 
-                            MaterialTextField {
-                                id: onResumeField
-
-                                Layout.fillWidth: true
-                                placeholderText: qsTr("Command that runs when the session resumes")
-                                text: rootDelegate.modelData.resumeCommand
-                                onEditingFinished: root.timeoutsModel.setProperty(rootDelegate.index, "resumeCommand", text)
-                            }
+                        StyledText {
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.normal
+                            text: qsTr("Command on Resume:")
                         }
 
-                        RowLayout {
+                        MaterialTextField {
+                            id: onResumeField
+
+                            compact: true
                             Layout.fillWidth: true
-                            spacing: Appearance.spacing.normal
+                            placeholderText: qsTr("Command that runs when the session resumes")
+                            text: rootDelegate.modelData.resumeCommand
+                            onEditingFinished: root.timeoutsModel.setProperty(rootDelegate.index, "resumeCommand", text)
+                        }
+                    }
 
-                            ExtendedFloatingButton {
-                                Layout.preferredHeight: 32
-                                text: qsTr("Apply")
-                                onClicked: root.flushToConfig()
-                            }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Appearance.spacing.small
 
-                            ExtendedFloatingButton {
-                                Layout.preferredHeight: 32
-                                text: qsTr("Remove")
-                                onClicked: root.removeTimeout(rootDelegate.index)
-                            }
+                        Item {
+                            Layout.fillWidth: true
+                        }
+
+                        ExtendedFloatingButton {
+                            compact: true
+                            text: qsTr("Apply")
+                            onClicked: root.flushToConfig()
+                        }
+
+                        ExtendedFloatingButton {
+                            compact: true
+                            text: qsTr("Remove")
+                            onClicked: root.removeTimeout(rootDelegate.index)
                         }
                     }
                 }
@@ -198,6 +203,7 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             outlined: true
             text: qsTr("Add Timeout")
             textColor: ColorsService.m3Colors.m3OnSurface

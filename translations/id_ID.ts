@@ -4,98 +4,93 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="43" />
-        <source>Vast Shell (i don't have a icons)</source>
-        <translation>Vast Shell (saya belum punya ikon)</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="50" />
-        <source>A customizable desktop shell</source>
-        <translation>Shell desktop yang dapat disesuaikan</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="56" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="25" />
         <source>Version %1</source>
         <translation>Versi %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="61" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="26" />
+        <source>A customizable desktop shell</source>
+        <translation>Shell desktop yang dapat disesuaikan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="31" />
         <source>System Information</source>
         <translation>Informasi Sistem</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="66" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="36" />
         <source>Operating System</source>
         <translation>Sistem Operasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="70" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="40" />
         <source>Kernel</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="74" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="44" />
         <source>Architecture</source>
         <translation>Arsitektur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="78" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="48" />
         <source>Processor</source>
         <translation>Prosesor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="82" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="52" />
         <source>Displays</source>
         <translation>Layar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="86" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="56" />
         <source>Maintainer</source>
         <translation>Pengelola</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="90" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="60" />
         <source>Latest update</source>
         <translation>Pembaruan terbaru</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="91" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="61" />
         <source>v%1 · commit %2</source>
         <translation>v%1 · commit %2</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="114" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="85" />
         <source>Unknown</source>
         <translation>Tidak diketahui</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="122" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="93" />
         <source>RAM &amp; Storage</source>
         <translation>RAM &amp; Penyimpanan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="131" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="102" />
         <source>RAM: %1 / %2</source>
         <translation>RAM: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="154" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="125" />
         <source>Storage: %1 / %2</source>
         <translation>Penyimpanan: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="176" />
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="184" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="147" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="155" />
         <source>Battery</source>
         <translation>Baterai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="180" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="151" />
         <source>Charge</source>
         <translation>Daya</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="184" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="155" />
         <source>%1% · %2</source>
         <translation>%1% · %2</translation>
     </message>
@@ -129,207 +124,177 @@
 <context>
     <name>AppearancePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="60" />
-        <source>Appearance &amp; Theming</source>
-        <translation>Tampilan &amp; Tema</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="64" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="22" />
         <source>Color System</source>
         <translation>Sistem Warna</translation>
     </message>
     <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="25" />
+        <source>Auto follows the brightness of your wallpaper.</source>
+        <translation>Mode otomatis mengikuti kecerahan wallpaper.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="26" />
+        <source>Color Mode</source>
+        <translation>Mode warna</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="36" />
+        <source>Dark</source>
+        <translation>Gelap</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="40" />
+        <source>Light</source>
+        <translation>Terang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="44" />
+        <source>Auto</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="61" />
+        <source>Infuse dark and light surfaces with the wallpaper's primary color.</source>
+        <translation>Beri nuansa warna utama wallpaper pada permukaan gelap dan terang.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="62" />
+        <source>Tinted Surfaces</source>
+        <translation>Permukaan berwarna</translation>
+    </message>
+    <message>
         <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="71" />
-        <source>Dark Mode:</source>
-        <translation>Mode Gelap:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="70" />
-        <source>Use a dark color palette for the entire shell.</source>
-        <translation>Gunakan palet gelap untuk semua shell.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="81" />
-        <source>Use Static Colors:</source>
-        <translation>Gunakan Warna Statis:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="92" />
-        <source>Static Colors Path:</source>
-        <translation>Jalur Warna Statis:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="80" />
         <source>Load colors from a custom JSON file and override the generated palette.</source>
         <translation>Muat warna dari berkas JSON kustom dan ganti palet yang dihasilkan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="91" />
-        <source>File path to the custom colors JSON when static colors are enabled.</source>
-        <translation>Path ke berkas JSON warna kustom ketika warna statis dinyalakan.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="72" />
+        <source>Use Static Colors</source>
+        <translation>Gunakan Warna Statis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="123" />
-        <source>Material Scheme:</source>
-        <translation>Skema Material:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="84" />
+        <source>Color file</source>
+        <translation>Berkas warna</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="122" />
-        <source>Material You color scheme variant for palette generation.</source>
-        <translation>Variasi skema Material You untuk menghasilkan palet warna.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="115" />
+        <source>Material Scheme</source>
+        <translation>Skema Material</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="141" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="134" />
         <source>Typography System</source>
         <translation>Sistem Tipografi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="148" />
-        <source>Sans Serif Font:</source>
-        <translation>Font Sans Serif:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="137" />
+        <source>Sans Serif Font</source>
+        <translation>Font Sans Serif</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="147" />
-        <source>Primary font for UI text and labels.</source>
-        <translation>Font utama untuk teks dan label.</translation>
+        <source>Monospace Font</source>
+        <translation>Font Monospace</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="159" />
-        <source>Monospace Font:</source>
-        <translation>Font Monospace:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="158" />
-        <source>Font for code and monospaced text.</source>
-        <translation>Font untuk kode dan teks monospaced.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="170" />
-        <source>Nerd Font:</source>
-        <translation>Font Nerd:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="157" />
+        <source>Nerd Font</source>
+        <translation>Font Nerd</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="169" />
-        <source>Nerd font used for icon or font text.</source>
-        <translation>Nerd font untuk ikon atau text font.</translation>
+        <source>Text size</source>
+        <translation>Ukuran teks</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="181" />
-        <source>Font Size Scale:</source>
-        <translation>Skala Ukuran Font:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="180" />
-        <source>Global multiplier for all font sizes.</source>
-        <translation>Pengganda global untuk semua ukuran font.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="203" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="189" />
         <source>Icons</source>
         <translation>Ikon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="206" />
-        <source>Icon font used across the shell. Both sets ship with the shell; only the selected one is loaded.</source>
-        <translation>Font ikon yang digunakan di seluruh antarmuka. Kedua set dikirim bersama antarmuka; hanya yang dipilih yang dimuat.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="192" />
+        <source>Icon Set</source>
+        <translation>Set Ikon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="207" />
-        <source>Icon Set:</source>
-        <translation>Set Ikon:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="231" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="216" />
         <source>Reload icon fonts</source>
         <translation>Muat ulang font ikon</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source>Rendering with "%1"%2%3.</source>
         <translation>Merender dengan "%1"%2%3.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> (registered)</source>
         <translation> (terdaftar)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> (system font)</source>
         <translation> (font sistem)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="241" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> Font file not found.</source>
         <translation> Berkas font tidak ditemukan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="269" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="257" />
+        <source>%1 px corners · %2 px spacing</source>
+        <translation>Sudut %1 px · jarak %2 px</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="258" />
         <source>Shapes &amp; Layout</source>
         <translation>Bentuk &amp; Tata Letak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="276" />
-        <source>UI Corner Roundness (Normal):</source>
-        <translation>Kelengkungan Sudut UI (Normal):</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="263" />
+        <source>Corner radius</source>
+        <translation>Radius sudut</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="275" />
-        <source>Corner radius.</source>
-        <translation>Radius sudut.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="278" />
+        <source>Spacing</source>
+        <translation>Jarak</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="290" />
-        <source>Element Spacing (Normal):</source>
-        <translation>Jarak Elemen (Normal):</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="293" />
+        <source>Padding</source>
+        <translation>Jarak dalam</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="289" />
-        <source>Default spacing between UI elements.</source>
-        <translation>Jarak antar elemen antarmuka pengguna.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="308" />
+        <source>Margin</source>
+        <translation>Margin</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="304" />
-        <source>Padding (Normal):</source>
-        <translation>Padding (Normal):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="303" />
-        <source>Inner padding.</source>
-        <translation>Padding bagian dalam.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="318" />
-        <source>Margin (Normal):</source>
-        <translation>Margin (Normal):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="317" />
-        <source>Outer margin.</source>
-        <translation>Margin bagian luar.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="333" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="324" />
         <source>Motion &amp; Animation</source>
         <translation>Gerakan &amp; Animasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="337" />
-        <source>Animation Durations Scale:</source>
-        <translation>Skala Durasi Animasi:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="327" />
+        <source>Higher values slow down animations.</source>
+        <translation>Nilai lebih tinggi memperlambat animasi.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="336" />
-        <source>Multiplier for all animation durations. Higher is slower.</source>
-        <translation>Pengganda semua durasi animasi. Makin besar makin pelan.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="330" />
+        <source>Animation duration</source>
+        <translation>Durasi animasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="397" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="383" />
         <source>Search font...</source>
         <translation>Cari font...</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="469" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="455" />
         <source>System default</source>
         <translation>Pengaturan standar</translation>
     </message>
@@ -519,48 +484,48 @@
     <name>BarPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="10" />
-        <source>Top Bar Configuration</source>
-        <translation>Konfigurasi Bilah Atas</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="13" />
         <source>Layout &amp; Behavior</source>
         <translation>Tata Letak &amp; Perilaku</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="17" />
-        <source>Always Open Bar:</source>
-        <translation>Selalu Buka Bilah:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="15" />
+        <source>Always show the bar</source>
+        <translation>Selalu tampilkan bilah</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="16" />
-        <source>Keep the top bar visible.</source>
-        <translation>Tetap buka top bar.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="24" />
+        <source>Move the pointer to the top edge to show the bar.</source>
+        <translation>Gerakkan penunjuk ke tepi atas untuk menampilkan bilah.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="27" />
-        <source>Bar Height:</source>
-        <translation>Tinggi Bilah:</translation>
+        <source>Auto-hide the bar</source>
+        <translation>Sembunyikan bilah secara otomatis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="26" />
-        <source>Height of the top bar in pixels.</source>
-        <translation>Tinggi dari top bar dalam piksel.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="36" />
+        <source>Center the bar controls and drawers in a notch.</source>
+        <translation>Tempatkan kontrol bilah dan panel di tengah takik.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="41" />
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="39" />
+        <source>Compact notch</source>
+        <translation>Takik ringkas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="48" />
+        <source>Bar Height</source>
+        <translation>Tinggi Bilah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="62" />
         <source>Workspace Display</source>
         <translation>Tampilan Workspace</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="45" />
-        <source>Number of Visible Workspaces:</source>
-        <translation>Jumlah workspaces Terlihat:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="44" />
-        <source>How many workspace indicators are shown on the bar.</source>
-        <translation>Berapa banyak indikator workspace di tampilkan di bar.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="67" />
+        <source>Visible workspaces</source>
+        <translation>Ruang kerja yang terlihat</translation>
     </message>
 </context>
 <context>
@@ -769,126 +734,391 @@
 <context>
     <name>BluetoothPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="19" />
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="31" />
+        <source>Always (no timeout)</source>
+        <translation>Selalu (tanpa batas waktu)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="22" />
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="102" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="35" />
+        <source>1 minute</source>
+        <translation>1 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="39" />
+        <source>3 minutes</source>
+        <translation>3 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="43" />
+        <source>5 minutes</source>
+        <translation>5 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="47" />
+        <source>10 minutes</source>
+        <translation>10 menit</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="87" />
+        <source>Forget "%1"? You will need to pair it again before reconnecting.</source>
+        <translation>Lupakan "%1"? Anda harus memasangkannya lagi sebelum menyambungkan kembali.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="88" />
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="89" />
+        <source>Forget</source>
+        <translation>Lupakan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="90" />
+        <source>Forget Bluetooth Device?</source>
+        <translation>Lupakan perangkat Bluetooth?</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="106" />
         <source>Adapter</source>
         <translation>Adaptor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="28" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="117" />
         <source>No Bluetooth adapter found. Ensure Bluetooth hardware is present and BlueZ is running.</source>
         <translation>Tidak ditemukan adaptor Bluetooth. Pastikan perangkat keras Bluetooth terpasang dan BlueZ sedang berjalan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="35" />
-        <source>Enable Bluetooth:</source>
-        <translation>Bluetooth Dinyalakan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="34" />
-        <source>Turn the Bluetooth adapter on or off.</source>
-        <translation>Nyalakan atau matikan adaptor Bluetooth.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="77" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="126" />
         <source>Adapter is blocked by rfkill. Unblock it with: rfkill unblock bluetooth</source>
         <translation>Adapter di block oleh rfkill. Unblock ini dengan: rfkill unblock bluetooth</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="85" />
-        <source>Enabling…</source>
-        <translation>Mengaktifkan...</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="134" />
+        <source>Enabling Bluetooth…</source>
+        <translation>Mengaktifkan Bluetooth…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="92" />
-        <source>Disabling…</source>
-        <translation>Mematikan...</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="134" />
+        <source>Disabling Bluetooth…</source>
+        <translation>Menonaktifkan Bluetooth…</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="101" />
-        <source>Local Bluetooth adapter.</source>
-        <translation>Lokal Adapter Bluetooth.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="140" />
+        <source>Enable Bluetooth</source>
+        <translation>Bluetooth Dinyalakan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="124" />
-        <source>Address</source>
-        <translation>Alamat</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="151" />
+        <source>Choose which Bluetooth controller to manage.</source>
+        <translation>Pilih pengontrol Bluetooth yang akan dikelola.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="123" />
-        <source>Bluetooth device address.</source>
-        <translation>Alaman perangkat bluetooth.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="152" />
+        <source>Bluetooth adapter</source>
+        <translation>Adaptor Bluetooth</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="49" />
-        <source>Discoverable:</source>
-        <translation>Dapat ditemukan:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="174" />
+        <source>Adapter details</source>
+        <translation>Detail adaptor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="48" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="178" />
+        <source>Broadcast name shown to nearby Bluetooth devices.</source>
+        <translation>Nama yang ditampilkan kepada perangkat Bluetooth di sekitar.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="179" />
+        <source>Device name</source>
+        <translation>Nama perangkat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="191" />
+        <source>System default</source>
+        <translation>Bawaan sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="203" />
+        <source>Apply adapter name</source>
+        <translation>Terapkan nama adaptor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="213" />
+        <source>Reset to system default</source>
+        <translation>Kembalikan ke bawaan sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="221" />
         <source>Allow nearby devices to discover this machine.</source>
         <translation>Izinkan perangkat di sekitar untuk mendeteksi perangkat ini.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="62" />
-        <source>Pairable:</source>
-        <translation>Bisa dipasakang:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="222" />
+        <source>Discoverable</source>
+        <translation>Dapat ditemukan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="61" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="233" />
+        <source>Automatically turn off discoverability after this duration.</source>
+        <translation>Sembunyikan perangkat secara otomatis setelah durasi ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="234" />
+        <source>Discoverable timeout</source>
+        <translation>Batas waktu visibilitas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="253" />
         <source>Allow nearby devices to request pairing.</source>
         <translation>Izinkam perangkat di sekitar untuk minta dipasangkan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="139" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="254" />
+        <source>Pairable</source>
+        <translation>Bisa dipasakang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="265" />
+        <source>Automatically disable incoming pairing after this duration.</source>
+        <translation>Hentikan penerimaan permintaan pemasangan setelah durasi ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="266" />
+        <source>Pairable timeout</source>
+        <translation>Batas waktu pemasangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="293" />
+        <source>Hardware information</source>
+        <translation>Informasi perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="304" />
+        <source>Refresh adapter details</source>
+        <translation>Perbarui detail adaptor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="312" />
+        <source>Adapter ID</source>
+        <translation>ID adaptor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="317" />
+        <source>Hardware address</source>
+        <translation>Alamat perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="322" />
+        <source>System name</source>
+        <translation>Nama sistem</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="327" />
+        <source>Pairing agent</source>
+        <translation>Agen pemasangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="328" />
+        <source>Active (KeyboardDisplay)</source>
+        <translation>Aktif (KeyboardDisplay)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="328" />
+        <source>Inactive</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="332" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="532" />
+        <source>Address type</source>
+        <translation>Jenis alamat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="338" />
+        <source>D-Bus path</source>
+        <translation>Jalur D-Bus</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="346" />
         <source>Paired devices</source>
         <translation>Perangkat dipasangkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="150" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="357" />
+        <source>Filter Bluetooth devices by name or address…</source>
+        <translation>Filter perangkat Bluetooth berdasarkan nama atau alamat…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="368" />
+        <source>Clear filter</source>
+        <translation>Hapus filter</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="384" />
+        <source>No paired devices match "%1".</source>
+        <translation>Tidak ada perangkat yang dipasangkan yang cocok dengan "%1".</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="384" />
         <source>No paired devices</source>
         <translation>Tidak ada perangkat yang terpasang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="177" />
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="194" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="453" />
+        <source>Device options &amp; details</source>
+        <translation>Opsi &amp; detail perangkat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="462" />
+        <source>Rename</source>
+        <translation>Ubah nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="469" />
+        <source>Allow this device to reconnect automatically without authorization prompts.</source>
+        <translation>Izinkan perangkat ini tersambung kembali secara otomatis tanpa meminta izin.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="470" />
+        <source>Trusted</source>
+        <translation>Tepercaya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="479" />
+        <source>Allow this Bluetooth device to wake the computer from suspend.</source>
+        <translation>Izinkan perangkat Bluetooth ini membangunkan komputer dari mode tidur.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="480" />
+        <source>Wake from suspend</source>
+        <translation>Bangunkan dari mode tidur</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="489" />
+        <source>Reject incoming and outgoing connections for this device.</source>
+        <translation>Tolak koneksi masuk dan keluar untuk perangkat ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="490" />
+        <source>Block device</source>
+        <translation>Blokir perangkat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="506" />
+        <source>MAC address</source>
+        <translation>Alamat MAC</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="511" />
+        <source>Hardware name</source>
+        <translation>Nama perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="516" />
+        <source>Bonded</source>
+        <translation>Terikat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="517" />
+        <source>Yes</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="517" />
+        <source>No</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="521" />
+        <source>Battery</source>
+        <translation>Baterai</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="522" />
+        <source>Not reported</source>
+        <translation>Tidak dilaporkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="526" />
+        <source>Signal (RSSI)</source>
+        <translation>Sinyal (RSSI)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="527" />
+        <source>%1 (%2 dBm)</source>
+        <translation>%1 (%2 dBm)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="540" />
+        <source>Supported profiles</source>
+        <translation>Profil yang didukung</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="543" />
+        <source>None reported</source>
+        <translation>Tidak ada yang dilaporkan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="558" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="575" />
         <source>Available devices</source>
         <translation>Perangkat tersedia</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="201" />
-        <source>No Bluetooth adapter available</source>
-        <translation>Tidak ada adaptor Bluetooth tersedia</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="575" />
+        <source>Available devices · %1s</source>
+        <translation>Perangkat tersedia · %1 dtk</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="201" />
-        <source>Bluetooth adapter is blocked</source>
-        <translation>Adaptor Bluetooth diblokir</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="584" />
+        <source>Show unnamed (%1)</source>
+        <translation>Tampilkan tanpa nama (%1)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="206" />
-        <source>Stop scanning</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="584" />
+        <source>Hide unnamed</source>
+        <translation>Sembunyikan tanpa nama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="597" />
+        <source>Stop scan</source>
         <translation>Hentikan pemindaian</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="206" />
-        <source>Scan for devices</source>
-        <translation>Pindai perangkat</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="597" />
+        <source>Scan</source>
+        <translation>Pindai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="223" />
-        <source>No devices found — turn on scanning to discover nearby devices.</source>
-        <translation>Tidak ada perangkat ditemukan — nyalakan scan untuk menemukan perangkat di sekitar.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="614" />
+        <source>No available devices match "%1".</source>
+        <translation>Tidak ada perangkat tersedia yang cocok dengan "%1".</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="232" />
-        <source>Searching for devices…</source>
-        <translation>Mencari perangkat...</translation>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="616" />
+        <source>Searching for nearby devices…</source>
+        <translation>Mencari perangkat di sekitar…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="618" />
+        <source>No named devices found (%1 unnamed hidden). Click "Show unnamed" or scan again.</source>
+        <translation>Tidak ditemukan perangkat bernama (%1 tanpa nama disembunyikan). Klik "Tampilkan tanpa nama" atau pindai lagi.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="619" />
+        <source>No devices found — click Scan to discover nearby devices.</source>
+        <translation>Tidak ada perangkat ditemukan. Klik Pindai untuk menemukan perangkat di sekitar.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="650" />
+        <source>Blocked devices</source>
+        <translation>Perangkat yang diblokir</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="662" />
+        <source>No blocked devices match "%1".</source>
+        <translation>Tidak ada perangkat diblokir yang cocok dengan "%1".</translation>
     </message>
 </context>
 <context>
@@ -1085,94 +1315,167 @@
 <context>
     <name>CaptureScreenVideoPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="12" />
-        <source>Screen Recorder</source>
-        <translation>Perekam Layar</translation>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="46" />
+        <source>At least one OCR language must remain enabled.</source>
+        <translation>Setidaknya satu bahasa OCR harus tetap aktif.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="15" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="46" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="248" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="252" />
+        <source>OCR</source>
+        <translation>OCR</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="55" />
         <source>Recording</source>
         <translation>Perekaman</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="22" />
-        <source>Frame Rate</source>
-        <translation>Laju Bingkai</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="21" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="58" />
         <source>Target frames per second for screen recordings.</source>
         <translation>target frames per second untuk merekam layar.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="90" />
-        <source>Video Codec</source>
-        <translation>Codec Vidio</translation>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="59" />
+        <source>Frame Rate</source>
+        <translation>Laju Bingkai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="89" />
-        <source>Encoder for the video stream.</source>
-        <translation>Encoder untuk aliran video.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="91" />
+        <source>Higher quality produces larger files.</source>
+        <translation>Kualitas lebih tinggi menghasilkan berkas yang lebih besar.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="53" />
-        <source>Encoding quality preset for recordings. Higher presets increase sharpness and file size.</source>
-        <translation>Pengaturan kualitas pengkodean untuk rekaman. Pengaturan yang lebih tinggi akan meningkatkan ketajaman dan ukuran file.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="54" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="92" />
         <source>Quality</source>
         <translation>Kualitas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="63" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="102" />
         <source>Medium</source>
         <translation>Sedang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="67" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="106" />
         <source>High</source>
         <translation>Tinggi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="71" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="110" />
         <source>Very High</source>
         <translation>Sangat Tinggi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="75" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="114" />
         <source>Ultra</source>
         <translation>Ultra</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="134" />
-        <source>Audio Codec</source>
-        <translation>Codec Audio</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="183" />
-        <source>Allow the GPU to enter a lower power state while recording (AMD only).</source>
-        <translation>Izinkan GPU memasuki mode daya rendah saat merekam (cuman bisa AMD).</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="184" />
-        <source>Low Power Mode</source>
-        <translation>Mode Daya Rendah</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="133" />
-        <source>Encoder for the audio stream.</source>
-        <translation>Encoder untuk aliran audio.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="171" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="128" />
         <source>Show Cursor</source>
         <translation>Menampilkan Kursor</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="170" />
-        <source>Include the mouse cursor in the recording.</source>
-        <translation>Sertakan kursor mouse dalam rekaman.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="140" />
+        <source>Allow the GPU to enter a lower power state while recording (AMD only).</source>
+        <translation>Izinkan GPU memasuki mode daya rendah saat merekam (cuman bisa AMD).</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="141" />
+        <source>Low Power Mode</source>
+        <translation>Mode Daya Rendah</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="155" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="155" />
+        <source>Auto</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="156" />
+        <source>Codecs</source>
+        <translation>Kodek</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="159" />
+        <source>Video Codec</source>
+        <translation>Codec Vidio</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="203" />
+        <source>Audio Codec</source>
+        <translation>Codec Audio</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="243" />
+        <source>OCR (Text Recognition)</source>
+        <translation>OCR (Pengenalan teks)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="248" />
+        <source>Failed to download %1: %2</source>
+        <translation>Gagal mengunduh %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="252" />
+        <source>Installed OCR language pack: %1</source>
+        <translation>Paket bahasa OCR terpasang: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="259" />
+        <source>Active: %1 • Downloaded packs are stored in %2</source>
+        <translation>Aktif: %1 • Paket yang diunduh disimpan di %2</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="260" />
+        <source>Recognition Languages</source>
+        <translation>Bahasa pengenalan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="268" />
+        <source>Rescan installed languages</source>
+        <translation>Pindai ulang bahasa yang terpasang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="292" />
+        <source>Downloading… %1%</source>
+        <translation>Mengunduh… %1%</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="292" />
+        <source>Downloading…</source>
+        <translation>Mengunduh…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="295" />
+        <source>%1 • Bundled</source>
+        <translation>%1 • Bawaan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="297" />
+        <source>%1 • Downloaded</source>
+        <translation>%1 • Terunduh</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="298" />
+        <source>%1 • Not installed</source>
+        <translation>%1 • Belum terpasang</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="308" />
+        <source>Remove downloaded language pack</source>
+        <translation>Hapus paket bahasa yang diunduh</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="319" />
+        <source>Cancel download</source>
+        <translation>Batalkan unduhan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="330" />
+        <source>Download language pack</source>
+        <translation>Unduh paket bahasa</translation>
     </message>
 </context>
 <context>
@@ -1298,119 +1601,79 @@
 <context>
     <name>ClipboardPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="10" />
-        <source>Clipboard configurations</source>
-        <translation>konfigurasi clipboard</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="13" />
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="12" />
         <source>General Settings</source>
         <translation>Pengaturan Umum</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="20" />
-        <source>Enable Clipboard:</source>
-        <translation>Aktifkan Papan Klip:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="19" />
+        <source>Clipboard history</source>
+        <translation>Riwayat papan klip</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="49" />
-        <source>Keep the clipboard window open after copying an entry (default: false)</source>
-        <translation>Biarkan jendela clipboard tetap terbuka setelah menyalin entri (default: false)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="30" />
+        <source>Show previews</source>
+        <translation>Tampilkan pratinjau</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="60" />
-        <source>Width of the clipboard in pixels (default: 300)</source>
-        <translation>Lebar clipboard dalam piksel (default: 300)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="41" />
+        <source>Vim navigation</source>
+        <translation>Navigasi Vim</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="61" />
-        <source>Width:</source>
-        <translation>Lebar:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="52" />
+        <source>Stay open after copying</source>
+        <translation>Tetap terbuka setelah menyalin</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="74" />
-        <source>Height of the clipboard in pixels (default: 700)</source>
-        <translation>Tinggi clipboard dalam piksel (default: 700)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="64" />
+        <source>Entries per page</source>
+        <translation>Entri per halaman</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="75" />
-        <source>Height:</source>
-        <translation>Tinggi:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="81" />
+        <source>History limit</source>
+        <translation>Batas riwayat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="88" />
-        <source>List of clipboard entries in one page (default: 15)</source>
-        <translation>Jumlah entri clipboard dalam satu halaman (default: 15)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="97" />
+        <source>Window size</source>
+        <translation>Ukuran jendela</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="89" />
-        <source>List entries:</source>
-        <translation>Jumlah entri:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="100" />
+        <source>Width</source>
+        <translation>Lebar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="103" />
-        <source>The maximum of entries to saving clipboard (default: 300)</source>
-        <translation>Jumlah maksimum entri yang disimpan di clipboard (default: 300)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="113" />
+        <source>Height</source>
+        <translation>Tinggi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="104" />
-        <source>Max Entries:</source>
-        <translation>Entri Maks:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="128" />
+        <source>Previews off</source>
+        <translation>Pratinjau nonaktif</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="119" />
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="129" />
         <source>Preview Settings</source>
         <translation>Pengaturan Pratinjau</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="123" />
-        <source>Show a notice at the bottom when preview text is truncated (default: true)</source>
-        <translation>Tampilkan pemberitahuan di bagian bawah saat teks pratinjau terpotong (default: true)</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="133" />
+        <source>Show a notice when preview text is cut short.</source>
+        <translation>Tampilkan pemberitahuan jika teks pratinjau terpotong.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="124" />
-        <source>Show Truncated Notice:</source>
-        <translation>Tampilkan Pemberitahuan yang Dipotong (preview):</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="134" />
+        <source>Show Truncated Notice</source>
+        <translation>Tampilkan Pemberitahuan yang Dipotong (preview)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="19" />
-        <source>Turn on clipboard manager.</source>
-        <translation>Nyalakan clipboard manager.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="30" />
-        <source>Enable Previews:</source>
-        <translation>Nyalakan previews:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="29" />
-        <source>Show thumbnail previews in the clipboard.</source>
-        <translation>Menampilkan thumbnail previews di clipboard.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="39" />
-        <source>Use Vim-style navigation inside the clipboard manager (default: true)</source>
-        <translation>Gunakan navigasi bergaya Vim di dalam clipboard manager (default: true)</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="40" />
-        <source>Enable Vim Keybinds:</source>
-        <translation>Mengaktifkan Vim Keybinds:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="50" />
-        <source>Keep Clipboard Open After Copy:</source>
-        <translation>Biarkan Clipboard Tetap Terbuka Setelah Menyalin:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="136" />
-        <source>Width of the clipboard preview in pixels (default: 300)</source>
-        <translation>Lebar preview clipboard dalam piksel (default: 300)</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="137" />
-        <source>Preview Width:</source>
-        <translation>Lebar preview:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="147" />
+        <source>Preview Width</source>
+        <translation>Lebar preview</translation>
     </message>
 </context>
 <context>
@@ -2357,53 +2620,38 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>DockPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="10" />
-        <source>Dock Configuration</source>
-        <translation>Konfigurasi Dock</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="13" />
         <source>Layout &amp; Behavior</source>
         <translation>Tata Letak &amp; Perilaku</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="16" />
-        <source>Show the dock at the bottom center of the focused monitor. Pinned applications sit on the left, the active workspace windows in the middle, and the launcher toggle on the right. Pin or unpin applications from the launcher with the pin button on each row, or right click a pinned dock icon.</source>
-        <translation>Tampilkan dock di tengah bawah monitor yang difokus. Aplikasi yang disematkan berada di kiri, jendela workspace aktif di tengah, dan tombol peluncur di kanan. Sematkan atau lepas sematan aplikasi dari peluncur dengan tombol semat di setiap baris, atau klik kanan ikon dock yang disematkan.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="13" />
+        <source>Right-click a pinned app to unpin it.</source>
+        <translation>Klik kanan aplikasi yang disematkan untuk melepasnya.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="17" />
-        <source>Enable Dock:</source>
-        <translation>Aktifkan Dock:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="16" />
+        <source>Show dock</source>
+        <translation>Tampilkan dok</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="25" />
+        <source>Include windows from other workspaces.</source>
+        <translation>Sertakan jendela dari ruang kerja lain.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="26" />
-        <source>Show open windows from every workspace instead of only the active workspace.</source>
-        <translation>Perlihatan semua windows dari setiap workspace daripada hanya dari workspace yang aktif.</translation>
+        <source>Show All Workspaces</source>
+        <translation>Semua Workspaces Diperlihatkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="27" />
-        <source>Show All Workspaces:</source>
-        <translation>Semua Workspaces Diperlihatkan:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="35" />
+        <source>Dock Height</source>
+        <translation>Tinggi Dock</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="36" />
-        <source>Height of the dock in pixels.</source>
-        <translation>Tinggi dock dalam piksel.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="37" />
-        <source>Dock Height:</source>
-        <translation>Tinggi Dock:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="50" />
-        <source>Size of every dock icon slot in pixels.</source>
-        <translation>Ukuran setiap slot ikon dock dalam piksel.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="51" />
-        <source>Icon Size:</source>
-        <translation>Ukuran Ikon:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="48" />
+        <source>Icon Size</source>
+        <translation>Ukuran Ikon</translation>
     </message>
 </context>
 <context>
@@ -3462,198 +3710,158 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>GeneralPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="35" />
-        <source>General Settings</source>
-        <translation>Pengaturan Umum</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="38" />
         <source>Window &amp; Focus</source>
         <translation>Jendela &amp; Fokus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="42" />
-        <source>Follow Focus Monitor:</source>
-        <translation>Ikuti Monitor Fokus:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="88" />
-        <source>Enable Transparent Mode:</source>
-        <translation>Aktifkan Mode Transparan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="98" />
-        <source>Transparency Alpha:</source>
-        <translation>Alpha Transparansi:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="149" />
-        <source>How much radius blur for album cover:</source>
-        <translation>Seberapa banyak blur radius untuk cover album:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="75" />
-        <source>Enable Outer Border:</source>
-        <translation>Aktifkan Outer Border:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="52" />
-        <source>Show Holidays in Calendar:</source>
-        <translation>Menampilkan Hari Libur di Kalendar:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="41" />
-        <source>Automatically switch the active drawers to the monitor where cursor in.</source>
-        <translation>Secara otomatis mengalihkan Drawers yang aktif ke monitor tempat kursor berada.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="41" />
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="38" />
         <source>Overridden while %1 is set as the primary monitor in Hyprland Monitors.</source>
         <translation>Ditindih selama %1 diatur sebagai monitor utama di Hyprland Monitors.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="51" />
-        <source>Display public holidays inside the calendar widget (NOTE: not every country).</source>
-        <translation>Tampilkan hari libur nasional di dalam widget kalender (CATATAN: tidak berlaku untuk semua negara).</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="38" />
+        <source>Move drawers to the display under the pointer.</source>
+        <translation>Pindahkan panel ke layar tempat penunjuk berada.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="61" />
-        <source>OSD Timer:</source>
-        <translation>Waktu OSD:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="41" />
+        <source>Follow the pointer</source>
+        <translation>Ikuti penunjuk</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="50" />
+        <source>Availability depends on your country.</source>
+        <translation>Ketersediaan bergantung pada negara Anda.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="53" />
+        <source>Show calendar holidays</source>
+        <translation>Tampilkan hari libur di kalender</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="62" />
-        <source>How long does the OSD stay on screen</source>
-        <translation>Berapa lama OSD tetap muncul di layar</translation>
+        <source>OSD Timer</source>
+        <translation>Waktu OSD</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="74" />
-        <source>Draw an outer border around shell.</source>
-        <translation>Menggambar outer border (sudut monitor) di sekitar shell.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="63" />
+        <source>How long on-screen indicators stay visible, in milliseconds.</source>
+        <translation>Durasi indikator di layar, dalam milidetik.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="87" />
-        <source>Enable translucent shell.</source>
-        <translation>Nyalakan shell tembus pandang.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="77" />
+        <source>Window effects</source>
+        <translation>Efek jendela</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="97" />
-        <source>Lower is more transparent.</source>
-        <translation>Nilai rendah akan lebih transparan.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="82" />
+        <source>Window border</source>
+        <translation>Bingkai jendela</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="162" />
-        <source>Charging indicator spreads on the screen edge:</source>
-        <translation>Indikator pengisian daya tersebar di tepi layar:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="91" />
+        <source>Make the shell translucent.</source>
+        <translation>Buat shell tembus pandang.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="176" />
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="92" />
+        <source>Enable Transparent Mode</source>
+        <translation>Aktifkan Mode Transparan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="103" />
+        <source>Opacity</source>
+        <translation>Opasitas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="120" />
+        <source>Album cover blur</source>
+        <translation>Keburaman sampul album</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="134" />
+        <source>On · %1 px</source>
+        <translation>Aktif · %1 px</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="134" />
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="135" />
         <source>Screen Border Shadow</source>
         <translation>Bayangan Tepi Layar</translation>
     </message>
     <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="140" />
+        <source>Show shadows</source>
+        <translation>Tampilkan bayangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="149" />
+        <source>Shadow Blur</source>
+        <translation>Blur Bayangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="163" />
+        <source>Shadow Opacity</source>
+        <translation>Opasitas Bayangan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="178" />
+        <source>Higher values give shadows a sharper edge.</source>
+        <translation>Nilai lebih tinggi mempertegas tepi bayangan.</translation>
+    </message>
+    <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="179" />
-        <source>Draw soft inner shadows along the screen border and attached drawers.</source>
-        <translation>Gambar bayangan dalam yang lembut di sepanjang tepi layar dan drawer yang menempel.</translation>
+        <source>Shadow Solidity</source>
+        <translation>Kepekatan Bayangan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="180" />
-        <source>Enable Shadow:</source>
-        <translation>Aktifkan Bayangan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="193" />
-        <source>Blur radius of the screen border and drawer shadow in pixels.</source>
-        <translation>Radius blur bayangan tepi layar dan drawer dalam piksel.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="194" />
-        <source>Shadow Blur:</source>
-        <translation>Blur Bayangan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="214" />
-        <source>Opacity of the screen border and drawer shadow.</source>
-        <translation>Opasitas bayangan tepi layar dan drawer.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="215" />
-        <source>Shadow Opacity:</source>
-        <translation>Opasitas Bayangan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="236" />
-        <source>Controls how solid the shadow falloff stays before fading out (0 = soft, 1 = solid).</source>
-        <translation>Mengatur seberapa pekat bayangan bertahan sebelum memudar (0 = lembut, 1 = pekat).</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="237" />
-        <source>Shadow Solidity:</source>
-        <translation>Kepekatan Bayangan:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="300" />
-        <source>Battery</source>
-        <translation>Baterai</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="303" />
-        <source>Send a critical notification when battery drops to or below this percentage.</source>
-        <translation>Kirim notification kritis saat baterai turun ke atau di bawah persentase ini.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="304" />
-        <source>Critical Battery Level (%):</source>
-        <translation>Level Baterai Kritis (%):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="161" />
-        <source>Thickness of the glowing edge indicator when charging detected.</source>
-        <translation>Ketebalan indikator tepi yang bercahaya saat terdeteksi sedang diisi daya.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="260" />
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="197" />
         <source>Default Applications</source>
         <translation>Aplikasi Default</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="269" />
-        <source>Terminal:</source>
-        <translation>Terminal:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="202" />
+        <source>Terminal</source>
+        <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="268" />
-        <source>Default terminal emulator for opening shell commands.</source>
-        <translation>Emulator terminal bawaan untuk menjalankan perintah shell.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="209" />
+        <source>File Explorer</source>
+        <translation>Penjelajah File</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="277" />
-        <source>File Explorer:</source>
-        <translation>Penjelajah File:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="216" />
+        <source>Image Viewer</source>
+        <translation>Penampil Gambar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="276" />
-        <source>Default file manager for opening folders.</source>
-        <translation>File manager bawaan untuk mebuka folder.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="223" />
+        <source>Video Viewer</source>
+        <translation>Penampil Video</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="285" />
-        <source>Image Viewer:</source>
-        <translation>Penampil Gambar:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="230" />
+        <source>Warn at %1%</source>
+        <translation>Peringatan pada %1%</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="284" />
-        <source>Default app for viewing images.</source>
-        <translation>Aplikasi bawaan untuk melihat gambar.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="231" />
+        <source>Battery</source>
+        <translation>Baterai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="293" />
-        <source>Video Viewer:</source>
-        <translation>Penampil Video:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="234" />
+        <source>Notify me when the battery reaches this level.</source>
+        <translation>Beri tahu saya saat baterai mencapai tingkat ini.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="292" />
-        <source>Default app for playing videos.</source>
-        <translation>Aplikasi bawaan untuk memutar vidio.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="237" />
+        <source>Low battery warning</source>
+        <translation>Peringatan baterai lemah</translation>
     </message>
 </context>
 <context>
@@ -6020,57 +6228,37 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>GreeterPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="22" />
-        <source>Greeter</source>
-        <translation>Greeter</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="26" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="24" />
         <source>Greeter Wallpaper</source>
         <translation>Wallpaper Greeter</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="30" />
-        <source>Wallpaper type:</source>
-        <translation>Tipe Wallpaper:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="27" />
+        <source>Wallpaper type</source>
+        <translation>Tipe Wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="29" />
-        <source>Choose between video or static image for the login manager.</source>
-        <translation>Memilih antara vidio dan gambar statis untuk login manager.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="53" />
+        <source>Upload wallpaper</source>
+        <translation>Unggah wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="56" />
-        <source>Upload wallpaper:</source>
-        <translation>Unggah wallpaper:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="55" />
-        <source>Select and upload a new greeter wallpaper file.</source>
-        <translation>Memilih dan unggah berkas baru untuk wallpaper greeter.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="60" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="58" />
         <source>Upload static</source>
         <translation>Unggal statis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="71" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="70" />
         <source>Upload video</source>
         <translation>Unggah vidio</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="95" />
-        <source>Preview:</source>
-        <translation>Pratinjau:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="93" />
+        <source>Preview</source>
+        <translation>Pratinjau</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="94" />
-        <source>Live preview of the current greeter wallpaper.</source>
-        <translation>Pratinjau langsung dari wallpaper halaman sambutan saat ini.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="132" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="133" />
         <source>Preview not available yet</source>
         <translation>Pratinjau belum tersedia</translation>
     </message>
@@ -6920,29 +7108,34 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>IdlePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="55" />
-        <source>Idle</source>
-        <translation>Nganggur (Idle)</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="59" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="60" />
         <source>Idle Management</source>
         <translation>Manajemen Nganggur</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="63" />
-        <source>Enable Idle Detection:</source>
-        <translation>Menyalakan Deteksi Nganggur:</translation>
+        <source>Run actions after a period of inactivity.</source>
+        <translation>Jalankan tindakan setelah beberapa waktu tanpa aktivitas.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="62" />
-        <source>Enable automatic actions after periods of inactivity.</source>
-        <translation>Aktifkan tindakan otomatis setelah periode tidak aktif.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="66" />
+        <source>Idle detection</source>
+        <translation>Deteksi tidak aktif</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="73" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="78" />
         <source>Timeouts</source>
         <translation>Waktu habis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="88" />
+        <source>No timeouts yet. Add a timeout to run a command when idle.</source>
+        <translation>Belum ada batas waktu. Tambahkan batas waktu untuk menjalankan perintah saat tidak aktif.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="103" />
+        <source>After %1 s</source>
+        <translation>Setelah %1 dtk</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="113" />
@@ -6950,37 +7143,37 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
         <translation>Waktu habis (detik):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="140" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="141" />
         <source>Command on Timeout:</source>
         <translation>Perintah saat waktu habis:</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="147" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="149" />
         <source>Command that runs when the timeout is reached</source>
         <translation>Perintah yag harus dijalankan ketika waktunya tercapai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="160" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="162" />
         <source>Command on Resume:</source>
         <translation>Perintah saat melanjutkan (bangun):</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="167" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="170" />
         <source>Command that runs when the session resumes</source>
         <translation>Perintah yang harus dijalankan ketika sesi dilanjutkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="179" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="186" />
         <source>Apply</source>
         <translation>Terapkan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="185" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="192" />
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="201" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="208" />
         <source>Add Timeout</source>
         <translation>Tambah Batas Waktu</translation>
     </message>
@@ -7001,124 +7194,336 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>InternetPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="86" />
-        <source>Network &amp; Internet</source>
-        <translation>Jaringan &amp; Internet</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="81" />
+        <source>Forget "%1"? You will need to re-enter its password to connect again.</source>
+        <translation>Lupakan "%1"? Anda harus memasukkan kembali kata sandi untuk menyambung lagi.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="105" />
-        <source>Hotspot</source>
-        <translation>Hotspot</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="82" />
+        <source>Cancel</source>
+        <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="121" />
-        <source>Enable hotspot &amp; sharing internet:</source>
-        <translation>Nyalakan hotspot &amp; berbagi internet:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="83" />
+        <source>Forget</source>
+        <translation>Lupakan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="120" />
-        <source>Toggle Wi-Fi hotspot and internet sharing.</source>
-        <translation>Aktifkan atau nonaktifkan hotspot Wi-Fi dan berbagi koneksi internet.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="84" />
+        <source>Forget Wi-Fi Network?</source>
+        <translation>Lupakan jaringan Wi-Fi?</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="136" />
-        <source>User hotspot:</source>
-        <translation>hotspot user:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="91" />
+        <source>Forgot "%1".</source>
+        <translation>"%1" telah dilupakan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="135" />
-        <source>SSID broadcast name for the hotspot.</source>
-        <translation>Nama SSID yang disiarkan untuk hotspot.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="149" />
-        <source>Password hotspot:</source>
-        <translation>hotspot password:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="148" />
-        <source>Password required.</source>
-        <translation>Password dibutuhkan.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="164" />
-        <source>Hotspot interface:</source>
-        <translation>interface hotspot:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163" />
-        <source>Network interface used for hotspot sharing.</source>
-        <translation>Antarmuka jaringan yang digunakan untuk berbagi hotspot.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169" />
-        <source>Default: %1</source>
-        <translation>Default: %1</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169" />
-        <source>none detected</source>
-        <translation>tidak terdeteksi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="176" />
-        <source>Bandwidth:</source>
-        <translation>Bandwidth:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="340" />
-        <source>Disconnect</source>
-        <translation>Putuskan</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="340" />
-        <source>Connect</source>
-        <translation>Sambungkan</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="357" />
-        <source>Edit connection</source>
-        <translation>Edit koneksi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="370" />
-        <source>Forget network</source>
-        <translation>Lupakan jaringan</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="175" />
-        <source>Wi-Fi band for the hotspot.</source>
-        <translation>Pita frekuensi Wi-Fi untuk hotspot.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="201" />
-        <source>Apply &amp;&amp; Restart</source>
-        <translation>Menerapkan &amp;&amp; Restart</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="222" />
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="52" />
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="91" />
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="185" />
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="226" />
-        <source>Enable Wi-Fi:</source>
-        <translation>Wi-Fi nyala:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="119" />
+        <source>Connectivity</source>
+        <translation>Konektivitas</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="225" />
-        <source>Turn Wi-Fi scanning and connections.</source>
-        <translation>Menyalakan pemindaian koneksi Wi-Fi.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="131" />
+        <source>This network requires browser authentication before internet access is granted.</source>
+        <translation>Jaringan ini memerlukan autentikasi melalui peramban sebelum Anda dapat mengakses internet.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="141" />
-        <source>Default: MyHotspot</source>
-        <translation>Default: MyHotspot</translation>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="133" />
+        <source>Connected to local network, but unable to reach the internet.</source>
+        <translation>Terhubung ke jaringan lokal, tetapi tidak dapat mengakses internet.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="155" />
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="135" />
+        <source>No active internet route detected.</source>
+        <translation>Tidak terdeteksi rute internet aktif.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="137" />
+        <source>Active Wi-Fi: %1</source>
+        <translation>Wi-Fi aktif: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="139" />
+        <source>Active wired connection on %1</source>
+        <translation>Koneksi kabel aktif di %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="140" />
+        <source>NetworkManager connectivity status.</source>
+        <translation>Status konektivitas NetworkManager.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="149" />
+        <source>Sign in</source>
+        <translation>Masuk</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163" />
+        <source>Check connectivity</source>
+        <translation>Periksa konektivitas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="170" />
+        <source>Periodically probe internet reachability and detect captive portals.</source>
+        <translation>Periksa akses internet secara berkala dan deteksi portal masuk.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="171" />
+        <source>Connectivity checking</source>
+        <translation>Pemeriksaan konektivitas</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="191" />
+        <source>NetworkManager backend is unavailable.</source>
+        <translation>Layanan NetworkManager tidak tersedia.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="200" />
+        <source>No Wi-Fi adapter found. Check that wireless hardware is present and drivers are loaded.</source>
+        <translation>Adaptor Wi-Fi tidak ditemukan. Pastikan perangkat keras nirkabel tersedia dan pengandar telah dimuat.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="209" />
+        <source>Wi-Fi is disabled by hardware switch or rfkill. Unblock it with: rfkill unblock wifi</source>
+        <translation>Wi-Fi dinonaktifkan oleh sakelar perangkat keras atau rfkill. Buka blokir dengan: rfkill unblock wifi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="218" />
+        <source>Adapter %1 is currently unmanaged by NetworkManager.</source>
+        <translation>Adaptor %1 saat ini tidak dikelola oleh NetworkManager.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="227" />
+        <source>Adapter %1 is currently in Access Point (Hotspot) mode. Stop Hotspot below to connect to Wi-Fi networks.</source>
+        <translation>Adaptor %1 saat ini dalam mode titik akses (hotspot). Hentikan hotspot di bawah untuk menyambung ke jaringan Wi-Fi.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="233" />
+        <source>Enable Wi-Fi</source>
+        <translation>Wi-Fi nyala</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="243" />
+        <source>Choose which wireless interface to manage.</source>
+        <translation>Pilih antarmuka nirkabel yang akan dikelola.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="244" />
+        <source>Wi-Fi adapter</source>
+        <translation>Adaptor Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="262" />
+        <source>Automatically reconnect this adapter to known networks.</source>
+        <translation>Sambungkan kembali adaptor ini secara otomatis ke jaringan yang dikenal.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="263" />
+        <source>Autoconnect</source>
+        <translation>Sambungkan otomatis</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="280" />
+        <source>Active connection details</source>
+        <translation>Detail koneksi aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="280" />
+        <source>Adapter details</source>
+        <translation>Detail adaptor</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="292" />
+        <source>Refresh connection details</source>
+        <translation>Perbarui detail koneksi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="302" />
+        <source>Interface</source>
+        <translation>Antarmuka</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="307" />
+        <source>Hardware address</source>
+        <translation>Alamat perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="312" />
+        <source>Band &amp; channel</source>
+        <translation>Pita &amp; kanal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="313" />
+        <source>%1 · Ch %2 (%3 MHz)</source>
+        <translation>%1 · Kanal %2 (%3 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="318" />
+        <source>Link speed</source>
+        <translation>Kecepatan koneksi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="319" />
+        <source>%1 Mbps</source>
+        <translation>%1 Mbps</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="324" />
+        <source>IPv4 address</source>
+        <translation>Alamat IPv4</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="330" />
+        <source>IPv4 gateway</source>
+        <translation>Gerbang IPv4</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="336" />
+        <source>IPv6 address</source>
+        <translation>Alamat IPv6</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="342" />
+        <source>DNS servers</source>
+        <translation>Server DNS</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="351" />
+        <source>BSSID</source>
+        <translation>BSSID</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="357" />
+        <source>Downloaded today</source>
+        <translation>Diunduh hari ini</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="377" />
+        <source>Filter Wi-Fi networks…</source>
+        <translation>Filter jaringan Wi-Fi…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="388" />
+        <source>Clear filter</source>
+        <translation>Hapus filter</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="399" />
+        <source>Join Hidden</source>
+        <translation>Gabung jaringan tersembunyi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="411" />
+        <source>Rescan Wi-Fi networks</source>
+        <translation>Pindai ulang jaringan Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="422" />
+        <source>Turn on Wi-Fi to view and connect to nearby networks.</source>
+        <translation>Aktifkan Wi-Fi untuk melihat dan menyambung ke jaringan di sekitar.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="435" />
+        <source>No networks match "%1".</source>
+        <translation>Tidak ada jaringan yang cocok dengan "%1".</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="436" />
+        <source>Scanning for Wi-Fi networks…</source>
+        <translation>Memindai jaringan Wi-Fi…</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="436" />
+        <source>No Wi-Fi networks found.</source>
+        <translation>Tidak ditemukan jaringan Wi-Fi.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="466" />
+        <source>Saved networks</source>
+        <translation>Jaringan tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="505" />
+        <source>Available networks</source>
+        <translation>Jaringan tersedia</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="545" />
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="546" />
+        <source>Hotspot</source>
+        <translation>Hotspot</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="566" />
+        <source>Starting a hotspot on %1 will disconnect your current Wi-Fi connection.</source>
+        <translation>Memulai hotspot di %1 akan memutus koneksi Wi-Fi Anda saat ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="574" />
+        <source>Share this connection</source>
+        <translation>Bagikan koneksi ini</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="585" />
+        <source>Hotspot name (SSID)</source>
+        <translation>Nama hotspot (SSID)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="592" />
+        <source>Default: Quickshell</source>
+        <translation>Bawaan: Quickshell</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="599" />
+        <source>Hotspot password</source>
+        <translation>Kata sandi hotspot</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="607" />
         <source>Default: password123</source>
         <translation>Default: password123</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="615" />
+        <source>Hotspot interface</source>
+        <translation>interface hotspot</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="622" />
+        <source>Default: %1</source>
+        <translation>Default: %1</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="622" />
+        <source>none detected</source>
+        <translation>tidak terdeteksi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="628" />
+        <source>Wi-Fi band</source>
+        <translation>Pita Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="657" />
+        <source>Apply &amp;&amp; Restart</source>
+        <translation>Menerapkan &amp;&amp; Restart</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="657" />
+        <source>Start Hotspot</source>
+        <translation>Mulai hotspot</translation>
     </message>
 </context>
 <context>
@@ -7300,84 +7705,85 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>KDEConnectPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="19" />
-        <source>KDE Connect</source>
-        <translation>KDE Connect</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="22" />
-        <source>Device Discovery</source>
-        <translation>Perangkat yang Ditemukan</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="26" />
-        <source>Enable Polling:</source>
-        <translation>Aktifkan Pooling:</translation>
+        <source>%1 paired · %2 available</source>
+        <translation>%1 dipasangkan · %2 tersedia</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="25" />
-        <source>Periodically poll for KDE Connect devices on the network.</source>
-        <translation>Secara berkala, lakukan pemindaian terhadap perangkat KDE Connect yang ada di jaringan.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="36" />
-        <source>Poll Interval (s):</source>
-        <translation>Interval poll (detik):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="35" />
-        <source>How often to scan for devices, in seconds.</source>
-        <translation>Seberapa sering melakukan pemindaian perangkat, dalam detik.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="51" />
-        <source>Local Device</source>
-        <translation>Perangkat Lokal</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="55" />
-        <source>Device ID:</source>
-        <translation>ID Perangkat:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="54" />
-        <source>Unique identifier of this device.</source>
-        <translation>Pengidentifikasi unik perangkat ini.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="62" />
-        <source>Not detected</source>
-        <translation>Tidak terdeteksi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="68" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="31" />
         <source>Paired Devices</source>
         <translation>Perangkat yang Terhubung</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="77" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="40" />
         <source>No devices paired</source>
         <translation>Tidak ada perangkat yang terhubung</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="89" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="52" />
         <source>Transfer</source>
         <translation>Transfer</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="101" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="65" />
         <source>Available Devices</source>
         <translation>Perangkat yang Tersedia</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="110" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="74" />
         <source>No devices available</source>
         <translation>Tidak ada perangkat yang tersedia</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="122" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="86" />
         <source>Pair</source>
         <translation>Terhubung</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="96" />
+        <source>Every %1 s</source>
+        <translation>Setiap %1 dtk</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="96" />
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="97" />
+        <source>Device Discovery</source>
+        <translation>Perangkat yang Ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="102" />
+        <source>Scan for devices</source>
+        <translation>Pindai perangkat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="113" />
+        <source>Scan interval (seconds)</source>
+        <translation>Interval pemindaian (detik)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="130" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="142" />
+        <source>Not detected</source>
+        <translation>Tidak terdeteksi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="131" />
+        <source>Local Device</source>
+        <translation>Perangkat Lokal</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="134" />
+        <source>Unique identifier of this device.</source>
+        <translation>Pengidentifikasi unik perangkat ini.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="135" />
+        <source>Device ID</source>
+        <translation>ID Perangkat</translation>
     </message>
 </context>
 <context>
@@ -7414,24 +7820,14 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>LanguagePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="10" />
-        <source>System Language</source>
-        <translation>Bahasa Sistem</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="13" />
         <source>Locale Preference</source>
         <translation>Preferensi Lokal</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="17" />
-        <source>Current Language:</source>
-        <translation>Bahasa Saat Ini:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="16" />
-        <source>Locale code used for translations.</source>
-        <translation>Kode wilayah yang digunakan untuk terjemahan.</translation>
+        <source>Current Language</source>
+        <translation>Bahasa Saat Ini</translation>
     </message>
 </context>
 <context>
@@ -7676,59 +8072,54 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>LockscreenPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="26" />
-        <source>Lockscreen</source>
-        <translation>Layar kunci</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="29" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="28" />
         <source>Preview</source>
         <translation>Pratinjau</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="86" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="56" />
+        <source>Source</source>
+        <translation>Sumber</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="85" />
         <source>Kawase Blur</source>
         <translation>Kawase Blur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="100" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="99" />
         <source>Background &amp; Blur</source>
         <translation>Latar Belakang &amp; Blur</translation>
     </message>
     <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="102" />
+        <source>Set to zero to disable blur.</source>
+        <translation>Atur ke nol untuk menonaktifkan efek buram.</translation>
+    </message>
+    <message>
         <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="103" />
-        <source>Kawase blur strength applied to the lockscreen wallpaper. Set to 0 to disable blur.</source>
-        <translation>Kekuatan Kawase blur yang diterapkan pada wallpaper lockscreen. Atur ke 0 untuk menonaktifkan blur.</translation>
+        <source>Blur radius</source>
+        <translation>Radius blur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="118" />
-        <source>Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.</source>
-        <translation>Jumlah pass downsample/upsample Kawase. Nilai lebih tinggi menghasilkan blur yang lebih lebar dan halus.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="116" />
+        <source>More passes produce a smoother blur.</source>
+        <translation>Lebih banyak tahap menghasilkan efek buram yang lebih halus.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="119" />
-        <source>Blur passes:</source>
-        <translation>Blur passes:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="117" />
+        <source>Blur passes</source>
+        <translation>Blur passes</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="135" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="131" />
         <source>Play live video wallpapers on the lockscreen instead of blurring the static thumbnail.</source>
         <translation>Putar wallpaper video live di lockscreen alih-alih memburamkan thumbnail statis.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="136" />
-        <source>Play video wallpaper:</source>
-        <translation>Putar wallpaper video:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="104" />
-        <source>Blur radius:</source>
-        <translation>Radius blur:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="57" />
-        <source>Source</source>
-        <translation>Sumber</translation>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="132" />
+        <source>Play video wallpaper</source>
+        <translation>Putar wallpaper video</translation>
     </message>
 </context>
 <context>
@@ -7851,63 +8242,43 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>MediaPlayerPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="11" />
-        <source>Media Player</source>
-        <translation>Pemutar Media</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="14" />
         <source>Player Preferences</source>
         <translation>Preferensi Pemutar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="18" />
-        <source>Enable lyrics in media player:</source>
-        <translation>Aktifkan lirik di pemutar media:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="16" />
+        <source>Show synchronized lyrics</source>
+        <translation>Tampilkan lirik tersinkronisasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="17" />
-        <source>Fetch and display synchronized lyrics when available.</source>
-        <translation>Mengambil dan menampilkan lirik yang disinkronkan jika tersedia.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="25" />
+        <source>Positive values show lyrics earlier. Negative values delay them.</source>
+        <translation>Nilai positif mempercepat tampilan lirik. Nilai negatif menundanya.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="26" />
+        <source>Lyrics timing offset (ms)</source>
+        <translation>Pergeseran waktu lirik (md)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="40" />
+        <source>Playback &amp; colors</source>
+        <translation>Pemutaran &amp; warna</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="45" />
-        <source>Enable dynamic colors from cover art:</source>
-        <translation>Aktifkan warna dinamis dari sampul album:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="44" />
-        <source>Tint the player with colors extracted from the album cover.</source>
-        <translation>Warnai pemutar dengan warna-warna yang diambil dari sampul album.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="29" />
-        <source>Shift lyric timing in milliseconds (positive shows lyrics earlier, negative delays them).</source>
-        <translation>Geser waktu lirik dalam milidetik (positif menampilkan lirik lebih awal, negatif menundanya).</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="30" />
-        <source>Lyrics timing offset (%1 ms):</source>
-        <translation>Offset waktu lirik (%1 ms):</translation>
+        <source>Use album colors</source>
+        <translation>Gunakan warna album</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="56" />
-        <source>Follow the player that is currently playing instead of staying on the first one.</source>
-        <translation>Ikuti pemutar yang sedang diputar alih-alih tetap pada yang pertama.</translation>
+        <source>Follow the active player</source>
+        <translation>Ikuti pemutar aktif</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="57" />
-        <source>Auto-switch to the active player:</source>
-        <translation>Ganti otomatis ke pemutar aktif:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="69" />
-        <source>Slider type:</source>
-        <translation>Jenis slider:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="68" />
-        <source>Visual style for the playback progress slider.</source>
-        <translation>Gaya tampilan untuk slider pemutaran.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="67" />
+        <source>Playback slider</source>
+        <translation>Penggeser pemutaran</translation>
     </message>
 </context>
 <context>
@@ -8480,33 +8851,43 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>NotificationPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="10" />
-        <source>Notification configurations</source>
-        <translation>Konfigurasi notifikasi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="13" />
         <source>Notification Limits</source>
         <translation>Limit notifikasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="17" />
-        <source>Maximum Notifications:</source>
-        <translation>Maximal notifikasi:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="16" />
-        <source>Maximum number of stored notifications to keep.</source>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="13" />
+        <source>Maximum number of notifications to keep.</source>
         <translation>Jumlah maksimum notifikasi yang disimpan.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="31" />
-        <source>Maximum Notification Age (Days):</source>
-        <translation>Maksimal umur notifikasi (hari):</translation>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="16" />
+        <source>History limit</source>
+        <translation>Batas riwayat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="30" />
-        <source>Auto-remove notifications older than this many days.</source>
-        <translation>Hapus secara otomatis notifikasi yang usianya lebih dari sekian hari.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="28" />
+        <source>Older notifications are removed automatically.</source>
+        <translation>Notifikasi yang lebih lama dihapus otomatis.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="31" />
+        <source>Keep history for</source>
+        <translation>Simpan riwayat selama</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="34" />
+        <source> days</source>
+        <translation> hari</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="34" />
+        <source> day</source>
+        <translation> hari</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="46" />
+        <source>Popup duration</source>
+        <translation>Durasi pop-up</translation>
     </message>
 </context>
 <context>
@@ -8661,103 +9042,88 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
     <name>OverviewPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="13" />
-        <source>Overview Configuration</source>
-        <translation>Konfigurasi Overview</translation>
+        <source>Workspace behavior</source>
+        <translation>Perilaku ruang kerja</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="16" />
-        <source>Behavior &amp; Appearance</source>
-        <translation>Perilaku &amp; Tampilan</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="18" />
+        <source>Workspace overview</source>
+        <translation>Ikhtisar ruang kerja</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="19" />
-        <source>Enable the fullscreen workspace and window overview.</source>
-        <translation>Nyalakan overview workspace dan window layar penuh.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="31" />
+        <source>Close on New Workspace</source>
+        <translation>Tutup saat Workspace Baru</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="20" />
-        <source>Enable Workspace Overview:</source>
-        <translation>Aktifkan Overview Workspace:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="40" />
+        <source>Follow Active Workspace</source>
+        <translation>Ikuti Workspace Aktif</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="33" />
-        <source>Automatically close the overview after creating and switching to a new workspace.</source>
-        <translation>Tutup overview otomatis setelah membuat dan pindah ke workspace baru.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="34" />
-        <source>Close on New Workspace:</source>
-        <translation>Tutup saat Workspace Baru:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="43" />
-        <source>Automatically move overview focus to match the currently active workspace.</source>
-        <translation>Pindahkan fokus overview secara otomatis agar sesuai dengan workspace yang sedang aktif.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="44" />
-        <source>Follow Active Workspace:</source>
-        <translation>Ikuti Workspace Aktif:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="53" />
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="49" />
         <source>Show empty workspaces in the range up to the highest active or occupied workspace.</source>
         <translation>Tampilkan workspace kosong dalam rentang hingga workspace tertinggi yang aktif atau terisi.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="54" />
-        <source>Show Empty Workspaces:</source>
-        <translation>Tampilkan Workspace Kosong:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="50" />
+        <source>Show Empty Workspaces</source>
+        <translation>Tampilkan Workspace Kosong</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="63" />
-        <source>Stream live window contents in the preview grid instead of capturing a single frame.</source>
-        <translation>Stream isi window secara live di grid preview daripada cuma ambil satu frame.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="59" />
+        <source>Stream window contents instead of showing snapshots.</source>
+        <translation>Tampilkan isi jendela secara langsung tanpa cuplikan statis.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="64" />
-        <source>Live Window Previews:</source>
-        <translation>Preview Window Live:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="60" />
+        <source>Live Window Previews</source>
+        <translation>Preview Window Live</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="73" />
-        <source>Background dimming opacity for the overview backdrop and workspace strip (0.1 to 1.0).</source>
-        <translation>Opasitas latar backdrop overview dan strip workspace (0.1 sampai 1.0).</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="71" />
+        <source>Background dimming</source>
+        <translation>Peredupan latar belakang</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="74" />
-        <source>Background Dimming Alpha:</source>
-        <translation>Alpha Dimming Latar:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="85" />
+        <source>Set to zero to disable blur.</source>
+        <translation>Atur ke nol untuk menonaktifkan efek buram.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="88" />
-        <source>Kawase blur strength applied to the overview background. Set to 0 to disable blur.</source>
-        <translation>Kekuatan blur Kawase yang diterapkan ke latar belakang ikhtisar. Atur ke 0 untuk menonaktifkan blur.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="86" />
+        <source>Blur Radius</source>
+        <translation>Radius Blur</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="89" />
-        <source>Blur Radius:</source>
-        <translation>Radius Blur:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="101" />
+        <source>%1 passes · %2% scale</source>
+        <translation>%1 tahap · skala %2%</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="103" />
-        <source>Number of downsample/upsample Kawase passes. Higher values produce a wider, smoother blur.</source>
-        <translation>Jumlah pass downsample/upsample Kawase. Nilai lebih tinggi menghasilkan blur yang lebih lebar dan halus.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="102" />
+        <source>Behavior &amp; Appearance</source>
+        <translation>Perilaku &amp; Tampilan</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="104" />
-        <source>Blur Passes:</source>
-        <translation>Pass Blur:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="105" />
+        <source>More passes produce a smoother blur.</source>
+        <translation>Lebih banyak tahap menghasilkan efek buram yang lebih halus.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="106" />
+        <source>Blur Passes</source>
+        <translation>Pass Blur</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="120" />
-        <source>Initial downsample scale for the Kawase blur (0.1 to 1.0). Lower values improve performance.</source>
-        <translation>Skala downsample awal untuk blur Kawase (0.1 hingga 1.0). Nilai lebih rendah meningkatkan performa.</translation>
+        <source>Lower values improve performance.</source>
+        <translation>Nilai lebih rendah meningkatkan kinerja.</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="121" />
-        <source>Blur Downsample Scale:</source>
-        <translation>Skala Downsample Blur:</translation>
+        <source>Blur Downsample Scale</source>
+        <translation>Skala Downsample Blur</translation>
     </message>
 </context>
 <context>
@@ -9806,69 +10172,59 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>PrivacyNodesPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="52" />
-        <source>Pipewire Privacy Nodes</source>
-        <translation>Node Privasi Pipewire</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="56" />
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="57" />
         <source>Privacy nodes</source>
         <translation>Node privasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="60" />
-        <source>Enable privacy indicator</source>
-        <translation>Aktifkan indikator privasi</translation>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="62" />
+        <source>Show privacy indicator</source>
+        <translation>Tampilkan indikator privasi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="122" />
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="73" />
+        <source>Show in Dynamic Island</source>
+        <translation>Tampilkan di Dynamic Island</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="84" />
+        <source>Show privacy icons</source>
+        <translation>Tampilkan ikon privasi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="97" />
+        <source>Blocked titles</source>
+        <translation>Judul yang diblokir</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="103" />
+        <source>No titles blocked.</source>
+        <translation>Tidak ada judul yang diblokir.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="118" />
+        <source>New title</source>
+        <translation>Judul baru</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="132" />
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="133" />
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="147" />
         <source>Value</source>
         <translation>Nilai</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="59" />
-        <source>Show a privacy list or names through Dynamic Island</source>
-        <translation>Menampilkan daftar privasi atau nama-nama melalui Dynamic Island</translation>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="161" />
+        <source>Remove</source>
+        <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="72" />
-        <source>Privacy indicator in Dynamic Island</source>
-        <translation>Indikator privasi di Dynamic Island</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="71" />
-        <source>Detect privacy indicator state through Dynamic Island</source>
-        <translation>Mendeteksi status indikator privasi melalui Dynamic Island</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="84" />
-        <source>Show icon for privacy indicator</source>
-        <translation>Tampilkan ikon untuk indikator privasi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="83" />
-        <source>Show an icon for privacy indicator in widgets or Dynamic Island</source>
-        <translation>Tampilkan ikon indikator privasi di widget atau Dynamic Island</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="96" />
-        <source>Privacy nodes block title</source>
-        <translation>Blokir judul node privasi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="148" />
-        <source>Remove title blocked</source>
-        <translation>Hapus judul yang diblokir</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="162" />
-        <source>Add title blocked</source>
-        <translation>Tambah judul yang diblokir</translation>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="176" />
+        <source>Add title</source>
+        <translation>Tambah judul</translation>
     </message>
 </context>
 <context>
@@ -11397,97 +11753,108 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>TemplatesPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="23" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="24" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="149" />
         <source>New template</source>
         <translation>Templat baru</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="77" />
-        <source>Color Templates</source>
-        <translation>Templat Warna</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="93" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="96" />
         <source>Templates</source>
         <translation>Templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="103" />
-        <source>Templates are rendered with the palette of the current wallpaper. A template named colors.conf.tmpl or colors.conf.template is rendered into colors.conf next to it.</source>
-        <translation>Templat dirender menggunakan palet wallpaper saat ini. Templat bernama colors.conf.tmpl atau colors.conf.template akan dirender menjadi colors.conf di folder yang sama.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="106" />
+        <source>Templates use the current wallpaper palette. Leave Output blank to render beside the template.</source>
+        <translation>Templat menggunakan palet wallpaper saat ini. Kosongkan Keluaran untuk menyimpan hasil di folder templat.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="111" />
-        <source>A rendered file replaces the file that is already there. A file you edited by hand is lost when the template is rendered again.</source>
-        <translation>File hasil render akan menggantikan file yang sudah ada. Perubahan yang Anda buat langsung pada file akan hilang saat templat dirender kembali.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="114" />
+        <source>Rendering replaces existing output files, including any manual edits.</source>
+        <translation>Perenderan menimpa berkas keluaran yang ada, termasuk perubahan manual.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="119" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="122" />
         <source>Template list: %1</source>
         <translation>Daftar templat: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="161" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="130" />
+        <source>No templates yet. Add a template to use wallpaper colors in other apps.</source>
+        <translation>Belum ada templat. Tambahkan templat untuk menggunakan warna wallpaper di aplikasi lain.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="150" />
+        <source>On</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="150" />
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="163" />
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="174" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="176" />
         <source>Disable template</source>
         <translation>Nonaktifkan templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="174" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="176" />
         <source>Enable template</source>
         <translation>Aktifkan templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="182" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="183" />
         <source>Delete template</source>
         <translation>Hapus templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="194" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="199" />
         <source>Template</source>
         <translation>Template</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="204" />
-        <source>Browse template file</source>
-        <translation>Telusuri berkas templat</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="214" />
-        <source>Output</source>
-        <translation>Output</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="225" />
-        <source>Post hook</source>
-        <translation>Post hook</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="195" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="200" />
         <source>Path of the template file</source>
         <translation>Path file templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="215" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="208" />
+        <source>Browse template file</source>
+        <translation>Telusuri berkas templat</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="222" />
+        <source>Output</source>
+        <translation>Output</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="223" />
         <source>Rendered into: %1</source>
         <translation>Dirender ke: %1</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="226" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="237" />
+        <source>Post hook</source>
+        <translation>Post hook</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="238" />
         <source>Command that runs after the file is written</source>
         <translation>Perintah yang dijalankan setelah file ditulis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="242" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="254" />
         <source>Add Template</source>
         <translation>Tambah Templat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="253" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="266" />
         <source>Render Now</source>
         <translation>Render Sekarang</translation>
     </message>
@@ -11676,32 +12043,27 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>VolumePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="34" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="33" />
         <source>Level Meters</source>
         <translation>Pengukur Level</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="38" />
-        <source>Volume</source>
-        <translation>Volume</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="64" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="46" />
         <source>Playback</source>
         <translation>Pemutaran</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="68" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="50" />
         <source>Output Devices</source>
         <translation>Perangkat Keluar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="72" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="54" />
         <source>Input Devices</source>
         <translation>Perangkat Masuk</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="76" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="58" />
         <source>Configuration</source>
         <translation>Konfigurasi</translation>
     </message>
@@ -11717,144 +12079,114 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WallpaperPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="33" />
-        <source>Wallpaper Engine</source>
-        <translation>Mesin Wallpaper</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="147" />
-        <source>Browse and set a new wallpaper image or video.</source>
-        <translation>Telusuri dan atur gambar atau video wallpaper baru.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="152" />
-        <source>Browse…</source>
-        <translation>Mencari...</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="41" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="42" />
         <source>Wallpaper Picker</source>
         <translation>Memilih wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="55" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="53" />
         <source>Search wallpapers…</source>
         <translation>Mencari wallpaper...</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="76" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="64" />
         <source>Static</source>
         <translation>Statis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="76" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="64" />
         <source>Video</source>
         <translation>Vidio</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Primary</source>
         <translation>Primer</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Primary Container</source>
         <translation>Wadah Primer</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Secondary</source>
         <translation>Sekunder</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Secondary Container</source>
         <translation>Wadah Sekunder</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Tertiary</source>
         <translation>Tersier</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="120" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
         <source>Tertiary Container</source>
         <translation>Wadah Tersier</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="161" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="141" />
+        <source>Browse…</source>
+        <translation>Mencari...</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="151" />
         <source>Image Sourcing</source>
         <translation>Sumber Gambar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="168" />
-        <source>Enable Wallpaper:</source>
-        <translation>Aktifkan Wallpaper:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="156" />
+        <source>Enable Wallpaper</source>
+        <translation>Aktifkan Wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="167" />
-        <source>Show wallpaper.</source>
-        <translation>Wallpaper di tampilkan.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="165" />
+        <source>Wallpaper Live Preview</source>
+        <translation>Pratinjau Wallpaper Secara Langsung</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="177" />
-        <source>Wallpaper Live Preview:</source>
-        <translation>Pratinjau Wallpaper Secara Langsung:</translation>
+        <source>Wallpaper folder</source>
+        <translation>Folder wallpaper</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="188" />
-        <source>Wallpaper Directory Path:</source>
-        <translation>Jalur Direktori Wallpaper:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="209" />
+        <source>Number of wallpapers to keep in the picker.</source>
+        <translation>Jumlah wallpaper yang disimpan di pemilih.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="187" />
-        <source>Folder scanned for available wallpapers.</source>
-        <translation>Folder telah dipindai untuk mencari wallpaper yang tersedia.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="212" />
+        <source>Carousel size</source>
+        <translation>Ukuran karusel</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="220" />
-        <source>Loaded Wallpaper Count:</source>
-        <translation>Jumlah Wallpaper Terdimuat:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="219" />
-        <source>Number of wallpapers kept in the picker carousel.</source>
-        <translation>Jumlah wallpaper yang disimpan di karousel pemilih.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="237" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="229" />
         <source>Transitions &amp; Performance</source>
         <translation>Transisi &amp; Performa</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="241" />
-        <source>Transition Animation Mode:</source>
-        <translation>Mode Animasi Transisi:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="234" />
+        <source>Transition</source>
+        <translation>Transisi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="240" />
-        <source>Animation used when switching wallpapers.</source>
-        <translation>Animasi yang ditampilkan saat mengganti wallpaper.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="290" />
+        <source>Uses fewer resources on slower devices.</source>
+        <translation>Menghemat sumber daya pada perangkat yang lebih lambat.</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="297" />
-        <source>Transition Low Performance Priority:</source>
-        <translation>Prioritas Performa Rendah Transisi:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="293" />
+        <source>Reduce transition quality</source>
+        <translation>Kurangi kualitas transisi</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="296" />
-        <source>Reduce transition quality to improve performance on low-end hardware.</source>
-        <translation>Kurangi kualitas transisi untuk meningkatkan kinerja pada perangkat keras kelas bawah.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="307" />
-        <source>Transition Duration (ms):</source>
-        <translation>Durasi Transisi (md):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="306" />
-        <source>Duration of the wallpaper switch animation in milliseconds.</source>
-        <translation>Durasi animasi pergantian wallpaper dalam milidetik.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="304" />
+        <source>Duration</source>
+        <translation>Durasi</translation>
     </message>
 </context>
 <context>
@@ -12080,84 +12412,69 @@ Hembusan kencang dapat mencabut pohon, merusak bangunan, dan membuat berkendara 
 <context>
     <name>WeatherPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="11" />
-        <source>Weather &amp; Location</source>
-        <translation>Cuaca &amp; Lokasi</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="14" />
         <source>Geographic Data</source>
         <translation>Data Geografis</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="18" />
-        <source>Latitude:</source>
-        <translation>Lintang:</translation>
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="17" />
-        <source>Latitude of your location for weather and astronomy data.</source>
-        <translation>Lintang lokasi Anda untuk data cuaca dan astronomi.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="30" />
-        <source>Longitude:</source>
-        <translation>Bujur:</translation>
+        <source>Latitude</source>
+        <translation>Lintang</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="29" />
-        <source>Longitude of your location for weather and astronomy data.</source>
-        <translation>Bujur lokasi Anda untuk data cuaca dan astronomi.</translation>
+        <source>Longitude</source>
+        <translation>Bujur</translation>
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="42" />
-        <source>Astronomy API</source>
-        <translation>API Astronomi</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="46" />
-        <source>WeatherAPI.com Key:</source>
-        <translation>Kunci WeatherAPI.com:</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="45" />
-        <source>API key from WeatherAPI.com for astronomy and forecast data.</source>
-        <translation>Kunci API dari WeatherAPI.com untuk data astronomi dan prakiraan cuaca.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="50" />
-        <source>Enter your WeatherAPI.com API key</source>
-        <translation>Masukkan kunci API WeatherAPI.com kamu</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="58" />
         <source>Sync &amp; Overview</source>
         <translation>Sinkronisasi &amp; Ikhtisar</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="62" />
-        <source>Enable Quick Summary Widget:</source>
-        <translation>Aktifkan Widget Ringkasan Cepat:</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="47" />
+        <source>Show weather in quick settings</source>
+        <translation>Tampilkan cuaca di pengaturan cepat</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="61" />
-        <source>Show a compact weather summary in quick settings.</source>
-        <translation>Tampilkan ringkasan cuaca singkat di pengaturan cepat.</translation>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="58" />
+        <source>Refresh interval (seconds)</source>
+        <translation>Interval pembaruan (detik)</translation>
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="72" />
-        <source>Weather Reload Time (s):</source>
-        <translation>Muat ulang cuaca (d):</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="71" />
-        <source>Interval for refreshing weather data, in seconds.</source>
-        <translation>Interval penyegaran data cuaca, dalam detik.</translation>
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="80" />
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="66" />
         <source>(%1 min)</source>
         <translation>(%1 menit)</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="86" />
+        <source>Configured</source>
+        <translation>Sudah diatur</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="86" />
+        <source>No key</source>
+        <translation>Belum ada kunci</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="87" />
+        <source>Astronomy API</source>
+        <translation>API Astronomi</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="90" />
+        <source>API key from WeatherAPI.com for astronomy and forecast data.</source>
+        <translation>Kunci API dari WeatherAPI.com untuk data astronomi dan prakiraan cuaca.</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="91" />
+        <source>WeatherAPI.com Key</source>
+        <translation>Kunci WeatherAPI.com</translation>
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="96" />
+        <source>Enter your WeatherAPI.com API key</source>
+        <translation>Masukkan kunci API WeatherAPI.com kamu</translation>
     </message>
 </context>
 <context>

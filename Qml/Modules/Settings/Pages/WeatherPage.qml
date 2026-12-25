@@ -9,17 +9,16 @@ import qs.Services.Theme
 import "../Components"
 
 SettingsPageBase {
-    pageTitle: qsTr("Weather & Location")
 
     SettingsCard {
         title: qsTr("Geographic Data")
 
         SettingRow {
-            description: qsTr("Latitude of your location for weather and astronomy data.")
-            label: qsTr("Latitude:")
+            label: qsTr("Latitude")
 
             MaterialTextField {
-                Layout.preferredWidth: 250
+                compact: true
+                Layout.preferredWidth: 140
                 placeholderText: "e.g., -6.200000"
                 text: Configs.weather.latitude
                 onTextChanged: Configs.weather.latitude = text
@@ -27,11 +26,11 @@ SettingsPageBase {
         }
 
         SettingRow {
-            description: qsTr("Longitude of your location for weather and astronomy data.")
-            label: qsTr("Longitude:")
+            label: qsTr("Longitude")
 
             MaterialTextField {
-                Layout.preferredWidth: 250
+                compact: true
+                Layout.preferredWidth: 140
                 placeholderText: "e.g., 106.816666"
                 text: Configs.weather.longitude
                 onTextChanged: Configs.weather.longitude = text
@@ -40,37 +39,23 @@ SettingsPageBase {
     }
 
     SettingsCard {
-        title: qsTr("Astronomy API")
-
-        SettingRow {
-            description: qsTr("API key from WeatherAPI.com for astronomy and forecast data.")
-            label: qsTr("WeatherAPI.com Key:")
-
-            MaterialTextField {
-                Layout.preferredWidth: 300
-                placeholderText: qsTr("Enter your WeatherAPI.com API key")
-                text: Configs.weather.astronomyApiKey
-                onTextChanged: Configs.weather.astronomyApiKey = text
-            }
-        }
-    }
-
-    SettingsCard {
         title: qsTr("Sync & Overview")
 
         SettingRow {
-            description: qsTr("Show a compact weather summary in quick settings.")
-            label: qsTr("Enable Quick Summary Widget:")
+            searchKey: "Enable Quick Summary Widget"
+            searchKeywords: ["Enable Quick Summary Widget"]
+            label: qsTr("Show weather in quick settings")
 
-            StyledSwitch {
+            SettingsSwitch {
                 checked: Configs.weather.enableQuickSummary
                 onCheckedChanged: Configs.weather.enableQuickSummary = checked
             }
         }
 
         SettingRow {
-            description: qsTr("Interval for refreshing weather data, in seconds.")
-            label: qsTr("Weather Reload Time (s):")
+            searchKey: "Weather Reload Time (s)"
+            searchKeywords: ["Weather Reload Time (s)"]
+            label: qsTr("Refresh interval (seconds)")
 
             StyledText {
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
@@ -83,7 +68,8 @@ SettingsPageBase {
             }
 
             MaterialTextField {
-                Layout.preferredWidth: 200
+                compact: true
+                Layout.preferredWidth: 100
                 text: (Configs.weather.reloadTime / 1000).toString()
                 onTextChanged: {
                     var parsed = parseInt(text);
@@ -91,6 +77,26 @@ SettingsPageBase {
                         Configs.weather.reloadTime = parsed * 1000;
                     }
                 }
+            }
+        }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: Configs.weather.astronomyApiKey ? qsTr("Configured") : qsTr("No key")
+        title: qsTr("Astronomy API")
+
+        SettingRow {
+            description: qsTr("API key from WeatherAPI.com for astronomy and forecast data.")
+            label: qsTr("WeatherAPI.com Key")
+
+            MaterialTextField {
+                compact: true
+                Layout.preferredWidth: 280
+                placeholderText: qsTr("Enter your WeatherAPI.com API key")
+                echoMode: TextInput.Password
+                text: Configs.weather.astronomyApiKey
+                onTextChanged: Configs.weather.astronomyApiKey = text
             }
         }
     }

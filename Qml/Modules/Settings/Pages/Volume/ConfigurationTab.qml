@@ -17,7 +17,7 @@ ColumnLayout {
     readonly property var cards: AudioProfilesWatcher.cards
     readonly property int count: cards ? cards.count : 0
 
-    spacing: Appearance.spacing.larger
+    spacing: Appearance.spacing.normal
 
     SettingsCard {
         title: qsTr("Level Meters")
@@ -26,9 +26,7 @@ ColumnLayout {
             description: qsTr("Track live input and output levels. Turn this off if PipeWire reports missing channels for your devices.")
             label: qsTr("Show Audio Level Meters:")
 
-            StyledSwitch {
-                Layout.preferredHeight: 32
-                Layout.preferredWidth: 52
+            SettingsSwitch {
                 checked: Configs.audio.showPeakLevels
                 onToggled: Configs.audio.showPeakLevels = checked
             }
@@ -55,6 +53,8 @@ ColumnLayout {
 
             AudioProfilesControl {
                 Layout.fillWidth: true
+                Layout.maximumWidth: 360
+                compact: true
                 card: cardDelegate.card
             }
         }

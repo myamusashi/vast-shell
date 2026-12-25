@@ -15,7 +15,7 @@ Item {
     property alias         label: label.text
     property string        searchKey: ""
     property list<string>  searchKeywords: []
-    property alias         spacing: rowLayout.spacing
+    property alias         spacing: rowLayout.columnSpacing
 
     function               flash(): void {
         flashLoader.active = false;
@@ -66,11 +66,13 @@ Item {
         }
     }
 
-    RowLayout {
+    GridLayout {
         id: rowLayout
 
         anchors.fill: parent
-        spacing: Appearance.spacing.normal
+        columnSpacing: Appearance.spacing.normal
+        columns: root.width >= controlContainer.implicitWidth + columnSpacing + 12 * Appearance.fonts.size.normal ? 2 : 1
+        rowSpacing: Appearance.spacing.small
 
         ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
@@ -82,7 +84,7 @@ Item {
 
                 Layout.fillWidth: true
                 color: ColorsService.m3Colors.m3OnSurface
-                font.pixelSize: Appearance.fonts.size.large
+                font.pixelSize: Appearance.fonts.size.normal
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
             }
@@ -91,7 +93,7 @@ Item {
                 id: description
 
                 Layout.fillWidth: true
-                color: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.5)
+                color: ColorsService.m3Colors.m3OnSurfaceVariant
                 font.pixelSize: Appearance.fonts.size.small
                 horizontalAlignment: Text.AlignLeft
                 visible: text !== ""
@@ -103,6 +105,7 @@ Item {
             id: controlContainer
 
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+            Layout.fillWidth: false
             spacing: Appearance.spacing.small
         }
     }

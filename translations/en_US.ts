@@ -4,98 +4,93 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="43" />
-        <source>Vast Shell (i don't have a icons)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="50" />
-        <source>A customizable desktop shell</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="56" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="25" />
         <source>Version %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="61" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="26" />
+        <source>A customizable desktop shell</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="31" />
         <source>System Information</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="66" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="36" />
         <source>Operating System</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="70" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="40" />
         <source>Kernel</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="74" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="44" />
         <source>Architecture</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="78" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="48" />
         <source>Processor</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="82" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="52" />
         <source>Displays</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="86" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="56" />
         <source>Maintainer</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="90" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="60" />
         <source>Latest update</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="91" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="61" />
         <source>v%1 · commit %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="114" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="85" />
         <source>Unknown</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="122" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="93" />
         <source>RAM &amp; Storage</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="131" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="102" />
         <source>RAM: %1 / %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="154" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="125" />
         <source>Storage: %1 / %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="176" />
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="184" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="147" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="155" />
         <source>Battery</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="180" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="151" />
         <source>Charge</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="184" />
+        <location filename="../Qml/Modules/Settings/Pages/AboutPage.qml" line="155" />
         <source>%1% · %2</source>
         <translation type="unfinished" />
     </message>
@@ -116,202 +111,177 @@
 <context>
     <name>AppearancePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="56" />
-        <source>Appearance &amp; Theming</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="60" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="22" />
         <source>Color System</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="67" />
-        <source>Dark Mode:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="25" />
+        <source>Auto follows the brightness of your wallpaper.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="66" />
-        <source>Use a dark color palette for the entire shell.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="26" />
+        <source>Color Mode</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="77" />
-        <source>Use Static Colors:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="36" />
+        <source>Dark</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="76" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="40" />
+        <source>Light</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="44" />
+        <source>Auto</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="61" />
+        <source>Infuse dark and light surfaces with the wallpaper's primary color.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="62" />
+        <source>Tinted Surfaces</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="71" />
         <source>Load colors from a custom JSON file and override the generated palette.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="88" />
-        <source>Static Colors Path:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="72" />
+        <source>Use Static Colors</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="87" />
-        <source>File path to the custom colors JSON when static colors are enabled.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="84" />
+        <source>Color file</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="119" />
-        <source>Material Scheme:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="115" />
+        <source>Material Scheme</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="118" />
-        <source>Material You color scheme variant for palette generation.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="137" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="134" />
         <source>Typography System</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="144" />
-        <source>Sans Serif Font:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="137" />
+        <source>Sans Serif Font</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="143" />
-        <source>Primary font for UI text and labels.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="147" />
+        <source>Monospace Font</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="155" />
-        <source>Monospace Font:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="157" />
+        <source>Nerd Font</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="154" />
-        <source>Font for code and monospaced text.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="169" />
+        <source>Text size</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="166" />
-        <source>Nerd Font:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="165" />
-        <source>Nerd font used for icon or font text.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="177" />
-        <source>Font Size Scale:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="176" />
-        <source>Global multiplier for all font sizes.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="199" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="189" />
         <source>Icons</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="202" />
-        <source>Icon font used across the shell. Both sets ship with the shell; only the selected one is loaded.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="192" />
+        <source>Icon Set</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="203" />
-        <source>Icon Set:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="216" />
+        <source>Reload icon fonts</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="236" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source>Rendering with "%1"%2%3.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="236" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> (registered)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="236" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> (system font)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="236" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="227" />
         <source> Font file not found.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="264" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="257" />
+        <source>%1 px corners · %2 px spacing</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="258" />
         <source>Shapes &amp; Layout</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="271" />
-        <source>UI Corner Roundness (Normal):</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="263" />
+        <source>Corner radius</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="270" />
-        <source>Corner radius.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="278" />
+        <source>Spacing</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="285" />
-        <source>Element Spacing (Normal):</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="293" />
+        <source>Padding</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="284" />
-        <source>Default spacing between UI elements.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="308" />
+        <source>Margin</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="299" />
-        <source>Padding (Normal):</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="298" />
-        <source>Inner padding.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="313" />
-        <source>Margin (Normal):</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="312" />
-        <source>Outer margin.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="328" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="324" />
         <source>Motion &amp; Animation</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="332" />
-        <source>Animation Durations Scale:</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="327" />
+        <source>Higher values slow down animations.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="331" />
-        <source>Multiplier for all animation durations. Higher is slower.</source>
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="330" />
+        <source>Animation duration</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="392" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="383" />
         <source>Search font...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="463" />
+        <location filename="../Qml/Modules/Settings/Pages/AppearancePage.qml" line="455" />
         <source>System default</source>
         <translation type="unfinished" />
     </message>
@@ -451,57 +421,47 @@
     <name>BarPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="10" />
-        <source>Top Bar Configuration</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="13" />
         <source>Layout &amp; Behavior</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="17" />
-        <source>Always Open Bar:</source>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="15" />
+        <source>Always show the bar</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="16" />
-        <source>Keep the top bar visible.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="24" />
+        <source>Move the pointer to the top edge to show the bar.</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="27" />
-        <source>Compact Navigation Bar:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="26" />
-        <source>Use a condensed layout.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="37" />
-        <source>Bar Height:</source>
+        <source>Auto-hide the bar</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="36" />
-        <source>Height of the top bar in pixels.</source>
+        <source>Center the bar controls and drawers in a notch.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="51" />
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="39" />
+        <source>Compact notch</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="48" />
+        <source>Bar Height</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="62" />
         <source>Workspace Display</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="55" />
-        <source>Number of Visible Workspaces:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="54" />
-        <source>How many workspace indicators are shown on the bar.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BarPage.qml" line="67" />
+        <source>Visible workspaces</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -675,105 +635,390 @@
 <context>
     <name>BluetoothPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="19" />
-        <source>Bluetooth</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="22" />
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="102" />
-        <source>Adapter</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="28" />
-        <source>No Bluetooth adapter found. Ensure Bluetooth hardware is present and BlueZ is running.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="31" />
+        <source>Always (no timeout)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="35" />
-        <source>Enable Bluetooth:</source>
+        <source>1 minute</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="34" />
-        <source>Turn the Bluetooth adapter on or off.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="39" />
+        <source>3 minutes</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="49" />
-        <source>Discoverable:</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="43" />
+        <source>5 minutes</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="48" />
-        <source>Allow nearby devices to discover this machine.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="47" />
+        <source>10 minutes</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="62" />
-        <source>Pairable:</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="87" />
+        <source>Forget "%1"? You will need to pair it again before reconnecting.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="61" />
-        <source>Allow nearby devices to request pairing.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="88" />
+        <source>Cancel</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="77" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="89" />
+        <source>Forget</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="90" />
+        <source>Forget Bluetooth Device?</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="106" />
+        <source>Adapter</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="117" />
+        <source>No Bluetooth adapter found. Ensure Bluetooth hardware is present and BlueZ is running.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="126" />
         <source>Adapter is blocked by rfkill. Unblock it with: rfkill unblock bluetooth</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="85" />
-        <source>Enabling…</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="134" />
+        <source>Enabling Bluetooth…</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="92" />
-        <source>Disabling…</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="134" />
+        <source>Disabling Bluetooth…</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="101" />
-        <source>Local Bluetooth adapter.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="140" />
+        <source>Enable Bluetooth</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="124" />
-        <source>Address</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="151" />
+        <source>Choose which Bluetooth controller to manage.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="123" />
-        <source>Bluetooth device address.</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="152" />
+        <source>Bluetooth adapter</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="139" />
-        <source>Paired devices</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="174" />
+        <source>Adapter details</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="150" />
-        <source>No paired devices</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="178" />
+        <source>Broadcast name shown to nearby Bluetooth devices.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="177" />
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="194" />
-        <source>Available devices</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="179" />
+        <source>Device name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="191" />
+        <source>System default</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="203" />
+        <source>Apply adapter name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="213" />
+        <source>Reset to system default</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="221" />
-        <source>No devices found — turn on scanning to discover nearby devices.</source>
+        <source>Allow nearby devices to discover this machine.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="230" />
-        <source>Searching for devices…</source>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="222" />
+        <source>Discoverable</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="233" />
+        <source>Automatically turn off discoverability after this duration.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="234" />
+        <source>Discoverable timeout</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="253" />
+        <source>Allow nearby devices to request pairing.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="254" />
+        <source>Pairable</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="265" />
+        <source>Automatically disable incoming pairing after this duration.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="266" />
+        <source>Pairable timeout</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="293" />
+        <source>Hardware information</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="304" />
+        <source>Refresh adapter details</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="312" />
+        <source>Adapter ID</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="317" />
+        <source>Hardware address</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="322" />
+        <source>System name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="327" />
+        <source>Pairing agent</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="328" />
+        <source>Active (KeyboardDisplay)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="328" />
+        <source>Inactive</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="332" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="532" />
+        <source>Address type</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="338" />
+        <source>D-Bus path</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="346" />
+        <source>Paired devices</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="357" />
+        <source>Filter Bluetooth devices by name or address…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="368" />
+        <source>Clear filter</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="384" />
+        <source>No paired devices match "%1".</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="384" />
+        <source>No paired devices</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="453" />
+        <source>Device options &amp; details</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="462" />
+        <source>Rename</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="469" />
+        <source>Allow this device to reconnect automatically without authorization prompts.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="470" />
+        <source>Trusted</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="479" />
+        <source>Allow this Bluetooth device to wake the computer from suspend.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="480" />
+        <source>Wake from suspend</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="489" />
+        <source>Reject incoming and outgoing connections for this device.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="490" />
+        <source>Block device</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="506" />
+        <source>MAC address</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="511" />
+        <source>Hardware name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="516" />
+        <source>Bonded</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="517" />
+        <source>Yes</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="517" />
+        <source>No</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="521" />
+        <source>Battery</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="522" />
+        <source>Not reported</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="526" />
+        <source>Signal (RSSI)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="527" />
+        <source>%1 (%2 dBm)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="540" />
+        <source>Supported profiles</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="543" />
+        <source>None reported</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="558" />
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="575" />
+        <source>Available devices</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="575" />
+        <source>Available devices · %1s</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="584" />
+        <source>Show unnamed (%1)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="584" />
+        <source>Hide unnamed</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="597" />
+        <source>Stop scan</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="597" />
+        <source>Scan</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="614" />
+        <source>No available devices match "%1".</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="616" />
+        <source>Searching for nearby devices…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="618" />
+        <source>No named devices found (%1 unnamed hidden). Click "Show unnamed" or scan again.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="619" />
+        <source>No devices found — click Scan to discover nearby devices.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="650" />
+        <source>Blocked devices</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/BluetoothPage.qml" line="662" />
+        <source>No blocked devices match "%1".</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -923,93 +1168,166 @@
 <context>
     <name>CaptureScreenVideoPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="12" />
-        <source>Screen Recorder</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="46" />
+        <source>At least one OCR language must remain enabled.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="15" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="46" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="248" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="252" />
+        <source>OCR</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="55" />
         <source>Recording</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="22" />
-        <source>Frame Rate</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="21" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="58" />
         <source>Target frames per second for screen recordings.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="54" />
-        <source>Bitrate</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="59" />
+        <source>Frame Rate</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="53" />
-        <source>Bitrate limit for recordings. Higher values give sharper video but larger files.</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="91" />
+        <source>Higher quality produces larger files.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="90" />
-        <source>Video Codec</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="92" />
+        <source>Quality</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="89" />
-        <source>Encoder for the video stream.</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="102" />
+        <source>Medium</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="134" />
-        <source>Audio Codec</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="106" />
+        <source>High</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="133" />
-        <source>Encoder for the audio stream.</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="110" />
+        <source>Very High</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="174" />
-        <source>Power Mode</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="114" />
+        <source>Ultra</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="173" />
-        <source>Power profile for recording. Low saves battery, Normal favors quality.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="183" />
-        <source>Auto</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="187" />
-        <source>Low</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="191" />
-        <source>Normal</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="207" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="128" />
         <source>Show Cursor</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="206" />
-        <source>Include the mouse cursor in the recording.</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="140" />
+        <source>Allow the GPU to enter a lower power state while recording (AMD only).</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="219" />
-        <source>Replay Buffer</source>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="141" />
+        <source>Low Power Mode</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="155" />
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="155" />
+        <source>Auto</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="156" />
+        <source>Codecs</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="159" />
+        <source>Video Codec</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="203" />
+        <source>Audio Codec</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="243" />
+        <source>OCR (Text Recognition)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="248" />
+        <source>Failed to download %1: %2</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="252" />
+        <source>Installed OCR language pack: %1</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="259" />
+        <source>Active: %1 • Downloaded packs are stored in %2</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="260" />
+        <source>Recognition Languages</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="268" />
+        <source>Rescan installed languages</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="292" />
+        <source>Downloading… %1%</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="292" />
+        <source>Downloading…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="295" />
+        <source>%1 • Bundled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="297" />
+        <source>%1 • Downloaded</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="298" />
+        <source>%1 • Not installed</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="308" />
+        <source>Remove downloaded language pack</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="319" />
+        <source>Cancel download</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/CaptureScreenVideoPage.qml" line="330" />
+        <source>Download language pack</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -1121,114 +1439,78 @@
 <context>
     <name>ClipboardPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="10" />
-        <source>Clipboard configurations</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="13" />
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="12" />
         <source>General Settings</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="20" />
-        <source>Enable Clipboard:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="49" />
-        <source>Keep the clipboard window open after copying an entry (default: false)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="60" />
-        <source>Width of the clipboard in pixels (default: 300)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="61" />
-        <source>Width:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="74" />
-        <source>Height of the clipboard in pixels (default: 700)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="75" />
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="104" />
-        <source>Height:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="88" />
-        <source>List of clipboard entries in one page (default: 15)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="89" />
-        <source>List entries:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="103" />
-        <source>The maximum of entries to saving clipboard (default: 300)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="119" />
-        <source>Preview Settings</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="123" />
-        <source>Show a notice at the bottom when preview text is truncated (default: true)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="124" />
-        <source>Show Truncated Notice:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="19" />
-        <source>Turn on clipboard manager.</source>
+        <source>Clipboard history</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="30" />
-        <source>Enable Previews:</source>
+        <source>Show previews</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="29" />
-        <source>Show thumbnail previews in the clipboard.</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="41" />
+        <source>Vim navigation</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="39" />
-        <source>Use Vim-style navigation inside the clipboard manager (default: true)</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="52" />
+        <source>Stay open after copying</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="40" />
-        <source>Enable Vim Keybinds:</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="64" />
+        <source>Entries per page</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="50" />
-        <source>Keep Clipboard Open After Copy:</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="81" />
+        <source>History limit</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="136" />
-        <source>Width of the clipboard preview in pixels (default: 300)</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="97" />
+        <source>Window size</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="137" />
-        <source>Preview Width:</source>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="100" />
+        <source>Width</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="113" />
+        <source>Height</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="128" />
+        <source>Previews off</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="129" />
+        <source>Preview Settings</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="133" />
+        <source>Show a notice when preview text is cut short.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="134" />
+        <source>Show Truncated Notice</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/ClipboardPage.qml" line="147" />
+        <source>Preview Width</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -1822,42 +2104,37 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
     <name>DockPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="10" />
-        <source>Dock Configuration</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="13" />
         <source>Layout &amp; Behavior</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="16" />
-        <source>Show the dock at the bottom center of the focused monitor. Pinned applications sit on the left, the active workspace windows in the middle, and the launcher toggle on the right. Pin or unpin applications from the launcher with the pin button on each row, or right click a pinned dock icon.</source>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="13" />
+        <source>Right-click a pinned app to unpin it.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="17" />
-        <source>Enable Dock:</source>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="16" />
+        <source>Show dock</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="25" />
+        <source>Include windows from other workspaces.</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="26" />
-        <source>Height of the dock in pixels.</source>
+        <source>Show All Workspaces</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="27" />
-        <source>Dock Height:</source>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="35" />
+        <source>Dock Height</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="40" />
-        <source>Size of every dock icon slot in pixels.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="41" />
-        <source>Icon Size:</source>
+        <location filename="../Qml/Modules/Settings/Pages/DockPage.qml" line="48" />
+        <source>Icon Size</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -2273,143 +2550,158 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>GeneralPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="34" />
-        <source>General Settings</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="37" />
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="35" />
         <source>Window &amp; Focus</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="38" />
+        <source>Overridden while %1 is set as the primary monitor in Hyprland Monitors.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="38" />
+        <source>Move drawers to the display under the pointer.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="41" />
-        <source>Follow Focus Monitor:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="60" />
-        <source>OSD Timer:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="61" />
-        <source>How long does the OSD stay on screen</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="87" />
-        <source>Enable Transparent Mode:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="97" />
-        <source>Transparency Alpha:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="148" />
-        <source>How much radius blur for album cover:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="74" />
-        <source>Enable Outer Border:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="51" />
-        <source>Show Holidays in Calendar:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="40" />
-        <source>Automatically switch the active drawers to the monitor where cursor in.</source>
+        <source>Follow the pointer</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="50" />
-        <source>Display public holidays inside the calendar widget (NOTE: not every country).</source>
+        <source>Availability depends on your country.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="73" />
-        <source>Draw an outer border around shell.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="53" />
+        <source>Show calendar holidays</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="86" />
-        <source>Enable translucent shell.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="62" />
+        <source>OSD Timer</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="96" />
-        <source>Lower is more transparent.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="63" />
+        <source>How long on-screen indicators stay visible, in milliseconds.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="161" />
-        <source>Charging indicator spreads on the screen edge:</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="77" />
+        <source>Window effects</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="160" />
-        <source>Thickness of the glowing edge indicator when charging detected.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="82" />
+        <source>Window border</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="175" />
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="91" />
+        <source>Make the shell translucent.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="92" />
+        <source>Enable Transparent Mode</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="103" />
+        <source>Opacity</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="120" />
+        <source>Album cover blur</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="134" />
+        <source>On · %1 px</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="134" />
+        <source>Off</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="135" />
+        <source>Screen Border Shadow</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="140" />
+        <source>Show shadows</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="149" />
+        <source>Shadow Blur</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="163" />
+        <source>Shadow Opacity</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="178" />
+        <source>Higher values give shadows a sharper edge.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="179" />
+        <source>Shadow Solidity</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="197" />
         <source>Default Applications</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="184" />
-        <source>Terminal:</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="202" />
+        <source>Terminal</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="183" />
-        <source>Default terminal emulator for opening shell commands.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="192" />
-        <source>File Explorer:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="191" />
-        <source>Default file manager for opening folders.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="200" />
-        <source>Image Viewer:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="199" />
-        <source>Default app for viewing images.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="208" />
-        <source>Video Viewer:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="207" />
-        <source>Default app for playing videos.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="209" />
+        <source>File Explorer</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="216" />
-        <source>Audio Settings:</source>
+        <source>Image Viewer</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="215" />
-        <source>Default app for audio and sound configuration.</source>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="223" />
+        <source>Video Viewer</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="230" />
+        <source>Warn at %1%</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="231" />
+        <source>Battery</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="234" />
+        <source>Notify me when the battery reaches this level.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/GeneralPage.qml" line="237" />
+        <source>Low battery warning</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4685,33 +4977,18 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>GreeterPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="22" />
-        <source>Greeter</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="26" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="24" />
         <source>Greeter Wallpaper</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="30" />
-        <source>Wallpaper type:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="29" />
-        <source>Choose between video or static image for the login manager.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="54" />
-        <source>Upload wallpaper:</source>
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="27" />
+        <source>Wallpaper type</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="53" />
-        <source>Select and upload a new greeter wallpaper file.</source>
+        <source>Upload wallpaper</source>
         <translation type="unfinished" />
     </message>
     <message>
@@ -4720,22 +4997,17 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="67" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="70" />
         <source>Upload video</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="89" />
-        <source>Preview:</source>
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="93" />
+        <source>Preview</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="88" />
-        <source>Live preview of the current greeter wallpaper.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="125" />
+        <location filename="../Qml/Modules/Settings/Pages/GreeterPage.qml" line="133" />
         <source>Preview not available yet</source>
         <translation type="unfinished" />
     </message>
@@ -4904,57 +5176,72 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>IdlePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="56" />
-        <source>Idle</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="60" />
         <source>Idle Management</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="64" />
-        <source>Enable Idle Detection:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="63" />
-        <source>Enable automatic actions after periods of inactivity.</source>
+        <source>Run actions after a period of inactivity.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="74" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="66" />
+        <source>Idle detection</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="78" />
         <source>Timeouts</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="114" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="88" />
+        <source>No timeouts yet. Add a timeout to run a command when idle.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="103" />
+        <source>After %1 s</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="113" />
         <source>Timeout (seconds):</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="150" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="141" />
         <source>Command on Timeout:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="178" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="149" />
+        <source>Command that runs when the timeout is reached</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="162" />
         <source>Command on Resume:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="205" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="170" />
+        <source>Command that runs when the session resumes</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="186" />
         <source>Apply</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="211" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="192" />
         <source>Remove</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="225" />
+        <location filename="../Qml/Modules/Settings/Pages/IdlePage.qml" line="208" />
         <source>Add Timeout</source>
         <translation type="unfinished" />
     </message>
@@ -4975,186 +5262,419 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>InternetPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="54" />
-        <source>Network &amp; Internet</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="81" />
+        <source>Forget "%1"? You will need to re-enter its password to connect again.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="73" />
-        <source>Hotspot</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="82" />
+        <source>Cancel</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="89" />
-        <source>Enable hotspot &amp; sharing internet:</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="83" />
+        <source>Forget</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="88" />
-        <source>Toggle Wi-Fi hotspot and internet sharing.</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="84" />
+        <source>Forget Wi-Fi Network?</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="104" />
-        <source>User hotspot:</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="91" />
+        <source>Forgot "%1".</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="103" />
-        <source>SSID broadcast name for the hotspot.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="109" />
-        <source>Default: MyHotspot</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="117" />
-        <source>Password hotspot:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="116" />
-        <source>Password required.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="123" />
-        <source>Default: password123</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="132" />
-        <source>Hotspot interface:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="131" />
-        <source>Network interface used for hotspot sharing.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="137" />
-        <source>Default: %1</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="137" />
-        <source>none detected</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="144" />
-        <source>Bandwidth:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="143" />
-        <source>Wi-Fi band for the hotspot.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="169" />
-        <source>Apply &amp;&amp; Restart</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="52" />
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="91" />
         <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="185" />
         <source>Wi-Fi</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="189" />
-        <source>Enable Wi-Fi:</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="119" />
+        <source>Connectivity</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="188" />
-        <source>Turn Wi-Fi scanning and connections.</source>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="131" />
+        <source>This network requires browser authentication before internet access is granted.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="133" />
+        <source>Connected to local network, but unable to reach the internet.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="135" />
+        <source>No active internet route detected.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="137" />
+        <source>Active Wi-Fi: %1</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="139" />
+        <source>Active wired connection on %1</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="140" />
+        <source>NetworkManager connectivity status.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="149" />
+        <source>Sign in</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="163" />
+        <source>Check connectivity</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="170" />
+        <source>Periodically probe internet reachability and detect captive portals.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="171" />
+        <source>Connectivity checking</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="191" />
+        <source>NetworkManager backend is unavailable.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="200" />
+        <source>No Wi-Fi adapter found. Check that wireless hardware is present and drivers are loaded.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="209" />
+        <source>Wi-Fi is disabled by hardware switch or rfkill. Unblock it with: rfkill unblock wifi</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="218" />
+        <source>Adapter %1 is currently unmanaged by NetworkManager.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="227" />
+        <source>Adapter %1 is currently in Access Point (Hotspot) mode. Stop Hotspot below to connect to Wi-Fi networks.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="233" />
+        <source>Enable Wi-Fi</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="243" />
+        <source>Choose which wireless interface to manage.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="244" />
+        <source>Wi-Fi adapter</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="262" />
+        <source>Automatically reconnect this adapter to known networks.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="263" />
+        <source>Autoconnect</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="280" />
+        <source>Active connection details</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="280" />
+        <source>Adapter details</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="292" />
+        <source>Refresh connection details</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="302" />
+        <source>Interface</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="307" />
+        <source>Hardware address</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="312" />
+        <source>Band &amp; channel</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="313" />
+        <source>%1 · Ch %2 (%3 MHz)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="318" />
+        <source>Link speed</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="319" />
+        <source>%1 Mbps</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="324" />
+        <source>IPv4 address</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="330" />
+        <source>IPv4 gateway</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="336" />
+        <source>IPv6 address</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="342" />
+        <source>DNS servers</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="351" />
+        <source>BSSID</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="357" />
+        <source>Downloaded today</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="377" />
+        <source>Filter Wi-Fi networks…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="388" />
+        <source>Clear filter</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="399" />
+        <source>Join Hidden</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="411" />
+        <source>Rescan Wi-Fi networks</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="422" />
+        <source>Turn on Wi-Fi to view and connect to nearby networks.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="435" />
+        <source>No networks match "%1".</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="436" />
+        <source>Scanning for Wi-Fi networks…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="436" />
+        <source>No Wi-Fi networks found.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="466" />
+        <source>Saved networks</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="505" />
+        <source>Available networks</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="545" />
+        <source>Off</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="546" />
+        <source>Hotspot</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="566" />
+        <source>Starting a hotspot on %1 will disconnect your current Wi-Fi connection.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="574" />
+        <source>Share this connection</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="585" />
+        <source>Hotspot name (SSID)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="592" />
+        <source>Default: Quickshell</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="599" />
+        <source>Hotspot password</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="607" />
+        <source>Default: password123</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="615" />
+        <source>Hotspot interface</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="622" />
+        <source>Default: %1</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="622" />
+        <source>none detected</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="628" />
+        <source>Wi-Fi band</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="657" />
+        <source>Apply &amp;&amp; Restart</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/InternetPage.qml" line="657" />
+        <source>Start Hotspot</source>
         <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>KDEConnectPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="19" />
-        <source>KDE Connect</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="22" />
-        <source>Device Discovery</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="26" />
-        <source>Enable Polling:</source>
+        <source>%1 paired · %2 available</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="25" />
-        <source>Periodically poll for KDE Connect devices on the network.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="36" />
-        <source>Poll Interval (s):</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="35" />
-        <source>How often to scan for devices, in seconds.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="51" />
-        <source>Local Device</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="55" />
-        <source>Device ID:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="54" />
-        <source>Unique identifier of this device.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="62" />
-        <source>Not detected</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="68" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="31" />
         <source>Paired Devices</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="77" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="40" />
         <source>No devices paired</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="89" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="52" />
         <source>Transfer</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="101" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="65" />
         <source>Available Devices</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="110" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="74" />
         <source>No devices available</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="122" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="86" />
         <source>Pair</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="96" />
+        <source>Every %1 s</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="96" />
+        <source>Off</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="97" />
+        <source>Device Discovery</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="102" />
+        <source>Scan for devices</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="113" />
+        <source>Scan interval (seconds)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="130" />
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="142" />
+        <source>Not detected</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="131" />
+        <source>Local Device</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="134" />
+        <source>Unique identifier of this device.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/KDEConnectPage.qml" line="135" />
+        <source>Device ID</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -5174,23 +5694,13 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>LanguagePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="10" />
-        <source>System Language</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="13" />
         <source>Locale Preference</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="17" />
-        <source>Current Language:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LanguagePage.qml" line="16" />
-        <source>Locale code used for translations.</source>
+        <source>Current Language</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -5409,38 +5919,53 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>LockscreenPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="19" />
-        <source>Lockscreen</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="22" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="28" />
         <source>Preview</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="45" />
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="56" />
         <source>Source</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="59" />
-        <source>Window Privacy</source>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="85" />
+        <source>Kawase Blur</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="62" />
-        <source>Render windows on each monitor's active workspace blurred behind the lock screen.</source>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="99" />
+        <source>Background &amp; Blur</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="63" />
-        <source>Blur windows on lock:</source>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="102" />
+        <source>Set to zero to disable blur.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="74" />
-        <source>Blur radius:</source>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="103" />
+        <source>Blur radius</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="116" />
+        <source>More passes produce a smoother blur.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="117" />
+        <source>Blur passes</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="131" />
+        <source>Play live video wallpapers on the lockscreen instead of blurring the static thumbnail.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/LockscreenPage.qml" line="132" />
+        <source>Play video wallpaper</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -5448,52 +5973,42 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
     <name>MediaPlayerPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="11" />
-        <source>Media Player</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="14" />
         <source>Player Preferences</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="18" />
-        <source>Enable lyrics in media player:</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="16" />
+        <source>Show synchronized lyrics</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="17" />
-        <source>Fetch and display synchronized lyrics when available.</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="25" />
+        <source>Positive values show lyrics earlier. Negative values delay them.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="30" />
-        <source>Enable dynamic colors from cover art:</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="26" />
+        <source>Lyrics timing offset (ms)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="29" />
-        <source>Tint the player with colors extracted from the album cover.</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="40" />
+        <source>Playback &amp; colors</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="41" />
-        <source>Follow the player that is currently playing instead of staying on the first one.</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="45" />
+        <source>Use album colors</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="42" />
-        <source>Auto-switch to the active player:</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="56" />
+        <source>Follow the active player</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="54" />
-        <source>Slider type:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="53" />
-        <source>Visual style for the playback progress slider.</source>
+        <location filename="../Qml/Modules/Settings/Pages/MediaPlayerPage.qml" line="67" />
+        <source>Playback slider</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -5882,32 +6397,42 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
     <name>NotificationPage</name>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="10" />
-        <source>Notification configurations</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="13" />
         <source>Notification Limits</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="17" />
-        <source>Maximum Notifications:</source>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="13" />
+        <source>Maximum number of notifications to keep.</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="16" />
-        <source>Maximum number of stored notifications to keep.</source>
+        <source>History limit</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="28" />
+        <source>Older notifications are removed automatically.</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="31" />
-        <source>Maximum Notification Age (Days):</source>
+        <source>Keep history for</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="30" />
-        <source>Auto-remove notifications older than this many days.</source>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="34" />
+        <source> days</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="34" />
+        <source> day</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/NotificationPage.qml" line="46" />
+        <source>Popup duration</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -6524,68 +7049,58 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>PrivacyNodesPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="53" />
-        <source>Pipewire Privacy Nodes</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="57" />
         <source>Privacy nodes</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="61" />
-        <source>Enable privacy indicator</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="60" />
-        <source>Show a privacy list or names through Dynamic Island</source>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="62" />
+        <source>Show privacy indicator</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="73" />
-        <source>Privacy indicator in Dynamic Island</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="72" />
-        <source>Detect privacy indicator state through Dynamic Island</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="85" />
-        <source>Show icon for privacy indicator</source>
+        <source>Show in Dynamic Island</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="84" />
-        <source>Show an icon for privacy indicator in widgets or Dynamic Island</source>
+        <source>Show privacy icons</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="97" />
-        <source>Privacy nodes block title</source>
+        <source>Blocked titles</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="121" />
-        <source>Name:</source>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="103" />
+        <source>No titles blocked.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="130" />
-        <source>Value:</source>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="118" />
+        <source>New title</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="145" />
-        <source>Remove title blocked</source>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="132" />
+        <source>Name</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="157" />
-        <source>Add title blocked</source>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="147" />
+        <source>Value</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="161" />
+        <source>Remove</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/PrivacyNodesPage.qml" line="176" />
+        <source>Add title</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -7192,82 +7707,108 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>TemplatesPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="23" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="24" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="149" />
         <source>New template</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="77" />
-        <source>Color Templates</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="93" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="96" />
         <source>Templates</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="103" />
-        <source>Templates are rendered with the palette of the current wallpaper. A template named colors.conf.tmpl or colors.conf.template is rendered into colors.conf next to it.</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="106" />
+        <source>Templates use the current wallpaper palette. Leave Output blank to render beside the template.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="111" />
-        <source>A rendered file replaces the file that is already there. A file you edited by hand is lost when the template is rendered again.</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="114" />
+        <source>Rendering replaces existing output files, including any manual edits.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="119" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="122" />
         <source>Template list: %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="161" />
-        <source>Name:</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="130" />
+        <source>No templates yet. Add a template to use wallpaper colors in other apps.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="170" />
-        <source>Name of the template</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="150" />
+        <source>On</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="150" />
+        <source>Off</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="163" />
+        <source>Name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="176" />
+        <source>Disable template</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="176" />
+        <source>Enable template</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="183" />
+        <source>Delete template</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="199" />
+        <source>Template</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="200" />
-        <source>Template:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="209" />
         <source>Path of the template file</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="237" />
-        <source>Output:</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="208" />
+        <source>Browse template file</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="246" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="222" />
+        <source>Output</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="223" />
         <source>Rendered into: %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="267" />
-        <source>Post hook:</source>
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="237" />
+        <source>Post hook</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="276" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="238" />
         <source>Command that runs after the file is written</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="297" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="254" />
         <source>Add Template</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="304" />
+        <location filename="../Qml/Modules/Settings/Pages/TemplatesPage.qml" line="266" />
         <source>Render Now</source>
         <translation type="unfinished" />
     </message>
@@ -7336,27 +7877,27 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>VolumePage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="32" />
-        <source>Volume</source>
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="33" />
+        <source>Level Meters</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="58" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="46" />
         <source>Playback</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="62" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="50" />
         <source>Output Devices</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="66" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="54" />
         <source>Input Devices</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="70" />
+        <location filename="../Qml/Modules/Settings/Pages/VolumePage.qml" line="58" />
         <source>Configuration</source>
         <translation type="unfinished" />
     </message>
@@ -7364,113 +7905,113 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>WallpaperPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="32" />
-        <source>Wallpaper Engine</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="164" />
-        <source>Browse and set a new wallpaper image or video.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="169" />
-        <source>Browse…</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="36" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="42" />
         <source>Wallpaper Picker</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="111" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="53" />
         <source>Search wallpapers…</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="132" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="64" />
         <source>Static</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="132" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="64" />
         <source>Video</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="176" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Primary</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Primary Container</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Secondary</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Secondary Container</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Tertiary</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="116" />
+        <source>Tertiary Container</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="141" />
+        <source>Browse…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="151" />
         <source>Image Sourcing</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="183" />
-        <source>Enable Wallpaper:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="156" />
+        <source>Enable Wallpaper</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="182" />
-        <source>Show wallpaper.</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="165" />
+        <source>Wallpaper Live Preview</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="192" />
-        <source>Wallpaper Live Preview:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="177" />
+        <source>Wallpaper folder</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="203" />
-        <source>Wallpaper Directory Path:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="209" />
+        <source>Number of wallpapers to keep in the picker.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="202" />
-        <source>Folder scanned for available wallpapers.</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="212" />
+        <source>Carousel size</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="235" />
-        <source>Loaded Wallpaper Count:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="234" />
-        <source>Number of wallpapers kept in the picker carousel.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="252" />
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="229" />
         <source>Transitions &amp; Performance</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="256" />
-        <source>Transition Animation Mode:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="234" />
+        <source>Transition</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="255" />
-        <source>Animation used when switching wallpapers.</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="290" />
+        <source>Uses fewer resources on slower devices.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="312" />
-        <source>Transition Low Performance Priority:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="293" />
+        <source>Reduce transition quality</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="311" />
-        <source>Reduce transition quality to improve performance on low-end hardware.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="322" />
-        <source>Transition Duration (ms):</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="321" />
-        <source>Duration of the wallpaper switch animation in milliseconds.</source>
+        <location filename="../Qml/Modules/Settings/Pages/WallpaperPage.qml" line="304" />
+        <source>Duration</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -7679,83 +8220,68 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
 <context>
     <name>WeatherPage</name>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="11" />
-        <source>Weather &amp; Location</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="14" />
         <source>Geographic Data</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="18" />
-        <source>Latitude:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="17" />
-        <source>Latitude of your location for weather and astronomy data.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="30" />
-        <source>Longitude:</source>
+        <source>Latitude</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="29" />
-        <source>Longitude of your location for weather and astronomy data.</source>
+        <source>Longitude</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="42" />
-        <source>Astronomy API</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="46" />
-        <source>WeatherAPI.com Key:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="45" />
-        <source>API key from WeatherAPI.com for astronomy and forecast data.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="50" />
-        <source>Enter your WeatherAPI.com API key</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="58" />
         <source>Sync &amp; Overview</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="62" />
-        <source>Enable Quick Summary Widget:</source>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="47" />
+        <source>Show weather in quick settings</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="61" />
-        <source>Show a compact weather summary in quick settings.</source>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="58" />
+        <source>Refresh interval (seconds)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="72" />
-        <source>Weather Reload Time (s):</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="71" />
-        <source>Interval for refreshing weather data, in seconds.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="80" />
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="66" />
         <source>(%1 min)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="86" />
+        <source>Configured</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="86" />
+        <source>No key</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="87" />
+        <source>Astronomy API</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="90" />
+        <source>API key from WeatherAPI.com for astronomy and forecast data.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="91" />
+        <source>WeatherAPI.com Key</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/WeatherPage.qml" line="96" />
+        <source>Enter your WeatherAPI.com API key</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -8453,6 +8979,94 @@ Strong gusts can uproot trees, damage buildings, and make driving dangerous, esp
     <message>
         <location filename="../Qml/greeter.qml" line="163" />
         <source>Session Start</source>
+        <translation type="unfinished" />
+    </message>
+</context>
+<context>
+    <name>OverviewPage</name>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="13" />
+        <source>Workspace behavior</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="18" />
+        <source>Workspace overview</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="31" />
+        <source>Close on New Workspace</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="40" />
+        <source>Follow Active Workspace</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="49" />
+        <source>Show empty workspaces in the range up to the highest active or occupied workspace.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="50" />
+        <source>Show Empty Workspaces</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="59" />
+        <source>Stream window contents instead of showing snapshots.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="60" />
+        <source>Live Window Previews</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="71" />
+        <source>Background dimming</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="85" />
+        <source>Set to zero to disable blur.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="86" />
+        <source>Blur Radius</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="101" />
+        <source>%1 passes · %2% scale</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="102" />
+        <source>Behavior &amp; Appearance</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="105" />
+        <source>More passes produce a smoother blur.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="106" />
+        <source>Blur Passes</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="120" />
+        <source>Lower values improve performance.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../Qml/Modules/Settings/Pages/OverviewPage.qml" line="121" />
+        <source>Blur Downsample Scale</source>
         <translation type="unfinished" />
     </message>
 </context>

@@ -89,127 +89,43 @@ SettingsPageBase {
         }
     }
 
-    RowLayout {
-        id: cardsRow
+    Repeater {
+        model: GeneralSchema.cardsForCategory(root.category)
+        delegate: SettingsCard {
+            id: categoryCard
 
-        readonly property var  leftCards: cardsRow.wide ? GeneralSchema.cardsForCategory(root.category).slice(0, Math.ceil(GeneralSchema.cardsForCategory(root.category).length / 2)) : GeneralSchema.cardsForCategory(root.category)
-        readonly property var  rightCards: cardsRow.wide ? GeneralSchema.cardsForCategory(root.category).slice(Math.ceil(GeneralSchema.cardsForCategory(root.category).length / 2)) : []
-        readonly property bool wide: (cardsRow.width >= 850 && GeneralSchema.cardsForCategory(root.category).length >= 2)
+            required property string modelData
 
-        Layout.fillWidth: true
-        spacing: Appearance.spacing.large
-
-        ColumnLayout {
-            Layout.alignment: Qt.AlignTop
-            Layout.fillWidth: true
-            Layout.minimumWidth: 0
-            Layout.preferredWidth: 0
-            spacing: Appearance.spacing.large
+            title: modelData
 
             Repeater {
-                model: cardsRow.leftCards
-                delegate: SettingsCard {
-                    id: leftCard
-                    required property string modelData
+                model: root.gridGroupsFor(categoryCard.modelData)
+                delegate: SettingsGrid {
+                    id: optionGrid
 
-                    Layout.fillWidth: true
-                    title: modelData
+                    required property var modelData
 
-                    Repeater {
-                        model: root.gridGroupsFor(leftCard.modelData)
-                        delegate: GridLayout {
-                            id: leftGrid
-
-                            required property var modelData
-
-                            Layout.fillWidth: true
-                            columnSpacing: Appearance.spacing.normal
-                            columns: 2
-                            rowSpacing: Appearance.spacing.normal
-
-                            Repeater {
-                                model: leftGrid.modelData
-                                delegate: HyprlandOptionRow {
-                                    required property var modelData
-
-                                    Layout.fillWidth: true
-                                    Layout.minimumWidth: 0
-                                    Layout.preferredWidth: 0
-                                    category: root.category
-                                    descriptor: modelData
-                                }
-                            }
-                        }
-                    }
+                    paired: modelData.every(option => option.type === "bool")
 
                     Repeater {
-                        model: root.restOptionsFor(leftCard.modelData)
+                        model: optionGrid.modelData
                         delegate: HyprlandOptionRow {
                             required property var modelData
 
-                            Layout.fillWidth: true
                             category: root.category
                             descriptor: modelData
                         }
                     }
                 }
             }
-        }
-
-        ColumnLayout {
-            Layout.alignment: Qt.AlignTop
-            Layout.fillWidth: true
-            Layout.minimumWidth: 0
-            Layout.preferredWidth: 0
-            spacing: Appearance.spacing.large
-            visible: cardsRow.wide
 
             Repeater {
-                model: cardsRow.rightCards
-                delegate: SettingsCard {
-                    id: rightCard
-                    required property string modelData
+                model: root.restOptionsFor(categoryCard.modelData)
+                delegate: HyprlandOptionRow {
+                    required property var modelData
 
-                    Layout.fillWidth: true
-                    title: modelData
-
-                    Repeater {
-                        model: root.gridGroupsFor(rightCard.modelData)
-                        delegate: GridLayout {
-                            id: rightGrid
-
-                            required property var modelData
-
-                            Layout.fillWidth: true
-                            columnSpacing: Appearance.spacing.normal
-                            columns: 2
-                            rowSpacing: Appearance.spacing.normal
-
-                            Repeater {
-                                model: rightGrid.modelData
-                                delegate: HyprlandOptionRow {
-                                    required property var modelData
-
-                                    Layout.fillWidth: true
-                                    Layout.minimumWidth: 0
-                                    Layout.preferredWidth: 0
-                                    category: root.category
-                                    descriptor: modelData
-                                }
-                            }
-                        }
-                    }
-
-                    Repeater {
-                        model: root.restOptionsFor(rightCard.modelData)
-                        delegate: HyprlandOptionRow {
-                            required property var modelData
-
-                            Layout.fillWidth: true
-                            category: root.category
-                            descriptor: modelData
-                        }
-                    }
+                    category: root.category
+                    descriptor: modelData
                 }
             }
         }
@@ -220,6 +136,7 @@ SettingsPageBase {
             Layout.fillWidth: true
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: root.categoryDirty
             outlined: true
             text: qsTr("Revert")
@@ -227,6 +144,7 @@ SettingsPageBase {
             onClicked: GeneralService.revertCategory(root.category)
         },
         ExtendedFloatingButton {
+            compact: true
             enabled: root.categoryDirty
             text: qsTr("Apply")
             onClicked: GeneralService.applyCategory(root.category)

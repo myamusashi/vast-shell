@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Core.Configs
 import qs.Components.Button
 
 import "../Components"
@@ -35,74 +34,51 @@ SettingsPageBase {
         return root.revealer.revealTarget(targetTitle, optionLabel, targetKey, optionKey);
     }
 
-    pageTitle: qsTr("Volume")
-
-    ColumnLayout {
-        Layout.fillHeight: true
+    fillViewport: currentTab !== 3
+    toolbar: ConnectedButtonGroup {
+        compact: true
         Layout.fillWidth: true
-        Layout.margins: Appearance.margin.large
-        spacing: Appearance.spacing.large
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 0
-
-            Item {
-                Layout.fillWidth: true
+        currentIndex: root.currentTab
+        fillWidth: true
+        model: [
+            {
+                icon: "graphic_eq",
+                label: qsTr("Playback")
+            },
+            {
+                icon: "speaker",
+                label: qsTr("Output Devices")
+            },
+            {
+                icon: "mic",
+                label: qsTr("Input Devices")
+            },
+            {
+                icon: "tune",
+                label: qsTr("Configuration")
             }
+        ]
+        onClicked: idx => root.currentTab = idx
+    }
 
-            ConnectedButtonGroup {
-                id: tabBar
+    TabLoader {
+        tabIndex: 0
+        sourceComponent: PlaybackTab {}
+    }
 
-                Layout.alignment: Qt.AlignHCenter
-                Layout.fillWidth: true
-                currentIndex: root.currentTab
-                fillWidth: true
-                model: [
-                    {
-                        icon: "graphic_eq",
-                        label: qsTr("Playback")
-                    },
-                    {
-                        icon: "speaker",
-                        label: qsTr("Output Devices")
-                    },
-                    {
-                        icon: "mic",
-                        label: qsTr("Input Devices")
-                    },
-                    {
-                        icon: "tune",
-                        label: qsTr("Configuration")
-                    }
-                ]
-                onClicked: idx => root.currentTab = idx
-            }
+    TabLoader {
+        tabIndex: 1
+        sourceComponent: OutputDevicesTab {}
+    }
 
-            Item {
-                Layout.fillWidth: true
-            }
-        }
+    TabLoader {
+        tabIndex: 2
+        sourceComponent: InputDevicesTab {}
+    }
 
-        TabLoader {
-            tabIndex: 0
-            sourceComponent: PlaybackTab {}
-        }
-
-        TabLoader {
-            tabIndex: 1
-            sourceComponent: OutputDevicesTab {}
-        }
-
-        TabLoader {
-            tabIndex: 2
-            sourceComponent: InputDevicesTab {}
-        }
-
-        TabLoader {
-            tabIndex: 3
-            sourceComponent: ConfigurationTab {}
-        }
+    TabLoader {
+        tabIndex: 3
+        sourceComponent: ConfigurationTab {}
     }
 
     component TabLoader: Loader {
@@ -112,7 +88,7 @@ SettingsPageBase {
 
         readonly property bool isCurrentTab: root.currentTab === tabIndex
 
-        Layout.fillHeight: true
+        Layout.fillHeight: root.fillViewport
         Layout.fillWidth: true
         active: isCurrentTab
         visible: isCurrentTab

@@ -57,9 +57,7 @@ SettingsCard {
                 }
                 label: deviceDelegate.modelData.name
 
-                StyledSwitch {
-                    Layout.preferredHeight: 32
-                    Layout.preferredWidth: 52
+                SettingsSwitch {
                     checked: deviceDelegate.modelData.autoconnect
                     onToggled: Qt.callLater(() => {
                         // Defer device D-Bus write past the switch animation frame to keep toggle interaction responsive.
@@ -92,7 +90,7 @@ SettingsCard {
                     Layout.fillWidth: true
                     color: rowBackgroundColor
                     margin: Appearance.margin.small
-                    radius: Appearance.rounding.large
+                    radius: Appearance.rounding.normal
 
                     TapHandler {
                         id: wiredTap
@@ -140,13 +138,11 @@ SettingsCard {
                         }
 
                         FloatingButton {
+                            size: "compact"
                             backgroundRadius: Appearance.rounding.normal
                             color: "transparent"
                             icon.color: wiredNetworkDelegate.secondaryTextColor
                             icon.name: wiredNetworkDelegate.modelData.connected ? "link_off" : "link"
-                            icon.size: Appearance.fonts.size.large * 1.5
-                            implicitHeight: 28
-                            implicitWidth: 28
                             tooltipText: wiredNetworkDelegate.modelData.connected ? qsTr("Disconnect") : qsTr("Connect")
                             onClicked: {
                                 if (wiredNetworkDelegate.modelData.connected)
@@ -157,26 +153,22 @@ SettingsCard {
                         }
 
                         FloatingButton {
+                            size: "compact"
                             backgroundRadius: Appearance.rounding.normal
                             color: "transparent"
                             icon.color: wiredNetworkDelegate.secondaryTextColor
                             icon.name: "edit"
-                            icon.size: Appearance.fonts.size.large * 1.5
-                            implicitHeight: 28
-                            implicitWidth: 28
                             tooltipText: qsTr("Edit connection")
                             visible: NetworkSettingsUtils.canEdit(wiredNetworkDelegate.modelData)
                             onClicked: root.editRequested(wiredNetworkDelegate.modelData)
                         }
 
                         FloatingButton {
+                            size: "compact"
                             backgroundRadius: Appearance.rounding.normal
                             color: "transparent"
                             icon.color: wiredNetworkDelegate.secondaryTextColor
                             icon.name: "delete"
-                            icon.size: Appearance.fonts.size.large * 1.5
-                            implicitHeight: 28
-                            implicitWidth: 28
                             tooltipText: qsTr("Forget connection")
                             visible: wiredNetworkDelegate.modelData.known
                             onClicked: wiredNetworkDelegate.modelData.forget()

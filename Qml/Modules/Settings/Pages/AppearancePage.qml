@@ -15,378 +15,328 @@ import qs.Services.Theme
 
 import "../Components"
 
-Item {
+SettingsPageBase {
     id: root
 
-    function revealCard(cardTitle: string): bool {
-        return cardRevealer.reveal(cardTitle);
+    SettingsCard {
+        title: qsTr("Color System")
+
+        SettingRow {
+            description: qsTr("Auto follows the brightness of your wallpaper.")
+            label: qsTr("Color Mode")
+
+            ConnectedButtonGroup {
+                readonly property int selectedIndex: model.findIndex(entry => entry.id === ColorsService.configuredMode)
+
+                compact: true
+                currentIndex: selectedIndex
+                model: [
+                    {
+                        id: "dark",
+                        label: qsTr("Dark")
+                    },
+                    {
+                        id: "light",
+                        label: qsTr("Light")
+                    },
+                    {
+                        id: "auto",
+                        label: qsTr("Auto")
+                    }
+                ]
+                onClicked: index => {
+                    const chosen = model[index]?.id;
+                    if (!chosen)
+                        return;
+                    Configs.colors.colorMode = chosen;
+                    if (chosen !== "auto")
+                        Configs.colors.isDarkMode = chosen === "dark";
+                }
+            }
+        }
+
+        SettingsGrid {
+
+            SettingRow {
+                description: qsTr("Infuse dark and light surfaces with the wallpaper's primary color.")
+                label: qsTr("Tinted Surfaces")
+
+                SettingsSwitch {
+                    checked: Configs.colors.tintedSurfaces
+                    onCheckedChanged: Configs.colors.tintedSurfaces = checked
+                }
+            }
+
+            SettingRow {
+                description: qsTr("Load colors from a custom JSON file and override the generated palette.")
+                label: qsTr("Use Static Colors")
+
+                SettingsSwitch {
+                    checked: Configs.colors.useStaticColors
+                    onCheckedChanged: Configs.colors.useStaticColors = checked
+                }
+            }
+        }
+
+        SettingRow {
+            searchKey: "Static Colors Path"
+            searchKeywords: ["Static Colors Path"]
+            label: qsTr("Color file")
+
+            MaterialTextField {
+                id: staticColorsPathField
+
+                compact: true
+                Layout.preferredWidth: 280
+                text: Configs.colors.staticColorsPath
+                onEditingFinished: Configs.colors.staticColorsPath = text
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    hoverEnabled: true
+                    onClicked: {
+                        staticColorsPathField.forceActiveFocus();
+                        staticColorsFileDialog.openFileDialog();
+                    }
+                }
+            }
+
+            FileDialog {
+                id: staticColorsFileDialog
+
+                nameFilters: ["*.json"]
+                showHidden: true
+                onFileSelected: path => Configs.colors.staticColorsPath = path
+            }
+        }
+
+        SettingRow {
+            label: qsTr("Material Scheme")
+
+            SplitButton {
+                readonly property int selectedIndex: model.findIndex(entry => entry.display === Configs.colors.scheme)
+
+                compact: true
+                currentIndex: selectedIndex
+                icon.name: "format_color_fill"
+                model: ["vibrant", "tonal-spot", "expressive", "monochrome", "rainbow", "fruit-salad", "neutral", "fidelity", "content"].map(name => ({
+                            display: name
+                        }))
+                text: model[selectedIndex]?.display ?? Configs.colors.scheme
+                textRole: "display"
+                onMenuItemActivated: index => Configs.colors.scheme = model[index].display
+            }
+        }
     }
 
-    function revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): bool {
-        return cardRevealer.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
+    SettingsCard {
+        title: qsTr("Typography System")
+
+        SettingRow {
+            label: qsTr("Sans Serif Font")
+
+            FontPicker {
+                Layout.preferredWidth: 250
+                searchField: Appearance.fonts.family.sans
+                onConfigChanged: value => Appearance.fonts.family.sans = value
+            }
+        }
+
+        SettingRow {
+            label: qsTr("Monospace Font")
+
+            FontPicker {
+                Layout.preferredWidth: 250
+                searchField: Appearance.fonts.family.mono
+                onConfigChanged: value => Appearance.fonts.family.mono = value
+            }
+        }
+
+        SettingRow {
+            label: qsTr("Nerd Font")
+
+            FontPicker {
+                Layout.preferredWidth: 250
+                searchField: Appearance.fonts.family.nerd
+                onConfigChanged: value => Appearance.fonts.family.nerd = value
+            }
+        }
+
+        SettingRow {
+            searchKey: "Font Size Scale"
+            searchKeywords: ["Font Size Scale"]
+            label: qsTr("Text size")
+
+            SettingsValueSlider {
+                displayScale: 100
+                suffix: "%"
+                from: 0.1
+                snapEnabled: true
+                stepSize: 0.1
+                to: 2.0
+                value: Appearance.fonts.size.scale
+                onMoved: Appearance.fonts.size.scale = value
+            }
+        }
     }
 
-    Layout.fillHeight: true
-    Layout.fillWidth: true
+    SettingsCard {
+        id: iconCard
 
-    CardRevealer {
-        id: cardRevealer
+        readonly property var samples: ["settings", "search", "lock", "wifi", "mic", "music_note", "folder", "volume_up", "refresh", "power", "palette", "delete"]
 
-        container: contentColumn
-        target: pageFlickable
-    }
+        title: qsTr("Icons")
 
-    Flickable {
-        id: pageFlickable
+        SettingRow {
+            label: qsTr("Icon Set")
 
-        anchors.fill: parent
-        clip: true
-        contentHeight: contentColumn.implicitHeight + (Appearance.margin.large * 2)
-        contentWidth: parent.width
-        ScrollBar.vertical: ScrollBar {}
+            RowLayout {
+                spacing: Appearance.spacing.smaller
 
-        ColumnLayout {
-            id: contentColumn
+                ConnectedButtonGroup {
+                    readonly property int selectedIndex: model.findIndex(entry => entry.id === IconFonts.type)
 
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: parent.top
-            anchors.topMargin: Appearance.margin.large
-            spacing: Appearance.spacing.large
-            width: parent.width - (Appearance.margin.large * 2)
+                    compact: true
+                    Layout.alignment: Qt.AlignHCenter
+                    currentIndex: selectedIndex
+                    model: IconFonts.availableSets.map(entry => {
+                        return {
+                            id: entry.id,
+                            label: entry.display
+                        };
+                    })
+                    onClicked: index => Appearance.icons.type = model[index]?.id ?? Appearance.icons.type
+                }
+
+                FloatingButton {
+                    size: "compact"
+                    color: "transparent"
+                    icon.name: "refresh"
+                    tooltipText: qsTr("Reload icon fonts")
+                    onClicked: IconFonts.reload()
+                }
+            }
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            color: ColorsService.m3Colors.m3OnSurfaceVariant
+            font.pixelSize: Appearance.fonts.size.normal
+            text: qsTr("Rendering with \"%1\"%2%3.").arg(IconFonts.activeFamily).arg(IconFonts.isLoaded(IconFonts.type) ? qsTr(" (registered)") : qsTr(" (system font)")).arg(IconFonts.isAvailable(IconFonts.type) ? "" : qsTr(" Font file not found."))
+        }
+
+        Flow {
+            Layout.fillWidth: true
+            spacing: Appearance.spacing.small
 
             StyledText {
-                Layout.bottomMargin: Appearance.margin.normal
-                color: ColorsService.m3Colors.m3OnSurface
+                color: ColorsService.m3Colors.m3Primary
                 font.bold: true
-                font.pixelSize: Appearance.fonts.size.extraLarge
-                text: qsTr("Appearance & Theming")
+                font.pixelSize: Appearance.fonts.size.normal
+                text: IconFonts.activeSet.display
             }
 
-            SettingsCard {
-                title: qsTr("Color System")
+            Repeater {
+                model: iconCard.samples
+                delegate: Icon {
+                    required property string modelData
 
-                SettingRow {
-                    description: qsTr("Choose dark, light, or automatically adapt to wallpaper brightness.")
-                    label: qsTr("Color Mode:")
-
-                    ConnectedButtonGroup {
-                        readonly property int selectedIndex: model.findIndex(entry => entry.id === ColorsService.configuredMode)
-
-                        currentIndex: selectedIndex
-                        model: [
-                            {
-                                id: "dark",
-                                label: qsTr("Dark")
-                            },
-                            {
-                                id: "light",
-                                label: qsTr("Light")
-                            },
-                            {
-                                id: "auto",
-                                label: qsTr("Auto")
-                            }
-                        ]
-                        onClicked: index => {
-                            const chosen = model[index]?.id;
-                            if (!chosen)
-                                return;
-                            Configs.colors.colorMode = chosen;
-                            if (chosen !== "auto")
-                                Configs.colors.isDarkMode = chosen === "dark";
-                        }
-                    }
-                }
-
-                GridLayout {
-                    columns: 2
-
-                    SettingRow {
-                        description: qsTr("Infuse dark and light surfaces with the wallpaper's primary color.")
-                        label: qsTr("Tinted Surfaces:")
-
-                        StyledSwitch {
-                            checked: Configs.colors.tintedSurfaces
-                            onCheckedChanged: Configs.colors.tintedSurfaces = checked
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Load colors from a custom JSON file and override the generated palette.")
-                        label: qsTr("Use Static Colors:")
-
-                        StyledSwitch {
-                            checked: Configs.colors.useStaticColors
-                            onCheckedChanged: Configs.colors.useStaticColors = checked
-                        }
-                    }
-                }
-
-                SettingRow {
-                    description: qsTr("File path to the custom colors JSON when static colors are enabled.")
-                    label: qsTr("Static Colors Path:")
-
-                    MaterialTextField {
-                        id: staticColorsPathField
-
-                        implicitWidth: 350
-                        text: Configs.colors.staticColorsPath
-                        onEditingFinished: Configs.colors.staticColorsPath = text
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            hoverEnabled: true
-                            onClicked: {
-                                staticColorsPathField.forceActiveFocus();
-                                staticColorsFileDialog.openFileDialog();
-                            }
-                        }
-                    }
-
-                    FileDialog {
-                        id: staticColorsFileDialog
-
-                        nameFilters: ["*.json"]
-                        showHidden: true
-                        onFileSelected: path => Configs.colors.staticColorsPath = path
-                    }
-                }
-
-                SettingRow {
-                    description: qsTr("Material You color scheme variant for palette generation.")
-                    label: qsTr("Material Scheme:")
-
-                    SplitButton {
-                        readonly property int selectedIndex: model.findIndex(entry => entry.display === Configs.colors.scheme)
-
-                        currentIndex: selectedIndex
-                        icon.name: "format_color_fill"
-                        model: ["vibrant", "tonal-spot", "expressive", "monochrome", "rainbow", "fruit-salad", "neutral", "fidelity", "content"].map(name => ({
-                                    display: name
-                                }))
-                        text: model[selectedIndex]?.display ?? Configs.colors.scheme
-                        textRole: "display"
-                        onMenuItemActivated: index => Configs.colors.scheme = model[index].display
-                    }
-                }
-            }
-
-            SettingsCard {
-                title: qsTr("Typography System")
-
-                GridLayout {
-                    columns: 2
-
-                    SettingRow {
-                        description: qsTr("Primary font for UI text and labels.")
-                        label: qsTr("Sans Serif Font:")
-
-                        FontPicker {
-                            Layout.preferredWidth: 250
-                            searchField: Appearance.fonts.family.sans
-                            onConfigChanged: value => Appearance.fonts.family.sans = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Font for code and monospaced text.")
-                        label: qsTr("Monospace Font:")
-
-                        FontPicker {
-                            Layout.preferredWidth: 250
-                            searchField: Appearance.fonts.family.mono
-                            onConfigChanged: value => Appearance.fonts.family.mono = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Nerd font used for icon or font text.")
-                        label: qsTr("Nerd Font:")
-
-                        FontPicker {
-                            Layout.preferredWidth: 250
-                            searchField: Appearance.fonts.family.nerd
-                            onConfigChanged: value => Appearance.fonts.family.nerd = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Global multiplier for all font sizes.")
-                        label: qsTr("Font Size Scale:")
-
-                        StyledSlider {
-                            Layout.preferredWidth: 200
-                            from: 0.1
-                            popupDecimals: 1
-                            showValuePopup: true
-                            snapEnabled: true
-                            stepSize: 0.1
-                            to: 2.0
-                            value: Appearance.fonts.size.scale
-                            onMoved: Appearance.fonts.size.scale = value
-                        }
-                    }
-                }
-            }
-
-            SettingsCard {
-                id: iconCard
-
-                readonly property var samples: ["settings", "search", "lock", "wifi", "mic", "music_note", "folder", "volume_up", "refresh", "power", "palette", "delete"]
-
-                title: qsTr("Icons")
-
-                SettingRow {
-                    description: qsTr("Icon font used across the shell. Both sets ship with the shell; only the selected one is loaded.")
-                    label: qsTr("Icon Set:")
-
-                    RowLayout {
-                        spacing: Appearance.spacing.smaller
-
-                        ConnectedButtonGroup {
-                            readonly property int selectedIndex: model.findIndex(entry => entry.id === IconFonts.type)
-
-                            Layout.alignment: Qt.AlignHCenter
-                            currentIndex: selectedIndex
-                            model: IconFonts.availableSets.map(entry => {
-                                return {
-                                    id: entry.id,
-                                    label: entry.display
-                                };
-                            })
-                            onClicked: index => Appearance.icons.type = model[index]?.id ?? Appearance.icons.type
-                        }
-
-                        FloatingButton {
-                            color: "transparent"
-                            icon.name: "refresh"
-                            implicitHeight: 40
-                            implicitWidth: 40
-                            tooltipText: qsTr("Reload icon fonts")
-                            onClicked: IconFonts.reload()
-                        }
-                    }
-                }
-
-                StyledText {
-                    Layout.bottomMargin: Appearance.spacing.smaller
                     color: ColorsService.m3Colors.m3OnSurfaceVariant
-                    font.pixelSize: Appearance.fonts.size.normal
-                    text: qsTr("Rendering with \"%1\"%2%3.").arg(IconFonts.activeFamily).arg(IconFonts.isLoaded(IconFonts.type) ? qsTr(" (registered)") : qsTr(" (system font)")).arg(IconFonts.isAvailable(IconFonts.type) ? "" : qsTr(" Font file not found."))
-                }
-
-                RowLayout {
-                    spacing: Appearance.spacing.normal
-
-                    StyledText {
-                        color: ColorsService.m3Colors.m3Primary
-                        font.bold: true
-                        font.pixelSize: Appearance.fonts.size.normal
-                        text: IconFonts.activeSet.display
-                    }
-
-                    Repeater {
-                        model: iconCard.samples
-                        delegate: Icon {
-                            required property string modelData
-
-                            color: ColorsService.m3Colors.m3OnSurfaceVariant
-                            font.pixelSize: Appearance.fonts.size.larger
-                            icon: modelData
-                            // type follows the selection, same as every other icon in the shell
-                        }
-                    }
+                    font.pixelSize: Appearance.fonts.size.larger
+                    icon: modelData
+                    // type follows the selection, same as every other icon in the shell
                 }
             }
+        }
+    }
 
-            SettingsCard {
-                title: qsTr("Shapes & Layout")
+    SettingsCard {
+        collapsible: true
+        summary: qsTr("%1 px corners · %2 px spacing").arg(Appearance.rounding.normal).arg(Appearance.spacing.normal)
+        title: qsTr("Shapes & Layout")
 
-                GridLayout {
-                    columns: 2
+        SettingRow {
+            searchKey: "UI Corner Roundness (Normal)"
+            searchKeywords: ["UI Corner Roundness (Normal)"]
+            label: qsTr("Corner radius")
 
-                    SettingRow {
-                        description: qsTr("Corner radius.")
-                        label: qsTr("UI Corner Roundness (Normal):")
-
-                        StyledSlider {
-                            Layout.preferredWidth: 200
-                            from: 0
-                            stepSize: 1
-                            to: 50
-                            value: Appearance.rounding.normal
-                            onMoved: Appearance.rounding.normal = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Default spacing between UI elements.")
-                        label: qsTr("Element Spacing (Normal):")
-
-                        StyledSlider {
-                            Layout.preferredWidth: 200
-                            from: 0
-                            stepSize: 1
-                            to: 50
-                            value: Appearance.spacing.normal
-                            onMoved: Appearance.spacing.normal = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Inner padding.")
-                        label: qsTr("Padding (Normal):")
-
-                        StyledSlider {
-                            Layout.preferredWidth: 200
-                            from: 0
-                            stepSize: 1
-                            to: 50
-                            value: Appearance.padding.normal
-                            onMoved: Appearance.padding.normal = value
-                        }
-                    }
-
-                    SettingRow {
-                        description: qsTr("Outer margin.")
-                        label: qsTr("Margin (Normal):")
-
-                        StyledSlider {
-                            Layout.preferredWidth: 200
-                            from: 0
-                            stepSize: 1
-                            to: 50
-                            value: Appearance.margin.normal
-                            onMoved: Appearance.margin.normal = value
-                        }
-                    }
-                }
+            SettingsValueSlider {
+                suffix: " px"
+                from: 0
+                stepSize: 1
+                to: 50
+                value: Appearance.rounding.normal
+                onMoved: Appearance.rounding.normal = value
             }
+        }
 
-            SettingsCard {
-                title: qsTr("Motion & Animation")
+        SettingRow {
+            searchKey: "Element Spacing (Normal)"
+            searchKeywords: ["Element Spacing (Normal)"]
+            label: qsTr("Spacing")
 
-                SettingRow {
-                    description: qsTr("Multiplier for all animation durations. Higher is slower.")
-                    label: qsTr("Animation Durations Scale:")
-
-                    StyledSlider {
-                        Layout.preferredWidth: 200
-                        from: 1
-                        showValuePopup: true
-                        snapEnabled: true
-                        stepSize: 1
-                        to: 5
-                        value: Appearance.animations.durations.scale
-                        onMoved: Appearance.animations.durations.scale = value
-                    }
-                }
+            SettingsValueSlider {
+                suffix: " px"
+                from: 0
+                stepSize: 1
+                to: 50
+                value: Appearance.spacing.normal
+                onMoved: Appearance.spacing.normal = value
             }
+        }
 
-            Item {
-                Layout.fillHeight: true
-                implicitHeight: Appearance.margin.large
+        SettingRow {
+            searchKey: "Padding (Normal)"
+            searchKeywords: ["Padding (Normal)"]
+            label: qsTr("Padding")
+
+            SettingsValueSlider {
+                suffix: " px"
+                from: 0
+                stepSize: 1
+                to: 50
+                value: Appearance.padding.normal
+                onMoved: Appearance.padding.normal = value
+            }
+        }
+
+        SettingRow {
+            searchKey: "Margin (Normal)"
+            searchKeywords: ["Margin (Normal)"]
+            label: qsTr("Margin")
+
+            SettingsValueSlider {
+                suffix: " px"
+                from: 0
+                stepSize: 1
+                to: 50
+                value: Appearance.margin.normal
+                onMoved: Appearance.margin.normal = value
+            }
+        }
+    }
+
+    SettingsCard {
+        collapsible: true
+        summary: Appearance.animations.durations.scale + "×"
+        title: qsTr("Motion & Animation")
+
+        SettingRow {
+            description: qsTr("Higher values slow down animations.")
+            searchKey: "Animation Durations Scale"
+            searchKeywords: ["Animation Durations Scale"]
+            label: qsTr("Animation duration")
+
+            SettingsValueSlider {
+                suffix: "×"
+                from: 1
+                snapEnabled: true
+                stepSize: 1
+                to: 5
+                value: Appearance.animations.durations.scale
+                onMoved: Appearance.animations.durations.scale = value
             }
         }
     }
@@ -428,6 +378,7 @@ Item {
         MaterialTextField {
             id: input
 
+            compact: true
             anchors.fill: parent
             placeholderText: qsTr("Search font...")
             Component.onCompleted: text = fontPicker.configValue
@@ -455,7 +406,7 @@ Item {
                 onClosed: popupLoader.active = false
                 background: StyledRect {
                     color: ColorsService.m3Colors.m3SurfaceContainerLow
-                    radius: Appearance.rounding.large
+                    radius: Appearance.rounding.normal
 
                     Elevation {
                         anchors.fill: parent
@@ -487,14 +438,14 @@ Item {
                         readonly property bool itemActive: modelData.name === fontPicker.configValue
 
                         bottomPadding: 0
-                        height: 52
+                        height: Math.max(32, Appearance.fonts.size.normal + Appearance.spacing.normal)
                         leftPadding: 16
                         rightPadding: 16
                         topPadding: 0
                         width: listView.width
                         background: StyledRect {
                             color: fontDelegate.itemActive ? ColorsService.m3Colors.m3TertiaryContainer : fontDelegate.highlighted ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.08) : "transparent"
-                            radius: Appearance.rounding.large
+                            radius: Appearance.rounding.normal
                         }
                         contentItem: StyledText {
                             color: ColorsService.m3Colors.m3OnSurface
