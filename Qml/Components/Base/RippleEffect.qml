@@ -11,18 +11,22 @@ Item {
 
     readonly property bool active: slot0.active || slot1.active
 
-    property int           cancelDuration: 180
+    property real          bottomLeftRadius: -1
+    property real          bottomRightRadius: -1
+    property int           cancelDuration: 150
     property color         color: ColorsService.m3Colors.m3OnSurface
-    property int           expandDuration: 480
+    property int           expandDuration: Appearance.animations.durations.expressiveDefaultSpatial
     property int           fadeInDuration: 75
-    property int           fadeOutDuration: 340
+    property int           fadeOutDuration: 280
     property color         glitterColor: color
-    property real          glitterOpacity: 0.34
+    property real          glitterOpacity: 0.30
     property real          glitterStrength: 0.45
     property int           nextSlot: 0
     property real          radius: 0
-    property real          rippleOpacity: 0.16
+    property real          rippleOpacity: 0.12
     property real          shaderTime: 0
+    property real          topLeftRadius: -1
+    property real          topRightRadius: -1
 
     function               burst(originX: real, originY: real): void {
         press(originX, originY);
@@ -75,10 +79,11 @@ Item {
     }
 
     ShaderEffect {
-        readonly property real     cornerRadius: Math.max(0, Math.min(root.radius, Math.min(width, height) * 0.5))
+        readonly property vector4d cornerRadii: Qt.vector4d(Math.max(0, Math.min(root.topLeftRadius >= 0 ? root.topLeftRadius : root.radius, maxCorner)), Math.max(0, Math.min(root.topRightRadius >= 0 ? root.topRightRadius : root.radius, maxCorner)), Math.max(0, Math.min(root.bottomRightRadius >= 0 ? root.bottomRightRadius : root.radius, maxCorner)), Math.max(0, Math.min(root.bottomLeftRadius >= 0 ? root.bottomLeftRadius : root.radius, maxCorner)))
         readonly property color    glitterColor: Qt.alpha(root.glitterColor, root.glitterColor.a * root.glitterOpacity)
         readonly property real     glitterStrength: root.glitterStrength
         readonly property size     itemSize: Qt.size(width, height)
+        readonly property real     maxCorner: Math.min(width, height) * 0.5
         readonly property color    rippleColor: Qt.alpha(root.color, root.color.a * root.rippleOpacity)
         readonly property real     time: root.shaderTime
         readonly property vector4d wave0: slot0.packed
@@ -135,7 +140,8 @@ Item {
                 id: releaseFade
 
                 duration: root.fadeOutDuration
-                easing.type: Easing.OutCubic
+                easing.bezierCurve: Appearance.animations.curves.expressiveDefaultEffects
+                easing.type: Easing.BezierSpline
                 property: "alpha"
                 target: slot
                 to: 0

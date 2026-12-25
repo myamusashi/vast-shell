@@ -79,6 +79,7 @@ MaterialShape {
         property real     startAngleDeg: 135
         property real     strokeWidth: 9
         property color    trackColor: Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.2)
+        property real     trackGap: 0
 
         anchors.fill: parent
         anchors.margins: 3

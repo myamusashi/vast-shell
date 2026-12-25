@@ -11,28 +11,54 @@ import qs.Services.Theme
 Item {
     id: root
 
-    readonly property real horizontalInset: Math.max(6, Math.round(Appearance.margin.larger * menuScale))
-    readonly property int  itemRadius: Math.max(4, Math.round(Appearance.rounding.small * menuScale))
+    readonly property color contentColor: selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
+    readonly property real  horizontalInset: Math.max(8, Math.round(Appearance.margin.larger * menuScale))
+    readonly property int   itemRadius: Math.max(6, Math.round(Appearance.rounding.smallToken * menuScale))
+    readonly property real  pillInset: Math.max(4, Math.round(Appearance.margin.small * menuScale))
+    readonly property real  targetPillRadius: {
+        if (itemArea.isPressed)
+            return Math.max(4, Math.round(Appearance.rounding.extraSmall * menuScale));
+        if (selected)
+            return height * 0.5;
+        return itemRadius;
+    }
 
-    property string        disabledLabel: ""
-    property string        label: ""
-    property string        leadingIcon: ""
-    property real          menuScale: 1.0
-    property bool          selected: false
-    property string        trailingText: ""
+    property string         disabledLabel: ""
+    property string         label: ""
+    property string         leadingIcon: ""
+    property real           menuScale: 1.0
+    property bool           selected: false
+    property string         trailingText: ""
 
-    signal                 triggered
+    signal                  triggered
 
     implicitHeight: Math.max(28, Math.round((leadingIcon === "" ? 48 : 56) * menuScale))
     implicitWidth: parent ? parent.width : 200
     opacity: enabled ? 1 : 0.38
 
     Rectangle {
-        anchors.fill: parent
-        anchors.rightMargin: root.horizontalInset
-        color: ColorsService.m3Colors.m3SecondaryContainer
-        radius: root.itemRadius
-        visible: root.selected
+        id: selectionPill
+
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 2
+        anchors.left: parent.left
+        anchors.leftMargin: root.pillInset
+        anchors.right: parent.right
+        anchors.rightMargin: root.pillInset
+        anchors.top: parent.top
+        anchors.topMargin: 2
+        color: root.selected ? ColorsService.m3Colors.m3SecondaryContainer : "transparent"
+        radius: Math.min(root.targetPillRadius, height * 0.5)
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
+        Behavior on radius {
+            SpatialAnim {
+                speed: SpatialAnim.Fast
+            }
+        }
     }
 
     RowLayout {
@@ -48,23 +74,34 @@ Item {
             visible: active
             sourceComponent: Icon {
                 color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
+                filled: root.selected
                 font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
                 icon: root.leadingIcon
+                Behavior on color {
+                    CAnim {
+                        speed: CAnim.Fast
+                    }
+                }
             }
         }
 
-        Text {
+        StyledText {
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true
             Layout.minimumWidth: 0
-            color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
+            color: root.contentColor
             elide: Text.ElideRight
-            font.family: Fonts.sans
             font.letterSpacing: 0.15
             font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.normal * root.menuScale))
-            font.weight: Font.Medium
+            font.weight: root.selected ? Font.DemiBold : Font.Medium
+            grade: root.selected ? 35 : 0
             text: root.label
             verticalAlignment: Text.AlignVCenter
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
+                }
+            }
         }
 
         Icon {
@@ -75,17 +112,28 @@ Item {
             Layout.preferredWidth: Math.max(12, Math.round(20 * root.menuScale))
             color: ColorsService.m3Colors.m3OnSecondaryContainer
             font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.large * root.menuScale))
+            opacity: root.selected ? 1 : 0
+            scale: root.selected ? 1 : 0.4
             themedIcon: IconMap.check
-            visible: root.selected
+            visible: opacity > 0.01
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
+                }
+            }
+            Behavior on scale {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
         }
 
         Loader {
             Layout.alignment: Qt.AlignVCenter
             active: root.trailingText !== ""
             visible: active
-            sourceComponent: Text {
+            sourceComponent: StyledText {
                 color: ColorsService.m3Colors.m3OnSurfaceVariant
-                font.family: Fonts.sans
                 font.pixelSize: Math.max(10, Math.round(Appearance.fonts.size.normal * root.menuScale))
                 text: root.trailingText
                 verticalAlignment: Text.AlignVCenter
@@ -116,9 +164,15 @@ Item {
     }
 
     RippleMouseArea {
+        id: itemArea
+
+        anchors.fill: selectionPill
+        cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
         enabled: root.enabled
-        layerRadius: root.itemRadius
+        layerColor: root.contentColor
+        layerRadius: selectionPill.radius
         preventStealing: true
+        rippleColor: root.contentColor
         onClicked: root.triggered()
     }
 }

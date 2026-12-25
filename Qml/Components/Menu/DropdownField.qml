@@ -12,6 +12,12 @@ Item {
     id: root
 
     readonly property string displayText: ModelAdapter.displayText(model, currentIndex, textRole, placeholderText)
+    readonly property bool   isOpenOrFocused: dropdownMenu.opened || activeFocus
+    readonly property real   targetRadius: {
+        if (fieldArea.isPressed)
+            return Appearance.rounding.extraSmall;
+        return compact ? Appearance.rounding.smallToken : Appearance.rounding.medium;
+    }
 
     property bool            compact: false
     property int             currentIndex: -1
@@ -27,7 +33,7 @@ Item {
 
     signal                   activated(int index)
 
-    function                 syncIndex() {
+    function                 syncIndex(): void {
         if (valueRole === "" || currentValue === null || currentValue === undefined)
             return;
         const index = ModelAdapter.indexOfValue(model, valueRole, currentValue);
@@ -35,9 +41,29 @@ Item {
             currentIndex = index;
     }
 
+    activeFocusOnTab: enabled
     implicitHeight: compact ? 30 : 48
     implicitWidth: 280
+    opacity: enabled ? 1 : 0.38
     Component.onCompleted: syncIndex()
+    Keys.onReturnPressed: event => {
+        if (enabled) {
+            if (dropdownMenu.opened)
+                dropdownMenu.close();
+            else
+                dropdownMenu.open();
+            event.accepted = true;
+        }
+    }
+    Keys.onSpacePressed: event => {
+        if (enabled) {
+            if (dropdownMenu.opened)
+                dropdownMenu.close();
+            else
+                dropdownMenu.open();
+            event.accepted = true;
+        }
+    }
     onCurrentValueChanged: syncIndex()
     onModelChanged: syncIndex()
     onValueRoleChanged: syncIndex()
@@ -46,14 +72,36 @@ Item {
         id: fieldSurface
 
         anchors.fill: parent
-        border.color: Qt.alpha(ColorsService.m3Colors.m3Outline, 0.5)
-        border.width: 1
+        border.color: root.isOpenOrFocused ? ColorsService.m3Colors.m3Primary : (fieldArea.isHovered ? ColorsService.m3Colors.m3OnSurface : Qt.alpha(ColorsService.m3Colors.m3Outline, 0.5))
+        border.width: root.isOpenOrFocused ? 2 : 1
         color: ColorsService.m3Colors.m3Surface
-        radius: root.compact ? 8 : Appearance.rounding.normal
+        radius: root.targetRadius
+        Behavior on border.color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
+        Behavior on radius {
+            SpatialAnim {
+                speed: SpatialAnim.Fast
+            }
+        }
+    }
+
+    FocusRing {
+        active: root.enabled && root.activeFocus
+        radius: fieldSurface.radius
     }
 
     RippleMouseArea {
-        layerRadius: root.compact ? 8 : Appearance.rounding.large
+        id: fieldArea
+
+        cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        enabled: root.enabled
+        isFocused: root.activeFocus
+        layerColor: ColorsService.m3Colors.m3OnSurface
+        layerRadius: fieldSurface.radius
+        rippleColor: ColorsService.m3Colors.m3OnSurface
         onClicked: {
             if (dropdownMenu.opened)
                 dropdownMenu.close();
@@ -76,6 +124,11 @@ Item {
                 font.pixelSize: root.compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
                 font.weight: Font.Medium
                 text: root.displayText
+                Behavior on color {
+                    CAnim {
+                        speed: CAnim.Fast
+                    }
+                }
             }
 
             Item {
@@ -85,15 +138,22 @@ Item {
                 rotation: dropdownMenu.opened ? 180 : 0
                 transformOrigin: Item.Center
                 Behavior on rotation {
-                    NAnim {}
+                    SpatialAnim {
+                        speed: SpatialAnim.Fast
+                    }
                 }
 
                 Icon {
                     anchors.centerIn: parent
-                    color: ColorsService.m3Colors.m3OnSurfaceVariant
+                    color: root.isOpenOrFocused ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant
                     font.pixelSize: root.compact ? Appearance.fonts.size.larger : Appearance.fonts.size.extraLarge
                     horizontalAlignment: Text.AlignHCenter
                     themedIcon: IconMap.keyboardArrowDown
+                    Behavior on color {
+                        CAnim {
+                            speed: CAnim.Fast
+                        }
+                    }
                 }
             }
         }

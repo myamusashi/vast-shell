@@ -71,7 +71,9 @@ Item {
     implicitHeight: parent ? parent.height : 480
     implicitWidth: expanded ? expandedWidth : compactWidth
     Behavior on implicitWidth {
-        NAnim {}
+        SpatialAnim {
+            speed: SpatialAnim.Default
+        }
     }
 
     StyledRect {
@@ -104,10 +106,27 @@ Item {
             sourceComponent: Item {
                 id: actionButtonItem
 
+                activeFocusOnTab: true
                 implicitHeight: 56
                 implicitWidth: root.expanded ? railColumn.width - Appearance.margin.normal * 2 : 56
                 Behavior on implicitWidth {
-                    NAnim {}
+                    SpatialAnim {
+                        speed: SpatialAnim.Default
+                    }
+                }
+                Keys.onReturnPressed: event => {
+                    root.actionButtonTriggered();
+                    event.accepted = true;
+                }
+                Keys.onSpacePressed: event => {
+                    root.actionButtonTriggered();
+                    event.accepted = true;
+                }
+
+                Elevation {
+                    anchors.fill: actionButtonBackground
+                    level: actionArea.isHovered && !actionArea.isPressed ? 4 : 3
+                    radius: actionButtonBackground.radius
                 }
 
                 StyledRect {
@@ -115,7 +134,22 @@ Item {
 
                     anchors.fill: parent
                     color: ColorsService.m3Colors.m3PrimaryContainer
-                    radius: Appearance.rounding.large
+                    radius: actionArea.isPressed ? Appearance.rounding.medium : Appearance.rounding.largeToken
+                    Behavior on color {
+                        CAnim {
+                            speed: CAnim.Fast
+                        }
+                    }
+                    Behavior on radius {
+                        SpatialAnim {
+                            speed: SpatialAnim.Fast
+                        }
+                    }
+                }
+
+                FocusRing {
+                    active: actionButtonItem.activeFocus
+                    radius: actionButtonBackground.radius
                 }
 
                 Icon {
@@ -127,7 +161,9 @@ Item {
                     icon: root.actionButtonIcon
                     x: root.expanded ? Appearance.margin.normal : Math.round((parent.width - width) / 2)
                     Behavior on x {
-                        NAnim {}
+                        SpatialAnim {
+                            speed: SpatialAnim.Default
+                        }
                     }
                 }
 
@@ -143,15 +179,20 @@ Item {
                     font.weight: Font.Medium
                     opacity: root.expanded ? 1 : 0
                     text: root.actionButtonLabel
-                    visible: opacity > 0
+                    visible: opacity > 0.01
                     Behavior on opacity {
-                        NAnim {}
+                        EffectsAnim {
+                            speed: EffectsAnim.Fast
+                        }
                     }
                 }
 
                 RippleMouseArea {
+                    id: actionArea
+
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
+                    isFocused: actionButtonItem.activeFocus
                     layerColor: ColorsService.m3Colors.m3OnPrimaryContainer
                     layerRadius: actionButtonBackground.radius
                     rippleColor: ColorsService.m3Colors.m3OnPrimaryContainer
@@ -265,8 +306,8 @@ Item {
                                 text: sectionColumn.modelData.label ?? ""
                                 visible: opacity > 0
                                 Behavior on opacity {
-                                    NAnim {
-                                        duration: Appearance.animations.durations.small
+                                    EffectsAnim {
+                                        speed: EffectsAnim.Fast
                                     }
                                 }
                             }

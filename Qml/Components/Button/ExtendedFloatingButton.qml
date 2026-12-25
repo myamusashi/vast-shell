@@ -2,21 +2,86 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Vast.Color
 
+import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Components.Base
 import qs.Services.Theme
 
 Item {
     id: root
 
-    readonly property color backgroundColor: enabled || color.a === 0 ? color : Qt.alpha(color, 0.12)
+    readonly property color backgroundColor: enabled || resolvedFillColor.a === 0 ? resolvedFillColor : Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.12)
+    readonly property int   buttonHeight: {
+        if (buttonSize === "xs")
+            return 32;
+        if (buttonSize === "s")
+            return 40;
+        if (buttonSize === "m")
+            return 56;
+        if (buttonSize === "l")
+            return 96;
+        if (buttonSize === "xl")
+            return 136;
+        return compact ? 30 : 40;
+    }
     readonly property bool  hasIcon: icon.themedIcon !== null || icon.name !== ""
+    readonly property bool  isOutlinedVariant: outlined || variant === "outlined"
+    readonly property bool  isRoundBase: backgroundRadius >= (height > 0 ? height : buttonHeight) * 0.45
     readonly property bool  keyboardFocused: activeFocus
+    readonly property real  pressedCornerRadius: {
+        const effectiveHeight = height > 0 ? height : buttonHeight;
+        if (effectiveHeight >= 96)
+            return Appearance.rounding.largeToken;
+        if (effectiveHeight >= 56)
+            return Appearance.rounding.medium;
+        return Appearance.rounding.smallToken;
+    }
+    readonly property color resolvedContentColor: {
+        if (variant === "tonal")
+            return ColorsService.m3Colors.m3OnSecondaryContainer;
+        if (variant === "elevated")
+            return ColorsService.m3Colors.m3Primary;
+        if (variant === "outlined" || variant === "text")
+            return ColorsService.m3Colors.m3Primary;
+        if (variant === "filled")
+            return ColorsService.m3Colors.m3OnPrimary;
+        return textColor;
+    }
+    readonly property color resolvedFillColor: {
+        if (isOutlinedVariant || variant === "text")
+            return "transparent";
+        if (variant === "tonal")
+            return ColorsService.m3Colors.m3SecondaryContainer;
+        if (variant === "elevated")
+            return ColorsService.m3Colors.m3SurfaceContainerLow;
+        if (variant === "filled")
+            return ColorsService.m3Colors.m3Primary;
+        return color;
+    }
+    readonly property real  restingBaseRadius: {
+        if (shape === "square") {
+            if (buttonHeight >= 96)
+                return Appearance.rounding.extraLarge;
+            if (buttonHeight >= 56)
+                return Appearance.rounding.largeToken;
+            return compact ? Appearance.rounding.smallToken : Appearance.rounding.medium;
+        }
+        return compact ? Appearance.rounding.smallToken : Appearance.rounding.full;
+    }
+    readonly property real  restingRadius: {
+        if (!checkable || !checked)
+            return backgroundRadius;
+        if (isRoundBase)
+            return buttonHeight >= 56 ? Appearance.rounding.largeToken : Appearance.rounding.medium;
+        return Appearance.rounding.full;
+    }
+    readonly property real  targetCornerRadius: enabled && pressed ? pressedCornerRadius : restingRadius
 
-    property alias          backgroundRadius: background.radius
+    property real           backgroundRadius: restingBaseRadius
+    property string         buttonSize: ""
+    property bool           checkable: false
+    property bool           checked: false
     property color          color: ColorsService.m3Colors.m3Primary
     property bool           compact: false
     property bool           hovered: hoverHandler.hovered
@@ -24,104 +89,90 @@ Item {
     property bool           keyboardFocusable: true
     property bool           outlined: false
     property int            paddingBottom: compact ? 4 : 10
-    property int            paddingLeft: compact ? (hasIcon ? 10 : 12) : (hasIcon ? 16 : 24)
-    property int            paddingRight: compact ? 12 : 24
+    property int            paddingLeft: compact ? (hasIcon ? 10 : 12) : (hasIcon ? 16 : 16)
+    property int            paddingRight: compact ? 12 : 16
     property int            paddingTop: compact ? 4 : 10
     property bool           pressed: tapHandler.pressed
-    property color          rippleColor: ColorsService.m3Colors.m3OnPrimary
+    property color          rippleColor: resolvedContentColor
+    property string         shape: "round"
     property int            spacing: compact ? 5 : 8
     property string         text: ""
     property color          textColor: ColorsService.m3Colors.m3OnPrimary
     property int            textSize: compact ? Appearance.fonts.size.medium : Appearance.fonts.size.normal
+    property string         variant: ""
 
     signal                  clicked
+    signal                  toggled(bool checked)
 
-    implicitHeight: compact ? 30 : 40
+    function                activate(): void {
+        if (!enabled)
+            return;
+        if (checkable) {
+            checked = !checked;
+            toggled(checked);
+        }
+        clicked();
+    }
+
+    implicitHeight: buttonHeight
     implicitWidth: contentRow.implicitWidth + paddingLeft + paddingRight
-
-    // qmllint disable
-    states: [
-        State {
-            name: "disabled"
-            when: !root.enabled
-
-            PropertyChanges {
-                opacity: 0.38
-                target: root
-            }
-        },
-        State {
-            name: "pressed"
-            when: root.enabled && root.pressed
-
-            PropertyChanges {
-                scale: 0.98
-                target: background
-            }
-        },
-        State {
-            name: "focused"
-            when: root.enabled && root.keyboardFocused
-
-            PropertyChanges {
-                opacity: 1
-                target: focusRing
-            }
-
-            PropertyChanges {
-                opacity: 1
-                target: focusHighlight
-            }
-        },
-        State {
-            name: "normal"
-            when: root.enabled && !root.hovered && !root.pressed && !root.keyboardFocused
+    opacity: enabled ? 1 : 0.38
+    Behavior on opacity {
+        EffectsAnim {
+            speed: EffectsAnim.Fast
         }
-    ]
-    // qmllint enable
-
-    transitions: [
-        Transition {
-            from: "*"
-            to: "*"
-
-            NAnim {
-                duration: Appearance.animations.durations.small
-                properties: "scale,opacity"
-            }
-        }
-    ]
+    }
     Keys.onEnterPressed: event => {
         if (enabled) {
             rippleEffect.burst(width * 0.5, height * 0.5);
-            clicked();
+            activate();
             event.accepted = true;
         }
     }
     Keys.onReturnPressed: event => {
         if (enabled) {
             rippleEffect.burst(width * 0.5, height * 0.5);
-            clicked();
+            activate();
             event.accepted = true;
         }
     }
     Keys.onSpacePressed: event => {
         if (enabled) {
             rippleEffect.burst(width * 0.5, height * 0.5);
-            clicked();
+            activate();
             event.accepted = true;
         }
+    }
+
+    Elevation {
+        level: root.hovered && !root.pressed ? 2 : 1
+        radius: background.radius
+        visible: root.variant === "elevated" && root.enabled
     }
 
     StyledRect {
         id: background
 
         anchors.fill: parent
-        border.color: root.outlined ? Qt.alpha(ColorsService.m3Colors.m3OnSurface, root.enabled ? 1.0 : 0.38) : "transparent"
-        border.width: root.outlined ? 1 : 0
-        color: root.outlined ? "transparent" : root.backgroundColor
-        radius: root.compact ? 8 : Appearance.rounding.normal
-        transformOrigin: Item.Center
+        border.color: root.isOutlinedVariant ? (root.enabled ? ColorsService.m3Colors.m3OutlineVariant : Qt.alpha(ColorsService.m3Colors.m3OnSurface, 0.12)) : "transparent"
+        border.width: root.isOutlinedVariant ? 1 : 0
+        color: root.backgroundColor
+        radius: Math.min(root.targetCornerRadius, Math.min(width, height) * 0.5)
+        Behavior on border.color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
+        Behavior on radius {
+            SpatialAnim {
+                speed: SpatialAnim.Fast
+            }
+        }
 
         RippleEffect {
             id: rippleEffect
@@ -135,41 +186,17 @@ Item {
 
     StateLayer {
         anchors.fill: parent
-        color: root.textColor
+        color: root.resolvedContentColor
         layerEnabled: root.enabled
+        layerFocused: root.keyboardFocused
         layerHovered: root.hovered
         layerPressed: root.pressed
         radius: background.radius
     }
 
-    Rectangle {
-        id: focusRing
-
-        anchors.fill: parent
-        border.color: ColorsService.m3Colors.m3Primary
-        border.width: 2
-        color: "transparent"
-        opacity: 0
+    FocusRing {
+        active: root.enabled && root.keyboardFocused
         radius: background.radius
-        Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
-            }
-        }
-    }
-
-    Rectangle {
-        id: focusHighlight
-
-        anchors.fill: parent
-        color: Qt.alpha(ColorsService.m3Colors.m3Primary, 0.18)
-        opacity: 0
-        radius: background.radius
-        Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
-            }
-        }
     }
 
     RowLayout {
@@ -181,43 +208,16 @@ Item {
         Icon {
             id: iconItem
 
-            property bool  colorBlending: false
-            property real  colorBlendProgress: 1.0
-            property color colorFrom
-            property color colorTo
-            property color iconTarget: root.icon.color
-
+            color: root.variant !== "" ? root.resolvedContentColor : root.icon.color
+            filled: root.checkable ? root.checked : root.icon.filled
             font.pixelSize: root.icon.size
             icon: root.icon.name
             themedIcon: root.icon.themedIcon
             visible: root.hasIcon
-            onColorBlendProgressChanged: {
-                if (!colorBlending)
-                    return;
-                if (colorBlendProgress >= 1) {
-                    color         = colorTo;
-                    colorBlending = false;
-                } else if (colorBlendProgress > 0) {
-                    color = ColorUtils.blendColors(colorFrom, colorTo, colorBlendProgress);
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
                 }
-            }
-            onIconTargetChanged: {
-                iconColorBlendAnim.stop();
-                colorFrom          = iconItem.color;
-                colorTo            = iconTarget;
-                colorBlending      = true;
-                colorBlendProgress = 0.0;
-                iconColorBlendAnim.start();
-            }
-
-            NAnim {
-                id: iconColorBlendAnim
-
-                duration: Appearance.animations.durations.small
-                from: 0.0
-                property: "colorBlendProgress"
-                target: iconItem
-                to: 1.0
             }
         }
 
@@ -227,45 +227,16 @@ Item {
             active: root.text !== ""
             asynchronous: false
             sourceComponent: StyledText {
-                id: styledTextItem
-
-                property bool  colorBlending: false
-                property real  colorBlendProgress: 1.0
-                property color colorFrom
-                property color colorTo
-                property color textTarget: root.textColor
-
+                color: root.resolvedContentColor
                 font.letterSpacing: 0.1
                 font.pixelSize: root.textSize
                 font.weight: Font.Medium
+                grade: root.checkable && root.checked ? 40 : 0
                 text: root.text
-                onColorBlendProgressChanged: {
-                    if (!colorBlending)
-                        return;
-                    if (colorBlendProgress >= 1) {
-                        color         = colorTo;
-                        colorBlending = false;
-                    } else if (colorBlendProgress > 0) {
-                        color = ColorUtils.blendColors(colorFrom, colorTo, colorBlendProgress);
+                Behavior on color {
+                    CAnim {
+                        speed: CAnim.Fast
                     }
-                }
-                onTextTargetChanged: {
-                    textColorBlendAnim.stop();
-                    colorFrom          = styledTextItem.color;
-                    colorTo            = textTarget;
-                    colorBlending      = true;
-                    colorBlendProgress = 0.0;
-                    textColorBlendAnim.start();
-                }
-
-                NAnim {
-                    id: textColorBlendAnim
-
-                    duration: Appearance.animations.durations.small
-                    from: 0.0
-                    property: "colorBlendProgress"
-                    target: styledTextItem
-                    to: 1.0
                 }
             }
         }
@@ -288,13 +259,14 @@ Item {
             else
                 rippleEffect.release();
         }
-        onTapped: root.clicked()
+        onTapped: root.activate()
     }
 
     component IconComponent: QtObject {
         property color    color: ColorsService.m3Colors.m3OnSurface
+        property bool     filled: false
         property string   name: ""
-        property int      size: root.compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.2
+        property int      size: root.compact ? Appearance.fonts.size.large : Math.round(Appearance.fonts.size.large * 1.2)
         property IconPair themedIcon: null
     }
 }

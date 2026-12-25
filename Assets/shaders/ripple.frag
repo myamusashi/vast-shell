@@ -7,19 +7,22 @@ layout(std140, binding = 0) uniform buf {
     mat4  qt_Matrix;
     float qt_Opacity;
     vec2  itemSize;        // ShaderEffect dimensions in logical pixels
-    float cornerRadius;    // Pre-clamped corner radius in pixels
     float glitterStrength; // 0.0 = off, ~0.45 = standard Android M3 sparkle
     float time;            // Elapsed seconds while animating
+    vec4  cornerRadii;     // (topLeft, topRight, bottomRight, bottomLeft) pre-clamped px
     vec4  rippleColor;     // Premultiplied RGBA for the smooth wave wash
     vec4  glitterColor;    // Premultiplied RGBA for crystalline sparkles
     vec4  wave0;           // xy = origin px, z = expand progress [0..1], w = alpha [0..1]
     vec4  wave1;           // xy = origin px, z = expand progress [0..1], w = alpha [0..1]
 };
 
-// Branchless exact SDF for a rounded rectangle (negative inside, positive outside)
-float roundedBoxSDF(vec2 p, vec2 halfExtents, float r) {
-    vec2 q = abs(p) - halfExtents + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+// Branchless exact SDF for a 4-corner rounded rectangle (negative inside, positive outside)
+// cornerRadii = (topLeft, topRight, bottomRight, bottomLeft)
+float roundedBoxSDF4(vec2 p, vec2 halfExtents, vec4 r) {
+    vec2  topOrBottom = (p.y < 0.0) ? r.xy : r.wz;
+    float radius      = (p.x < 0.0) ? topOrBottom.x : topOrBottom.y;
+    vec2  q           = abs(p) - halfExtents + radius;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - radius;
 }
 
 // Quintic smootherstep (C2 continuous, avoids Mach banding on wide gradients)
@@ -115,10 +118,11 @@ void main() {
         return;
     }
 
-    vec2  halfSize = itemSize * 0.5;
-    vec2  pixelPos = qt_TexCoord0 * itemSize;
-    float r        = clamp(cornerRadius, 0.0, min(halfSize.x, halfSize.y));
-    float dBox     = roundedBoxSDF(pixelPos - halfSize, halfSize, r);
+    vec2  halfSize  = itemSize * 0.5;
+    vec2  pixelPos  = qt_TexCoord0 * itemSize;
+    float maxCorner = min(halfSize.x, halfSize.y);
+    vec4  radii     = clamp(cornerRadii, vec4(0.0), vec4(maxCorner));
+    float dBox      = roundedBoxSDF4(pixelPos - halfSize, halfSize, radii);
     float aa       = max(fwidth(dBox) * 0.75, 0.5);
     float clipMask = smoothstep(aa, -aa, dBox);
 

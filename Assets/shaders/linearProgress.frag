@@ -37,14 +37,32 @@ void main() {
         vec2  q        = abs(p - vec2((startX + endX) * 0.5, centerY)) - halfSize + cr;
         d              = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - cr;
     } else {
-        const float PI2 = 6.283185307179586;
-        float k      = (PI2 * waveFrequency) / max(resolution.x, 1.0);
-        float arg    = p.x * k + wavePhase;
-        float wy     = centerY + waveAmplitude * sin(arg);
-        float dy     = waveAmplitude * k * cos(arg);
-        float dVert  = (abs(p.y - wy) - halfH) * inversesqrt(1.0 + dy * dy);
-        float dHoriz = max(startX - p.x, p.x - endX);
-        d            = max(dVert, dHoriz);
+        const float PI2  = 6.283185307179586;
+        float capStartX  = startX + halfH;
+        float capEndX    = endX - halfH;
+        float span       = max(capEndX - capStartX, 0.0);
+        float k          = (PI2 * waveFrequency) / max(resolution.x, 1.0);
+        float ampRamp    = smoothstep(0.0, max(trackHeight * 2.0, 8.0), drawW);
+        float effAmp     = waveAmplitude * ampRamp;
+
+        float argStart   = capStartX * k + wavePhase;
+        float argEnd     = capEndX * k + wavePhase;
+        vec2  capStart   = vec2(capStartX, centerY + effAmp * sin(argStart));
+        vec2  capEnd     = vec2(capEndX, centerY + effAmp * sin(argEnd));
+
+        if (span <= 0.001) {
+            d = length(p - vec2((startX + endX) * 0.5, centerY)) - min(halfH, drawW * 0.5);
+        } else {
+            float dCaps = min(length(p - capStart), length(p - capEnd)) - halfH;
+            float dBody = 1e6;
+            if (p.x >= capStartX && p.x <= capEndX) {
+                float arg  = p.x * k + wavePhase;
+                float wy   = centerY + effAmp * sin(arg);
+                float dy   = effAmp * k * cos(arg);
+                dBody      = abs(p.y - wy) * inversesqrt(1.0 + dy * dy) - halfH;
+            }
+            d = min(dBody, dCaps);
+        }
     }
 
     float cov = smoothstep(0.75, -0.75, d);

@@ -22,7 +22,7 @@ Slider {
     property int           separatorWidth: 8
 
     // Wavy
-    property int           waveAmplitude: 2
+    property int           waveAmplitude: 3
     property real          waveAnimPhase: 0.0
     property real          waveFloor: 0.44
 
@@ -54,7 +54,7 @@ Slider {
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             color: slider.inactiveColor
-            height: slider.isWaveForm ? 1.8 : 1.5
+            height: slider.isWaveForm ? 2.5 : 3
             opacity: slider.isWaveForm ? 0.55 : 1.0
             radius: height / 2
             visible: width > 0
@@ -103,8 +103,8 @@ Slider {
         }
     }
     Behavior on effectiveWaveRamp {
-        NAnim {
-            duration: Appearance.animations.durations.small
+        EffectsAnim {
+            speed: EffectsAnim.Fast
         }
     }
     handle: Item {
@@ -115,32 +115,48 @@ Slider {
         x: slider.leftPadding + slider.visualPosition * slider.availableWidth - implicitWidth / 2
         y: slider.topPadding + slider.availableHeight / 2 - implicitHeight / 2
 
-        Rectangle {
+        StateLayer {
             anchors.centerIn: parent
             color: slider.activeColor
-            height: 20
-            radius: 3
-            scale: slider.pressed ? 1.3 : 1
-            visible: slider.isWavy
-            width: 6
-            Behavior on scale {
-                NAnim {}
-            }
+            height: 30
+            layerEnabled: slider.enabled
+            layerFocused: slider.visualFocus
+            layerHovered: slider.hovered
+            layerPressed: slider.pressed
+            radius: Appearance.rounding.full
+            width: 22
         }
 
         Rectangle {
+            id: thumbPill
+
             anchors.centerIn: parent
             color: slider.activeColor
-            height: 20
-            radius: 3
-            visible: slider.isWaveForm
-            width: 6
+            height: slider.pressed ? 24 : 20
+            radius: Appearance.rounding.full
+            visible: slider.isWavy || slider.isWaveForm
+            width: slider.pressed ? 3 : 5
+            Behavior on height {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
+            Behavior on width {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
+
+            FocusRing {
+                active: slider.enabled && slider.visualFocus
+                outerOffset: 2
+                radius: Appearance.rounding.full
+            }
         }
     }
     Behavior on waveTransition {
-        NAnim {
-            duration: Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+        SpatialAnim {
+            speed: SpatialAnim.Default
         }
     }
     onEnableWaveChanged: waveTransition = enableWave ? 1.0 : 0.0

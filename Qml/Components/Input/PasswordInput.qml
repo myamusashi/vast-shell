@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import M3Shapes
 import QtQml.Models
-import Vast.Color
 
 import qs.Components.Base
 import qs.Core.Configs
@@ -31,7 +30,7 @@ Item {
     readonly property int       selectionHeight: Math.max(16, Math.round(28 * contentScale))
     readonly property var       shapeList: [MaterialShape.Clover4Leaf, MaterialShape.Arrow, MaterialShape.Pill, MaterialShape.SoftBurst, MaterialShape.Diamond, MaterialShape.ClamShell, MaterialShape.Pentagon]
 
-    function                    scrollToCursor() {
+    function                    scrollToCursor(): void {
         if (root.dotsModel.count > 0)
             dotsView.positionViewAtIndex(Math.min(root.passwordInput.cursorPosition, root.dotsModel.count - 1), ListView.Contain);
     }
@@ -55,41 +54,24 @@ Item {
             color: ColorsService.m3Colors.m3Primary
             implicitHeight: root.selectionHeight
             implicitWidth: (root.selectionEnd - root.selectionStart) * root.dotStep + radius
-            opacity: 0.0
+            opacity: root.hasSelection ? 0.25 : 0.0
             radius: 2
             x: root.selectionStart * root.dotStep
             Behavior on implicitWidth {
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
                 }
             }
             Behavior on x {
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
-            states: [
-                State {
-                    name: "selection"
-                    when: root.hasSelection
-
-                    PropertyChanges {
-                        opacity: 0.25 // qmllint disable
-                        target: passwordRectSelected // qmllint disable
-                    }
-                }
-            ]
-            transitions: [
-                Transition {
-                    from: "*"
-                    to: "*"
-
-                    NAnim {
-                        duration: Appearance.animations.durations.small
-                        properties: "opacity"
-                    }
-                }
-            ]
         }
     }
 
@@ -106,19 +88,17 @@ Item {
 
             ParallelAnimation {
 
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                EffectsAnim {
                     from: 0
                     property: "opacity"
+                    speed: EffectsAnim.Fast
                     to: 1
                 }
 
-                SpringAnimation {
-                    damping: 0.4
-                    from: 0.5
-                    mass: 1.0
+                SpatialAnim {
+                    from: 0.45
                     property: "scale"
-                    spring: 3.0
+                    speed: SpatialAnim.Fast
                     to: 1
                 }
             }
@@ -126,99 +106,49 @@ Item {
         delegate: MaterialShape {
             id: shapeDelegate
 
-            required property int index
+            required property int   index
 
-            property bool         colorBlending: false
-            property real         colorBlendProgress: 1.0
-            property color        colorFrom
-            property color        colorTo
-            property color        shapeTarget: root.unlockInProgress ? ColorsService.m3Colors.m3OnSurfaceVariant : root.isUnlocked ? ColorsService.m3Colors.m3Green : ColorsService.m3Colors.m3Primary
+            readonly property color targetColor: root.unlockInProgress ? ColorsService.m3Colors.m3OnSurfaceVariant : (root.isUnlocked ? ColorsService.m3Colors.m3Green : ColorsService.m3Colors.m3Primary)
 
-            animationDuration: 350
+            animationDuration: Appearance.animations.durations.expressiveFastSpatial
+            color: targetColor
             implicitHeight: root.dotSize
             implicitWidth: root.dotSize
-            shape: MaterialShape.Circle
-            Component.onCompleted: {
-                shape = root.shapeList[index % root.shapeList.length];
-
-                colorBlendAnim.stop();
-                color              = "white";
-                colorFrom          = "white";
-                colorTo            = shapeTarget;
-                colorBlending      = true;
-                colorBlendProgress = 0.0;
-                colorBlendAnim.start();
-            }
-            onColorBlendProgressChanged: {
-                if (!colorBlending)
-                    return;
-                if (colorBlendProgress >= 1) {
-                    color         = colorTo;
-                    colorBlending = false;
-                } else if (colorBlendProgress > 0) {
-                    color = ColorUtils.blendColors(colorFrom, colorTo, colorBlendProgress);
+            shape: root.isUnlocked ? MaterialShape.Circle : root.shapeList[index % root.shapeList.length]
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
                 }
-            }
-            onShapeTargetChanged: {
-                colorBlendAnim.stop();
-                colorFrom          = color;
-                colorTo            = shapeTarget;
-                colorBlending      = true;
-                colorBlendProgress = 0.0;
-                colorBlendAnim.start();
-            }
-
-            Connections {
-
-                function onIsUnlockedChanged() {
-                    if (root.isUnlocked)
-                        shapeDelegate.shape = MaterialShape.Circle;
-                }
-
-                target: root
-            }
-
-            NAnim {
-                id: colorBlendAnim
-
-                from: 0.0
-                property: "colorBlendProgress"
-                target: shapeDelegate
-                to: 1.0
             }
         }
         displaced: Transition {
 
-            SpringAnimation {
-                damping: 0.4
-                mass: 1.0
+            SpatialAnim {
                 properties: "x"
-                spring: 3.0
+                speed: SpatialAnim.Fast
             }
         }
         Behavior on implicitWidth {
-            NAnim {
-                duration: Appearance.animations.durations.small
+            SpatialAnim {
+                speed: SpatialAnim.Fast
             }
         }
         remove: Transition {
 
             ParallelAnimation {
 
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                EffectsAnim {
                     from: 1
                     property: "opacity"
+                    speed: EffectsAnim.Fast
                     to: 0
                 }
 
-                SpringAnimation {
-                    damping: 0.6
+                SpatialAnim {
                     from: 1
-                    mass: 1.0
                     property: "scale"
-                    spring: 4.0
-                    to: 0.5
+                    speed: SpatialAnim.Fast
+                    to: 0.45
                 }
             }
         }
@@ -292,8 +222,9 @@ Item {
                 }
             }
             Behavior on x {
-                NAnim {
-                    duration: 50
+                SpatialAnim {
+                    duration: 120
+                    speed: SpatialAnim.Fast
                 }
             }
             onVisibleChanged: {

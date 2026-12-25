@@ -13,97 +13,167 @@ import qs.Services.Theme
 Item {
     id: root
 
-    readonly property int   actionButtonIconSize: size === "compact" ? 16 : size === "small" ? 16 : size === "large" ? 36 : 24
-    readonly property int   actionButtonRadius: size === "compact" ? 8 : size === "small" ? 12 : size === "regular" ? 12 : size === "large" ? 28 : 16
-    readonly property int   actionButtonSize: size === "compact" ? 30 : size === "small" ? 32 : size === "regular" ? 40 : size === "large" ? 96 : 56
+    readonly property int   actionButtonHeight: {
+        switch (size) {
+        case "compact":
+            return 30;
+        case "xsmall":
+        case "small":
+            return 32;
+        case "regular":
+            return 40;
+        case "mediumFab":
+            return 80;
+        case "large":
+            return 96;
+        case "xlarge":
+            return 136;
+        default:
+            return 56;
+        }
+    }
+    readonly property int   actionButtonIconSize: {
+        switch (size) {
+        case "compact":
+        case "small":
+            return 16;
+        case "xsmall":
+            return 20;
+        case "mediumFab":
+            return 28;
+        case "large":
+            return 36;
+        case "xlarge":
+            return 40;
+        default:
+            return 24;
+        }
+    }
+    readonly property int   actionButtonRadius: {
+        if (shape === "round")
+            return Appearance.rounding.full;
+        switch (size) {
+        case "compact":
+            return Appearance.rounding.smallToken;
+        case "xsmall":
+        case "small":
+        case "regular":
+            return Appearance.rounding.medium;
+        case "mediumFab":
+            return Appearance.rounding.largeIncreased;
+        case "large":
+            return Appearance.rounding.extraLarge;
+        case "xlarge":
+            return Appearance.rounding.extraLargeIncreased;
+        default:
+            return Appearance.rounding.largeToken;
+        }
+    }
+    readonly property int   actionButtonSize: actionButtonHeight
+    readonly property int   actionButtonWidth: {
+        if (widthVariant === "narrow")
+            return Math.max(28, Math.round(actionButtonHeight * 0.8));
+        if (widthVariant === "wide")
+            return Math.round(actionButtonHeight * 1.35);
+        return actionButtonHeight;
+    }
     readonly property color backgroundColor: isInteractive || color.a === 0 ? color : Qt.alpha(color, 0.12)
     readonly property bool  isInteractive: enabled && buttonEnabled
+    readonly property bool  isRoundBase: backgroundRadius >= Math.min(width > 0 ? width : actionButtonWidth, height > 0 ? height : actionButtonHeight) * 0.45
     readonly property bool  keyboardFocused: activeFocus
+    readonly property real  pressedCornerRadius: {
+        const effectiveHeight = height > 0 ? height : actionButtonHeight;
+        if (effectiveHeight >= 96)
+            return isRoundBase ? Appearance.rounding.largeIncreased : Appearance.rounding.largeToken;
+        if (effectiveHeight >= 56)
+            return isRoundBase ? Appearance.rounding.medium : Appearance.rounding.smallToken;
+        return isRoundBase ? Appearance.rounding.smallToken : Appearance.rounding.extraSmall;
+    }
+    readonly property real  restingRadius: {
+        if (!checkable || !checked)
+            return backgroundRadius;
+        if (isRoundBase)
+            return actionButtonHeight >= 56 ? Appearance.rounding.largeToken : Appearance.rounding.medium;
+        return Appearance.rounding.full;
+    }
+    readonly property real  targetCornerRadius: isInteractive && pressed ? pressedCornerRadius : restingRadius
 
-    property alias          backgroundRadius: background.radius
+    property real           backgroundRadius: actionButtonRadius
     property bool           buttonEnabled: true
+    property bool           checkable: false
+    property bool           checked: false
     property color          color: ColorsService.m3Colors.m3PrimaryContainer
     property string         disabledTooltipText: ""
     property bool           elevated: size !== "compact"
     property bool           hovered: hoverHandler.hovered
     property IconComponent  icon: IconComponent {}
     property bool           pressed: tapHandler.pressed
+    property string         shape: "square"
     property string         size: "medium"
     property bool           spinning: false
     property int            tooltipPosition: Edges.Bottom
     property string         tooltipText: ""
+    property string         widthVariant: "default"
 
     signal                  clicked
+    signal                  toggled(bool checked)
 
-    implicitHeight: actionButtonSize
-    implicitWidth: actionButtonSize
-
-    // qmllint disable
-    states: [
-        State {
-            name: "disabled"
-            when: !root.isInteractive
-
-            PropertyChanges {
-                opacity: 0.38
-                target: root
-            }
-        },
-        State {
-            name: "focused"
-            when: root.isInteractive && root.keyboardFocused
-
-            PropertyChanges {
-                opacity: 1
-                target: focusRing
-            }
-        },
-        State {
-            name: "normal"
-            when: root.isInteractive && !root.hovered && !root.pressed && !root.keyboardFocused
+    function                activate(): void {
+        if (!isInteractive)
+            return;
+        if (checkable) {
+            checked = !checked;
+            toggled(checked);
         }
-    ]
+        clicked();
+    }
+
+    implicitHeight: actionButtonHeight
+    implicitWidth: actionButtonWidth
+    opacity: isInteractive ? 1 : 0.38
+    Behavior on opacity {
+        EffectsAnim {
+            speed: EffectsAnim.Fast
+        }
+    }
     Keys.onReturnPressed: event => {
         if (isInteractive) {
             rippleEffect.burst(width * 0.5, height * 0.5);
-            clicked();
+            activate();
             event.accepted = true;
         }
     }
     Keys.onSpacePressed: event => {
         if (isInteractive) {
             rippleEffect.burst(width * 0.5, height * 0.5);
-            clicked();
+            activate();
             event.accepted = true;
         }
     }
     onSpinningChanged: {
         if (!spinning) {
-            const r           = ((iconItem.rotation % 360) + 360) % 360;
+            const normalized  = ((iconItem.rotation % 360) + 360) % 360;
             // Snap to normalized angle first so the animation starts from the visible angle.
-            iconItem.rotation = r;
+            iconItem.rotation = normalized;
             // Shortest path back to 0: go forward to 360 if past halfway, then snap to 0 in onFinished.
-            resetAnim.to      = r > 180 ? 360 : 0;
+            resetAnim.to      = normalized > 180 ? 360 : 0;
             resetAnim.restart();
         } else {
             resetAnim.stop();
         }
     }
 
-    NumberAnimation {
+    SpatialAnim {
         id: resetAnim
 
-        duration: Appearance.animations.durations.normal
-        easing.type: Easing.OutCubic
         property: "rotation"
+        speed: SpatialAnim.Default
         target: iconItem
         onFinished: {
             if (iconItem.rotation >= 359.9)
                 iconItem.rotation = 0;
         }
     }
-
-    // qmllint enable
 
     Elevation {
         level: root.hovered && !root.pressed ? 4 : 3
@@ -116,11 +186,15 @@ Item {
 
         anchors.fill: parent
         color: root.backgroundColor
-        radius: root.isInteractive && root.pressed ? height * 0.5 : root.actionButtonRadius
+        radius: Math.min(root.targetCornerRadius, Math.min(width, height) * 0.5)
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
         Behavior on radius {
-            NAnim {
-                duration: Appearance.animations.durations.normal
-                easing.type: Easing.OutBack
+            SpatialAnim {
+                speed: SpatialAnim.Fast
             }
         }
 
@@ -129,7 +203,7 @@ Item {
 
             anchors.fill: parent
             color: root.icon.color
-            glitterStrength: 0.6
+            glitterStrength: 0.55
             radius: background.radius
             visible: root.isInteractive
         }
@@ -139,25 +213,15 @@ Item {
         anchors.fill: parent
         color: root.icon.color
         layerEnabled: root.isInteractive
+        layerFocused: root.keyboardFocused
         layerHovered: root.hovered
         layerPressed: root.pressed
         radius: background.radius
     }
 
-    Rectangle {
-        id: focusRing
-
-        anchors.fill: parent
-        border.color: ColorsService.m3Colors.m3Primary
-        border.width: 2
-        color: "transparent"
-        opacity: 0
+    FocusRing {
+        active: root.isInteractive && root.keyboardFocused
         radius: background.radius
-        Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
-            }
-        }
     }
 
     Icon {
@@ -165,9 +229,15 @@ Item {
 
         anchors.centerIn: parent
         color: root.icon.color
+        filled: root.checkable ? root.checked : root.icon.filled
         font.pixelSize: root.icon.size
         icon: root.icon.name
         themedIcon: root.icon.themedIcon
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
         RotationAnimator on rotation {
             duration: Appearance.animations.durations.extraLarge
             easing.type: Easing.Linear
@@ -195,7 +265,7 @@ Item {
             else
                 rippleEffect.release();
         }
-        onTapped: root.clicked()
+        onTapped: root.activate()
     }
 
     Tooltip {
@@ -207,6 +277,7 @@ Item {
 
     component IconComponent: QtObject {
         property color    color: ColorsService.m3Colors.m3OnPrimaryContainer
+        property bool     filled: false
         property string   name: ""
         property int      size: root.actionButtonIconSize
         property IconPair themedIcon: null

@@ -15,11 +15,12 @@ Item {
     readonly property real minWidth: Math.max(64, Math.round(112 * menuScale))
 
     default property alias content: itemColumn.data
-    property int           elevationLevel: 2
+    property int           elevationLevel: vibrant ? 3 : 2
     property real          maxHeight: Math.round(336 * menuScale)
     property real          maxWidth: 280
     property real          menuScale: 1.0
     property bool          showScrollBar: false
+    property bool          vibrant: false
 
     implicitHeight: Math.min(maxHeight, itemColumn.implicitHeight)
     implicitWidth: Math.max(minWidth, Math.min(maxWidth, itemColumn.implicitWidth))
@@ -35,8 +36,13 @@ Item {
 
         anchors.fill: parent
         clip: true
-        color: ColorsService.m3Colors.m3SurfaceContainer
-        radius: Math.max(4, Math.round(Appearance.rounding.small * root.menuScale))
+        color: root.vibrant ? ColorsService.m3Colors.m3TertiaryContainer : ColorsService.m3Colors.m3SurfaceContainer
+        radius: Math.max(6, Math.round(Appearance.rounding.largeToken * root.menuScale))
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
 
         Flickable {
             id: itemFlickable

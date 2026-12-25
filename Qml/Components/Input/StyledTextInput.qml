@@ -26,6 +26,7 @@ Item {
     readonly property bool  unlockInProgress: root.pam ? root.pam.unlockInProgress : false
 
     property bool           autoFocus: true
+    property real           failureShakeOffset: 0
     property int            fontSize: Math.max(10, Math.round(Appearance.fonts.size.large * contentScale))
     property int            horizontalMargin: Math.max(8, Math.round(Appearance.margin.large * contentScale))
     property bool           keyboardFocusable: true
@@ -50,6 +51,45 @@ Item {
 
     implicitHeight: 44
     implicitWidth: 240
+    onShowFailureChanged: {
+        if (showFailure)
+            failureShakeAnim.restart();
+    }
+
+    SequentialAnimation {
+        id: failureShakeAnim
+
+        NumberAnimation {
+            duration: 45
+            easing.type: Easing.OutQuad
+            property: "failureShakeOffset"
+            target: root
+            to: -5
+        }
+
+        NumberAnimation {
+            duration: 60
+            easing.type: Easing.InOutQuad
+            property: "failureShakeOffset"
+            target: root
+            to: 5
+        }
+
+        NumberAnimation {
+            duration: 50
+            easing.type: Easing.InOutQuad
+            property: "failureShakeOffset"
+            target: root
+            to: -2.5
+        }
+
+        SpatialAnim {
+            property: "failureShakeOffset"
+            speed: SpatialAnim.Fast
+            target: root
+            to: 0
+        }
+    }
 
     TextInput {
         id: textInputField
@@ -129,23 +169,15 @@ Item {
         color: ColorsService.m3Colors.m3SurfaceVariant
         opacity: 0.4
         radius: height / 2
+        x: root.failureShakeOffset
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: "transparent"
-        opacity: root.isFocused ? 1 : 0
-        radius: height / 2
-        Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
-            }
-        }
-
-        border {
-            color: root.showFailure ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
-            width: root.isFocused ? 2 : 0
-        }
+    FocusRing {
+        active: root.isFocused || root.showFailure
+        focusColor: root.showFailure ? ColorsService.m3Colors.m3Error : ColorsService.m3Colors.m3Primary
+        inset: true
+        radius: root.height * 0.5
+        thickness: 2
     }
 
     Loader {
@@ -236,23 +268,45 @@ Item {
             verticalCenter: parent.verticalCenter
         }
 
+        StateLayer {
+            anchors.fill: parent
+            color: root.passwordMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3Secondary
+            layerEnabled: root.toggleButtonVisible
+            layerHovered: toggleHover.hovered
+            layerPressed: toggleTap.pressed
+            radius: Appearance.rounding.full
+        }
+
+        RippleEffect {
+            id: toggleRipple
+
+            anchors.fill: parent
+            color: root.passwordMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3Secondary
+            radius: Appearance.rounding.full
+            visible: root.toggleButtonVisible
+        }
+
         Icon {
             anchors.centerIn: parent
             color: ColorsService.m3Colors.m3Primary
             font.pixelSize: root.toggleIconSize
-            themedIcon: IconMap.visibilityOff
             opacity: root.passwordMode ? 1.0 : 0.0
+            rotation: root.passwordMode ? 0 : -25
             scale: root.passwordMode ? 1.0 : 0.5
+            themedIcon: IconMap.visibilityOff
             Behavior on opacity {
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
+                }
+            }
+            Behavior on rotation {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
             Behavior on scale {
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
         }
@@ -261,32 +315,47 @@ Item {
             anchors.centerIn: parent
             color: ColorsService.m3Colors.m3Secondary
             font.pixelSize: root.toggleIconSize
-            themedIcon: IconMap.visibility
             opacity: root.passwordMode ? 0.0 : 1.0
+            rotation: root.passwordMode ? 25 : 0
             scale: root.passwordMode ? 0.5 : 1.0
+            themedIcon: IconMap.visibility
             Behavior on opacity {
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
+                }
+            }
+            Behavior on rotation {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
             Behavior on scale {
-                NAnim {
-                    duration: Appearance.animations.durations.expressiveDefaultSpatial
-                    easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
         }
 
-        MouseArea {
-            anchors.fill: parent
+        HoverHandler {
+            id: toggleHover
+
             cursorShape: Qt.PointingHandCursor
-            z: 1
-            onClicked: {
-                if (root.toggleButtonVisible) {
-                    root.passwordMode = !root.passwordMode;
-                    textInputField.forceActiveFocus();
-                }
+        }
+
+        TapHandler {
+            id: toggleTap
+
+            enabled: root.toggleButtonVisible
+            onCanceled: toggleRipple.cancel()
+            onPressedChanged: {
+                if (pressed)
+                    toggleRipple.press(point.pressPosition.x, point.pressPosition.y);
+                else
+                    toggleRipple.release();
+            }
+            onTapped: {
+                root.passwordMode = !root.passwordMode;
+                textInputField.forceActiveFocus();
             }
         }
 

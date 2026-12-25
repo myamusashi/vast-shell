@@ -46,43 +46,22 @@ Item {
             color: ColorsService.m3Colors.m3Primary
             implicitHeight: visibleInput.font.pixelSize + root.scaledSpacingNormal
             implicitWidth: visibleInputMetrics.advanceWidth(visibleInput.text.substring(root.selectionStart, root.selectionEnd)) + root.scaledSpacingSmall
-            opacity: 0.0
+            opacity: root.hasSelection ? 0.25 : 0.0
             radius: 2
             x: visibleInputMetrics.advanceWidth(visibleInput.text.substring(0, root.selectionStart)) - root.scrollOffset
             Behavior on implicitWidth {
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
-            states: [
-                State {
-                    name: "selection"
-                    when: root.hasSelection
-
-                    // qmllint disable
-
-                    PropertyChanges {
-                        opacity: 0.25
-                        target: visibleRectSelected
-                    }
-
-                    // qmllint enable
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
                 }
-            ]
-            transitions: [
-                Transition {
-                    from: "*"
-                    to: "*"
-
-                    NAnim {
-                        duration: Appearance.animations.durations.small
-                        properties: "opacity"
-                    }
-                }
-            ]
+            }
             Behavior on x {
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
         }
@@ -137,8 +116,9 @@ Item {
                 }
             }
             Behavior on x {
-                NAnim {
-                    duration: Appearance.animations.durations.small
+                SpatialAnim {
+                    duration: 120
+                    speed: SpatialAnim.Fast
                 }
             }
             onVisibleChanged: {

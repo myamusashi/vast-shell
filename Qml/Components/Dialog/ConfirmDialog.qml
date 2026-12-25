@@ -30,7 +30,7 @@ DialogBox {
 
         StyledText {
             color: ColorsService.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large
+            font.pixelSize: Appearance.fonts.size.larger
             font.weight: Font.DemiBold
             text: root.title
         }

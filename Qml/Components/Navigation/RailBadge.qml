@@ -12,9 +12,21 @@ Item {
     property bool          dot: false
     property string        text: ""
 
-    implicitHeight: text !== "" ? 16 : 8
-    implicitWidth: text !== "" ? Math.max(16, badgeText.implicitWidth + 8) : 8
-    visible: hasBadge
+    implicitHeight: text !== "" ? 16 : 6
+    implicitWidth: text !== "" ? Math.max(16, badgeText.implicitWidth + 8) : 6
+    opacity: hasBadge ? 1 : 0
+    scale: hasBadge ? 1 : 0.4
+    visible: opacity > 0.01
+    Behavior on opacity {
+        EffectsAnim {
+            speed: EffectsAnim.Fast
+        }
+    }
+    Behavior on scale {
+        SpatialAnim {
+            speed: SpatialAnim.Fast
+        }
+    }
 
     StyledRect {
         anchors.fill: parent

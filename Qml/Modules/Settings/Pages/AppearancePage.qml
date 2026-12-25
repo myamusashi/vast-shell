@@ -320,8 +320,37 @@ SettingsPageBase {
 
     SettingsCard {
         collapsible: true
-        summary: Appearance.animations.durations.scale + "×"
+        summary: qsTr("%1 · %2×").arg(Appearance.animations.scheme === "standard" ? qsTr("Standard") : qsTr("Expressive")).arg(Appearance.animations.durations.scale)
         title: qsTr("Motion & Animation")
+
+        SettingRow {
+            description: qsTr("Expressive uses playful spring physics; Standard settles crisply with minimal bounce.")
+            searchKey: "Motion Scheme"
+            searchKeywords: ["Motion Scheme", "Expressive", "Standard", "Spring"]
+            label: qsTr("Motion scheme")
+
+            ConnectedButtonGroup {
+                readonly property int selectedIndex: Appearance.animations.scheme === "standard" ? 1 : 0
+
+                compact: true
+                currentIndex: selectedIndex
+                model: [
+                    {
+                        id: "expressive",
+                        label: qsTr("Expressive")
+                    },
+                    {
+                        id: "standard",
+                        label: qsTr("Standard")
+                    }
+                ]
+                onClicked: index => {
+                    const chosen = model[index]?.id;
+                    if (chosen)
+                        Appearance.animations.scheme = chosen;
+                }
+            }
+        }
 
         SettingRow {
             description: qsTr("Higher values slow down animations.")

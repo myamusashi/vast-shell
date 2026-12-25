@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
@@ -14,24 +15,33 @@ Scope {
 
     required property Item anchorItem
 
-    readonly property bool active: root.alive && root.enabled && root.anchorItem !== null && root.anchorItem.visible && root.text.length > 0
+    readonly property bool active: root.alive && root.enabled && root.anchorItem !== null && root.anchorItem.visible && (root.text.length > 0 || (root.rich && root.title.length > 0))
     readonly property int  gap: 4
     readonly property bool isHorizontal: root.position === Edges.Left || root.position === Edges.Right
 
+    property string        actionText: ""
     property bool          alive: true
     property bool          enabled: true
     property Item          latchedAnchor: null
     property string        latchedText: ""
+    property string        latchedTitle: ""
     property bool          mapped: false
     property real          maxWidth: 320
     property int           position: Edges.Bottom
+    property bool          rich: false
+    property bool          richHovered: false
     property Item          sensor: null
     property int           showDelay: 500
     property bool          shown: false
     property string        text: ""
+    property string        title: ""
+
+    signal                 actionClicked
 
     function               close(): void {
         if (!root.shown && !root.mapped)
+            return;
+        if (root.rich && root.richHovered)
             return;
 
         root.shown = false;
@@ -54,6 +64,7 @@ Scope {
 
         root.latchedAnchor = root.anchorItem;
         root.latchedText   = root.text;
+        root.latchedTitle  = root.title;
         root.shown         = true;
     }
 
@@ -99,6 +110,8 @@ Scope {
             hideTimer.stop();
             root.latchedAnchor = null;
             root.latchedText   = "";
+            root.latchedTitle  = "";
+            root.richHovered   = false;
         }
     }
     onShownChanged: {
@@ -114,11 +127,15 @@ Scope {
         if (root.shown && root.text.length > 0)
             root.latchedText = root.text;
     }
+    onTitleChanged: {
+        if (root.shown && root.title.length > 0)
+            root.latchedTitle = root.title;
+    }
 
     Timer {
         id: hideTimer
 
-        interval: Appearance.animations.durations.small + 50
+        interval: Appearance.animations.durations.expressiveFastEffects + 60
         onTriggered: root.mapped = false
     }
 
@@ -184,7 +201,9 @@ Scope {
         component: PopupWindow {
             id: tooltipWindow
 
-            property bool appeared: false
+            readonly property int surfacePad: root.rich ? 12 : 6
+
+            property bool         appeared: false
 
             anchor {
                 // qmllint disable incompatible-type
@@ -195,59 +214,186 @@ Scope {
                 item: root.latchedAnchor ?? root.anchorItem
 
                 margins {
-                    bottom: root.gap
-                    left: root.gap
-                    right: root.gap
-                    top: root.gap
+                    bottom: Math.max(0, root.gap - surfacePad)
+                    left: Math.max(0, root.gap - surfacePad)
+                    right: Math.max(0, root.gap - surfacePad)
+                    top: Math.max(0, root.gap - surfacePad)
                 }
             }
 
-            color: "transparent"
-            grabFocus: false
-            implicitHeight: container.implicitHeight
-            implicitWidth: container.implicitWidth
-            mask: Region {}
-            visible: root.mapped
             BackgroundEffect.blurRegion: Region {
-                item: tooltipWindow.contentItem
+                item: container
+                radius: container.radius
             }
             HyprlandWindow.visibleMask: Region {
                 item: tooltipWindow.contentItem
             }
+            color: "transparent"
+            grabFocus: false
+            implicitHeight: container.implicitHeight + surfacePad * 2
+            implicitWidth: container.implicitWidth + surfacePad * 2
+            mask: root.rich ? richMaskRegion : emptyMaskRegion
+            visible: root.mapped
             Component.onCompleted: appeared = true
 
-            StyledRect {
-                id: container
+            Region {
+                id: emptyMaskRegion
+            }
 
-                readonly property real effectiveMaxWidth: root.maxWidth
+            Region {
+                id: richMaskRegion
 
-                anchors.fill: parent
-                color: ColorsService.m3Colors.m3InverseSurface
-                implicitHeight: Math.ceil(Math.max(24, label.implicitHeight + 8))
-                implicitWidth: Math.ceil(Math.min(effectiveMaxWidth, Math.max(40, label.implicitWidth + 16)))
-                opacity: root.shown && tooltipWindow.appeared ? 1 : 0
-                radius: 4
-                visible: opacity > 0
+                item: container
+            }
+
+            Item {
+                id: containerHost
+
+                readonly property bool isVisibleState: root.shown && tooltipWindow.appeared
+                readonly property real slideX: root.position === Edges.Right ? -4 : (root.position === Edges.Left ? 4 : 0)
+                readonly property real slideY: root.position === Edges.Bottom ? -4 : (root.position === Edges.Top ? 4 : 0)
+
+                height: container.implicitHeight
+                opacity: isVisibleState ? 1 : 0
+                scale: isVisibleState ? 1 : 0.92
+                visible: opacity > 0.001
+                width: container.implicitWidth
+                x: tooltipWindow.surfacePad + (isVisibleState ? 0 : slideX)
+                y: tooltipWindow.surfacePad + (isVisibleState ? 0 : slideY)
+                Behavior on opacity {
+                    EffectsAnim {
+                        speed: EffectsAnim.Fast
+                    }
+                }
+                Behavior on scale {
+                    SpatialAnim {
+                        speed: SpatialAnim.Fast
+                    }
+                }
+                Behavior on x {
+                    SpatialAnim {
+                        speed: SpatialAnim.Fast
+                    }
+                }
+                Behavior on y {
+                    SpatialAnim {
+                        speed: SpatialAnim.Fast
+                    }
+                }
                 onOpacityChanged: {
                     if (!root.shown && opacity === 0)
                         unmapTimer.restart();
                 }
-                Behavior on opacity {
-                    NAnim {
-                        duration: Appearance.animations.durations.small
-                    }
+
+                Elevation {
+                    anchors.fill: container
+                    level: 2
+                    radius: container.radius
+                    visible: root.rich
                 }
 
-                StyledText {
-                    id: label
+                StyledRect {
+                    id: container
 
-                    anchors.centerIn: parent
-                    color: ColorsService.m3Colors.m3InverseOnSurface
-                    elide: Text.ElideRight
-                    font.pixelSize: Appearance.fonts.size.small
-                    maximumLineCount: 1
-                    text: root.latchedText.length > 0 ? root.latchedText : root.text
-                    width: Math.min(Math.ceil(implicitWidth), Math.max(0, container.effectiveMaxWidth - 16))
+                    readonly property real effectiveMaxWidth: root.maxWidth
+
+                    anchors.fill: parent
+                    color: root.rich ? ColorsService.m3Colors.m3SurfaceContainer : ColorsService.m3Colors.m3InverseSurface
+                    implicitHeight: root.rich ? Math.ceil(richColumn.implicitHeight + 24) : Math.ceil(Math.max(24, plainLabel.implicitHeight + 8))
+                    implicitWidth: root.rich ? Math.ceil(Math.min(effectiveMaxWidth, Math.max(120, richColumn.implicitWidth + 32))) : Math.ceil(Math.min(effectiveMaxWidth, Math.max(40, plainLabel.implicitWidth + 16)))
+                    radius: root.rich ? Appearance.rounding.medium : Appearance.rounding.extraSmall
+
+                    HoverHandler {
+                        enabled: root.rich
+                        onHoveredChanged: {
+                            root.richHovered = hovered;
+                            if (!hovered)
+                                root.close();
+                        }
+                    }
+
+                    StyledText {
+                        id: plainLabel
+
+                        anchors.centerIn: parent
+                        color: ColorsService.m3Colors.m3InverseOnSurface
+                        elide: Text.ElideRight
+                        font.pixelSize: Appearance.fonts.size.small
+                        maximumLineCount: 1
+                        text: root.latchedText.length > 0 ? root.latchedText : root.text
+                        visible: !root.rich
+                        width: Math.min(Math.ceil(implicitWidth), Math.max(0, container.effectiveMaxWidth - 16))
+                    }
+
+                    ColumnLayout {
+                        id: richColumn
+
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        spacing: 6
+                        visible: root.rich
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.normal
+                            font.weight: Font.DemiBold
+                            text: root.latchedTitle.length > 0 ? root.latchedTitle : root.title
+                            visible: text.length > 0
+                            wrapMode: Text.WordWrap
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            color: ColorsService.m3Colors.m3OnSurfaceVariant
+                            font.pixelSize: Appearance.fonts.size.small
+                            text: root.latchedText.length > 0 ? root.latchedText : root.text
+                            visible: text.length > 0
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Item {
+                            Layout.alignment: Qt.AlignLeft
+                            implicitHeight: actionTextLabel.implicitHeight + 8
+                            implicitWidth: actionTextLabel.implicitWidth + 16
+                            visible: root.actionText.length > 0
+
+                            StateLayer {
+                                anchors.fill: parent
+                                color: ColorsService.m3Colors.m3Primary
+                                layerEnabled: true
+                                layerHovered: actionHover.hovered
+                                layerPressed: actionTap.pressed
+                                radius: Appearance.rounding.full
+                            }
+
+                            StyledText {
+                                id: actionTextLabel
+
+                                anchors.centerIn: parent
+                                color: ColorsService.m3Colors.m3Primary
+                                font.pixelSize: Appearance.fonts.size.small
+                                font.weight: Font.DemiBold
+                                text: root.actionText
+                            }
+
+                            HoverHandler {
+                                id: actionHover
+
+                                cursorShape: Qt.PointingHandCursor
+                            }
+
+                            TapHandler {
+                                id: actionTap
+
+                                onTapped: {
+                                    root.actionClicked();
+                                    root.richHovered = false;
+                                    root.close();
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

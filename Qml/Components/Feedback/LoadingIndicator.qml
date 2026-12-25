@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import M3Shapes
 
+import qs.Components.Base
+import qs.Core.Configs
 import qs.Services.Theme
 
 Item {
@@ -24,11 +26,10 @@ Item {
     property bool          contained: true
     property color         containedIndicatorColor: ColorsService.m3Colors.m3OnPrimaryContainer
     property color         containerColor: ColorsService.m3Colors.m3PrimaryContainer
-    property real          dampingRatio: 0.6
+    property real          dampingRatio: Appearance.animations.springs.expressiveFastSpatialDamping
     property real          globalRotation: 0
     property real          globalRotationDuration: 4666
     property color         indicatorColor: ColorsService.m3Colors.m3Primary
-    property real          lastFrameMs: 0
     property real          morphInterval: 650
     property real          morphRotation: 0
     property real          rotationStart: 0
@@ -37,13 +38,12 @@ Item {
     property int           shapeIndex: 0
     property bool          springSettled: true
     property bool          status: false
-    property real          stiffness: 200
+    property real          stiffness: Appearance.animations.springs.expressiveSlowSpatialStiffness
     property real          visibilityThreshold: 0.1
 
     function               spring(t: real): var {
         const wn  = Math.sqrt(stiffness);
         const za  = dampingRatio * wn;
-
         const wd  = wn * Math.sqrt(1 - dampingRatio * dampingRatio);
         const r   = za / wd;
         const pos = 1 - Math.exp(-za * t) * (Math.cos(wd * t) + r * Math.sin(wd * t));
@@ -55,19 +55,23 @@ Item {
     height: implicitHeight
     implicitHeight: 48
     implicitWidth: 48
-    scale: status ? 1 : 0
-    visible: status
+    opacity: status ? 1 : 0
+    scale: status ? 1 : 0.4
+    visible: opacity > 0.01
     width: implicitWidth
+    Behavior on opacity {
+        EffectsAnim {
+            speed: EffectsAnim.Fast
+        }
+    }
     Behavior on scale {
-        SpringAnimation {
-            damping: 0.3
-            epsilon: 0.1
-            spring: 5
+        SpatialAnim {
+            speed: SpatialAnim.Fast
         }
     }
     onStatusChanged: {
-        if (status)
-            lastFrameMs = 0;
+        if (!status)
+            springSettled = true;
     }
 
     MaterialShape {
@@ -95,12 +99,10 @@ Item {
     }
 
     FrameAnimation {
-        running: root.status
+        running: root.status && root.visible
         onTriggered: {
-            const now           = Date.now();
-            const delta         = root.lastFrameMs > 0 ? Math.min(now - root.lastFrameMs, 50) : 16.7;
-            root.lastFrameMs    = now;
-            root.globalRotation = (root.globalRotation + 360 * delta / root.globalRotationDuration) % 360;
+            const deltaMs       = Math.min(frameTime * 1000, 50);
+            root.globalRotation = (root.globalRotation + 360 * deltaMs / root.globalRotationDuration) % 360;
 
             if (!root.springSettled) {
                 const t = timer.elapsed();

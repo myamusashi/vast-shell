@@ -5,9 +5,9 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
-import qs.Core.Configs
 import qs.Components.Base
 import qs.Components.Button
+import qs.Core.Configs
 import qs.Core.States
 import qs.Services.Theme
 
@@ -33,10 +33,8 @@ LazyLoader {
     component: PanelWindow {
         id: panel
 
-        WlrLayershell.keyboardFocus: root.needKeyboardFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        WlrLayershell.layer: WlrLayer.Overlay
-        exclusionMode: ExclusionMode.Ignore
-        screen: FocusedMonitorState.hasPrimaryMonitor ? FocusedMonitorState.targetScreen : null
+        property bool appeared: false
+
         BackgroundEffect.blurRegion: Region {
             item: dialogCard
             radius: dialogCard.radius
@@ -44,7 +42,12 @@ LazyLoader {
         HyprlandWindow.visibleMask: Region {
             item: panel.contentItem
         }
-        color: Qt.alpha(ColorsService.m3Colors.m3Background, 0.3)
+        WlrLayershell.keyboardFocus: root.needKeyboardFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.layer: WlrLayer.Overlay
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        screen: FocusedMonitorState.hasPrimaryMonitor ? FocusedMonitorState.targetScreen : null
+        Component.onCompleted: appeared = true
 
         anchors {
             bottom: true
@@ -63,91 +66,133 @@ LazyLoader {
             }
         }
 
-        RippleMouseArea {
+        Rectangle {
+            id: scrim
+
             anchors.fill: parent
-            propagateComposedEvents: false
-            onClicked: root.rejected()
+            color: ColorsService.m3Colors.m3Scrim
+            opacity: panel.appeared ? 0.32 : 0.0
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Default
+                }
+            }
+
+            TapHandler {
+                onTapped: root.rejected()
+            }
         }
 
-        StyledRect {
-            id: dialogCard
+        Item {
+            id: dialogHost
 
             readonly property int maxCardHeight: Math.max(120, Math.floor(panel.height - 32))
             readonly property int maxCardWidth: Math.max(240, Math.floor(panel.width - 32))
 
-            border.color: ColorsService.m3Colors.m3Outline
-            border.width: 2
-            clip: true
-            color: ColorsService.overlayColor(ColorsService.m3Colors.m3SurfaceTint, ColorsService.m3Colors.m3SurfaceContainerHigh, Configs.generals.alpha)
-            implicitHeight: Math.min(maxCardHeight, Math.ceil(column.height + root.cardPaddingHeight))
-            implicitWidth: Math.min(maxCardWidth, Math.ceil(column.width + root.cardPaddingWidth))
-            radius: Appearance.rounding.large
+            height: Math.min(maxCardHeight, Math.ceil(column.height + root.cardPaddingHeight))
+            opacity: panel.appeared ? 1.0 : 0.0
+            scale: panel.appeared ? 1.0 : 0.92
+            width: Math.min(maxCardWidth, Math.ceil(column.width + root.cardPaddingWidth))
             x: Math.round((parent.width - width) / 2)
-            y: Math.round((parent.height - height) / 2)
-
-            Column {
-                id: column
-
-                anchors.centerIn: parent
-                spacing: root.contentSpacing
-                width: Math.min(root.contentMaxWidth, Math.max(160, dialogCard.maxCardWidth - root.cardPaddingWidth), Math.max(Math.min(root.contentMinWidth, Math.max(160, dialogCard.maxCardWidth - root.cardPaddingWidth)), rowButtons.implicitWidth))
-                Keys.onBacktabPressed: tabNav.previous()
-                Keys.onTabPressed: tabNav.next()
-
-                Loader {
-                    id: loaderHeader
-
-                    active: true
-                    asynchronous: true
-                    sourceComponent: root.header
-                    width: parent.width
+            y: Math.round((parent.height - height) / 2) + (panel.appeared ? 0 : 14)
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
                 }
-
-                StyledRect {
-                    color: ColorsService.m3Colors.m3OutlineVariant
-                    implicitHeight: 2
-                    implicitWidth: parent.width
+            }
+            Behavior on scale {
+                SpatialAnim {
+                    speed: SpatialAnim.Default
                 }
-
-                Loader {
-                    id: loaderBody
-
-                    active: true
-                    asynchronous: true
-                    sourceComponent: root.body
-                    width: parent.width
+            }
+            Behavior on y {
+                SpatialAnim {
+                    speed: SpatialAnim.Default
                 }
+            }
 
-                StyledRect {
-                    color: ColorsService.m3Colors.m3OutlineVariant
-                    implicitHeight: 2
-                    implicitWidth: parent.width
-                }
+            Elevation {
+                anchors.fill: dialogCard
+                level: 3
+                radius: dialogCard.radius
+            }
 
-                Row {
-                    id: rowButtons
+            StyledRect {
+                id: dialogCard
 
-                    anchors.right: parent.right
-                    spacing: Appearance.spacing.normal
+                anchors.fill: parent
+                border.color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.65)
+                border.width: 1
+                clip: true
+                color: ColorsService.overlayColor(ColorsService.m3Colors.m3SurfaceTint, ColorsService.m3Colors.m3SurfaceContainerHigh, Configs.generals.alpha)
+                radius: Appearance.rounding.extraLarge
 
-                    ExtendedFloatingButton {
-                        backgroundRadius: Appearance.rounding.normal
-                        color: "transparent"
-                        implicitHeight: 40
-                        implicitWidth: 80
-                        text: root.rejectedText
-                        onClicked: root.rejected()
+                Column {
+                    id: column
+
+                    anchors.centerIn: parent
+                    spacing: root.contentSpacing
+                    width: Math.min(root.contentMaxWidth, Math.max(160, dialogHost.maxCardWidth - root.cardPaddingWidth), Math.max(Math.min(root.contentMinWidth, Math.max(160, dialogHost.maxCardWidth - root.cardPaddingWidth)), rowButtons.implicitWidth))
+                    Keys.onBacktabPressed: tabNav.previous()
+                    Keys.onEscapePressed: root.rejected()
+                    Keys.onTabPressed: tabNav.next()
+
+                    Loader {
+                        id: loaderHeader
+
+                        active: true
+                        asynchronous: true
+                        sourceComponent: root.header
+                        width: parent.width
                     }
 
-                    ExtendedFloatingButton {
-                        id: acceptButton
+                    Rectangle {
+                        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
+                        implicitHeight: 1
+                        implicitWidth: parent.width
+                    }
 
-                        color: "transparent"
-                        implicitHeight: 40
-                        implicitWidth: 80
-                        text: root.acceptedText
-                        textColor: ColorsService.m3Colors.m3Primary
-                        onClicked: root.accepted()
+                    Loader {
+                        id: loaderBody
+
+                        active: true
+                        asynchronous: true
+                        sourceComponent: root.body
+                        width: parent.width
+                    }
+
+                    Rectangle {
+                        color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
+                        implicitHeight: 1
+                        implicitWidth: parent.width
+                    }
+
+                    Row {
+                        id: rowButtons
+
+                        anchors.right: parent.right
+                        spacing: Appearance.spacing.small
+
+                        ExtendedFloatingButton {
+                            readonly property real contentWidthHint: 80
+
+                            implicitHeight: 40
+                            implicitWidth: Math.max(80, contentWidthHint)
+                            shape: "round"
+                            text: root.rejectedText
+                            variant: "text"
+                            onClicked: root.rejected()
+                        }
+
+                        ExtendedFloatingButton {
+                            id: acceptButton
+
+                            implicitHeight: 40
+                            shape: "round"
+                            text: root.acceptedText
+                            variant: "filled"
+                            onClicked: root.accepted()
+                        }
                     }
                 }
             }

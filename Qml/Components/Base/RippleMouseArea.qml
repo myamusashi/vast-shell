@@ -9,14 +9,20 @@ MouseArea {
     readonly property bool isHovered: area.enabled && area.visible && area.hoverEnabled && hoverHandler.hovered
     readonly property bool isPressed: area.enabled && area.visible && area.containsPress
 
-    property real          clickOpacity: 0.2
+    property real          bottomLeftRadius: -1
+    property real          bottomRightRadius: -1
+    property real          clickOpacity: 0.10
+    property real          focusOpacity: 0.10
     property alias         glitterStrength: rippleEffect.glitterStrength
     property real          hoverOpacity: 0.08
+    property bool          isFocused: false
     property alias         layerColor: stateLayer.color
     property alias         layerRadius: stateLayer.radius
     property alias         layerRect: stateLayer
     property alias         rippleColor: rippleEffect.color
     property alias         rippleOpacity: rippleEffect.rippleOpacity
+    property real          topLeftRadius: -1
+    property real          topRightRadius: -1
 
     anchors.fill: parent
     hoverEnabled: true
@@ -34,13 +40,17 @@ MouseArea {
         id: stateLayer
 
         anchors.fill: parent
-        color: ColorsService.m3Colors.m3Primary
-        opacity: area.isPressed ? area.clickOpacity : (area.isHovered ? area.hoverOpacity : 0)
+        bottomLeftRadius: area.bottomLeftRadius >= 0 ? area.bottomLeftRadius : radius
+        bottomRightRadius: area.bottomRightRadius >= 0 ? area.bottomRightRadius : radius
+        color: ColorsService.m3Colors.m3OnSurface
+        opacity: area.isPressed ? area.clickOpacity : (area.isFocused ? area.focusOpacity : (area.isHovered ? area.hoverOpacity : 0))
         radius: Appearance.rounding.small
-        visible: opacity > 0
+        topLeftRadius: area.topLeftRadius >= 0 ? area.topLeftRadius : radius
+        topRightRadius: area.topRightRadius >= 0 ? area.topRightRadius : radius
+        visible: opacity > 0.001
         Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
+            EffectsAnim {
+                speed: EffectsAnim.Fast
             }
         }
     }
@@ -49,7 +59,11 @@ MouseArea {
         id: rippleEffect
 
         anchors.fill: stateLayer
+        bottomLeftRadius: area.bottomLeftRadius
+        bottomRightRadius: area.bottomRightRadius
         radius: stateLayer.radius
+        topLeftRadius: area.topLeftRadius
+        topRightRadius: area.topRightRadius
         visible: area.enabled
     }
 }

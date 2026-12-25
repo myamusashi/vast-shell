@@ -7,6 +7,7 @@ import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Core.Configs
+import qs.Core.Utils
 import qs.Services.Theme
 
 Item {
@@ -15,26 +16,11 @@ Item {
     required property QsMenuEntry modelData
 
     readonly property bool        hasLeadingIcon: (modelData?.icon ?? "") !== ""
+    readonly property bool        isCheckBox: modelData !== null && modelData !== undefined && !modelData.hasChildren && modelData.buttonType === QsMenuButtonType.CheckBox
     readonly property bool        isEnabled: modelData?.enabled ?? false
+    readonly property bool        isRadioButton: modelData !== null && modelData !== undefined && !modelData.hasChildren && modelData.buttonType === QsMenuButtonType.RadioButton
     readonly property bool        isSeparator: modelData?.isSeparator ?? false
-    readonly property color       trailingIconColor: {
-        if (!modelData)
-            return "transparent";
-        if (modelData.hasChildren)
-            return ColorsService.m3Colors.m3OnSurfaceVariant;
-        return modelData.checkState === Qt.Checked ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3OnSurfaceVariant;
-    }
-    readonly property string      trailingIconName: {
-        if (!modelData)
-            return "";
-        if (modelData.hasChildren)
-            return "chevron_right";
-        if (modelData.buttonType === QsMenuButtonType.CheckBox)
-            return modelData.checkState === Qt.Checked ? "check_box" : "check_box_outline_blank";
-        if (modelData.buttonType === QsMenuButtonType.RadioButton)
-            return modelData.checkState === Qt.Checked ? "radio_button_checked" : "radio_button_unchecked";
-        return "";
-    }
+    readonly property bool        isSubmenu: modelData?.hasChildren ?? false
 
     signal                        clicked
 
@@ -110,13 +96,39 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredHeight: 20
                     Layout.preferredWidth: 20
-                    active: root.trailingIconName !== ""
+                    active: root.isCheckBox
+                    visible: active
+                    sourceComponent: StyledCheckbox {
+                        checkState: root.modelData ? root.modelData.checkState : Qt.Unchecked
+                        displayOnly: true
+                        enabled: root.isEnabled
+                    }
+                }
+
+                Loader {
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.preferredHeight: 20
+                    Layout.preferredWidth: 20
+                    active: root.isRadioButton
+                    visible: active
+                    sourceComponent: StyledRadioButton {
+                        checked: root.modelData ? root.modelData.checkState === Qt.Checked : false
+                        displayOnly: true
+                        enabled: root.isEnabled
+                    }
+                }
+
+                Loader {
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.preferredHeight: 20
+                    Layout.preferredWidth: 20
+                    active: root.isSubmenu
                     visible: active
                     sourceComponent: Icon {
-                        color: root.trailingIconColor
+                        color: ColorsService.m3Colors.m3OnSurfaceVariant
                         font.pixelSize: Appearance.fonts.size.large
                         height: 20
-                        icon: root.trailingIconName
+                        themedIcon: IconMap.chevronRight
                         width: 20
                     }
                 }

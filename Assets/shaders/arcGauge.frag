@@ -11,6 +11,7 @@ layout(std140, binding = 0) uniform buf {
     float maxSweepDeg;
     float radius;
     float strokeWidth;
+    float trackGap;
     vec2  resolution;
     vec4  trackColor;
     vec4  activeColor;
@@ -36,13 +37,26 @@ float arcSDF(vec2 p, float lenP, float deg, float r, float startDeg, float sweep
 }
 
 void main() {
-    vec2  p    = (qt_TexCoord0 - 0.5) * resolution;
-    float lenP = length(p);
-    float deg  = (lenP > 1e-4) ? degrees(atan(p.y, p.x)) : 0.0;
-    float hw   = strokeWidth * 0.5;
+    vec2  p     = (qt_TexCoord0 - 0.5) * resolution;
+    float lenP  = length(p);
+    float deg   = (lenP > 1e-4) ? degrees(atan(p.y, p.x)) : 0.0;
+    float hw    = strokeWidth * 0.5;
+    float prog  = clamp(progress, 0.0, 1.0);
+    float aSw   = maxSweepDeg * prog;
 
-    float dTrack  = arcSDF(p, lenP, deg, radius, startAngleDeg, maxSweepDeg, hw);
-    float dActive = arcSDF(p, lenP, deg, radius, startAngleDeg, maxSweepDeg * clamp(progress, 0.0, 1.0), hw);
+    float dTrack = 1e6;
+    if (trackGap > 0.001 && prog > 0.001 && prog < 0.999 && radius > 1.0) {
+        float gapDeg   = degrees((trackGap + strokeWidth) / radius);
+        float tStart   = startAngleDeg + aSw + gapDeg;
+        float endPad   = (maxSweepDeg >= 359.999) ? gapDeg : 0.0;
+        float tSweep   = maxSweepDeg - aSw - gapDeg - endPad;
+        if (tSweep > 0.0)
+            dTrack = arcSDF(p, lenP, deg, radius, tStart, tSweep, hw);
+    } else if (trackGap <= 0.001 || prog <= 0.001) {
+        dTrack = arcSDF(p, lenP, deg, radius, startAngleDeg, maxSweepDeg, hw);
+    }
+
+    float dActive = arcSDF(p, lenP, deg, radius, startAngleDeg, aSw, hw);
 
     float trackCov  = smoothstep(0.75, -0.75, dTrack);
     float activeCov = smoothstep(0.75, -0.75, dActive);

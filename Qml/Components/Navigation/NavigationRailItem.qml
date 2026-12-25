@@ -25,18 +25,58 @@ Item {
 
     signal                 triggered
 
+    activeFocusOnTab: true
     implicitHeight: expandedItemHeight
     implicitWidth: parent ? parent.width : 200
+    Keys.onReturnPressed: event => {
+        root.triggered();
+        event.accepted = true;
+    }
+    Keys.onSpacePressed: event => {
+        root.triggered();
+        event.accepted = true;
+    }
 
-    StyledRect {
+    Item {
         id: background
 
         anchors.fill: parent
-        color: root.selected ? ColorsService.m3Colors.m3SecondaryContainer : "transparent"
-        radius: Appearance.rounding.large
-        Behavior on color {
-            CAnim {}
+
+        Rectangle {
+            id: activeIndicatorPill
+
+            anchors.centerIn: parent
+            color: ColorsService.m3Colors.m3SecondaryContainer
+            height: parent.height
+            opacity: root.selected ? 1 : 0
+            radius: area.isPressed ? Appearance.rounding.medium : Appearance.rounding.full
+            width: root.selected ? parent.width : Math.round(parent.width * 0.45)
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
+                }
+            }
+            Behavior on opacity {
+                EffectsAnim {
+                    speed: EffectsAnim.Fast
+                }
+            }
+            Behavior on radius {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
+            Behavior on width {
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
+                }
+            }
         }
+    }
+
+    FocusRing {
+        active: root.activeFocus
+        radius: activeIndicatorPill.radius
     }
 
     Item {
@@ -47,17 +87,22 @@ Item {
         width: root.iconCellSize
         x: root.expanded ? root.iconCellX : Math.round((root.width - width) / 2)
         Behavior on x {
-            NAnim {}
+            SpatialAnim {
+                speed: SpatialAnim.Default
+            }
         }
 
         Icon {
             anchors.centerIn: parent
             color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurfaceVariant
+            filled: root.selected
             font.pixelSize: Appearance.fonts.size.larger
             icon: root.icon
             themedIcon: root.themedIcon
             Behavior on color {
-                CAnim {}
+                CAnim {
+                    speed: CAnim.Fast
+                }
             }
         }
 
@@ -86,18 +131,21 @@ Item {
         color: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
         elide: Text.ElideRight
         font.pixelSize: Appearance.fonts.size.normal
-        font.weight: root.selected ? Font.Medium : Font.Normal
+        font.weight: root.selected ? Font.DemiBold : Font.Normal
+        grade: root.selected ? 40 : 0
         horizontalAlignment: Text.AlignLeft
         opacity: root.expanded ? 1 : 0
         text: root.label
-        visible: opacity > 0
+        visible: opacity > 0.01
         wrapMode: Text.NoWrap
         Behavior on color {
-            CAnim {}
+            CAnim {
+                speed: CAnim.Fast
+            }
         }
         Behavior on opacity {
-            NAnim {
-                duration: Appearance.animations.durations.small
+            EffectsAnim {
+                speed: EffectsAnim.Fast
             }
         }
     }
@@ -107,8 +155,9 @@ Item {
 
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+        isFocused: root.activeFocus
         layerColor: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
-        layerRadius: background.radius
+        layerRadius: activeIndicatorPill.radius
         rippleColor: root.selected ? ColorsService.m3Colors.m3OnSecondaryContainer : ColorsService.m3Colors.m3OnSurface
         onClicked: root.triggered()
     }

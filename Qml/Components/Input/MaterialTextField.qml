@@ -3,16 +3,15 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 
+import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Components.Base
 import qs.Services.Theme
 
 TextField {
     id: root
 
     readonly property color         accentColor: hasError ? errorColor : activeFocus ? primaryColor : contentVariantColor
-    readonly property int           animationDuration: Appearance.animations.durations.small
     readonly property real          containerHeight: compact ? 32 : 56
     readonly property bool          counterVisible: showCharacterCounter && maximumLength < 32767
     readonly property bool          hasError: errorText.length > 0
@@ -20,7 +19,7 @@ TextField {
     readonly property bool          hasTrailingIcon: trailingIcon.themedIcon !== null || trailingIcon.name !== ""
     readonly property real          horizontalPadding: compact ? Appearance.padding.normal : Appearance.padding.large
     readonly property real          iconInset: compact ? Appearance.margin.small : Appearance.margin.larger
-    readonly property real          iconSize: compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.5 // 24px
+    readonly property real          iconSize: compact ? Appearance.fonts.size.large : Appearance.fonts.size.large * 1.5
     readonly property real          iconTextOffset: iconInset + iconSize + horizontalPadding
     readonly property color         indicatorColor: {
         if (hasError)
@@ -49,6 +48,7 @@ TextField {
     property color                  contentColor: ColorsService.m3Colors.m3OnSurface
     property color                  contentVariantColor: ColorsService.m3Colors.m3OnSurfaceVariant
     property color                  errorColor: ColorsService.m3Colors.m3Error
+    property real                   errorShakeOffset: 0
     property string                 errorText: ""
     property bool                   keyboardFocusable: true
     property string                 label: ""
@@ -62,99 +62,232 @@ TextField {
 
     signal                          trailingIconClicked
 
-    implicitWidth: 210
-    implicitHeight: containerHeight + supportingAreaHeight
-    leftPadding: hasLeadingIcon ? iconTextOffset : horizontalPadding
-    rightPadding: hasTrailingIcon ? iconTextOffset : horizontalPadding
-    topPadding: compact ? (outlined || label.length === 0 ? 6 : 12) : (outlined || label.length === 0 ? 16 : 24)
     bottomPadding: containerHeight - topPadding - inputLineHeight + supportingAreaHeight
-    verticalAlignment: TextInput.AlignVCenter
-    opacity: enabled ? 1 : 0.38
     color: contentColor
-    selectionColor: Qt.alpha(primaryColor, 0.4)
-    selectedTextColor: contentColor
-    placeholderTextColor: label.length === 0 || activeFocus ? contentVariantColor : "transparent"
-    font.pixelSize: compact ? Appearance.fonts.size.medium : 16
     font.letterSpacing: compact ? 0.25 : 0.5
-    cursorDelegate: Rectangle {
-        visible: root.activeFocus
-        width: 2
-        color: root.hasError ? root.errorColor : root.primaryColor
+    font.pixelSize: compact ? Appearance.fonts.size.medium : 16
+    hoverEnabled: true
+    implicitHeight: containerHeight + supportingAreaHeight
+    implicitWidth: 210
+    leftPadding: hasLeadingIcon ? iconTextOffset : horizontalPadding
+    opacity: enabled ? 1 : 0.38
+    placeholderTextColor: label.length === 0 || activeFocus ? contentVariantColor : "transparent"
+    rightPadding: hasTrailingIcon ? iconTextOffset : horizontalPadding
+    selectedTextColor: contentColor
+    selectionColor: Qt.alpha(primaryColor, 0.38)
+    topPadding: compact ? (outlined || label.length === 0 ? 6 : 12) : (outlined || label.length === 0 ? 16 : 24)
+    verticalAlignment: TextInput.AlignVCenter
+    onHasErrorChanged: {
+        if (hasError)
+            errorShakeAnim.restart();
     }
     background: Item {
+        x: root.errorShakeOffset
 
         Rectangle {
+            color: root.surfaceContainerHighestColor
+            height: root.containerHeight
+            topLeftRadius: Appearance.rounding.extraSmall
+            topRightRadius: Appearance.rounding.extraSmall
             visible: !root.outlined
             width: parent.width
-            height: root.containerHeight
-            topLeftRadius: 4
-            topRightRadius: 4
-            color: root.surfaceContainerHighestColor
 
-            Rectangle {
+            StateLayer {
                 anchors.fill: parent
+                color: root.contentColor
+                layerEnabled: root.enabled && !root.activeFocus
+                layerHovered: root.hovered
+                layerPressed: false
                 topLeftRadius: parent.topLeftRadius
                 topRightRadius: parent.topRightRadius
-                color: Qt.alpha(root.contentColor, root.hovered && !root.activeFocus ? 0.08 : 0)
+            }
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                color: root.hasError ? root.errorColor : (root.hovered ? root.contentColor : root.contentVariantColor)
+                height: 1
+                width: parent.width
                 Behavior on color {
-                    ColorAnimation {
-                        duration: root.animationDuration
+                    CAnim {
+                        speed: CAnim.Fast
                     }
                 }
             }
 
             Rectangle {
                 anchors.bottom: parent.bottom
-                width: parent.width
-                height: root.activeFocus ? 2 : 1
-                color: root.indicatorColor
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: root.hasError ? root.errorColor : root.primaryColor
+                height: 2
+                width: root.activeFocus ? parent.width : 0
+                Behavior on color {
+                    CAnim {
+                        speed: CAnim.Fast
+                    }
+                }
+                Behavior on width {
+                    SpatialAnim {
+                        speed: SpatialAnim.Fast
+                    }
+                }
             }
         }
 
         Rectangle {
+            border.color: root.hasError ? root.errorColor : (root.hovered ? root.contentColor : root.outlineColor)
+            border.width: 1
+            color: "transparent"
+            height: root.containerHeight
+            radius: root.compact ? Appearance.rounding.smallToken : Appearance.rounding.extraSmall
             visible: root.outlined
             width: parent.width
-            height: root.containerHeight
-            radius: root.compact ? 8 : 4
-            color: "transparent"
-            border.width: root.activeFocus ? 2 : 1
-            border.color: root.indicatorColor
+            Behavior on border.color {
+                CAnim {
+                    speed: CAnim.Fast
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                border.color: root.hasError ? root.errorColor : root.primaryColor
+                border.width: 2
+                color: "transparent"
+                opacity: root.activeFocus ? 1 : 0
+                radius: parent.radius
+                visible: opacity > 0.01
+                Behavior on border.color {
+                    CAnim {
+                        speed: CAnim.Fast
+                    }
+                }
+                Behavior on opacity {
+                    EffectsAnim {
+                        speed: EffectsAnim.Fast
+                    }
+                }
+            }
+        }
+    }
+    cursorDelegate: Rectangle {
+        color: root.hasError ? root.errorColor : root.primaryColor
+        radius: 1
+        visible: root.activeFocus
+        width: 2
+    }
+
+    SequentialAnimation {
+        id: errorShakeAnim
+
+        NumberAnimation {
+            duration: 45
+            easing.type: Easing.OutQuad
+            property: "errorShakeOffset"
+            target: root
+            to: -4
+        }
+
+        NumberAnimation {
+            duration: 60
+            easing.type: Easing.InOutQuad
+            property: "errorShakeOffset"
+            target: root
+            to: 4
+        }
+
+        NumberAnimation {
+            duration: 50
+            easing.type: Easing.InOutQuad
+            property: "errorShakeOffset"
+            target: root
+            to: -2
+        }
+
+        SpatialAnim {
+            property: "errorShakeOffset"
+            speed: SpatialAnim.Fast
+            target: root
+            to: 0
         }
     }
 
     Loader {
         active: root.hasLeadingIcon
-        x: root.iconInset
-        y: (root.containerHeight - root.iconSize) / 2
-        width: root.iconSize
         height: root.iconSize
+        width: root.iconSize
+        x: root.iconInset + root.errorShakeOffset
+        y: (root.containerHeight - root.iconSize) / 2
         sourceComponent: Icon {
-            icon: root.leadingIcon.name
-            themedIcon: root.leadingIcon.themedIcon
             color: root.leadingIcon.iconColor
             font.pixelSize: root.leadingIcon.size
+            icon: root.leadingIcon.name
+            themedIcon: root.leadingIcon.themedIcon
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
+                }
+            }
         }
     }
 
     Loader {
         active: root.hasTrailingIcon
-        x: root.width - root.iconInset - root.iconSize
-        y: (root.containerHeight - root.iconSize) / 2
-        width: root.iconSize
-        height: root.iconSize
-        sourceComponent: Icon {
-            icon: root.trailingIcon.name
-            themedIcon: root.trailingIcon.themedIcon
-            color: root.trailingIcon.iconColor
-            font.pixelSize: root.trailingIcon.size
-        }
+        height: Math.max(root.iconSize, root.compact ? 24 : 32)
+        width: Math.max(root.iconSize, root.compact ? 24 : 32)
+        x: root.width - root.iconInset - width + (width - root.iconSize) * 0.5 + root.errorShakeOffset
+        y: (root.containerHeight - height) / 2
+        sourceComponent: Item {
+            id: trailingActionHost
 
-        TapHandler {
-            onTapped: root.trailingIconClicked()
-        }
+            StateLayer {
+                anchors.fill: parent
+                color: root.trailingIcon.iconColor
+                layerEnabled: root.enabled
+                layerHovered: trailingHover.hovered
+                layerPressed: trailingTap.pressed
+                radius: Appearance.rounding.full
+            }
 
-        HoverHandler {
-            cursorShape: Qt.PointingHandCursor
+            RippleEffect {
+                id: trailingRipple
+
+                anchors.fill: parent
+                color: root.trailingIcon.iconColor
+                radius: Appearance.rounding.full
+                visible: root.enabled
+            }
+
+            Icon {
+                anchors.centerIn: parent
+                color: root.trailingIcon.iconColor
+                font.pixelSize: root.trailingIcon.size
+                icon: root.trailingIcon.name
+                themedIcon: root.trailingIcon.themedIcon
+                Behavior on color {
+                    CAnim {
+                        speed: CAnim.Fast
+                    }
+                }
+            }
+
+            HoverHandler {
+                id: trailingHover
+
+                cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+            }
+
+            TapHandler {
+                id: trailingTap
+
+                enabled: root.enabled
+                onCanceled: trailingRipple.cancel()
+                onPressedChanged: {
+                    if (pressed)
+                        trailingRipple.press(point.pressPosition.x, point.pressPosition.y);
+                    else
+                        trailingRipple.release();
+                }
+                onTapped: root.trailingIconClicked()
+            }
         }
     }
 
@@ -167,67 +300,76 @@ TextField {
         readonly property real restingHeight: 24
         readonly property real restingX: (root.hasLeadingIcon ? root.iconTextOffset : root.horizontalPadding) - notchPadding
 
+        color: root.outlined && root.labelFloating ? root.surfaceColor : "transparent"
+        height: root.labelFloating ? floatingHeight : restingHeight
         visible: root.label.length > 0
-        x: root.labelFloating ? floatingX : restingX
+        width: labelText.implicitWidth + notchPadding * 2
+        x: (root.labelFloating ? floatingX : restingX) + root.errorShakeOffset
         y: {
             if (!root.labelFloating)
                 return (root.containerHeight - height) / 2;
             return root.outlined ? -height / 2 : 8;
         }
-        width: labelText.implicitWidth + notchPadding * 2
-        height: root.labelFloating ? floatingHeight : restingHeight
-        color: root.outlined && root.labelFloating ? root.surfaceColor : "transparent"
         Behavior on x {
-            NAnim {
-                duration: root.animationDuration
+            SpatialAnim {
+                speed: SpatialAnim.Fast
             }
         }
         Behavior on y {
-            NAnim {
-                duration: root.animationDuration
+            SpatialAnim {
+                speed: SpatialAnim.Fast
             }
         }
 
         StyledText {
             id: labelText
 
-            x: labelContainer.notchPadding
             anchors.verticalCenter: parent.verticalCenter
-            text: root.label
             color: root.accentColor
-            font.pixelSize: root.labelFloating ? 12 : 16
             font.letterSpacing: root.labelFloating ? 0.4 : 0.5
+            font.pixelSize: root.labelFloating ? 12 : 16
+            text: root.label
+            x: labelContainer.notchPadding
+            Behavior on color {
+                CAnim {
+                    speed: CAnim.Fast
+                }
+            }
             Behavior on font.pixelSize {
-                NumberAnimation {
-                    duration: root.animationDuration
-                    easing.type: Easing.OutCubic
+                SpatialAnim {
+                    speed: SpatialAnim.Fast
                 }
             }
         }
     }
 
     StyledText {
-        visible: root.hasError || root.supportingText.length > 0
-        x: root.horizontalPadding
-        y: root.containerHeight + root.supportingTopMargin
-        width: root.width - root.horizontalPadding * 2 - (root.counterVisible ? counterText.implicitWidth + root.horizontalPadding : 0)
-        text: root.hasError ? root.errorText : root.supportingText
         color: root.hasError ? root.errorColor : root.contentVariantColor
         elide: Text.ElideRight
-        font.pixelSize: 12
         font.letterSpacing: 0.4
+        font.pixelSize: 12
+        text: root.hasError ? root.errorText : root.supportingText
+        visible: root.hasError || root.supportingText.length > 0
+        width: root.width - root.horizontalPadding * 2 - (root.counterVisible ? counterText.implicitWidth + root.horizontalPadding : 0)
+        x: root.horizontalPadding + root.errorShakeOffset
+        y: root.containerHeight + root.supportingTopMargin
+        Behavior on color {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
     }
 
     StyledText {
         id: counterText
 
+        color: root.contentVariantColor
+        font.letterSpacing: 0.4
+        font.pixelSize: 12
+        text: root.length + "/" + root.maximumLength
         visible: root.counterVisible
         x: root.width - root.horizontalPadding - implicitWidth
         y: root.containerHeight + root.supportingTopMargin
-        text: root.length + "/" + root.maximumLength
-        color: root.contentVariantColor
-        font.pixelSize: 12
-        font.letterSpacing: 0.4
     }
 
     component IconComponent: QtObject {

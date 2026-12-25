@@ -1,16 +1,32 @@
 import QtQuick
 
-import qs.Core.Configs
+Rectangle {
+    id: root
 
-StyledRect {
     required property bool layerEnabled
     required property bool layerHovered
     required property bool layerPressed
 
-    opacity: (layerEnabled ? (layerPressed ? 0.10 : layerHovered ? 0.08 : 0.0) : 0.0)
+    property bool          layerDragged: false
+    property bool          layerFocused: false
+
+    color: "transparent"
+    opacity: {
+        if (!layerEnabled)
+            return 0.0;
+        if (layerDragged)
+            return 0.16;
+        if (layerPressed || layerFocused)
+            return 0.10;
+        if (layerHovered)
+            return 0.08;
+        return 0.0;
+    }
+    radius: 0
+    visible: opacity > 0.001
     Behavior on opacity {
-        NAnim {
-            duration: Appearance.animations.durations.small
+        EffectsAnim {
+            speed: EffectsAnim.Fast
         }
     }
 }

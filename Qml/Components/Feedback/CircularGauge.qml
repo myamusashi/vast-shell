@@ -1,8 +1,8 @@
 import QtQuick
 
+import qs.Components.Base
 import qs.Core.Configs
 import qs.Core.Utils
-import qs.Components.Base
 import qs.Services.Theme
 
 StyledRect {
@@ -15,6 +15,7 @@ StyledRect {
     property alias         text: styledText.text
     property real          textPadding: 20
     property alias         textSize: styledText.font.pixelSize
+    property alias         trackGap: indicatorEffect.trackGap
 
     implicitHeight: 100
     implicitWidth: 100
@@ -30,13 +31,24 @@ StyledRect {
         property real     startAngleDeg: -90
         property real     strokeWidth: 8
         property color    trackColor: ColorsService.m3Colors.m3OutlineVariant
+        property real     trackGap: 0
 
         anchors.fill: parent
         blending: true
         fragmentShader: Paths.projectRoot + "/Assets/shaders/arcGauge.frag.qsb"
+        Behavior on activeColor {
+            CAnim {
+                speed: CAnim.Fast
+            }
+        }
         Behavior on progress {
-            NAnim {
-                duration: Appearance.animations.durations.normal
+            SpatialAnim {
+                speed: SpatialAnim.Default
+            }
+        }
+        Behavior on trackColor {
+            CAnim {
+                speed: CAnim.Fast
             }
         }
     }
