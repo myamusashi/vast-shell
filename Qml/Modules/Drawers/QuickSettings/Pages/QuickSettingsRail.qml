@@ -18,7 +18,7 @@ ScrollView {
     readonly property alias               firstTile: bluetoothTile
     readonly property QuickTileCard       focusedTile: tiles.find(tile => tile.activeFocus) ?? null
     readonly property string              hoveredWidget: tiles.find(tile => tile.detailName !== "" && tile.previewHovered)?.detailName ?? ""
-    readonly property list<QuickTileCard> tiles: [bluetoothTile, wifiTile, ethernetTile, mediaTile, nightLightTile, brightnessTile]
+    readonly property list<QuickTileCard> tiles: [bluetoothTile, wifiTile, ethernetTile, vpnTile, mediaTile, nightLightTile, brightnessTile]
     readonly property Flickable           viewport: root.contentItem as Flickable
 
     signal                                widgetClicked(string widget)
@@ -84,6 +84,18 @@ ScrollView {
             selected: root.activeWidget === detailName
             statusText: QuickSettingsIndicators.ethernetConnected ? qsTr("Connected") : qsTr("Disconnected")
             text: qsTr("Ethernet")
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickTileCard {
+            id: vpnTile
+
+            detailName: "vpn"
+            emphasized: QuickSettingsIndicators.vpnEmphasized
+            glyph: QuickSettingsIndicators.vpnIcon
+            selected: root.activeWidget === detailName
+            statusText: QuickSettingsIndicators.vpnStatus
+            text: qsTr("VPN")
             onClicked: root.widgetClicked(detailName)
         }
 

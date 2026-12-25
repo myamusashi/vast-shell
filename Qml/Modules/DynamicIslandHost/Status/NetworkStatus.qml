@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
+import qs.Services
 import qs.Services.Notifications
 
 Scope {
@@ -103,5 +104,19 @@ Scope {
         }
 
         target: root
+    }
+
+    Connections {
+
+        function onVpnStateChanged(profileId: string, profileName: string, connected: bool): void {
+            if (!root.sampled)
+                return;
+            if (connected)
+                StatusNotificationsService.notify("vpn_lock", qsTr("VPN connected"), profileName, "success");
+            else
+                StatusNotificationsService.notify("vpn_lock", qsTr("VPN disconnected"), profileName, "error");
+        }
+
+        target: VpnService
     }
 }

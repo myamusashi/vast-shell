@@ -69,6 +69,8 @@ Item {
                     return wifiDetails;
                 case "ethernet":
                     return ethernetDetails;
+                case "vpn":
+                    return vpnDetails;
                 case "media":
                     return mediaDetails;
                 case "nightLight":
@@ -119,6 +121,14 @@ Item {
         id: ethernetDetails
 
         EthernetList {}
+    }
+
+    Component {
+        id: vpnDetails
+
+        VpnList {
+            maxListHeight: Math.max(120, Math.min(320, root.maximumHeight - 110))
+        }
     }
 
     Component {

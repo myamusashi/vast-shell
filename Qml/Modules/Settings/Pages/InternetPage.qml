@@ -29,12 +29,17 @@ Item {
     readonly property var    filteredAvailableNetworks: root.filterNetworks(WifiService.availableNetworks)
     readonly property var    filteredSavedNetworks: root.filterNetworks(WifiService.savedNetworks)
     readonly property bool   isEditing: editingNetwork !== null
+    readonly property bool   isEditingAny: root.isEditing || root.vpnEditorOpen
     readonly property string normalizedFilter: root.networkFilterText.trim().toLowerCase()
     readonly property bool   showConnectedInFilter: WifiService.connectedNetwork !== null && (root.normalizedFilter === "" || WifiUtils.displayName(WifiService.connectedNetwork).toLowerCase().indexOf(root.normalizedFilter) !== -1)
 
     property Network         editingNetwork: null
     property string          networkFilterText: ""
     property WifiNetwork     pendingForgetNetwork: null
+    property var             pendingVpnEditForm: null
+    property string          pendingVpnEditId: ""
+    property string          pendingVpnEditProtocol: "wireguard"
+    property bool            vpnEditorOpen: false
 
     function                 filterNetworks(list) {
         if (root.normalizedFilter === "")
@@ -49,24 +54,54 @@ Item {
     function                 revealTarget(cardTitle: string, optionLabel: string, cardKey: string, optionKey: string): bool {
         if (root.isEditing)
             root.editingNetwork = null;
+        if (root.vpnEditorOpen)
+            root.vpnEditorOpen = false;
         if (!optionLabel && !optionKey && (cardKey === "Wi-Fi" || cardTitle === qsTr("Wi-Fi")))
             connectionDetails.checked = true;
         return networkPage.revealTarget(cardTitle, optionLabel, cardKey, optionKey);
     }
 
     function                 syncScannerLease(): void {
-        if (root.visible && !root.isEditing)
+        if (root.visible && !root.isEditingAny) {
             WifiService.acquireScanner("settingsInternet");
-        else
+            VpnService.acquirePolling("settingsInternet");
+        } else {
             WifiService.releaseScanner("settingsInternet");
+            VpnService.releasePolling("settingsInternet");
+        }
     }
 
     Layout.fillHeight: true
     Layout.fillWidth: true
     Component.onCompleted: root.syncScannerLease()
-    Component.onDestruction: WifiService.releaseScanner("settingsInternet")
-    onIsEditingChanged: root.syncScannerLease()
+    Component.onDestruction: {
+        WifiService.releaseScanner("settingsInternet");
+        VpnService.releasePolling("settingsInternet");
+    }
+    onIsEditingAnyChanged: root.syncScannerLease()
     onVisibleChanged: root.syncScannerLease()
+
+    Connections {
+
+        function onProfileCreated(): void {
+            if (root.vpnEditorOpen)
+                root.vpnEditorOpen = false;
+        }
+
+        function onProfileLoadedForEdit(profileId: string, protocolKey: string, formData: var): void {
+            root.pendingVpnEditId       = profileId;
+            root.pendingVpnEditProtocol = protocolKey;
+            root.pendingVpnEditForm     = formData;
+            root.vpnEditorOpen          = true;
+        }
+
+        function onProfileUpdated(): void {
+            if (root.vpnEditorOpen)
+                root.vpnEditorOpen = false;
+        }
+
+        target: VpnService
+    }
 
     WifiPskDialog {
         id: wifiPskDialog
@@ -106,12 +141,33 @@ Item {
         }
     }
 
+    Loader {
+        id: vpnEditorLoader
+
+        active: root.vpnEditorOpen
+        visible: root.vpnEditorOpen
+        anchors.fill: parent
+        sourceComponent: VpnEditorView {
+            Component.onCompleted: {
+                if (root.pendingVpnEditId !== "" && root.pendingVpnEditForm !== null)
+                    loadFromFormData(root.pendingVpnEditId, root.pendingVpnEditProtocol, root.pendingVpnEditForm);
+                else
+                    resetForCreate();
+            }
+            onBackRequested: {
+                root.vpnEditorOpen      = false;
+                root.pendingVpnEditId   = "";
+                root.pendingVpnEditForm = null;
+            }
+        }
+    }
+
     SettingsPageBase {
         id: networkPage
 
         anchors.fill: parent
         fillViewport: true
-        visible: !root.isEditing
+        visible: !root.isEditingAny
 
         SettingsCard {
             searchKeywords: ["Connectivity", "Internet", "Captive Portal", "Offline", "Online"]
@@ -538,6 +594,15 @@ Item {
 
         WiredDeviceCard {
             onEditRequested: targetNetwork => root.editingNetwork = targetNetwork
+        }
+
+        VpnCard {
+            onCreateRequested: {
+                root.pendingVpnEditId   = "";
+                root.pendingVpnEditForm = null;
+                root.vpnEditorOpen      = true;
+            }
+            onEditRequested: profileId => VpnService.loadProfileForEdit(profileId)
         }
 
         SettingsCard {

@@ -1,10 +1,39 @@
 vast_module(vast-network
     URI Vast.Network
     SOURCES
+        AsyncCliRunner.hpp
+        AsyncCliRunner.cpp
+        CloudflareWarpClient.hpp
+        CloudflareWarpClient.cpp
+        ExternalVpnBackend.hpp
+        ExternalVpnBackend.cpp
         NetworkDeviceInspector.hpp
         NetworkDeviceInspector.cpp
         NetworkSettingsCodec.hpp
         NetworkSettingsCodec.cpp
+        NmDBusUtils.hpp
+        NmDBusUtils.cpp
+        NmVpnBackend.hpp
+        NmVpnBackend.cpp
+        OpenVpnConfigCodec.hpp
+        OpenVpnConfigCodec.cpp
+        SystemdVpnBackend.hpp
+        SystemdVpnBackend.cpp
+        TailscaleVpnClient.hpp
+        TailscaleVpnClient.cpp
+        VpnConfigParser.hpp
+        VpnConfigParser.cpp
+        VpnManager.hpp
+        VpnManager.cpp
+        VpnParseUtils.hpp
+        VpnParseUtils.cpp
+        VpnProfileModel.hpp
+        VpnProfileModel.cpp
+        VpnTypes.hpp
+        VpnTypes.cpp
+        WireGuardConfigCodec.hpp
+        WireGuardConfigCodec.cpp
     LIBRARIES
         Qt::DBus
+        Qt::Network
 )

@@ -122,6 +122,8 @@
         "tst_pinentry_protocol",
         "tst_pinentry_manager",
         "tst_network_settings",
+        "tst_vpn_parser",
+        "tst_vpn_manager",
         "tst_notification_classifier",
         "tst_notification_stack_model",
         "tst_sanitizer"
@@ -173,6 +175,8 @@
         "tst_pinentry_protocol",
         "tst_pinentry_manager",
         "tst_network_settings",
+        "tst_vpn_parser",
+        "tst_vpn_manager",
         "tst_notification_classifier",
         "tst_notification_stack_model",
         "tst_sanitizer",

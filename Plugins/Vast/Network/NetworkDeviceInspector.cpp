@@ -1,28 +1,19 @@
 #include "NetworkDeviceInspector.hpp"
 
-#include "NetworkSettingsCodec.hpp"
+#include "NmDBusUtils.hpp"
 
 #include <qbytearray.h>
-#include <qdbusargument.h>
 #include <qdbusextratypes.h>
 #include <qdbusmessage.h>
-#include <qdbusmetatype.h>
 #include <qdbuspendingcall.h>
 #include <qdbuspendingreply.h>
 #include <qlist.h>
-#include <qmetatype.h>
 
-#include <mutex>
 #include <utility>
 
 namespace vast {
 
     namespace {
-
-        void ensureNmMetaTypesRegistered() {
-            static std::once_flag onceFlag;
-            std::call_once(onceFlag, []() { qDBusRegisterMetaType<NmConnectionSettings>(); });
-        }
 
         [[nodiscard]] bool isValidPsk(const QString& password) {
             const qsizetype len = password.size();
@@ -40,106 +31,11 @@ namespace vast {
             return false;
         }
 
-        [[nodiscard]] QList<QVariantMap> extractVariantMapList(const QVariant& value) {
-            QList<QVariantMap> items;
-            if (!value.isValid() || value.isNull())
-                return items;
-
-            if (value.canConvert<QDBusArgument>()) {
-                const auto arg = value.value<QDBusArgument>();
-                if (arg.currentType() == QDBusArgument::ArrayType) {
-                    arg.beginArray();
-                    while (!arg.atEnd()) {
-                        QVariantMap entry;
-                        arg >> entry;
-                        items.append(entry);
-                    }
-                    arg.endArray();
-                }
-                return items;
-            }
-
-            const QVariantList list = value.toList();
-            for (const QVariant& entry : list)
-                items.append(entry.toMap());
-            return items;
-        }
-
-        [[nodiscard]] QList<QByteArray> extractByteArrayList(const QVariant& value) {
-            QList<QByteArray> items;
-            if (!value.isValid() || value.isNull())
-                return items;
-
-            if (value.canConvert<QDBusArgument>()) {
-                const auto arg = value.value<QDBusArgument>();
-                if (arg.currentType() == QDBusArgument::ArrayType) {
-                    arg.beginArray();
-                    while (!arg.atEnd()) {
-                        QByteArray bytes;
-                        arg >> bytes;
-                        items.append(bytes);
-                    }
-                    arg.endArray();
-                }
-                return items;
-            }
-
-            const QVariantList list = value.toList();
-            for (const QVariant& entry : list)
-                items.append(entry.toByteArray());
-            return items;
-        }
-
-        [[nodiscard]] QString pickPrimaryAddress(const QList<QVariantMap>& entries, bool ipv6) {
-            QString fallback;
-            for (const QVariantMap& entry : entries) {
-                const QString addr = entry.value(QStringLiteral("address")).toString().trimmed();
-                if (addr.isEmpty())
-                    continue;
-                const uint    prefix    = entry.value(QStringLiteral("prefix")).toUInt();
-                const QString formatted = prefix > 0 ? QStringLiteral("%1/%2").arg(addr).arg(prefix) : addr;
-                if (!ipv6)
-                    return formatted;
-                if (!addr.startsWith(QStringLiteral("fe80:"), Qt::CaseInsensitive))
-                    return formatted;
-                if (fallback.isEmpty())
-                    fallback = formatted;
-            }
-            return fallback;
-        }
-
-        [[nodiscard]] QStringList extractDnsServers(const QVariantMap& props, bool ipv6) {
-            QStringList servers;
-            const auto  nsData = extractVariantMapList(props.value(QStringLiteral("NameserverData")));
-            for (const QVariantMap& entry : nsData) {
-                const QString addr = entry.value(QStringLiteral("address")).toString().trimmed();
-                if (!addr.isEmpty() && !servers.contains(addr))
-                    servers.append(addr);
-            }
-            if (!servers.isEmpty() || !ipv6)
-                return servers;
-
-            const CNetworkSettingsCodec codec;
-            const auto                  rawV6 = extractByteArrayList(props.value(QStringLiteral("Nameservers")));
-            for (const QByteArray& bytes : rawV6) {
-                if (bytes.size() != 16)
-                    continue;
-                const QString addr = codec.decodeIpv6Bytes(bytes);
-                if (!addr.isEmpty() && !servers.contains(addr))
-                    servers.append(addr);
-            }
-            return servers;
-        }
-
-        [[nodiscard]] bool isValidObjectPath(const QString& path) {
-            return !path.isEmpty() && path != QStringLiteral("/");
-        }
-
     } // namespace
 
     CNetworkDeviceInspector::CNetworkDeviceInspector(QObject* parent, QDBusConnection bus, QString serviceName) :
         QObject(parent), mBus(std::move(bus)), mServiceName(std::move(serviceName)) {
-        ensureNmMetaTypesRegistered();
+        registerVpnDBusMetaTypes();
     }
 
     QString CNetworkDeviceInspector::interfaceName() const {
@@ -356,7 +252,7 @@ namespace vast {
                 return;
 
             const QDBusPendingReply<QDBusObjectPath> reply(*callWatcher);
-            if (!reply.isValid() || !isValidObjectPath(reply.value().path())) {
+            if (!reply.isValid() || !nm_dbus::isValidObjectPath(reply.value().path())) {
                 setRefreshing(false);
                 return;
             }
@@ -390,7 +286,7 @@ namespace vast {
             const QString     ip4Path = props.value(QStringLiteral("Ip4Config")).value<QDBusObjectPath>().path();
             const QString     ip6Path = props.value(QStringLiteral("Ip6Config")).value<QDBusObjectPath>().path();
 
-            if (isValidObjectPath(ip4Path)) {
+            if (nm_dbus::isValidObjectPath(ip4Path)) {
                 ++mPendingQueries;
                 queryIpConfig(ip4Path, false, generation);
             } else {
@@ -399,7 +295,7 @@ namespace vast {
                 mIpv4Dns.clear();
             }
 
-            if (isValidObjectPath(ip6Path)) {
+            if (nm_dbus::isValidObjectPath(ip6Path)) {
                 ++mPendingQueries;
                 queryIpConfig(ip6Path, true, generation);
             } else {
@@ -440,7 +336,7 @@ namespace vast {
             mBitrateMbps                  = static_cast<int>(bitrateKbps / 1000U);
 
             const QString apPath = props.value(QStringLiteral("ActiveAccessPoint")).value<QDBusObjectPath>().path();
-            if (isValidObjectPath(apPath)) {
+            if (nm_dbus::isValidObjectPath(apPath)) {
                 ++mPendingQueries;
                 queryAccessPoint(apPath, generation);
             } else {
@@ -490,10 +386,10 @@ namespace vast {
             const QDBusPendingReply<QVariantMap> reply(*callWatcher);
             if (reply.isValid()) {
                 const QVariantMap props   = reply.value();
-                const auto        entries = extractVariantMapList(props.value(QStringLiteral("AddressData")));
-                const QString     address = pickPrimaryAddress(entries, ipv6);
+                const auto        entries = nm_dbus::extractVariantMapList(props.value(QStringLiteral("AddressData")));
+                const QString     address = nm_dbus::pickPrimaryAddress(entries, ipv6);
                 const QString     gateway = props.value(QStringLiteral("Gateway")).toString().trimmed();
-                const QStringList dns     = extractDnsServers(props, ipv6);
+                const QStringList dns     = nm_dbus::extractDnsServers(props, ipv6);
 
                 if (ipv6) {
                     mIpv6Address = address;
@@ -572,7 +468,7 @@ namespace vast {
         connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, trimmedIface, trimmedSsid, securityMode, password](QDBusPendingCallWatcher* callWatcher) {
             callWatcher->deleteLater();
             const QDBusPendingReply<QDBusObjectPath> reply(*callWatcher);
-            if (!reply.isValid() || !isValidObjectPath(reply.value().path())) {
+            if (!reply.isValid() || !nm_dbus::isValidObjectPath(reply.value().path())) {
                 finishHiddenConnect(trimmedSsid, reply.isError() ? reply.error().message() : QStringLiteral("deviceNotFound"));
                 return;
             }

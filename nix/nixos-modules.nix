@@ -101,6 +101,20 @@
         if cfg.ocrLanguages != null
         then "${pkgs.tesseract.override {enableLanguages = cfg.ocrLanguages;}}/share/tessdata"
         else null;
+
+    autoDetectedVpnUnits =
+        map (name: "wg-quick-${name}.service") (builtins.attrNames (config.networking.wg-quick.interfaces or {}))
+        ++ map (name: "wireguard-${name}.service") (builtins.attrNames (config.networking.wireguard.interfaces or {}))
+        ++ map (name: "openvpn-${name}.service") (builtins.attrNames (config.services.openvpn.servers or {}));
+
+    effectiveManagedVpnUnits =
+        if cfg.vpn.managedSystemdUnits != []
+        then cfg.vpn.managedSystemdUnits
+        else autoDetectedVpnUnits;
+
+    vpnManagedUnitsFile = pkgs.writeText "vast-vpn-managed-units" (
+        lib.concatStringsSep "\n" effectiveManagedVpnUnits + "\n"
+    );
 in {
     options.programs.quickshell-shell = {
         enable = lib.mkEnableOption "quickshell shell";
@@ -220,6 +234,38 @@ in {
                 '';
             };
         };
+
+        vpn = {
+            polkitRule = lib.mkEnableOption ''
+                Polkit rule allowing unprivileged start/stop/restart of systemd VPN units
+                (wg-quick-*.service, wireguard-*.service, openvpn-*.service, warp-svc.service)
+                from vast-shell without repeated password prompts
+            '';
+
+            polkitGroup = lib.mkOption {
+                type = lib.types.str;
+                default = "wheel";
+                description = "Group allowed to manage systemd VPN units and persistent boot-toggle markers.";
+            };
+
+            persistentSystemdToggle = lib.mkEnableOption ''
+                Allow persistent boot enable/disable of declarative NixOS WireGuard/OpenVPN
+                systemd units from vast-shell using ConditionPathExists marker files in
+                /var/lib/vast-vpn/disabled without migrating away from declarative NixOS modules
+            '';
+
+            managedSystemdUnits = lib.mkOption {
+                type = lib.types.listOf lib.types.str;
+                default = [];
+                description = ''
+                    Optional explicit list of systemd VPN unit names (e.g. ["wg-quick-wg0.service"])
+                    to attach ConditionPathExists boot-toggle drop-ins to. When empty and
+                    persistentSystemdToggle is enabled, automatically applies to all interfaces in
+                    networking.wg-quick.interfaces, networking.wireguard.interfaces, and
+                    services.openvpn.servers.
+                '';
+            };
+        };
     };
 
     config = lib.mkIf cfg.enable {
@@ -285,5 +331,38 @@ in {
                 # source_profile = true;
             };
         };
+
+        security.polkit = lib.mkIf cfg.vpn.polkitRule {
+            enable = lib.mkDefault true;
+            extraConfig = ''
+                polkit.addRule(function(action, subject) {
+                    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+                        subject.isInGroup(${builtins.toJSON cfg.vpn.polkitGroup})) {
+                        var unit = action.lookup("unit");
+                        if (/^(wg-quick-.+|wg-quick@.+|wireguard-.+|openvpn-.+|openvpn-client@.+|warp-svc)\.service$/.test(unit)) {
+                            return polkit.Result.YES;
+                        }
+                    }
+                });
+            '';
+        };
+
+        systemd.tmpfiles.rules = lib.mkIf cfg.vpn.persistentSystemdToggle [
+            "d /var/lib/vast-vpn 0755 root root -"
+            "d /var/lib/vast-vpn/disabled 0775 root ${cfg.vpn.polkitGroup} -"
+            "L+ /var/lib/vast-vpn/managed-units - - - - ${vpnManagedUnitsFile}"
+        ];
+
+        systemd.services = lib.mkIf cfg.vpn.persistentSystemdToggle (
+            lib.listToAttrs (
+                map (unit: {
+                    name = lib.removeSuffix ".service" unit;
+                    value = {
+                        unitConfig.ConditionPathExists = "!/var/lib/vast-vpn/disabled/${unit}";
+                    };
+                })
+                effectiveManagedVpnUnits
+            )
+        );
     };
 }

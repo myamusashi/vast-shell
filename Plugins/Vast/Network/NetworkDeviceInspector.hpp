@@ -1,5 +1,7 @@
 #pragma once
 
+#include "VpnTypes.hpp"
+
 #include <qdbusconnection.h>
 #include <qhash.h>
 #include <qmap.h>
@@ -12,8 +14,6 @@
 #include <qvariant.h>
 
 namespace vast {
-
-    using NmConnectionSettings = QMap<QString, QVariantMap>;
 
     // Async NetworkManager D-Bus inspector for live wireless/IP details and
     // hidden Wi-Fi network onboarding. Exposed as a QML singleton owned by the
@@ -120,5 +120,3 @@ namespace vast {
     };
 
 } // namespace vast
-
-Q_DECLARE_METATYPE(vast::NmConnectionSettings)

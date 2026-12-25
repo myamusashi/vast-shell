@@ -13,6 +13,9 @@ Singleton {
 
     readonly property WifiNetwork connectedWifiNetwork: WifiService.connectedNetwork
     readonly property bool        ethernetConnected: wiredDevice?.connected ?? false
+    readonly property bool        vpnEmphasized: VpnService.tileEmphasized
+    readonly property IconPair    vpnIcon: VpnService.tileIcon
+    readonly property string      vpnStatus: VpnService.tileStatus
     readonly property WifiDevice  wifiDevice: WifiService.activeDevice
     readonly property bool        wifiEmphasized: WifiService.tileEmphasized
     readonly property bool        wifiEnabled: WifiService.wifiEnabled
