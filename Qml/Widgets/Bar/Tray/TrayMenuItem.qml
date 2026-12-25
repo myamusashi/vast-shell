@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Core.Configs
@@ -73,10 +72,12 @@ Item {
                     Layout.preferredWidth: 20
                     active: root.hasLeadingIcon
                     visible: active
-                    sourceComponent: IconImage {
-                        backer.cache: true
+                    sourceComponent: TrayIcon {
+                        darkStop: ColorsService.isDarkMode ? ColorsService.m3Colors.m3SurfaceContainerLowest : ColorsService.m3Colors.m3OnSurface
                         height: 20
-                        source: root.modelData ? root.modelData.icon : ""
+                        iconName: root.modelData ? root.modelData.icon : ""
+                        lightStop: ColorsService.isDarkMode ? ColorsService.m3Colors.m3OnSurface : ColorsService.m3Colors.m3SurfaceContainerHighest
+                        monoColor: ColorsService.m3Colors.m3OnSurface
                         width: 20
                     }
                 }

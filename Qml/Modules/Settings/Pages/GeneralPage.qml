@@ -127,6 +127,35 @@ SettingsPageBase {
                 onMoved: Configs.generals.coverBlurRadius = value
             }
         }
+
+        SettingRow {
+            description: qsTr("How system tray icons are tinted to stay readable in dark and light mode. Prefers symbolic icons when available.")
+            label: qsTr("Tray icon style")
+            searchKey: "Tray Icon Style"
+            searchKeywords: ["Tray Icon Style", "System Tray", "Duotone", "Harmonized", "Original"]
+
+            ConnectedButtonGroup {
+                readonly property int selectedIndex: model.findIndex(entry => entry.id === Configs.generals.trayIconStyle)
+
+                compact: true
+                currentIndex: selectedIndex
+                model: [
+                    {
+                        id: "duotone",
+                        label: qsTr("Duotone")
+                    },
+                    {
+                        id: "harmonized",
+                        label: qsTr("Harmonized")
+                    },
+                    {
+                        id: "original",
+                        label: qsTr("Original")
+                    }
+                ]
+                onClicked: index => Configs.generals.trayIconStyle = model[index]?.id ?? Configs.generals.trayIconStyle
+            }
+        }
     }
 
     SettingsCard {

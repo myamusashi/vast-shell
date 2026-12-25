@@ -127,6 +127,7 @@ Placeholder syntax is described in [Usage](Usage.md#color-templates).
 | `chargingGlowSpread` | `10` | Glow spread while charging. |
 | `followFocusMonitor` | `true` | Show the bar and drawers on the focused monitor. |
 | `showHolidays` | `true` | Show public holidays in the calendar. |
+| `trayIconStyle` | `"duotone"` | System tray icon tinting mode: `duotone`, `harmonized`, or `original` (prefers `-symbolic` icons when available). |
 | `apps.terminal` | `"foot"` | Terminal. |
 | `apps.fileExplorer` | `"pcmanfm-qt"` | File manager. |
 | `apps.imageViewer` | `"lximage-qt"` | Image viewer. |

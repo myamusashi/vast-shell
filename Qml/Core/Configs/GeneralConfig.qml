@@ -14,6 +14,7 @@ JsonObject {
     property ScreenBorderShadow screenBorderShadow: ScreenBorderShadow {}
     property bool               showHolidays: true
     property bool               transparent: false
+    property string             trayIconStyle: "duotone"
 
     component Apps: JsonObject {
         property string fileExplorer: "pcmanfm-qt"

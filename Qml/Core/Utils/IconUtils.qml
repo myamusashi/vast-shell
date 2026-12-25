@@ -138,4 +138,25 @@ Singleton {
 
         return Quickshell.hasThemeIcon(value) ? Quickshell.iconPath(value) : root.fallbackSource;
     }
+
+    function                 trayIconSource(value: string, preferSymbolic: bool): string {
+        if (!value)
+            return root.fallbackSource;
+
+        if (preferSymbolic && !value.includes("?path=")) {
+            let themeName = "";
+            if (value.startsWith("image://icon/") && !value.startsWith("image://icon//"))
+                themeName = value.slice("image://icon/".length);
+            else if (!value.includes("://") && !value.startsWith("/"))
+                themeName = value;
+
+            if (themeName && !themeName.endsWith("-symbolic")) {
+                const symbolic = `${themeName}-symbolic`;
+                if (Quickshell.hasThemeIcon(symbolic))
+                    return Quickshell.iconPath(symbolic);
+            }
+        }
+
+        return root.iconSource(value);
+    }
 }

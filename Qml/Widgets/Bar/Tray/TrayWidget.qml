@@ -1,10 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.SystemTray
-import Quickshell.Widgets
 
 import qs.Components.Base
 import qs.Components.Tooltip
@@ -149,20 +147,23 @@ StyledRect {
                     height: root.slotSize
                     width: root.slotSize
 
-                    IconImage {
+                    TrayIcon {
                         anchors.centerIn: parent
-                        backer.cache: true
-                        height: Appearance.fonts.size.normal
-                        layer.enabled: true
-                        mipmap: true
-                        smooth: true
-                        source: IconUtils.iconSource(delegateTray.modelData ? delegateTray.modelData.icon : "")
-                        width: Appearance.fonts.size.normal
-                        layer.effect: MultiEffect {
-                            autoPaddingEnabled: false
-                            colorization: 1.0
-                            colorizationColor: delegateTray.isHovered ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3Primary
+                        darkStop: {
+                            if (delegateTray.isHovered)
+                                return ColorsService.isDarkMode ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3OnPrimaryContainer;
+                            return ColorsService.isDarkMode ? ColorsService.m3Colors.m3SurfaceContainerLow : ColorsService.m3Colors.m3Primary;
                         }
+                        height: Appearance.fonts.size.normal
+                        iconName: delegateTray.modelData ? delegateTray.modelData.icon : ""
+                        isHovered: delegateTray.isHovered
+                        lightStop: {
+                            if (delegateTray.isHovered)
+                                return ColorsService.isDarkMode ? ColorsService.m3Colors.m3OnPrimaryContainer : ColorsService.m3Colors.m3OnPrimary;
+                            return ColorsService.isDarkMode ? ColorsService.m3Colors.m3Primary : ColorsService.m3Colors.m3PrimaryContainer;
+                        }
+                        monoColor: delegateTray.isHovered ? ColorsService.m3Colors.m3OnPrimary : ColorsService.m3Colors.m3Primary
+                        width: Appearance.fonts.size.normal
                     }
                 }
             }
