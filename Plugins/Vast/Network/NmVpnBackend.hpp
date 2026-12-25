@@ -35,6 +35,7 @@ namespace vast {
         [[nodiscard]] const QList<SVpnProfile>&      profiles() const noexcept;
         [[nodiscard]] const QList<SNmVpnPluginInfo>& installedPlugins() const noexcept;
 
+        [[nodiscard]] static bool                    isEphemeralConnectionFlags(quint32 flags) noexcept;
         [[nodiscard]] static QList<SNmVpnPluginInfo> scanInstalledPlugins(const QStringList& searchDirs = {});
 
         void                                         refresh();
@@ -75,6 +76,7 @@ namespace vast {
         void                        scheduleRefresh();
         void                        queryConnections(quint64 generation);
         void                        queryConnectionSettings(const QString& connPath, quint64 generation);
+        void                        queryConnectionFlagsAndStore(const QString& connPath, SVpnProfile profile, quint64 generation);
         void                        queryActiveConnections(quint64 generation);
         void                        queryActiveConnectionProps(const QString& activePath, quint64 generation);
         void                        queryVpnState(const QString& activePath, quint64 generation);

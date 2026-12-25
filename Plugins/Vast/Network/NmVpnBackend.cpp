@@ -18,6 +18,8 @@ namespace vast {
     namespace {
 
         constexpr quint32       K_NM_UPDATE2_FLAG_TO_DISK = 0x1U;
+        constexpr quint32       K_NM_CONN_FLAG_VOLATILE   = 0x4U;
+        constexpr quint32       K_NM_CONN_FLAG_EXTERNAL   = 0x8U;
         constexpr int           K_REFRESH_DEBOUNCE_MS     = 120;
 
         [[nodiscard]] EVpnState mapNmActiveState(quint32 nmState) {
@@ -68,6 +70,10 @@ namespace vast {
 
     const QList<SNmVpnPluginInfo>& CNmVpnBackend::installedPlugins() const noexcept {
         return mInstalledPlugins;
+    }
+
+    bool CNmVpnBackend::isEphemeralConnectionFlags(quint32 flags) noexcept {
+        return (flags & (K_NM_CONN_FLAG_VOLATILE | K_NM_CONN_FLAG_EXTERNAL)) != 0U;
     }
 
     QList<SNmVpnPluginInfo> CNmVpnBackend::scanInstalledPlugins(const QStringList& searchDirs) {
@@ -277,9 +283,29 @@ namespace vast {
                             profile.endpoint = data.value(QStringLiteral("address"));
                     }
 
-                    mPendingProfiles.insert(connPath, std::move(profile));
+                    ++mPendingCalls;
+                    queryConnectionFlagsAndStore(connPath, std::move(profile), generation);
                 }
             }
+            completePending(generation);
+        });
+    }
+
+    void CNmVpnBackend::queryConnectionFlagsAndStore(const QString& connPath, SVpnProfile profile, quint64 generation) {
+        auto msg = QDBusMessage::createMethodCall(mServiceName, connPath, QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+        msg << QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection") << QStringLiteral("Flags");
+
+        auto* watcher = new QDBusPendingCallWatcher(mBus.asyncCall(msg), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, connPath, profile = std::move(profile), generation](QDBusPendingCallWatcher* callWatcher) mutable {
+            callWatcher->deleteLater();
+            if (generation != mGeneration)
+                return;
+
+            const QDBusPendingReply<QDBusVariant> reply(*callWatcher);
+            const quint32                         flags = reply.isValid() ? reply.value().variant().toUInt() : 0U;
+            if (!isEphemeralConnectionFlags(flags))
+                mPendingProfiles.insert(connPath, std::move(profile));
+
             completePending(generation);
         });
     }

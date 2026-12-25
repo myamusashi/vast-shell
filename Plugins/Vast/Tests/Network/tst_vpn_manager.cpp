@@ -104,6 +104,13 @@ void tst_VpnManager::testNmPluginScanning() {
     QCOMPARE(plugins.size(), 2);
     QCOMPARE(plugins[0].protocolKey, QStringLiteral("openconnect"));
     QCOMPARE(plugins[1].protocolKey, QStringLiteral("openvpn"));
+
+    QVERIFY(!CNmVpnBackend::isEphemeralConnectionFlags(0x0U));
+    QVERIFY(!CNmVpnBackend::isEphemeralConnectionFlags(0x1U));
+    QVERIFY(!CNmVpnBackend::isEphemeralConnectionFlags(0x2U));
+    QVERIFY(CNmVpnBackend::isEphemeralConnectionFlags(0x4U));
+    QVERIFY(CNmVpnBackend::isEphemeralConnectionFlags(0x8U));
+    QVERIFY(CNmVpnBackend::isEphemeralConnectionFlags(0xDU));
 }
 
 void tst_VpnManager::testExternalParsers() {
