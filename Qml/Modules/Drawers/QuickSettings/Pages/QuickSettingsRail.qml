@@ -125,7 +125,7 @@ ScrollView {
             emphasized: HyprsunsetService.isNightModeOn
             glyph: IconMap.bedtime
             selected: root.activeWidget === detailName
-            statusText: HyprsunsetService.isNightModeOn ? qsTr("On") : qsTr("Off")
+            statusText: HyprsunsetService.isNightModeOn ? qsTr("%1K").arg(HyprsunsetService.temperature) : qsTr("Off")
             text: qsTr("Night Light")
             onClicked: root.widgetClicked(detailName)
         }
