@@ -26,7 +26,7 @@ Item {
     function                       syncPreviewAnchor(): void {
         if (root.notchController) {
             if (root.notchController.activeHoverPanel === "systemUsage")
-                root.notchController.setPanelAnchorX("systemUsage", root.notchController.centerXOf(root));
+                root.notchController.setPanelAnchor("systemUsage", root);
         } else if (hoverHandler.hovered) {
             root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
         }
@@ -55,7 +55,7 @@ Item {
             if (!root.notchController) {
                 root.syncPreviewAnchor();
             } else if (hovered) {
-                root.notchController.enterSystemUsage(root.notchController.centerXOf(root));
+                root.notchController.enterSystemUsage(root);
             } else {
                 root.notchController.leaveTrigger("systemUsage");
             }

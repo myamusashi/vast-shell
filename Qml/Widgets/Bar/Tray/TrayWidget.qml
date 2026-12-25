@@ -66,7 +66,7 @@ StyledRect {
                 root.notchController.leaveTrigger("tray");
                 return;
             }
-            root.notchController.enterTray(item.menu, root.notchController.centerXOf(iconItem));
+            root.notchController.enterTray(item.menu, iconItem);
             return;
         }
         closeT.stop();

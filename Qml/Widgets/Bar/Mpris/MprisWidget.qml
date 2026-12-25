@@ -67,13 +67,13 @@ StyledRect {
     onPositionActiveChanged: LyricsService.setPositionConsumerActive(mprisRoot, positionActive)
     onWidthChanged: {
         if (mprisRoot.notchController)
-            mprisRoot.notchController.updateMprisAnchorX(mprisRoot.notchController.centerXOf(mprisRoot));
+            mprisRoot.notchController.updateMprisAnchor(mprisRoot);
         else if (mprisRoot.triggerHovered)
             mprisRoot.previewTargetX = mprisRoot.mapToItem(null, mprisRoot.width / 2, 0).x; // qmllint disable
     }
     onXChanged: {
         if (mprisRoot.notchController)
-            mprisRoot.notchController.updateMprisAnchorX(mprisRoot.notchController.centerXOf(mprisRoot));
+            mprisRoot.notchController.updateMprisAnchor(mprisRoot);
         else if (mprisRoot.triggerHovered)
             mprisRoot.previewTargetX = mprisRoot.mapToItem(null, mprisRoot.width / 2, 0).x; // qmllint disable
     }
@@ -82,7 +82,7 @@ StyledRect {
         onHoveredChanged: {
             if (mprisRoot.notchController) {
                 if (hovered)
-                    mprisRoot.notchController.enterMpris(mprisRoot.notchController.centerXOf(mprisRoot));
+                    mprisRoot.notchController.enterMpris(mprisRoot);
                 else
                     mprisRoot.notchController.leaveTrigger("mpris");
                 return;

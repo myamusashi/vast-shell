@@ -16,7 +16,7 @@ StyledRect {
 
     function      syncAnchor(): void {
         if (clock.notchController)
-            clock.notchController.setPanelAnchorX("dashboard", clock.notchController.centerXOf(clock));
+            clock.notchController.setPanelAnchor("dashboard", clock);
     }
 
     color: "transparent"
@@ -72,7 +72,7 @@ StyledRect {
             if (!clock.notchController)
                 return;
             if (hovered)
-                clock.notchController.enterDashboard(clock.notchController.centerXOf(clock));
+                clock.notchController.enterDashboard(clock);
             else
                 clock.notchController.leaveTrigger("dashboard");
         }

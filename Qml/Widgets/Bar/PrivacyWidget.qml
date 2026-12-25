@@ -29,7 +29,7 @@ StyledRect {
 
     function                       syncPreviewAnchor(): void {
         if (root.notchController) {
-            root.notchController.updatePrivacyAnchorX(root.notchController.centerXOf(root));
+            root.notchController.updatePrivacyAnchor(root);
         } else if (hoverHandler.hovered) {
             root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
         }
@@ -60,7 +60,7 @@ StyledRect {
             if (!root.notchController)
                 root.syncPreviewAnchor();
             else if (hovered)
-                root.notchController.enterPrivacy(root.notchController.centerXOf(root));
+                root.notchController.enterPrivacy(root);
             else
                 root.notchController.leaveTrigger("privacy");
         }

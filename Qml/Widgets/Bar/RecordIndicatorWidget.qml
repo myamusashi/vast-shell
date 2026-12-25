@@ -30,13 +30,13 @@ StyledRect {
     visible: ScreenRecorderService.isRecording
     onWidthChanged: {
         if (root.notchController)
-            root.notchController.updateRecordAnchorX(root.notchController.centerXOf(root));
+            root.notchController.updateRecordAnchor(root);
         else if (root.triggerHovered)
             root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
     }
     onXChanged: {
         if (root.notchController)
-            root.notchController.updateRecordAnchorX(root.notchController.centerXOf(root));
+            root.notchController.updateRecordAnchor(root);
         else if (root.triggerHovered)
             root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
     }
@@ -45,7 +45,7 @@ StyledRect {
         onHoveredChanged: {
             if (root.notchController) {
                 if (hovered)
-                    root.notchController.enterRecord(root.notchController.centerXOf(root));
+                    root.notchController.enterRecord(root);
                 else
                     root.notchController.leaveTrigger("record");
                 return;

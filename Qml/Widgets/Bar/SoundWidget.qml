@@ -30,7 +30,7 @@ StyledRect {
     function                       syncPreviewAnchor(): void {
         if (root.notchController) {
             if (root.notchController.activeHoverPanel === "audio")
-                root.notchController.setPanelAnchorX("audio", root.notchController.centerXOf(root));
+                root.notchController.setPanelAnchor("audio", root);
         } else if (hoverHandler.hovered) {
             root.previewTargetX = root.mapToItem(null, root.width / 2, 0).x; // qmllint disable
         }
@@ -88,7 +88,7 @@ StyledRect {
             if (!root.notchController)
                 root.syncPreviewAnchor();
             else if (hovered)
-                root.notchController.enterAudio(root.notchController.centerXOf(root));
+                root.notchController.enterAudio(root);
             else
                 root.notchController.leaveTrigger("audio");
         }

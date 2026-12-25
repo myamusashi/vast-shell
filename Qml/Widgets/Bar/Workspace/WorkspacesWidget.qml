@@ -165,7 +165,7 @@ StyledRect {
                             root.shownWorkspace   = delegateRoot.workspaceId;
                             root.previewWorkspace = delegateRoot.workspaceId;
                             if (root.notchController)
-                                root.notchController.enterWorkspace(delegateRoot.workspaceId, root.previewToplevels, root.notchController.centerXOf(delegateRoot));
+                                root.notchController.enterWorkspace(delegateRoot.workspaceId, root.previewToplevels, delegateRoot);
                             else
                                 root.previewDotX = delegateRoot.mapToItem(null, 0, 0).x; // qmllint disable
                         } else if (root.previewWorkspace === delegateRoot.workspaceId) {

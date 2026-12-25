@@ -14,7 +14,7 @@ Item {
 
     function     syncAnchor(): void {
         if (dots.notchController)
-            dots.notchController.setPanelAnchorX("notificationCenter", dots.notchController.centerXOf(dots));
+            dots.notchController.setPanelAnchor("notificationCenter", dots);
     }
 
     implicitHeight: parent ? parent.height : 22
@@ -68,7 +68,7 @@ Item {
             if (!dots.notchController)
                 return;
             if (hovered)
-                dots.notchController.enterNotificationCenter(dots.notchController.centerXOf(dots));
+                dots.notchController.enterNotificationCenter(dots);
             else
                 dots.notchController.leaveTrigger("notificationCenter");
         }

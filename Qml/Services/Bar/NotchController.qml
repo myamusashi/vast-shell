@@ -13,6 +13,7 @@ Scope {
     id: root
 
     required property bool   onFocusedMonitor
+    required property bool   panelHasDepth
 
     readonly property string activePanel: {
         if (!Configs.bar.compactNotch || !root.onFocusedMonitor)
@@ -38,17 +39,19 @@ Scope {
     property bool            bodyHovered: false
     property string          displayedPanel: ""
     property bool            grace: false
+    property var             panelAnchorBounds: ({})
     property var             panelAnchors: ({})
+    property var             panelTriggerItems: ({})
     property var             trayMenu: null
     property bool            triggerHovered: false
     property int             workspaceId: 0
     property var             workspaceToplevels: []
 
-    function                 activateHoverPanel(panelName: string, anchorX: real): void {
+    function                 activateHoverPanel(panelName: string, triggerItem: Item): void {
         closeTimer.stop();
         clearHoverTimer.stop();
         root.grace = false;
-        root.setPanelAnchorX(panelName, anchorX);
+        root.setPanelAnchor(panelName, triggerItem);
         root.activeHoverPanel = panelName;
         root.triggerHovered   = true;
         if (panelName !== "dashboard" && GlobalStates.isDashboardOpen)
@@ -80,10 +83,6 @@ Scope {
         return false;
     }
 
-    function                 centerXOf(item: Item): real {
-        return item ? Math.round(item.mapToItem(null, item.width / 2, 0).x) : -1; // qmllint disable
-    }
-
     function                 closeHoverImmediately(): void {
         closeTimer.stop();
         clearHoverTimer.stop();
@@ -96,56 +95,56 @@ Scope {
         root.workspaceToplevels = [];
     }
 
-    function                 enterAudio(anchorX: real): void {
+    function                 enterAudio(triggerItem: Item): void {
         if (!root.hoverAllowed())
             return;
-        root.activateHoverPanel("audio", anchorX);
+        root.activateHoverPanel("audio", triggerItem);
     }
 
-    function                 enterDashboard(anchorX: real): void {
+    function                 enterDashboard(triggerItem: Item): void {
         if (!root.hoverAllowed())
             return;
-        root.activateHoverPanel("dashboard", anchorX);
+        root.activateHoverPanel("dashboard", triggerItem);
     }
 
-    function                 enterMpris(anchorX: real): void {
+    function                 enterMpris(triggerItem: Item): void {
         if (!root.hoverAllowed() || PlayersService.active === null)
             return;
-        root.activateHoverPanel("mpris", anchorX);
+        root.activateHoverPanel("mpris", triggerItem);
     }
 
-    function                 enterNotificationCenter(anchorX: real): void {
+    function                 enterNotificationCenter(triggerItem: Item): void {
         if (!root.hoverAllowed())
             return;
-        root.activateHoverPanel("notificationCenter", anchorX);
+        root.activateHoverPanel("notificationCenter", triggerItem);
     }
 
-    function                 enterPrivacy(anchorX: real): void {
+    function                 enterPrivacy(triggerItem: Item): void {
         if (!root.hoverAllowed() || !root.canShowHoverPanel("privacy"))
             return;
-        root.activateHoverPanel("privacy", anchorX);
+        root.activateHoverPanel("privacy", triggerItem);
     }
 
-    function                 enterRecord(anchorX: real): void {
+    function                 enterRecord(triggerItem: Item): void {
         if (!root.hoverAllowed() || !ScreenRecorderService.isRecording)
             return;
-        root.activateHoverPanel("record", anchorX);
+        root.activateHoverPanel("record", triggerItem);
     }
 
-    function                 enterSystemUsage(anchorX: real): void {
+    function                 enterSystemUsage(triggerItem: Item): void {
         if (!root.hoverAllowed() || !root.canShowHoverPanel("systemUsage"))
             return;
-        root.activateHoverPanel("systemUsage", anchorX);
+        root.activateHoverPanel("systemUsage", triggerItem);
     }
 
-    function                 enterTray(menu: var, anchorX: real): void {
+    function                 enterTray(menu: var, triggerItem: Item): void {
         if (!root.hoverAllowed() || !menu)
             return;
         root.trayMenu = menu;
-        root.activateHoverPanel("tray", anchorX);
+        root.activateHoverPanel("tray", triggerItem);
     }
 
-    function                 enterWorkspace(id: int, toplevels: var, anchorX: real): void {
+    function                 enterWorkspace(id: int, toplevels: var, triggerItem: Item): void {
         if (!root.hoverAllowed())
             return;
         if (!toplevels || toplevels.length === 0) {
@@ -154,7 +153,16 @@ Scope {
         }
         root.workspaceId        = id;
         root.workspaceToplevels = toplevels;
-        root.activateHoverPanel("workspace", anchorX);
+        root.activateHoverPanel("workspace", triggerItem);
+    }
+
+    function                 finishDisplayedPanelClose(): void {
+        if (root.activePanel !== "" || root.displayedPanel === "")
+            return;
+        if (root.displayedPanel === "dashboard")
+            root.resetTodoEditing();
+        root.displayedPanel = "";
+        GlobalStates.requestGc();
     }
 
     function                 hoverAllowed(): bool {
@@ -171,9 +179,32 @@ Scope {
         }
     }
 
+    function                 measureItemBounds(item: Item): var {
+        if (!item || !item.visible || item.width <= 0)
+            return null;
+        const left   = Math.round(item.mapToItem(null, 0, 0).x); // qmllint disable
+        const width  = Math.round(item.width);
+        const center = Math.round(left + width * 0.5);
+        return {
+            left: left,
+            width: width,
+            centerX: center
+        };
+    }
+
     function                 resetTodoEditing(): void {
         GlobalStates.isEditTodoListOpen = false;
         GlobalStates.isAddTodoListOpen  = false;
+    }
+
+    function                 resolveCloseBounds(panelName: string): var {
+        if (panelName === "")
+            return null;
+        const triggerItem = (root.panelTriggerItems[panelName] ?? null) as Item;
+        const liveBounds  = root.measureItemBounds(triggerItem);
+        if (liveBounds)
+            return liveBounds;
+        return root.panelAnchorBounds[panelName] ?? null;
     }
 
     function                 setBodyHovered(inside: bool): void {
@@ -188,27 +219,43 @@ Scope {
         }
     }
 
-    function                 setPanelAnchorX(panelName: string, anchorX: real): void {
-        if (anchorX < 0 || root.panelAnchors[panelName] === anchorX)
+    function                 setPanelAnchor(panelName: string, triggerItem: Item): void {
+        if (!triggerItem)
             return;
-        const next        = Object.assign({}, root.panelAnchors);
-        next[panelName]   = anchorX;
-        root.panelAnchors = next;
+        if (root.panelTriggerItems[panelName] !== triggerItem) {
+            const nextItems        = Object.assign({}, root.panelTriggerItems);
+            nextItems[panelName]   = triggerItem;
+            root.panelTriggerItems = nextItems;
+        }
+        const bounds = root.measureItemBounds(triggerItem);
+        if (!bounds)
+            return;
+        const previousBounds = root.panelAnchorBounds[panelName];
+        if (!previousBounds || previousBounds.left !== bounds.left || previousBounds.width !== bounds.width) {
+            const nextBounds       = Object.assign({}, root.panelAnchorBounds);
+            nextBounds[panelName]  = bounds;
+            root.panelAnchorBounds = nextBounds;
+        }
+        if (root.panelAnchors[panelName] !== bounds.centerX) {
+            const nextAnchors      = Object.assign({}, root.panelAnchors);
+            nextAnchors[panelName] = bounds.centerX;
+            root.panelAnchors      = nextAnchors;
+        }
     }
 
-    function                 updateMprisAnchorX(anchorX: real): void {
+    function                 updateMprisAnchor(triggerItem: Item): void {
         if (root.activeHoverPanel === "mpris")
-            root.setPanelAnchorX("mpris", anchorX);
+            root.setPanelAnchor("mpris", triggerItem);
     }
 
-    function                 updatePrivacyAnchorX(anchorX: real): void {
+    function                 updatePrivacyAnchor(triggerItem: Item): void {
         if (root.activeHoverPanel === "privacy")
-            root.setPanelAnchorX("privacy", anchorX);
+            root.setPanelAnchor("privacy", triggerItem);
     }
 
-    function                 updateRecordAnchorX(anchorX: real): void {
+    function                 updateRecordAnchor(triggerItem: Item): void {
         if (root.activeHoverPanel === "record")
-            root.setPanelAnchorX("record", anchorX);
+            root.setPanelAnchor("record", triggerItem);
     }
 
     function                 updateWorkspaceToplevels(id: int, toplevels: var): void {
@@ -218,14 +265,13 @@ Scope {
 
     onActivePanelChanged: {
         if (root.activePanel !== "") {
-            panelHideTimer.stop();
             if (root.displayedPanel === "dashboard" && root.activePanel !== "dashboard")
                 root.resetTodoEditing();
             root.displayedPanel = root.activePanel;
             if (root.activePanel === "mpris")
                 LyricsService.syncPlayback();
-        } else {
-            panelHideTimer.restart();
+        } else if (!root.panelHasDepth) {
+            root.finishDisplayedPanelClose();
         }
     }
     onHoverPanelShowingChanged: {
@@ -240,12 +286,15 @@ Scope {
             closeTimer.restart();
         }
     }
+    onPanelHasDepthChanged: {
+        if (!root.panelHasDepth && root.activePanel === "")
+            root.finishDisplayedPanelClose();
+    }
 
     Connections {
 
         function onCompactNotchChanged(): void {
             if (!Configs.bar.compactNotch) {
-                panelHideTimer.stop();
                 root.closeHoverImmediately();
                 root.displayedPanel = "";
             }
@@ -303,20 +352,6 @@ Scope {
             root.trayMenu           = null;
             root.workspaceId        = 0;
             root.workspaceToplevels = [];
-        }
-    }
-
-    Timer {
-        id: panelHideTimer
-
-        interval: Appearance.animations.durations.expressiveDefaultSpatial
-        onTriggered: {
-            if (root.activePanel !== "")
-                return;
-            if (root.displayedPanel === "dashboard")
-                root.resetTodoEditing();
-            root.displayedPanel = "";
-            GlobalStates.requestGc();
         }
     }
 }

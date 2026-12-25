@@ -23,6 +23,7 @@ Item {
     required property real maxPanelHeight
     required property real maxPanelWidth
     required property var  metrics
+    required property bool revealed
 
     readonly property real notifContentHeight: notifSlot.loaderItem ? notifSlot.loaderItem.contentHeight : 0 // qmllint disable missing-property
     readonly property real privacyContentHeight: privacySlot.loaderItem ? privacySlot.loaderItem.contentHeight : 0 // qmllint disable missing-property
@@ -30,11 +31,11 @@ Item {
     readonly property real workspaceBoardHeight: workspaceState.boardHeight
     readonly property real workspaceBoardWidth: workspaceState.boardWidth
 
-    opacity: root.controller.isExpanded ? 1 : 0
+    opacity: root.revealed ? 1 : 0
     visible: root.controller.displayedPanel !== "" || dashboardSlot.visible || notifCenterSlot.visible || traySlot.visible || notifSlot.visible || mprisSlot.visible || privacySlot.visible || recordSlot.visible || systemUsageSlot.visible || workspaceSlot.visible || audioSlot.visible
     Behavior on opacity {
         NAnim {
-            duration: Appearance.animations.durations.small
+            duration: Appearance.animations.durations.expressiveFastEffects
         }
     }
 
