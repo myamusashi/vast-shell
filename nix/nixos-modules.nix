@@ -265,6 +265,16 @@ in {
                     services.openvpn.servers.
                 '';
             };
+
+            tailscaleOperator = lib.mkOption {
+                type = lib.types.nullOr lib.types.str;
+                default = null;
+                description = ''
+                    Optional username passed to services.tailscale.extraSetFlags as
+                    --operator=<user> so Tailscale can be toggled on/off from vast-shell
+                    without a Polkit password prompt.
+                '';
+            };
         };
     };
 
@@ -364,5 +374,9 @@ in {
                 effectiveManagedVpnUnits
             )
         );
+
+        services.tailscale.extraSetFlags = lib.mkIf (cfg.vpn.tailscaleOperator != null) [
+            "--operator=${cfg.vpn.tailscaleOperator}"
+        ];
     };
 }

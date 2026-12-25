@@ -2,6 +2,7 @@
 
 #include "AsyncCliRunner.hpp"
 
+#include <qfileinfo.h>
 #include <qjsonarray.h>
 #include <qjsondocument.h>
 #include <qjsonobject.h>
@@ -13,8 +14,9 @@ namespace vast {
 
     namespace {
 
-        constexpr int K_TAILSCALE_CLI_TIMEOUT_MS = 10000;
-        const QString K_TAILSCALE_PROFILE_ID     = QStringLiteral("tailscale:node");
+        constexpr int K_TAILSCALE_CLI_TIMEOUT_MS    = 10000;
+        constexpr int K_TAILSCALE_PKEXEC_TIMEOUT_MS = 60000;
+        const QString K_TAILSCALE_PROFILE_ID        = QStringLiteral("tailscale:node");
 
     } // namespace
 
@@ -63,6 +65,18 @@ namespace vast {
             }
         }
         return true;
+    }
+
+    bool CTailscaleVpnClient::isPermissionDeniedError(const QString& message) {
+        return message.contains(QStringLiteral("Access denied"), Qt::CaseInsensitive) || message.contains(QStringLiteral("permission denied"), Qt::CaseInsensitive) ||
+            message.contains(QStringLiteral("must be run as root"), Qt::CaseInsensitive) || message.contains(QStringLiteral("--operator"), Qt::CaseInsensitive);
+    }
+
+    QString CTailscaleVpnClient::resolvePkexecExecutable() {
+        const QString nixWrapper = QStringLiteral("/run/wrappers/bin/pkexec");
+        if (QFileInfo(nixWrapper).isExecutable())
+            return nixWrapper;
+        return QStandardPaths::findExecutable(QStringLiteral("pkexec"));
     }
 
     bool CTailscaleVpnClient::available() const noexcept {
@@ -134,7 +148,7 @@ namespace vast {
                            });
     }
 
-    void CTailscaleVpnClient::runCommand(const QStringList& args, const QString& action) {
+    void CTailscaleVpnClient::runCommand(const QStringList& args, const QString& action, bool allowElevation) {
         if (mExecutable.isEmpty()) {
             Q_EMIT operationFailed(action, K_TAILSCALE_PROFILE_ID, QStringLiteral("tailscale executable not found."));
             return;
@@ -143,15 +157,60 @@ namespace vast {
         mBusy = true;
         Q_EMIT stateChanged();
 
-        mRunner->runOneShot(mExecutable, args, K_TAILSCALE_CLI_TIMEOUT_MS, [this, action](const SCliResult& res) {
+        mRunner->runOneShot(mExecutable, args, K_TAILSCALE_CLI_TIMEOUT_MS, [this, args, action, allowElevation](const SCliResult& res) {
+            if (!res.succeeded()) {
+                const QString out = QString::fromUtf8(res.stdoutData).trimmed();
+                const QString err = QString::fromUtf8(res.stderrData).trimmed();
+                QString       msg = !res.processError.isEmpty() ? res.processError : (err.isEmpty() ? out : err);
+
+                if (allowElevation && isPermissionDeniedError(msg) && !resolvePkexecExecutable().isEmpty()) {
+                    runElevatedCommand(args, action);
+                    return;
+                }
+
+                mBusy = false;
+                if (isPermissionDeniedError(msg))
+                    msg = QStringLiteral("Permission denied. Run once: sudo tailscale set --operator=$USER");
+                if (msg.isEmpty())
+                    msg = QStringLiteral("tailscale exited with code %1.").arg(res.exitCode);
+                mError = msg;
+                Q_EMIT stateChanged();
+                Q_EMIT operationFailed(action, K_TAILSCALE_PROFILE_ID, msg);
+                return;
+            }
+
+            mBusy = false;
+            mError.clear();
+            Q_EMIT operationSucceeded(action, K_TAILSCALE_PROFILE_ID, QString::fromUtf8(res.stdoutData).trimmed());
+            refresh();
+            Q_EMIT stateChanged();
+        });
+    }
+
+    void CTailscaleVpnClient::runElevatedCommand(const QStringList& args, const QString& action) {
+        const QString pkexec = resolvePkexecExecutable();
+        if (pkexec.isEmpty()) {
+            mBusy  = false;
+            mError = QStringLiteral("Permission denied. Run once: sudo tailscale set --operator=$USER");
+            Q_EMIT stateChanged();
+            Q_EMIT operationFailed(action, K_TAILSCALE_PROFILE_ID, mError);
+            return;
+        }
+
+        QStringList elevatedArgs;
+        elevatedArgs.reserve(args.size() + 1);
+        elevatedArgs.append(mExecutable);
+        elevatedArgs.append(args);
+
+        mRunner->runOneShot(pkexec, elevatedArgs, K_TAILSCALE_PKEXEC_TIMEOUT_MS, [this, action](const SCliResult& res) {
             mBusy = false;
             if (!res.succeeded()) {
                 const QString out = QString::fromUtf8(res.stdoutData).trimmed();
                 const QString err = QString::fromUtf8(res.stderrData).trimmed();
                 QString       msg = !res.processError.isEmpty() ? res.processError : (err.isEmpty() ? out : err);
-                if (msg.contains(QStringLiteral("Access denied"), Qt::CaseInsensitive))
-                    msg = QStringLiteral("Permission denied. Run once: sudo tailscale set --operator=$USER");
-                if (msg.isEmpty())
+                if (res.exitCode == 126 || res.exitCode == 127)
+                    msg = QStringLiteral("Authentication cancelled. Tip: run `sudo tailscale set --operator=$USER` for passwordless control.");
+                else if (msg.isEmpty())
                     msg = QStringLiteral("tailscale exited with code %1.").arg(res.exitCode);
                 mError = msg;
                 Q_EMIT stateChanged();
@@ -167,11 +226,11 @@ namespace vast {
     }
 
     void CTailscaleVpnClient::connectTailscale() {
-        runCommand({QStringLiteral("up")}, QStringLiteral("connect"));
+        runCommand({QStringLiteral("up")}, QStringLiteral("connect"), true);
     }
 
     void CTailscaleVpnClient::disconnectTailscale() {
-        runCommand({QStringLiteral("down")}, QStringLiteral("disconnect"));
+        runCommand({QStringLiteral("down")}, QStringLiteral("disconnect"), true);
     }
 
 } // namespace vast

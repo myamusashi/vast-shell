@@ -1,6 +1,7 @@
 #include "../../Network/ExternalVpnBackend.hpp"
 #include "../../Network/NmVpnBackend.hpp"
 #include "../../Network/SystemdVpnBackend.hpp"
+#include "../../Network/TailscaleVpnClient.hpp"
 #include "../../Network/VpnManager.hpp"
 #include "../../Network/VpnProfileModel.hpp"
 
@@ -146,6 +147,11 @@ void tst_VpnManager::testExternalParsers() {
     QCOMPARE(ipv4, QStringLiteral("100.64.0.10"));
     QCOMPARE(ipv6, QStringLiteral("fd7a:115c:a1e0::10"));
     QCOMPARE(selfName, QStringLiteral("nixos-laptop"));
+
+    QVERIFY(CTailscaleVpnClient::isPermissionDeniedError(QStringLiteral("Access denied: down access denied")));
+    QVERIFY(CTailscaleVpnClient::isPermissionDeniedError(QStringLiteral("permission denied connecting to tailscaled.sock")));
+    QVERIFY(CTailscaleVpnClient::isPermissionDeniedError(QStringLiteral("must be run as root or with --operator")));
+    QVERIFY(!CTailscaleVpnClient::isPermissionDeniedError(QStringLiteral("network unreachable")));
 }
 
 void tst_VpnManager::testProfileModelSortingAndUpdates() {

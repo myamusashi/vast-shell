@@ -26,6 +26,7 @@ namespace vast {
         CTailscaleVpnClient&      operator=(CTailscaleVpnClient&&) = delete;
 
         [[nodiscard]] static bool parseStatusJson(const QByteArray& raw, EVpnState& stateOut, QString& ipv4Out, QString& ipv6Out, QString& selfNameOut, QString& errorOut);
+        [[nodiscard]] static bool isPermissionDeniedError(const QString& message);
 
         [[nodiscard]] bool        available() const noexcept;
         [[nodiscard]] std::optional<SVpnProfile> profile() const;
@@ -42,18 +43,20 @@ namespace vast {
         void operationFailed(const QString& action, const QString& profileId, const QString& errorMessage);
 
       private:
-        void             runCommand(const QStringList& args, const QString& action);
+        void                         runCommand(const QStringList& args, const QString& action, bool allowElevation);
+        void                         runElevatedCommand(const QStringList& args, const QString& action);
+        [[nodiscard]] static QString resolvePkexecExecutable();
 
-        QString          mBinaryName;
-        QString          mExecutable;
-        CAsyncCliRunner* mRunner{nullptr};
-        bool             mAvailable{false};
-        bool             mBusy{false};
-        EVpnState        mState{EVpnState::Disconnected};
-        QString          mIpv4;
-        QString          mIpv6;
-        QString          mSelfName;
-        QString          mError;
+        QString                      mBinaryName;
+        QString                      mExecutable;
+        CAsyncCliRunner*             mRunner{nullptr};
+        bool                         mAvailable{false};
+        bool                         mBusy{false};
+        EVpnState                    mState{EVpnState::Disconnected};
+        QString                      mIpv4;
+        QString                      mIpv6;
+        QString                      mSelfName;
+        QString                      mError;
     };
 
 } // namespace vast
