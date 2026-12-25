@@ -23,50 +23,53 @@ MaterialShape {
 
     ClippingWrapperRectangle {
         anchors.fill: parent
-        bottomLeftRadius: Math.round(Appearance.rounding.large * 1.23)
-        bottomRightRadius: bottomLeftRadius
         color: "transparent"
+        radius: Math.round(canvas.width * 0.30)
 
         MoonArcShape {}
     }
 
     RowLayout {
-        implicitWidth: parent.width
+        spacing: Appearance.spacing.small
 
         anchors {
             horizontalCenter: parent.horizontalCenter
             top: parent.top
-            topMargin: 5
+            topMargin: 12
         }
 
         Icon {
+            Layout.alignment: Qt.AlignVCenter
             color: ColorsService.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large * 1.5
+            font.pixelSize: Math.round(Appearance.fonts.size.large * 1.25)
             themedIcon: IconMap.bedtime
             type: Icon.Material
         }
 
         StyledText {
+            Layout.alignment: Qt.AlignVCenter
             color: ColorsService.m3Colors.m3OnSurface
-            font.pixelSize: Appearance.fonts.size.large
+            font.pixelSize: Appearance.fonts.size.normal
+            font.weight: Font.DemiBold
             text: qsTr("Moon")
         }
     }
 
-    WrapperItem {
-        clip: true
-        implicitHeight: contentLayout.implicitHeight
-
-        anchors {
-            bottom: parent.bottom
-            left: parent.left
-            right: parent.right
-        }
+    ClippingRectangle {
+        color: "transparent"
+        radius: Math.round(canvas.width * 0.30)
+        anchors.fill: parent
 
         ColumnLayout {
             id: contentLayout
 
             spacing: 1
+
+            anchors {
+                bottom: parent.bottom
+                left: parent.left
+                right: parent.right
+            }
 
             StyledRect {
                 Layout.fillWidth: true
@@ -76,10 +79,8 @@ MaterialShape {
 
             StyledRect {
                 Layout.fillWidth: true
-                bottomLeftRadius: Appearance.rounding.full
-                bottomRightRadius: bottomLeftRadius
                 color: Qt.alpha(ColorsService.m3Colors.m3Surface, 0.5)
-                implicitHeight: 60
+                implicitHeight: 54
                 radius: 0
 
                 ColumnLayout {
