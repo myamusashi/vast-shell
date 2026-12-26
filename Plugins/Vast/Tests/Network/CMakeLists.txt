@@ -35,6 +35,7 @@ target_link_libraries(tst_vpn_manager PRIVATE
     Qt6::Core
     Qt6::DBus
     Qt6::Network
+    Qt6::Qml
     Qt6::Test
     vast-network
 )
