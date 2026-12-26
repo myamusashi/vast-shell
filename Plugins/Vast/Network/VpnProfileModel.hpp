@@ -9,6 +9,8 @@
 #include <qstring.h>
 #include <qvariant.h>
 
+#include <cstdint>
+
 namespace vast {
 
     // Reactive list model of all discovered VPN profiles across NetworkManager,
@@ -18,7 +20,7 @@ namespace vast {
         Q_OBJECT
 
       public:
-        enum ERoles {
+        enum ERoles : std::uint16_t {
             IdRole = Qt::UserRole + 1,
             NameRole,
             BackendRole,

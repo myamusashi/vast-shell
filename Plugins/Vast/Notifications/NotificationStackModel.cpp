@@ -273,7 +273,7 @@ namespace vast {
         if (group.entries.isEmpty())
             return;
 
-        const SEntry& latest  = group.entries.first();
+        const SEntry& latest  = group.entries.constFirst();
         group.appName         = latest.appName;
         group.groupTitle      = latest.groupTitle;
         group.isConversation  = latest.isConversation;
@@ -282,9 +282,8 @@ namespace vast {
 
         QString bestIcon   = latest.appIcon;
         int     maxUrgency = latest.urgency;
-        for (const SEntry& entry : group.entries) {
-            if (entry.urgency > maxUrgency)
-                maxUrgency = entry.urgency;
+        for (const SEntry& entry : std::as_const(group.entries)) {
+            maxUrgency = std::max(entry.urgency, maxUrgency);
             if (bestIcon.isEmpty() && !entry.appIcon.isEmpty())
                 bestIcon = entry.appIcon;
         }
@@ -319,7 +318,7 @@ namespace vast {
         if (entryIdx < 0 || entryIdx >= group.entries.size())
             return;
 
-        QObject::disconnect(group.entries[entryIdx].destroyedConn);
+        QObject::disconnect(group.entries.at(entryIdx).destroyedConn);
         group.entries.removeAt(entryIdx);
         mTotalCount = std::max(0, mTotalCount - 1);
 

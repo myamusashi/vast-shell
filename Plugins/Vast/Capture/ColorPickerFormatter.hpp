@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <optional>
 
 #include <qcolor.h>
@@ -7,7 +8,7 @@
 
 namespace vast::capture {
 
-    enum class EColorPickerFormat : int {
+    enum class EColorPickerFormat : std::uint8_t {
         Hex = 0,
         Rgb,
         Hsl,

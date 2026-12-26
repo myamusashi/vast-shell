@@ -24,7 +24,11 @@ namespace vast::capture {
 
       public:
         explicit CColorMagnifierView(QQuickItem* parent = nullptr);
-        ~CColorMagnifierView() override = default;
+        ~CColorMagnifierView() override                                             = default;
+        CColorMagnifierView(const CColorMagnifierView&)                             = delete;
+        CColorMagnifierView(CColorMagnifierView&&)                                  = delete;
+        CColorMagnifierView&                  operator=(const CColorMagnifierView&) = delete;
+        CColorMagnifierView&                  operator=(CColorMagnifierView&&)      = delete;
 
         [[nodiscard]] CColorPickerController* controller() const noexcept {
             return mController.data();

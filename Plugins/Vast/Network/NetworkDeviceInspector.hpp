@@ -43,39 +43,39 @@ namespace vast {
       public:
         explicit CNetworkDeviceInspector(QObject* parent = nullptr, QDBusConnection bus = QDBusConnection::systemBus(),
                                          QString serviceName = QStringLiteral("org.freedesktop.NetworkManager"));
-        ~CNetworkDeviceInspector() override                                     = default;
-        CNetworkDeviceInspector(const CNetworkDeviceInspector&)                 = delete;
-        CNetworkDeviceInspector& operator=(const CNetworkDeviceInspector&)      = delete;
-        CNetworkDeviceInspector(CNetworkDeviceInspector&&)                      = delete;
-        CNetworkDeviceInspector&           operator=(CNetworkDeviceInspector&&) = delete;
+        ~CNetworkDeviceInspector() override                                            = default;
+        CNetworkDeviceInspector(const CNetworkDeviceInspector&)                        = delete;
+        CNetworkDeviceInspector& operator=(const CNetworkDeviceInspector&)             = delete;
+        CNetworkDeviceInspector(CNetworkDeviceInspector&&)                             = delete;
+        CNetworkDeviceInspector&                  operator=(CNetworkDeviceInspector&&) = delete;
 
-        [[nodiscard]] QString              interfaceName() const;
-        [[nodiscard]] QString              ipv4Address() const;
-        [[nodiscard]] QString              ipv4Gateway() const;
-        [[nodiscard]] QStringList          ipv4Dns() const;
-        [[nodiscard]] QString              ipv6Address() const;
-        [[nodiscard]] QString              ipv6Gateway() const;
-        [[nodiscard]] QStringList          ipv6Dns() const;
-        [[nodiscard]] int                  frequencyMhz() const;
-        [[nodiscard]] int                  channel() const;
-        [[nodiscard]] QString              band() const;
-        [[nodiscard]] QString              bssid() const;
-        [[nodiscard]] int                  bitrateMbps() const;
-        [[nodiscard]] bool                 refreshing() const;
-        [[nodiscard]] bool                 connectingHidden() const;
-        [[nodiscard]] QString              hiddenConnectError() const;
+        [[nodiscard]] QString                     interfaceName() const;
+        [[nodiscard]] QString                     ipv4Address() const;
+        [[nodiscard]] QString                     ipv4Gateway() const;
+        [[nodiscard]] QStringList                 ipv4Dns() const;
+        [[nodiscard]] QString                     ipv6Address() const;
+        [[nodiscard]] QString                     ipv6Gateway() const;
+        [[nodiscard]] QStringList                 ipv6Dns() const;
+        [[nodiscard]] int                         frequencyMhz() const;
+        [[nodiscard]] int                         channel() const;
+        [[nodiscard]] QString                     band() const;
+        [[nodiscard]] QString                     bssid() const;
+        [[nodiscard]] int                         bitrateMbps() const;
+        [[nodiscard]] bool                        refreshing() const;
+        [[nodiscard]] bool                        connectingHidden() const;
+        [[nodiscard]] QString                     hiddenConnectError() const;
 
-        Q_INVOKABLE void                   refresh(const QString& interfaceName);
-        Q_INVOKABLE void                   clear();
-        Q_INVOKABLE void                   connectHiddenNetwork(const QString& interfaceName, const QString& ssid, const QString& securityMode, const QString& password);
-        Q_INVOKABLE void                   clearHiddenConnectError();
+        Q_INVOKABLE void                          refresh(const QString& interfaceName);
+        Q_INVOKABLE void                          clear();
+        Q_INVOKABLE void                          connectHiddenNetwork(const QString& interfaceName, const QString& ssid, const QString& securityMode, const QString& password);
+        Q_INVOKABLE void                          clearHiddenConnectError();
 
-        [[nodiscard]] Q_INVOKABLE QString  frequencyToBand(int frequencyMhz) const;
-        [[nodiscard]] Q_INVOKABLE int      frequencyToChannel(int frequencyMhz) const;
-        [[nodiscard]] Q_INVOKABLE QString  validateHiddenNetworkRequest(const QString& interfaceName, const QString& ssid, const QString& securityMode,
-                                                                        const QString& password) const;
-        [[nodiscard]] NmConnectionSettings buildHiddenConnectionSettings(const QString& interfaceName, const QString& ssid, const QString& securityMode,
-                                                                         const QString& password) const;
+        [[nodiscard]] Q_INVOKABLE static QString  frequencyToBand(int frequencyMhz);
+        [[nodiscard]] Q_INVOKABLE static int      frequencyToChannel(int frequencyMhz);
+        [[nodiscard]] Q_INVOKABLE static QString  validateHiddenNetworkRequest(const QString& interfaceName, const QString& ssid, const QString& securityMode,
+                                                                               const QString& password);
+        [[nodiscard]] static NmConnectionSettings buildHiddenConnectionSettings(const QString& interfaceName, const QString& ssid, const QString& securityMode,
+                                                                                const QString& password);
 
       Q_SIGNALS:
         void detailsChanged();

@@ -6,6 +6,7 @@
 #include <qstringview.h>
 #include <qurl.h>
 
+#include <algorithm>
 #include <array>
 
 namespace vast {
@@ -37,15 +38,15 @@ namespace vast {
         };
 
         constexpr std::array<SWebOriginMapping, 9> K_WEB_ORIGINS = {{
-            {QLatin1StringView("web.whatsapp.com"), QLatin1StringView("WhatsApp"), true},
-            {QLatin1StringView("whatsapp.com"), QLatin1StringView("WhatsApp"), true},
-            {QLatin1StringView("discord.com"), QLatin1StringView("Discord"), true},
-            {QLatin1StringView("web.telegram.org"), QLatin1StringView("Telegram"), true},
-            {QLatin1StringView("app.slack.com"), QLatin1StringView("Slack"), true},
-            {QLatin1StringView("app.element.io"), QLatin1StringView("Element"), true},
-            {QLatin1StringView("messenger.com"), QLatin1StringView("Messenger"), true},
-            {QLatin1StringView("mail.google.com"), QLatin1StringView("Gmail"), true},
-            {QLatin1StringView("outlook.live.com"), QLatin1StringView("Outlook"), true},
+            {.hostSuffix = QLatin1StringView("web.whatsapp.com"), .displayName = QLatin1StringView("WhatsApp"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("whatsapp.com"), .displayName = QLatin1StringView("WhatsApp"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("discord.com"), .displayName = QLatin1StringView("Discord"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("web.telegram.org"), .displayName = QLatin1StringView("Telegram"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("app.slack.com"), .displayName = QLatin1StringView("Slack"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("app.element.io"), .displayName = QLatin1StringView("Element"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("messenger.com"), .displayName = QLatin1StringView("Messenger"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("mail.google.com"), .displayName = QLatin1StringView("Gmail"), .isMessenger = true},
+            {.hostSuffix = QLatin1StringView("outlook.live.com"), .displayName = QLatin1StringView("Outlook"), .isMessenger = true},
         }};
 
         constexpr std::array<QLatin1StringView, 7> K_EXPLICIT_GROUP_HINTS = {
@@ -60,9 +61,8 @@ namespace vast {
 
         [[nodiscard]] QString normalizeDesktopEntry(const QString& desktopEntry) {
             QString normalized = normalizeToken(desktopEntry);
-            if (normalized.endsWith(QLatin1StringView(".desktop.desktop")))
-                normalized.chop(8);
-            else if (normalized.endsWith(QLatin1StringView(".desktop")) && normalized != QLatin1StringView("org.telegram.desktop"))
+            if (normalized.endsWith(QLatin1StringView(".desktop.desktop")) ||
+                (normalized.endsWith(QLatin1StringView(".desktop")) && normalized != QLatin1StringView("org.telegram.desktop")))
                 normalized.chop(8);
             return normalized;
         }
@@ -71,11 +71,7 @@ namespace vast {
         [[nodiscard]] bool matchesAnyToken(const QString& haystack, const std::array<QLatin1StringView, N>& tokens) {
             if (haystack.isEmpty())
                 return false;
-            for (const auto& token : tokens) {
-                if (haystack.contains(token))
-                    return true;
-            }
-            return false;
+            return std::ranges::any_of(tokens, [&haystack](const auto& token) { return haystack.contains(token); });
         }
 
         [[nodiscard]] QString normalizeOriginHost(const QString& raw) {
@@ -100,13 +96,13 @@ namespace vast {
         }
 
         [[nodiscard]] QString extractOriginHost(const QVariantMap& hints) {
-            static constexpr std::array<QLatin1StringView, 3> K_ORIGIN_HINTS = {
+            static constexpr std::array<QLatin1StringView, 3> originHints = {
                 QLatin1StringView("x-kde-origin-name"),
                 QLatin1StringView("origin"),
                 QLatin1StringView("x-origin"),
             };
 
-            for (const auto& key : K_ORIGIN_HINTS) {
+            for (const auto& key : originHints) {
                 const QString value = hints.value(QString(key)).toString().trimmed();
                 if (!value.isEmpty())
                     return normalizeOriginHost(value);
@@ -260,8 +256,10 @@ namespace vast {
 
             if (inner.contains(QLatin1Char(','))) {
                 // Format: "Sender (#channel, Server Name)"
-                QStringList parts;
-                for (const QString& rawPart : inner.split(QLatin1Char(','))) {
+                const QStringList rawParts = inner.split(QLatin1Char(','));
+                QStringList       parts;
+                parts.reserve(rawParts.size());
+                for (const QString& rawPart : rawParts) {
                     const QString cleaned = rawPart.trimmed();
                     if (!cleaned.isEmpty())
                         parts.append(cleaned);
@@ -462,7 +460,7 @@ namespace vast {
     }
 
     SNotificationGroupInfo NotificationClassifier::classify(const QString& appName, const QString& desktopEntry, const QString& summary, const QString& body,
-                                                            const QVariantMap& hints, bool hasInlineReply) const {
+                                                            const QVariantMap& hints, bool hasInlineReply) {
         return classifyNotification(appName, desktopEntry, summary, body, hints, hasInlineReply);
     }
 

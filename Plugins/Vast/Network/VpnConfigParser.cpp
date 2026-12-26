@@ -158,11 +158,11 @@ namespace vast {
     }
 
     SVpnParseResult CVpnConfigParser::parseConfigFile(const QString& filePath, const QString& preferredType, const QString& certOutputDir) {
-        QFileInfo info(filePath);
+        const QFileInfo info(filePath);
         if (!info.exists() || !info.isFile())
             return vpn_parse::makeParseError(QStringLiteral("fileNotFound"), filePath);
 
-        if (info.size() > 1024 * 1024)
+        if (info.size() > qint64{1024} * 1024)
             return vpn_parse::makeParseError(QStringLiteral("fileTooLarge"), filePath);
 
         QFile file(filePath);

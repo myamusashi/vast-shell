@@ -39,13 +39,17 @@ namespace vast {
 
       public:
         explicit NotificationClassifier(QObject* parent = nullptr);
-        ~NotificationClassifier() override = default;
+        ~NotificationClassifier() override                                                   = default;
+        NotificationClassifier(const NotificationClassifier&)                                = delete;
+        NotificationClassifier(NotificationClassifier&&)                                     = delete;
+        NotificationClassifier&                     operator=(const NotificationClassifier&) = delete;
+        NotificationClassifier&                     operator=(NotificationClassifier&&)      = delete;
 
-        [[nodiscard]] static SNotificationGroupInfo      classifyNotification(const QString& appName, const QString& desktopEntry, const QString& summary, const QString& body,
-                                                                              const QVariantMap& hints, bool hasInlineReply);
+        [[nodiscard]] static SNotificationGroupInfo classifyNotification(const QString& appName, const QString& desktopEntry, const QString& summary, const QString& body,
+                                                                         const QVariantMap& hints, bool hasInlineReply);
 
-        [[nodiscard]] Q_INVOKABLE SNotificationGroupInfo classify(const QString& appName, const QString& desktopEntry, const QString& summary, const QString& body,
-                                                                  const QVariantMap& hints, bool hasInlineReply) const;
+        [[nodiscard]] Q_INVOKABLE static SNotificationGroupInfo classify(const QString& appName, const QString& desktopEntry, const QString& summary, const QString& body,
+                                                                         const QVariantMap& hints, bool hasInlineReply);
     };
 
 } // namespace vast

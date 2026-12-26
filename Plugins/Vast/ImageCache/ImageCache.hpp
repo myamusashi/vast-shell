@@ -37,23 +37,16 @@ class ImageCache : public QObject {
     static ImageCache* create(QQmlEngine* /*engine*/, QJSEngine* /*unused*/);
     static ImageCache* instance();
     ~ImageCache() override;
-    ImageCache(const ImageCache&)               = delete;
-    ImageCache(ImageCache&&)                    = delete;
-    ImageCache& operator=(const ImageCache&)    = delete;
-    ImageCache&         operator=(ImageCache&&) = delete;
+    ImageCache(const ImageCache&)                                                      = delete;
+    ImageCache(ImageCache&&)                                                           = delete;
+    ImageCache&                                           operator=(const ImageCache&) = delete;
+    ImageCache&                                           operator=(ImageCache&&)      = delete;
 
-    Q_INVOKABLE QString copyAndPreload(const QString& path, QSize targetSize = {});
-    Q_INVOKABLE void    preload(const QString& path, QSize targetSize = {});
-    Q_INVOKABLE void    evict(const QString& path);
+    Q_INVOKABLE QString                                   copyAndPreload(const QString& path, QSize targetSize = {});
+    Q_INVOKABLE void                                      preload(const QString& path, QSize targetSize = {});
+    Q_INVOKABLE void                                      evict(const QString& path);
 
-    Q_INVOKABLE QString saveProviderImageQml(const QString& url, const QString& key) {
-        auto result = saveProviderImage(url, key);
-        if (!result) {
-            qWarning() << "[ImageCache] saveProviderImage failed:" << static_cast<int>(result.error());
-            return {};
-        }
-        return *result;
-    }
+    Q_INVOKABLE QString                                   saveProviderImageQml(const QString& url, const QString& key);
     [[nodiscard]] std::expected<QString, ImageCacheError> saveProviderImage(const QString& qsUrl, const QString& cacheKey);
     [[nodiscard]] Q_INVOKABLE QString                     cachedPath(const QString& cacheKey) const;
 

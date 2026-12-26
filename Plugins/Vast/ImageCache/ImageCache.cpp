@@ -37,7 +37,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-    constexpr qsizetype   K_MAX_IMAGE_BYTES  = 20 * 1024 * 1024;
+    constexpr qsizetype   K_MAX_IMAGE_BYTES  = qsizetype{20} * 1024 * 1024;
     constexpr qsizetype   K_MAX_ART_FILES    = 200;
     constexpr int         K_FETCH_TIMEOUT_MS = 15000;
 
@@ -78,8 +78,9 @@ namespace {
     }
 
     [[nodiscard]] QString sanitizeFormatExtension(const QByteArray& rawFormat) {
-        QString ext;
-        for (const char ch : rawFormat.toLower()) {
+        QString          ext;
+        const QByteArray lowered = rawFormat.toLower();
+        for (const char ch : lowered) {
             if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9'))
                 ext.append(QLatin1Char(ch));
             if (ext.size() >= 8)
@@ -109,7 +110,7 @@ namespace {
 
         const QString   hash       = sha256Hex(data);
         const QString   ext        = sanitizeFormatExtension(format);
-        const QString   targetPath = u"%1/%2.%3"_s.arg(cacheDir, hash, ext);
+        QString         targetPath = u"%1/%2.%3"_s.arg(cacheDir, hash, ext);
 
         const QFileInfo existing(targetPath);
         if (existing.exists() && existing.isFile() && existing.size() > 0)
@@ -238,8 +239,8 @@ std::expected<QImage, ImageCacheError> ImageCache::readProviderImage(const QStri
     if (provider->imageType() != QQmlImageProviderBase::Image)
         return std::unexpected(ImageCacheError::ProviderTypeMismatch);
 
-    QSize        size;
-    const QImage img = provider->requestImage(imageId, &size, {});
+    QSize  size;
+    QImage img = provider->requestImage(imageId, &size, {});
     if (img.isNull())
         return std::unexpected(ImageCacheError::NullImage);
 
@@ -249,8 +250,7 @@ std::expected<QImage, ImageCacheError> ImageCache::readProviderImage(const QStri
 QString ImageCache::saveProviderImageQml(const QString& url, const QString& key) {
     auto result = saveProviderImage(url, key);
     if (!result) {
-        const std::string_view name = vast::meta::enumToName(result.error());
-        qWarning() << "[ImageCache] saveProviderImage failed:" << QByteArrayView(name.data(), static_cast<qsizetype>(name.size()));
+        qWarning() << "[ImageCache] saveProviderImage failed:" << static_cast<int>(result.error());
         return {};
     }
     return *result;
@@ -291,7 +291,7 @@ QString ImageCache::lookupValidArt(const QString& indexKey) {
     if (indexKey.isEmpty())
         return {};
 
-    const QString stored = mArtIndex.lookup(indexKey);
+    QString stored = mArtIndex.lookup(indexKey);
     if (stored.isEmpty())
         return {};
 
@@ -304,7 +304,7 @@ QString ImageCache::lookupValidArt(const QString& indexKey) {
 }
 
 QString ImageCache::resolvePersistentSource(const QString& source, const QString& fallbackKey) {
-    const QString trimmed = source.trimmed();
+    QString       trimmed = source.trimmed();
     const QString fbKey   = fallbackKey.isEmpty() ? QString{} : fallbackIndexKey(fallbackKey);
 
     if (trimmed.isEmpty())
@@ -582,7 +582,7 @@ void ImageCache::recordPersistedArt(const QString& source, const QString& sigKey
 }
 
 void ImageCache::pruneArtCache() {
-    QDir          dir(artCacheDir());
+    const QDir    dir(artCacheDir());
     QFileInfoList files = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot);
     if (files.size() <= K_MAX_ART_FILES)
         return;

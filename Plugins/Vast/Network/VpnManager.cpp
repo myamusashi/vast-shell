@@ -7,6 +7,7 @@
 #include <qstandardpaths.h>
 #include <qtimer.h>
 
+#include <algorithm>
 #include <utility>
 
 namespace vast {
@@ -114,8 +115,10 @@ namespace vast {
     }
 
     QVariantList CVpnManager::availableNmPlugins() const {
+        const auto&  plugins = mNmBackend->installedPlugins();
         QVariantList out;
-        for (const SNmVpnPluginInfo& plugin : mNmBackend->installedPlugins()) {
+        out.reserve(plugins.size());
+        for (const SNmVpnPluginInfo& plugin : plugins) {
             out.append(QVariantMap{
                 {QStringLiteral("serviceType"), plugin.serviceType},
                 {QStringLiteral("displayName"), plugin.displayName},
@@ -147,11 +150,7 @@ namespace vast {
         const QString lower = protocolKey.trimmed().toLower();
         if (lower == u"wireguard")
             return true;
-        for (const SNmVpnPluginInfo& plugin : mNmBackend->installedPlugins()) {
-            if (plugin.protocolKey == lower)
-                return true;
-        }
-        return false;
+        return std::ranges::any_of(mNmBackend->installedPlugins(), [&lower](const SNmVpnPluginInfo& plugin) { return plugin.protocolKey == lower; });
     }
 
     void CVpnManager::refresh() {
@@ -377,9 +376,11 @@ namespace vast {
 
         mProfileModel->setProfiles(std::move(merged));
 
-        QStringList          activeNames;
+        const auto& profiles = mProfileModel->profiles();
+        QStringList activeNames;
+        activeNames.reserve(profiles.size());
         QHash<QString, bool> currentConnected;
-        for (const SVpnProfile& p : mProfileModel->profiles()) {
+        for (const SVpnProfile& p : profiles) {
             const bool isConnected = (p.state == EVpnState::Connected);
             currentConnected.insert(p.id, isConnected);
             if (isConnected)

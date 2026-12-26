@@ -422,7 +422,8 @@ namespace vast {
                     else
                         it->ipv4Address = addr;
 
-                    for (const QString& dns : nm_dbus::extractDnsServers(props, ipv6)) {
+                    const QStringList dnsServers = nm_dbus::extractDnsServers(props, ipv6);
+                    for (const QString& dns : dnsServers) {
                         if (!it->dnsServers.contains(dns))
                             it->dnsServers.append(dns);
                     }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <mutex>
 
@@ -50,7 +51,7 @@ namespace vast::capture {
         Q_PROPERTY(QString latestColorHex READ latestColorHex NOTIFY historyChanged)
 
       public:
-        enum class EFormat : int {
+        enum class EFormat : std::uint8_t {
             Hex = 0,
             Rgb,
             Hsl,
@@ -64,7 +65,11 @@ namespace vast::capture {
         static constexpr int K_MAX_GRID_RADIUS     = 10;
 
         explicit CColorPickerController(QObject* parent = nullptr);
-        ~CColorPickerController() override = default;
+        ~CColorPickerController() override                               = default;
+        CColorPickerController(const CColorPickerController&)            = delete;
+        CColorPickerController(CColorPickerController&&)                 = delete;
+        CColorPickerController& operator=(const CColorPickerController&) = delete;
+        CColorPickerController& operator=(CColorPickerController&&)      = delete;
 
         // C++ test helpers (not exposed to QML)
         void               setStoragePathForTesting(const QString& path);
@@ -133,29 +138,29 @@ namespace vast::capture {
         [[nodiscard]] QString      latestColorHex() const;
 
         // Builds the exact (2*gridRadius+1)x(2*gridRadius+1) pixel patch centered on the current pixel.
-        [[nodiscard]] QImage samplePatch() const;
+        [[nodiscard]] QImage                    samplePatch() const;
 
-        Q_INVOKABLE void     open(const QString& formatOverride = {});
-        Q_INVOKABLE void     close();
-        Q_INVOKABLE bool     registerScreenGrab(const QString& screenName, QObject* grabResult, int screenX, int screenY, int screenWidth, int screenHeight);
+        Q_INVOKABLE void                        open(const QString& formatOverride = {});
+        Q_INVOKABLE void                        close();
+        Q_INVOKABLE bool                        registerScreenGrab(const QString& screenName, QObject* grabResult, int screenX, int screenY, int screenWidth, int screenHeight);
 
-        Q_INVOKABLE void     pointerMove(const QString& screenName, double localX, double localY);
-        Q_INVOKABLE void     pointerLeave(const QString& screenName);
-        Q_INVOKABLE void     nudge(int dxPixels, int dyPixels);
+        Q_INVOKABLE void                        pointerMove(const QString& screenName, double localX, double localY);
+        Q_INVOKABLE void                        pointerLeave(const QString& screenName);
+        Q_INVOKABLE void                        nudge(int dxPixels, int dyPixels);
 
-        Q_INVOKABLE void     zoomIn();
-        Q_INVOKABLE void     zoomOut();
-        Q_INVOKABLE void     setGridRadius(int radius);
+        Q_INVOKABLE void                        zoomIn();
+        Q_INVOKABLE void                        zoomOut();
+        Q_INVOKABLE void                        setGridRadius(int radius);
 
-        Q_INVOKABLE void     cycleFormat(int delta = 1);
-        Q_INVOKABLE void     setFormat(EFormat format);
-        Q_INVOKABLE void     setFormatByName(const QString& name);
+        Q_INVOKABLE void                        cycleFormat(int delta = 1);
+        Q_INVOKABLE void                        setFormat(vast::capture::CColorPickerController::EFormat format);
+        Q_INVOKABLE void                        setFormatByName(const QString& name);
 
-        Q_INVOKABLE bool     pickCurrentColor();
-        Q_INVOKABLE bool     recopyHistoryEntry(int index);
-        Q_INVOKABLE bool     copyHistoryEntryAsFormat(int index, const QString& formatKey);
+        Q_INVOKABLE bool                        pickCurrentColor();
+        Q_INVOKABLE bool                        recopyHistoryEntry(int index);
+        Q_INVOKABLE bool                        copyHistoryEntryAsFormat(int index, const QString& formatKey);
 
-        Q_INVOKABLE QPoint   computeLoupePosition(double localCursorX, double localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeHeight) const;
+        [[nodiscard]] Q_INVOKABLE static QPoint computeLoupePosition(double localCursorX, double localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeHeight);
 
       Q_SIGNALS:
         void sampleChanged();

@@ -14,9 +14,9 @@ namespace vast {
 
     namespace {
 
-        constexpr int K_TAILSCALE_CLI_TIMEOUT_MS    = 10000;
-        constexpr int K_TAILSCALE_PKEXEC_TIMEOUT_MS = 60000;
-        const QString K_TAILSCALE_PROFILE_ID        = QStringLiteral("tailscale:node");
+        constexpr int               K_TAILSCALE_CLI_TIMEOUT_MS    = 10000;
+        constexpr int               K_TAILSCALE_PKEXEC_TIMEOUT_MS = 60000;
+        constexpr QLatin1StringView K_TAILSCALE_PROFILE_ID("tailscale:node");
 
     } // namespace
 
@@ -54,7 +54,7 @@ namespace vast {
         const QJsonObject selfObj = root.value(QStringLiteral("Self")).toObject();
         selfNameOut               = selfObj.value(QStringLiteral("HostName")).toString().trimmed();
         const QJsonArray ips      = selfObj.value(QStringLiteral("TailscaleIPs")).toArray();
-        for (const QJsonValue& val : ips) {
+        for (const auto& val : ips) {
             const QString ip = val.toString().trimmed();
             if (ip.contains(u':')) {
                 if (ipv6Out.isEmpty())
@@ -73,7 +73,7 @@ namespace vast {
     }
 
     QString CTailscaleVpnClient::resolvePkexecExecutable() {
-        const QString nixWrapper = QStringLiteral("/run/wrappers/bin/pkexec");
+        QString nixWrapper = QStringLiteral("/run/wrappers/bin/pkexec");
         if (QFileInfo(nixWrapper).isExecutable())
             return nixWrapper;
         return QStandardPaths::findExecutable(QStringLiteral("pkexec"));
@@ -88,7 +88,7 @@ namespace vast {
             return std::nullopt;
 
         SVpnProfile ts;
-        ts.id                 = K_TAILSCALE_PROFILE_ID;
+        ts.id                 = QString(K_TAILSCALE_PROFILE_ID);
         ts.name               = mSelfName.isEmpty() ? QStringLiteral("Tailscale") : QStringLiteral("Tailscale (%1)").arg(mSelfName);
         ts.backend            = EVpnBackend::Tailscale;
         ts.protocol           = EVpnProtocol::Tailscale;

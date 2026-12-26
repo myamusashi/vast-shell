@@ -57,7 +57,9 @@ namespace vast::nm_dbus {
                 return out;
             }
         }
-        for (const QVariant& item : value.toList())
+        const QVariantList list = value.toList();
+        out.reserve(list.size());
+        for (const QVariant& item : list)
             out.append(item.toMap());
         return out;
     }
@@ -79,7 +81,9 @@ namespace vast::nm_dbus {
             }
             return items;
         }
-        for (const QVariant& entry : value.toList())
+        const QVariantList list = value.toList();
+        items.reserve(list.size());
+        for (const QVariant& entry : list)
             items.append(entry.toByteArray());
         return items;
     }
@@ -124,8 +128,10 @@ namespace vast::nm_dbus {
     }
 
     QStringList extractDnsServers(const QVariantMap& props, bool ipv6) {
-        QStringList servers;
-        for (const QVariantMap& entry : extractVariantMapList(props.value(QStringLiteral("NameserverData")))) {
+        QStringList            servers;
+        const NmVariantMapList nsData = extractVariantMapList(props.value(QStringLiteral("NameserverData")));
+        servers.reserve(nsData.size());
+        for (const QVariantMap& entry : nsData) {
             const QString addr = entry.value(QStringLiteral("address")).toString().trimmed();
             if (!addr.isEmpty() && !servers.contains(addr))
                 servers.append(addr);
@@ -133,11 +139,11 @@ namespace vast::nm_dbus {
         if (!servers.isEmpty() || !ipv6)
             return servers;
 
-        const CNetworkSettingsCodec codec;
-        for (const QByteArray& bytes : extractByteArrayList(props.value(QStringLiteral("Nameservers")))) {
+        const QList<QByteArray> rawNs = extractByteArrayList(props.value(QStringLiteral("Nameservers")));
+        for (const QByteArray& bytes : rawNs) {
             if (bytes.size() != 16)
                 continue;
-            const QString addr = codec.decodeIpv6Bytes(bytes);
+            const QString addr = CNetworkSettingsCodec::decodeIpv6Bytes(bytes);
             if (!addr.isEmpty() && !servers.contains(addr))
                 servers.append(addr);
         }

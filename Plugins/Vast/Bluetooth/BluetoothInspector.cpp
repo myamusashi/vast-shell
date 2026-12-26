@@ -39,6 +39,7 @@ namespace vast {
 
         [[nodiscard]] QStringList buildProfilesList(const QStringList& uuids) {
             QStringList profiles;
+            profiles.reserve(uuids.size());
             for (const QString& uuid : uuids) {
                 const QString name = CBluetoothInspector::profileNameForUuid(uuid);
                 if (!name.isEmpty() && !profiles.contains(name))
@@ -48,7 +49,7 @@ namespace vast {
         }
 
         [[nodiscard]] QString normalizedShortUuid(const QString& uuid) {
-            const QString lower = uuid.trimmed().toLower();
+            QString lower = uuid.trimmed().toLower();
             if (lower.size() == 36 && lower.endsWith(QLatin1StringView("-0000-1000-8000-00805f9b34fb")) && lower.startsWith(QLatin1StringView("0000")))
                 return lower.mid(4, 4);
             if (lower.size() == 4)
@@ -187,7 +188,7 @@ namespace vast {
         if (nameLower == QLatin1StringView("org.freedesktop.dbus.error.serviceunknown") || nameLower == QLatin1StringView("org.freedesktop.dbus.error.namehasnoowner"))
             return QStringLiteral("BlueZ service is unavailable.");
 
-        const QString trimmedMsg = errorMessage.trimmed();
+        QString trimmedMsg = errorMessage.trimmed();
         if (!trimmedMsg.isEmpty())
             return trimmedMsg;
         if (!errorName.trimmed().isEmpty())

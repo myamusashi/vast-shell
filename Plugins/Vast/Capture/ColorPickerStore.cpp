@@ -54,7 +54,7 @@ namespace vast::capture {
 
         const QJsonArray historyArray = obj.value(QStringLiteral("history")).toArray();
         state.history.reserve(std::min(static_cast<int>(historyArray.size()), K_MAX_HISTORY));
-        for (const QJsonValue& item : historyArray) {
+        for (const auto& item : historyArray) {
             if (state.history.size() >= K_MAX_HISTORY)
                 break;
             if (!item.isObject())
@@ -83,7 +83,7 @@ namespace vast::capture {
 
     bool CColorPickerStore::save(const SColorPickerState& state, QString* errorMessage) const {
         const QFileInfo info(mFilePath);
-        QDir            dir = info.dir();
+        const QDir      dir = info.dir();
         if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Failed to create state directory: %1").arg(dir.absolutePath());
@@ -134,9 +134,9 @@ namespace vast::capture {
         if (entry.hex.isEmpty() || entry.formatted.isEmpty() || maxCount <= 0)
             return;
 
-        history.erase(std::remove_if(history.begin(), history.end(),
-                                     [&entry](const SColorHistoryEntry& existing) { return existing.formatted.compare(entry.formatted, Qt::CaseInsensitive) == 0; }),
-                      history.end());
+        const auto removed =
+            std::ranges::remove_if(history, [&entry](const SColorHistoryEntry& existing) { return existing.formatted.compare(entry.formatted, Qt::CaseInsensitive) == 0; });
+        history.erase(removed.begin(), removed.end());
 
         history.prepend(entry);
         while (history.size() > maxCount)

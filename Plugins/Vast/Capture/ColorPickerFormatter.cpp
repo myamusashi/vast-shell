@@ -63,7 +63,7 @@ namespace vast::capture {
             }
 
             const double lightnessPct = okL * 100.0;
-            return QStringLiteral("oklch(%1% %2 %3)").arg(QString::number(lightnessPct, 'f', 1)).arg(QString::number(chroma, 'f', 3)).arg(QString::number(hueDeg, 'f', 1));
+            return QStringLiteral("oklch(%1% %2 %3)").arg(QString::number(lightnessPct, 'f', 1), QString::number(chroma, 'f', 3), QString::number(hueDeg, 'f', 1));
         }
     } // namespace
 
@@ -154,7 +154,7 @@ namespace vast::capture {
         }
 
         const QFileInfo info(outputPath);
-        QDir            dir = info.dir();
+        const QDir      dir = info.dir();
         if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
             if (errorMessage != nullptr)
                 *errorMessage = QStringLiteral("Failed to create swatch directory: %1").arg(dir.absolutePath());
@@ -173,7 +173,7 @@ namespace vast::capture {
         QPainterPath circle;
         circle.addEllipse(bounds);
 
-        QColor borderColor = isLightColor(color) ? QColor(0, 0, 0, 72) : QColor(255, 255, 255, 96);
+        const QColor borderColor = isLightColor(color) ? QColor(0, 0, 0, 72) : QColor(255, 255, 255, 96);
         painter.fillPath(circle, color.toRgb());
         painter.setPen(QPen(borderColor, 2.0));
         painter.drawPath(circle);

@@ -18,13 +18,12 @@ namespace vast::vpn_parse {
     }
 
     bool parseCidrParts(const QString& cidrText, QString& ipOut, quint32& prefixOut, bool& isIpv6Out) {
-        const QString               trimmed = cidrText.trimmed();
-        const qsizetype             slash   = trimmed.lastIndexOf(u'/');
-        const QString               ipPart  = slash >= 0 ? trimmed.left(slash).trimmed() : trimmed;
+        const QString   trimmed = cidrText.trimmed();
+        const qsizetype slash   = trimmed.lastIndexOf(u'/');
+        const QString   ipPart  = slash >= 0 ? trimmed.left(slash).trimmed() : trimmed;
 
-        const CNetworkSettingsCodec codec;
-        const bool                  v4 = codec.isValidIpv4(ipPart);
-        const bool                  v6 = !v4 && codec.isValidIpv6(ipPart);
+        const bool      v4 = CNetworkSettingsCodec::isValidIpv4(ipPart);
+        const bool      v6 = !v4 && CNetworkSettingsCodec::isValidIpv6(ipPart);
         if (!v4 && !v6)
             return false;
 
@@ -87,7 +86,8 @@ namespace vast::vpn_parse {
     QString sanitizeInterfaceName(const QString& rawName) {
         QString out;
         out.reserve(15);
-        for (const QChar ch : rawName.trimmed()) {
+        const QString trimmed = rawName.trimmed();
+        for (const QChar ch : trimmed) {
             if (ch.isLetterOrNumber() || ch == u'-' || ch == u'_')
                 out.append(ch.toLower());
             else if (ch.isSpace() && !out.isEmpty() && !out.endsWith(u'-'))
@@ -118,6 +118,7 @@ namespace vast::vpn_parse {
     QStringList splitCsvTrimmed(const QString& value) {
         QStringList result;
         const auto  parts = value.split(u',', Qt::SkipEmptyParts);
+        result.reserve(parts.size());
         for (const QString& part : parts) {
             const QString trimmed = part.trimmed();
             if (!trimmed.isEmpty())
@@ -127,8 +128,7 @@ namespace vast::vpn_parse {
     }
 
     QVariantMap buildIpSectionFromLists(const QStringList& cidrs, const QStringList& dnsServers, bool ipv6) {
-        const CNetworkSettingsCodec codec;
-        NmVariantMapList            addressData;
+        NmVariantMapList addressData;
         for (const QString& cidr : cidrs) {
             QString ip;
             quint32 prefix = 0;
@@ -151,12 +151,13 @@ namespace vast::vpn_parse {
         section.insert(QStringLiteral("address-data"), QVariant::fromValue(addressData));
 
         QVariantList encodedDns;
+        encodedDns.reserve(dnsServers.size());
         for (const QString& dns : dnsServers) {
             const QString trimmed = dns.trimmed();
-            if (ipv6 && codec.isValidIpv6(trimmed))
-                encodedDns.append(codec.encodeIpv6Bytes(trimmed));
-            else if (!ipv6 && codec.isValidIpv4(trimmed))
-                encodedDns.append(codec.encodeIpv4Uint32(trimmed));
+            if (ipv6 && CNetworkSettingsCodec::isValidIpv6(trimmed))
+                encodedDns.append(CNetworkSettingsCodec::encodeIpv6Bytes(trimmed));
+            else if (!ipv6 && CNetworkSettingsCodec::isValidIpv4(trimmed))
+                encodedDns.append(CNetworkSettingsCodec::encodeIpv4Uint32(trimmed));
         }
         if (!encodedDns.isEmpty())
             section.insert(QStringLiteral("dns"), encodedDns);

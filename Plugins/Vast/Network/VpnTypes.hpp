@@ -10,6 +10,8 @@
 #include <qtypes.h>
 #include <qvariant.h>
 
+#include <cstdint>
+
 namespace vast {
 
     using NmConnectionSettings = QMap<QString, QVariantMap>;
@@ -54,14 +56,14 @@ namespace vast {
     QDBusArgument&       operator<<(QDBusArgument& arg, const SSystemdUnitFileChange& change);
     const QDBusArgument& operator>>(const QDBusArgument& arg, SSystemdUnitFileChange& change);
 
-    enum class EVpnBackend {
+    enum class EVpnBackend : std::uint8_t {
         NetworkManager = 0,
         SystemdUnit    = 1,
         CloudflareWarp = 2,
         Tailscale      = 3,
     };
 
-    enum class EVpnProtocol {
+    enum class EVpnProtocol : std::uint8_t {
         WireGuard      = 0,
         OpenVpn        = 1,
         CloudflareWarp = 2,
@@ -74,7 +76,7 @@ namespace vast {
         Other          = 9,
     };
 
-    enum class EVpnState {
+    enum class EVpnState : std::uint8_t {
         Disconnected  = 0,
         Connecting    = 1,
         NeedAuth      = 2,
@@ -83,7 +85,7 @@ namespace vast {
         Failed        = 5,
     };
 
-    enum class EVpnAutostartMode {
+    enum class EVpnAutostartMode : std::uint8_t {
         Unsupported    = 0,
         ManagedByNixOs = 1,
         Disabled       = 2,

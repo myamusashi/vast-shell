@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <span>
 
 #include <qquickwindow.h>
 #include <qsgflatcolormaterial.h>
@@ -24,7 +25,7 @@ namespace vast::capture {
             QSGGeometryNode*      innerReticleNode = nullptr;
         };
 
-        void writeQuad(QSGGeometry::Point2D* dst, float x0, float y0, float x1, float y1) {
+        void writeQuad(std::span<QSGGeometry::Point2D> dst, float x0, float y0, float x1, float y1) {
             dst[0].set(x0, y0);
             dst[1].set(x1, y0);
             dst[2].set(x1, y1);
@@ -36,17 +37,17 @@ namespace vast::capture {
         void writeRectOutlineGeometry(QSGGeometry* geometry, float left, float top, float right, float bottom, float thickness) {
             // 4 border strips = 4 quads = 24 triangle vertices
             geometry->allocate(24);
-            auto*       pts = geometry->vertexDataAsPoint2D();
-            const float t   = std::max(1.0F, thickness);
+            const std::span<QSGGeometry::Point2D> pts(geometry->vertexDataAsPoint2D(), 24);
+            const float                           t = std::max(1.0F, thickness);
 
             // Top strip
-            writeQuad(pts + 0, left, top, right, top + t);
+            writeQuad(pts.subspan(0, 6), left, top, right, top + t);
             // Bottom strip
-            writeQuad(pts + 6, left, bottom - t, right, bottom);
+            writeQuad(pts.subspan(6, 6), left, bottom - t, right, bottom);
             // Left strip (between top and bottom)
-            writeQuad(pts + 12, left, top + t, left + t, bottom - t);
+            writeQuad(pts.subspan(12, 6), left, top + t, left + t, bottom - t);
             // Right strip (between top and bottom)
-            writeQuad(pts + 18, right - t, top + t, right, bottom - t);
+            writeQuad(pts.subspan(18, 6), right - t, top + t, right, bottom - t);
         }
 
         QSGGeometryNode* createFlatGeometryNode(unsigned int drawingMode, const QColor& color) {
@@ -132,7 +133,7 @@ namespace vast::capture {
     }
 
     QSGNode* CColorMagnifierView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* /*data*/) {
-        auto* root = static_cast<CMagnifierRootNode*>(oldNode);
+        auto* root = dynamic_cast<CMagnifierRootNode*>(oldNode);
         if (!mActive || mPatchImage.isNull() || width() <= 0.0 || height() <= 0.0) {
             delete root;
             return nullptr;
@@ -172,22 +173,23 @@ namespace vast::capture {
         if (mOverlayDirty) {
             const int   cols  = std::max(1, mPatchImage.width());
             const int   rows  = std::max(1, mPatchImage.height());
-            const float w     = static_cast<float>(bounds.width());
-            const float h     = static_cast<float>(bounds.height());
+            const auto  w     = static_cast<float>(bounds.width());
+            const auto  h     = static_cast<float>(bounds.height());
             const float cellW = w / static_cast<float>(cols);
             const float cellH = h / static_cast<float>(rows);
 
             // 1. Pixel grid lines
             auto* gridGeom = root->gridNode->geometry();
-            auto* gridMat  = static_cast<QSGFlatColorMaterial*>(root->gridNode->material());
-            gridMat->setColor(mGridColor);
+            if (auto* gridMat = dynamic_cast<QSGFlatColorMaterial*>(root->gridNode->material()); gridMat != nullptr)
+                gridMat->setColor(mGridColor);
             root->gridNode->markDirty(QSGNode::DirtyMaterial);
 
             if (cellW >= K_MIN_GRID_CELL_PITCH && cellH >= K_MIN_GRID_CELL_PITCH && cols > 1 && rows > 1) {
-                const int lineCount = (cols - 1) + (rows - 1);
-                gridGeom->allocate(lineCount * 2);
-                auto* pts = gridGeom->vertexDataAsPoint2D();
-                int   idx = 0;
+                const int lineCount   = (cols - 1) + (rows - 1);
+                const int vertexCount = lineCount * 2;
+                gridGeom->allocate(vertexCount);
+                const std::span<QSGGeometry::Point2D> pts(gridGeom->vertexDataAsPoint2D(), static_cast<size_t>(vertexCount));
+                size_t                                idx = 0;
                 for (int c = 1; c < cols; ++c) {
                     const float x = std::floor(static_cast<float>(c) * cellW) + 0.5F;
                     pts[idx++].set(x, 0.0F);
@@ -215,11 +217,13 @@ namespace vast::capture {
             const QColor innerColor = mCenterIsLight ? QColor(255, 255, 255, 235) : QColor(18, 18, 22, 230);
 
             writeRectOutlineGeometry(root->outerReticleNode->geometry(), left - 1.0F, top - 1.0F, right + 1.0F, bottom + 1.0F, 1.5F);
-            static_cast<QSGFlatColorMaterial*>(root->outerReticleNode->material())->setColor(outerColor);
+            if (auto* outerMat = dynamic_cast<QSGFlatColorMaterial*>(root->outerReticleNode->material()); outerMat != nullptr)
+                outerMat->setColor(outerColor);
             root->outerReticleNode->markDirty(QSGNode::DirtyGeometry | QSGNode::DirtyMaterial);
 
             writeRectOutlineGeometry(root->innerReticleNode->geometry(), left + 0.5F, top + 0.5F, right - 0.5F, bottom - 0.5F, 1.0F);
-            static_cast<QSGFlatColorMaterial*>(root->innerReticleNode->material())->setColor(innerColor);
+            if (auto* innerMat = dynamic_cast<QSGFlatColorMaterial*>(root->innerReticleNode->material()); innerMat != nullptr)
+                innerMat->setColor(innerColor);
             root->innerReticleNode->markDirty(QSGNode::DirtyGeometry | QSGNode::DirtyMaterial);
 
             mOverlayDirty = false;

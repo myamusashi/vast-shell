@@ -8,6 +8,7 @@
 #include <qmap.h>
 #include <quuid.h>
 
+#include <cstdint>
 #include <utility>
 
 namespace vast {
@@ -23,8 +24,7 @@ namespace vast {
                 return;
             }
 
-            const CNetworkSettingsCodec codec;
-            const QVariant              rawDns = section.value(QStringLiteral("dns"));
+            const QVariant rawDns = section.value(QStringLiteral("dns"));
             if (rawDns.canConvert<QDBusArgument>()) {
                 const auto arg = rawDns.value<QDBusArgument>();
                 if (arg.currentType() == QDBusArgument::ArrayType) {
@@ -33,13 +33,13 @@ namespace vast {
                         if (ipv6) {
                             QByteArray bytes;
                             arg >> bytes;
-                            const QString decoded = codec.decodeIpv6Bytes(bytes);
+                            const QString decoded = CNetworkSettingsCodec::decodeIpv6Bytes(bytes);
                             if (!decoded.isEmpty())
                                 dnsServers.append(decoded);
                         } else {
                             quint32 raw = 0;
                             arg >> raw;
-                            const QString decoded = codec.decodeIpv4Uint32(QVariant::fromValue(raw));
+                            const QString decoded = CNetworkSettingsCodec::decodeIpv4Uint32(QVariant::fromValue(raw));
                             if (!decoded.isEmpty())
                                 dnsServers.append(decoded);
                         }
@@ -49,8 +49,9 @@ namespace vast {
                 }
             }
 
-            for (const QVariant& item : rawDns.toList()) {
-                const QString decoded = ipv6 ? codec.decodeIpv6Bytes(item) : codec.decodeIpv4Uint32(item);
+            const QVariantList rawList = rawDns.toList();
+            for (const QVariant& item : rawList) {
+                const QString decoded = ipv6 ? CNetworkSettingsCodec::decodeIpv6Bytes(item) : CNetworkSettingsCodec::decodeIpv4Uint32(item);
                 if (!decoded.isEmpty())
                     dnsServers.append(decoded);
             }
@@ -59,7 +60,7 @@ namespace vast {
     } // namespace
 
     SVpnParseResult CWireGuardConfigCodec::parseConfig(const QString& content, const QString& fallbackName) {
-        enum class ESection {
+        enum class ESection : std::uint8_t {
             None,
             Interface,
             Peer,
@@ -141,17 +142,17 @@ namespace vast {
         if (!hasInterfaceSection)
             return vpn_parse::makeParseError(QStringLiteral("invalidWireGuardConfig"), QStringLiteral("Missing [Interface] section."));
 
-        const QString name = fallbackName.trimmed().isEmpty() ? QStringLiteral("WireGuard") : fallbackName.trimmed();
-        QVariantMap   form{
-              {QStringLiteral("name"), name},
-              {QStringLiteral("interfaceName"), vpn_parse::sanitizeInterfaceName(name)},
-              {QStringLiteral("autoconnect"), false},
-              {QStringLiteral("privateKey"), privateKey},
-              {QStringLiteral("listenPort"), listenPort},
-              {QStringLiteral("mtu"), mtu},
-              {QStringLiteral("addresses"), addresses.join(QStringLiteral(", "))},
-              {QStringLiteral("dns"), dnsServers.join(QStringLiteral(", "))},
-              {QStringLiteral("peers"), peers},
+        const QString     name = fallbackName.trimmed().isEmpty() ? QStringLiteral("WireGuard") : fallbackName.trimmed();
+        const QVariantMap form{
+            {QStringLiteral("name"), name},
+            {QStringLiteral("interfaceName"), vpn_parse::sanitizeInterfaceName(name)},
+            {QStringLiteral("autoconnect"), false},
+            {QStringLiteral("privateKey"), privateKey},
+            {QStringLiteral("listenPort"), listenPort},
+            {QStringLiteral("mtu"), mtu},
+            {QStringLiteral("addresses"), addresses.join(QStringLiteral(", "))},
+            {QStringLiteral("dns"), dnsServers.join(QStringLiteral(", "))},
+            {QStringLiteral("peers"), peers},
         };
         return buildSettings(form);
     }
@@ -180,14 +181,13 @@ namespace vast {
                 v4Addresses.append(cidr);
         }
 
-        const CNetworkSettingsCodec codec;
-        const QStringList           rawDns = vpn_parse::splitCsvTrimmed(form.value(QStringLiteral("dns")).toString());
-        QStringList                 v4Dns;
-        QStringList                 v6Dns;
+        const QStringList rawDns = vpn_parse::splitCsvTrimmed(form.value(QStringLiteral("dns")).toString());
+        QStringList       v4Dns;
+        QStringList       v6Dns;
         for (const QString& dns : rawDns) {
-            if (codec.isValidIpv4(dns))
+            if (CNetworkSettingsCodec::isValidIpv4(dns))
                 v4Dns.append(dns);
-            else if (codec.isValidIpv6(dns))
+            else if (CNetworkSettingsCodec::isValidIpv6(dns))
                 v6Dns.append(dns);
             else
                 return vpn_parse::makeParseError(QStringLiteral("invalidDns"), dns);
@@ -199,6 +199,7 @@ namespace vast {
 
         NmVariantMapList nmPeers;
         nmPeers.reserve(peerList.size());
+        QStringList validatedAllowed;
         for (const QVariant& peerVar : peerList) {
             const QVariantMap peerMap   = peerVar.toMap();
             const QString     publicKey = peerMap.value(QStringLiteral("publicKey")).toString().trimmed();
@@ -224,7 +225,8 @@ namespace vast {
             }
 
             const QStringList allowedIps = vpn_parse::splitCsvTrimmed(peerMap.value(QStringLiteral("allowedIps")).toString());
-            QStringList       validatedAllowed;
+            validatedAllowed.clear();
+            validatedAllowed.reserve(allowedIps.size());
             for (const QString& cidr : allowedIps) {
                 if (!vpn_parse::isValidCidr(cidr))
                     return vpn_parse::makeParseError(QStringLiteral("invalidAllowedIps"), cidr);
@@ -308,7 +310,9 @@ namespace vast {
 
         QStringList       addresses;
         auto              appendAddresses = [&addresses](const QVariantMap& section) {
-            for (const QVariantMap& entry : nm_dbus::extractVariantMapList(section.value(QStringLiteral("address-data")))) {
+            const NmVariantMapList addrEntries = nm_dbus::extractVariantMapList(section.value(QStringLiteral("address-data")));
+            addresses.reserve(addresses.size() + addrEntries.size());
+            for (const QVariantMap& entry : addrEntries) {
                 const QString addr = entry.value(QStringLiteral("address")).toString().trimmed();
                 const uint    pref = entry.value(QStringLiteral("prefix")).toUInt();
                 if (!addr.isEmpty())
@@ -323,15 +327,18 @@ namespace vast {
         appendDnsFromSection(ipv6, true, dnsServers);
 
         QMap<QString, QString> pskByPubKey;
-        for (const QVariantMap& sp : nm_dbus::extractVariantMapList(wgSec.value(QStringLiteral("peers")))) {
+        const NmVariantMapList secPeers = nm_dbus::extractVariantMapList(wgSec.value(QStringLiteral("peers")));
+        for (const QVariantMap& sp : secPeers) {
             const QString pk  = sp.value(QStringLiteral("public-key")).toString().trimmed();
             const QString psk = sp.value(QStringLiteral("preshared-key")).toString().trimmed();
             if (!pk.isEmpty() && !psk.isEmpty())
                 pskByPubKey.insert(pk, psk);
         }
 
-        QVariantList peersOut;
-        for (const QVariantMap& nmPeer : nm_dbus::extractVariantMapList(wg.value(QStringLiteral("peers")))) {
+        QVariantList           peersOut;
+        const NmVariantMapList rawPeers = nm_dbus::extractVariantMapList(wg.value(QStringLiteral("peers")));
+        peersOut.reserve(rawPeers.size());
+        for (const QVariantMap& nmPeer : rawPeers) {
             const QString pubKey = nmPeer.value(QStringLiteral("public-key")).toString().trimmed();
             const QString psk    = pskByPubKey.value(pubKey, nmPeer.value(QStringLiteral("preshared-key")).toString().trimmed());
             const uint    ka     = nmPeer.value(QStringLiteral("persistent-keepalive")).toUInt();

@@ -13,8 +13,8 @@ namespace vast {
 
     namespace {
 
-        constexpr int K_WARP_CLI_TIMEOUT_MS = 10000;
-        const QString K_WARP_PROFILE_ID     = QStringLiteral("warp:cloudflare");
+        constexpr int               K_WARP_CLI_TIMEOUT_MS = 10000;
+        constexpr QLatin1StringView K_WARP_PROFILE_ID("warp:cloudflare");
 
     } // namespace
 
@@ -106,11 +106,11 @@ namespace vast {
         const QJsonDocument doc = QJsonDocument::fromJson(trimmed, &parseErr);
         if (parseErr.error == QJsonParseError::NoError && doc.isObject()) {
             const QJsonObject obj  = doc.object();
-            const QString     mode = normalizeMode(obj.value(QStringLiteral("mode")).toString());
+            QString           mode = normalizeMode(obj.value(QStringLiteral("mode")).toString());
             if (!mode.isEmpty())
                 return mode;
             const QJsonObject settings = obj.value(QStringLiteral("settings")).toObject();
-            const QString     nested   = normalizeMode(settings.value(QStringLiteral("mode")).toString());
+            QString           nested   = normalizeMode(settings.value(QStringLiteral("mode")).toString());
             if (!nested.isEmpty())
                 return nested;
         }
@@ -135,7 +135,7 @@ namespace vast {
             return std::nullopt;
 
         SVpnProfile warp;
-        warp.id                 = K_WARP_PROFILE_ID;
+        warp.id                 = QString(K_WARP_PROFILE_ID);
         warp.name               = QStringLiteral("Cloudflare 1.1.1.1");
         warp.backend            = EVpnBackend::CloudflareWarp;
         warp.protocol           = EVpnProtocol::CloudflareWarp;

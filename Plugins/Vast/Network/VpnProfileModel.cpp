@@ -98,7 +98,7 @@ namespace vast {
     }
 
     void CVpnProfileModel::setProfiles(QList<SVpnProfile> profiles) {
-        std::sort(profiles.begin(), profiles.end(), profileLessThan);
+        std::ranges::sort(profiles, profileLessThan);
         if (profiles == mProfiles)
             return;
 

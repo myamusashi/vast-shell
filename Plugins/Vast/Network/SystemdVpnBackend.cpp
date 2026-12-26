@@ -43,8 +43,9 @@ namespace vast {
             if (!iface.isValid())
                 return;
 
-            QString fallbackV6;
-            for (const QNetworkAddressEntry& entry : iface.addressEntries()) {
+            QString    fallbackV6;
+            const auto entries = iface.addressEntries();
+            for (const QNetworkAddressEntry& entry : entries) {
                 const QHostAddress ip = entry.ip();
                 if (ip.isNull() || ip.isLoopback())
                     continue;
@@ -96,11 +97,8 @@ namespace vast {
         }
         if (stem.startsWith(QStringLiteral("openvpn-client@")))
             return stem.size() > 15;
-        if (stem.startsWith(QStringLiteral("openvpn-"))) {
-            if (stem.size() <= 8 || stem.startsWith(QStringLiteral("openvpn-server@")))
-                return false;
-            return true;
-        }
+        if (stem.startsWith(QStringLiteral("openvpn-")))
+            return stem.size() > 8 && !stem.startsWith(QStringLiteral("openvpn-server@"));
         return false;
     }
 
@@ -279,7 +277,8 @@ namespace vast {
             }
 
             setAvailable(true);
-            for (const SSystemdUnitInfo& unit : reply.value()) {
+            const SystemdUnitInfoList units = reply.value();
+            for (const SSystemdUnitInfo& unit : units) {
                 if (unit.loadState == u"not-found")
                     continue;
                 mPendingUnits.insert(unit.name, unit);
@@ -301,7 +300,8 @@ namespace vast {
 
             const QDBusPendingReply<SystemdUnitFileInfoList> reply(*callWatcher);
             if (reply.isValid()) {
-                for (const SSystemdUnitFileInfo& fileInfo : reply.value()) {
+                const SystemdUnitFileInfoList files = reply.value();
+                for (const SSystemdUnitFileInfo& fileInfo : files) {
                     const QString unitName = QFileInfo(fileInfo.path).fileName();
                     if (!unitName.isEmpty())
                         mPendingUnitFiles.insert(unitName, fileInfo);

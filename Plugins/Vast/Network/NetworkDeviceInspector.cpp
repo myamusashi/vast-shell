@@ -9,6 +9,7 @@
 #include <qdbuspendingreply.h>
 #include <qlist.h>
 
+#include <algorithm>
 #include <utility>
 
 namespace vast {
@@ -20,13 +21,10 @@ namespace vast {
             if (len >= 8 && len <= 63)
                 return true;
             if (len == 64) {
-                for (const QChar ch : password) {
-                    const ushort u     = ch.unicode();
-                    const bool   isHex = (u >= '0' && u <= '9') || (u >= 'a' && u <= 'f') || (u >= 'A' && u <= 'F');
-                    if (!isHex)
-                        return false;
-                }
-                return true;
+                return std::ranges::all_of(password, [](QChar ch) {
+                    const ushort u = ch.unicode();
+                    return (u >= '0' && u <= '9') || (u >= 'a' && u <= 'f') || (u >= 'A' && u <= 'F');
+                });
             }
             return false;
         }
@@ -98,7 +96,7 @@ namespace vast {
         return mHiddenConnectError;
     }
 
-    QString CNetworkDeviceInspector::frequencyToBand(int frequencyMhz) const {
+    QString CNetworkDeviceInspector::frequencyToBand(int frequencyMhz) {
         if (frequencyMhz >= 2400 && frequencyMhz <= 2500)
             return QStringLiteral("2.4 GHz");
         if (frequencyMhz >= 4900 && frequencyMhz <= 5900)
@@ -108,7 +106,7 @@ namespace vast {
         return {};
     }
 
-    int CNetworkDeviceInspector::frequencyToChannel(int frequencyMhz) const {
+    int CNetworkDeviceInspector::frequencyToChannel(int frequencyMhz) {
         if (frequencyMhz == 2484)
             return 14;
         if (frequencyMhz >= 2412 && frequencyMhz <= 2472 && ((frequencyMhz - 2407) % 5) == 0)
@@ -122,7 +120,7 @@ namespace vast {
         return 0;
     }
 
-    QString CNetworkDeviceInspector::validateHiddenNetworkRequest(const QString& interfaceName, const QString& ssid, const QString& securityMode, const QString& password) const {
+    QString CNetworkDeviceInspector::validateHiddenNetworkRequest(const QString& interfaceName, const QString& ssid, const QString& securityMode, const QString& password) {
         if (interfaceName.trimmed().isEmpty())
             return QStringLiteral("noInterface");
 
@@ -142,7 +140,7 @@ namespace vast {
     }
 
     NmConnectionSettings CNetworkDeviceInspector::buildHiddenConnectionSettings(const QString& interfaceName, const QString& ssid, const QString& securityMode,
-                                                                                const QString& password) const {
+                                                                                const QString& password) {
         const QString        trimmedSsid = ssid.trimmed();
         NmConnectionSettings settings;
 

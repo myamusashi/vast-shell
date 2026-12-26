@@ -52,13 +52,13 @@ namespace vast {
         }
 
         [[nodiscard]] QString writeInlinePemFile(const QString& dirPath, const QString& fileName, const QString& content, QStringList& createdFiles) {
-            QDir dir(dirPath);
+            const QDir dir(dirPath);
             if (!dir.exists() && !dir.mkpath(QStringLiteral(".")))
                 return {};
             QFile::setPermissions(dirPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
 
-            const QString targetPath = dir.filePath(fileName);
-            QFile         file(targetPath);
+            QString targetPath = dir.filePath(fileName);
+            QFile   file(targetPath);
             if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
                 return {};
             file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
@@ -200,25 +200,25 @@ namespace vast {
         else if (authUserPass)
             connectionType = QStringLiteral("password");
 
-        const QString name = fallbackName.trimmed().isEmpty() ? remoteHost : fallbackName.trimmed();
-        QVariantMap   form{
-              {QStringLiteral("name"), name},
-              {QStringLiteral("uuid"), uuid},
-              {QStringLiteral("autoconnect"), false},
-              {QStringLiteral("remote"), remoteHost},
-              {QStringLiteral("port"), remotePort.isEmpty() ? QStringLiteral("1194") : remotePort},
-              {QStringLiteral("protocol"), proto.startsWith(u"tcp") ? QStringLiteral("tcp") : QStringLiteral("udp")},
-              {QStringLiteral("connectionType"), connectionType},
-              {QStringLiteral("devType"), devType},
-              {QStringLiteral("cipher"), cipher},
-              {QStringLiteral("auth"), authDigest},
-              {QStringLiteral("ca"), caPath},
-              {QStringLiteral("cert"), certPath},
-              {QStringLiteral("key"), keyPath},
-              {QStringLiteral("ta"), taPath},
-              {QStringLiteral("taDir"), taDir},
-              {QStringLiteral("tlsCrypt"), tlsCryptPath},
-              {QStringLiteral("compress"), compress},
+        const QString     name = fallbackName.trimmed().isEmpty() ? remoteHost : fallbackName.trimmed();
+        const QVariantMap form{
+            {QStringLiteral("name"), name},
+            {QStringLiteral("uuid"), uuid},
+            {QStringLiteral("autoconnect"), false},
+            {QStringLiteral("remote"), remoteHost},
+            {QStringLiteral("port"), remotePort.isEmpty() ? QStringLiteral("1194") : remotePort},
+            {QStringLiteral("protocol"), proto.startsWith(u"tcp") ? QStringLiteral("tcp") : QStringLiteral("udp")},
+            {QStringLiteral("connectionType"), connectionType},
+            {QStringLiteral("devType"), devType},
+            {QStringLiteral("cipher"), cipher},
+            {QStringLiteral("auth"), authDigest},
+            {QStringLiteral("ca"), caPath},
+            {QStringLiteral("cert"), certPath},
+            {QStringLiteral("key"), keyPath},
+            {QStringLiteral("ta"), taPath},
+            {QStringLiteral("taDir"), taDir},
+            {QStringLiteral("tlsCrypt"), tlsCryptPath},
+            {QStringLiteral("compress"), compress},
         };
 
         SVpnParseResult res = buildSettings(form);

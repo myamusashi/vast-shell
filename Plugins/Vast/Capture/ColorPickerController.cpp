@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <span>
 
 #include <qcoreapplication.h>
 #include <qdir.h>
@@ -41,7 +42,7 @@ namespace vast::capture {
         ++mLoadGeneration;
         SColorPickerState loaded;
         {
-            std::lock_guard<std::mutex> lock(*mStoreMutex);
+            const std::scoped_lock lock(*mStoreMutex);
             loaded = mStore.load();
         }
         mStoreLoaded = true;
@@ -78,16 +79,16 @@ namespace vast::capture {
     }
 
     void CColorPickerController::startAsyncLoad() {
-        QPointer<CColorPickerController> self(this);
-        const QString                    path       = mStore.filePath();
-        const quint64                    generation = ++mLoadGeneration;
-        auto                             mutex      = mStoreMutex;
+        const QPointer<CColorPickerController> self(this);
+        const QString                          path       = mStore.filePath();
+        const quint64                          generation = ++mLoadGeneration;
+        auto                                   mutex      = mStoreMutex;
 
         QThreadPool::globalInstance()->start([self, path, generation, mutex]() {
             SColorPickerState loaded;
             {
-                std::lock_guard<std::mutex> lock(*mutex);
-                CColorPickerStore           reader(path);
+                const std::scoped_lock  lock(*mutex);
+                const CColorPickerStore reader(path);
                 loaded = reader.load();
             }
 
@@ -128,8 +129,8 @@ namespace vast::capture {
         auto          mutex = mStoreMutex;
 
         QThreadPool::globalInstance()->start([snapshot, path, mutex]() {
-            std::lock_guard<std::mutex> lock(*mutex);
-            CColorPickerStore           writer(path);
+            const std::scoped_lock  lock(*mutex);
+            const CColorPickerStore writer(path);
             (void)writer.save(snapshot);
         });
     }
@@ -189,21 +190,24 @@ namespace vast::capture {
 
         QImage        patch(dim, dim, QImage::Format_RGB32);
         for (int dy = -r; dy <= r; ++dy) {
-            const int sy     = mPixelY + dy;
-            auto*     dstRow = reinterpret_cast<QRgb*>(patch.scanLine(dy + r));
+            const int             sy = mPixelY + dy;
+            const std::span<QRgb> dstRow(reinterpret_cast<QRgb*>(patch.scanLine(dy + r)), static_cast<size_t>(dim));
             if (sy < 0 || sy >= srcH) {
-                for (int dx = -r; dx <= r; ++dx)
-                    dstRow[dx + r] = ((dx + dy) & 1) == 0 ? K_CHECKER_DARK : K_CHECKER_LIGHT;
+                for (int dx = -r; dx <= r; ++dx) {
+                    const int col                    = dx + r;
+                    dstRow[static_cast<size_t>(col)] = ((dx + dy) & 1) == 0 ? K_CHECKER_DARK : K_CHECKER_LIGHT;
+                }
                 continue;
             }
 
-            const auto* srcRow = reinterpret_cast<const QRgb*>(src.constScanLine(sy));
+            const std::span<const QRgb> srcRow(reinterpret_cast<const QRgb*>(src.constScanLine(sy)), static_cast<size_t>(srcW));
             for (int dx = -r; dx <= r; ++dx) {
-                const int sx = mPixelX + dx;
+                const int col = dx + r;
+                const int sx  = mPixelX + dx;
                 if (sx < 0 || sx >= srcW)
-                    dstRow[dx + r] = ((dx + dy) & 1) == 0 ? K_CHECKER_DARK : K_CHECKER_LIGHT;
+                    dstRow[static_cast<size_t>(col)] = ((dx + dy) & 1) == 0 ? K_CHECKER_DARK : K_CHECKER_LIGHT;
                 else
-                    dstRow[dx + r] = srcRow[sx];
+                    dstRow[static_cast<size_t>(col)] = srcRow[static_cast<size_t>(sx)];
             }
         }
 
@@ -385,7 +389,7 @@ namespace vast::capture {
         return true;
     }
 
-    QPoint CColorPickerController::computeLoupePosition(double localCursorX, double localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeHeight) const {
+    QPoint CColorPickerController::computeLoupePosition(double localCursorX, double localCursorY, int screenWidth, int screenHeight, int loupeWidth, int loupeHeight) {
         if (screenWidth <= 0 || screenHeight <= 0)
             return QPoint(K_EDGE_MARGIN, K_EDGE_MARGIN);
 
@@ -426,12 +430,12 @@ namespace vast::capture {
         if (it == mScreenBuffers.constEnd() || it->image.isNull())
             return;
 
-        const QImage& img = it->image;
-        const int     px  = std::clamp(pixelX, 0, img.width() - 1);
-        const int     py  = std::clamp(pixelY, 0, img.height() - 1);
+        const QImage&               img = it->image;
+        const int                   px  = std::clamp(pixelX, 0, img.width() - 1);
+        const int                   py  = std::clamp(pixelY, 0, img.height() - 1);
 
-        const auto*   row   = reinterpret_cast<const QRgb*>(img.constScanLine(py));
-        const QColor  color = QColor::fromRgb(row[px]);
+        const std::span<const QRgb> row(reinterpret_cast<const QRgb*>(img.constScanLine(py)), static_cast<size_t>(img.width()));
+        const QColor                color = QColor::fromRgb(row[static_cast<size_t>(px)]);
 
         mHasSample        = true;
         mActiveScreenName = screenName;
@@ -477,8 +481,8 @@ namespace vast::capture {
     }
 
     void CColorPickerController::dispatchSwatchNotification(const QColor& color, const QString& formatted, const QString& hex) {
-        QPointer<CColorPickerController> self(this);
-        QString                          cleanHex = hex;
+        const QPointer<CColorPickerController> self(this);
+        QString                                cleanHex = hex;
         cleanHex.remove(QLatin1Char('#'));
         const QString swatchPath = QDir(resolveSwatchDirectory()).filePath(QStringLiteral("vast-color-picker-%1.png").arg(cleanHex));
 
