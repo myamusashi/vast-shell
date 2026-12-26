@@ -49,7 +49,7 @@ Item {
     readonly property list<Item>   maskItems: [barMask, panelMask]
     readonly property bool         onFocusedMonitor: FocusedMonitorState.isOnFocusedMonitor(root.monitor.name)
     readonly property real         panelCornerRadius: Math.min(notchMetrics.cornerRadius, root.snappedPanelWidth * 0.5, root.snappedPanelDepth * 0.5)
-    readonly property bool         panelExpanded: stateController.isExpanded || root.resizingToButton || root.openingFromButton || root.snappedPanelDepth > 0
+    readonly property bool         panelExpanded: stateController.isExpanded || root.snappedPanelDepth > 0
     readonly property bool         panelOverhangsBar: root.hasBarShape && root.hasPanelShape && (root.snappedPanelLeft < notchMetrics.barLeft || (root.snappedPanelLeft + root.snappedPanelWidth) > notchMetrics.barRight)
     readonly property real         parentHoleHeight: parent?.holeHeight ?? (parent ? parent.height : 0) // qmllint disable missing-property
     readonly property real         parentHoleWidth: parent?.holeWidth ?? (parent ? parent.width : 0) // qmllint disable missing-property
@@ -77,21 +77,19 @@ Item {
     }
     readonly property list<Item>   visibleMaskItems: [barVisibleMask, panelVisibleMask]
 
-    property bool                  alignedToButton: false
     property real                  animatedBarDepth: notchMetrics.targetBarDepth
-    property real                  animatedPanelDepth: root.panelOpenTarget ? notchMetrics.targetPanelDepth : (root.resizingToButton ? root.closingHoldDepth : 0)
-    property real                  animatedPanelLeft: root.alignedToButton ? root.buttonTargetLeft : notchMetrics.targetPanelLeft
-    property real                  animatedPanelWidth: root.alignedToButton ? root.buttonTargetWidth : notchMetrics.targetPanelWidth
+    property real                  animatedPanelDepth: root.panelOpenTarget ? notchMetrics.targetPanelDepth : 0
+    property real                  animatedPanelLeft: root.useButtonTarget ? root.buttonTargetLeft : notchMetrics.targetPanelLeft
+    property real                  animatedPanelWidth: root.useButtonTarget ? root.buttonTargetWidth : notchMetrics.targetPanelWidth
+    property bool                  animatePanelGeometry: false
     property real                  buttonTargetLeft: 0
     property real                  buttonTargetWidth: 0
-    property real                  closingHoldDepth: 0
     property real                  lastBarWidth: 360
-    property bool                  openingFromButton: false
     property bool                  panelOpenTarget: false
-    property bool                  resizingToButton: false
     property real                  shadowBlur: root.border.shadowBlur
     property color                 shadowColor: root.border.shadowColor
     property real                  shadowSolidity: root.border.shadowSolidity
+    property bool                  useButtonTarget: false
 
     function                       computeButtonTarget(panelName: string, allowBarFallback: bool): bool {
         if (!root.hasBarShape || notchMetrics.barWidth <= 0)
@@ -112,20 +110,8 @@ Item {
         return false;
     }
 
-    function                       finishBarOpenIfIdle(): void {
-        if (root.openingFromButton && !panelDepthAnimation.running) {
-            root.openingFromButton = false;
-            root.alignedToButton   = false;
-        }
-    }
-
-    function                       finishBarResizeIfIdle(): void {
-        if (root.resizingToButton && !panelLeftAnimation.running && !panelWidthAnimation.running)
-            root.resizingToButton = false;
-    }
-
     function                       syncButtonTarget(): void {
-        if (!root.alignedToButton)
+        if (!root.useButtonTarget)
             return;
         const panelName = stateController.activePanel !== "" ? stateController.activePanel : stateController.displayedPanel;
         root.computeButtonTarget(panelName, root.panelOverhangsBar);
@@ -137,27 +123,19 @@ Item {
     x: root.boundsLeft
     y: Math.round(root.parentTopInset)
     Component.onCompleted: {
-        if (stateController.isExpanded)
-            root.panelOpenTarget = true;
+        if (stateController.isExpanded) {
+            root.animatePanelGeometry = true;
+            root.panelOpenTarget      = true;
+        }
     }
     onHasBarShapeChanged: {
-        if (!root.hasBarShape) {
-            if (root.openingFromButton) {
-                root.openingFromButton = false;
-                root.alignedToButton   = false;
-            }
-            if (root.resizingToButton) {
-                root.resizingToButton = false;
-                root.alignedToButton  = false;
-                root.panelOpenTarget  = false;
-            }
-        }
+        if (!root.hasBarShape && root.useButtonTarget)
+            root.useButtonTarget = false;
     }
     onSnappedPanelDepthChanged: {
         if (!stateController.isExpanded && root.snappedPanelDepth === 0) {
-            root.openingFromButton = false;
-            root.resizingToButton  = false;
-            root.alignedToButton   = false;
+            root.animatePanelGeometry = false;
+            root.useButtonTarget      = false;
         }
     }
     Behavior on animatedBarDepth {
@@ -168,36 +146,24 @@ Item {
     }
     Behavior on animatedPanelDepth {
         NAnim {
-            id: panelDepthAnimation
-
-            duration: root.openingFromButton ? Appearance.animations.durations.small : Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: root.openingFromButton ? Appearance.animations.curves.standard : Appearance.animations.curves.expressiveDefaultSpatial
-            // Defer past Behavior's synchronous stop-then-start retargeting.
-            onRunningChanged: Qt.callLater(root.finishBarOpenIfIdle)
+            duration: Appearance.animations.durations.expressiveDefaultSpatial
+            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
     }
     Behavior on animatedPanelLeft {
-        enabled: root.snappedPanelDepth > 0
+        enabled: root.animatePanelGeometry
 
         NAnim {
-            id: panelLeftAnimation
-
-            duration: root.resizingToButton ? Appearance.animations.durations.small : Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: root.resizingToButton ? Appearance.animations.curves.standard : Appearance.animations.curves.expressiveDefaultSpatial
-            // Defer past Behavior's synchronous stop-then-start retargeting.
-            onRunningChanged: Qt.callLater(root.finishBarResizeIfIdle)
+            duration: Appearance.animations.durations.expressiveDefaultSpatial
+            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
     }
     Behavior on animatedPanelWidth {
-        enabled: root.snappedPanelDepth > 0
+        enabled: root.animatePanelGeometry
 
         NAnim {
-            id: panelWidthAnimation
-
-            duration: root.resizingToButton ? Appearance.animations.durations.small : Appearance.animations.durations.expressiveDefaultSpatial
-            easing.bezierCurve: root.resizingToButton ? Appearance.animations.curves.standard : Appearance.animations.curves.expressiveDefaultSpatial
-            // Defer past Behavior's synchronous stop-then-start retargeting.
-            onRunningChanged: Qt.callLater(root.finishBarResizeIfIdle)
+            duration: Appearance.animations.durations.expressiveDefaultSpatial
+            easing.bezierCurve: Appearance.animations.curves.expressiveDefaultSpatial
         }
     }
 
@@ -208,46 +174,31 @@ Item {
         panelHasDepth: root.snappedPanelDepth > 0
         onIsExpandedChanged: {
             if (stateController.isExpanded) {
-                const panelName       = stateController.activePanel;
-                const targetWidth     = notchMetrics.panelWidthFor(panelName);
-                const targetLeft      = notchMetrics.panelLeftFor(panelName, targetWidth, stateController.anchorXFor(panelName));
-                const targetOverhangs = targetLeft < notchMetrics.barLeft || (targetLeft + targetWidth) > notchMetrics.barRight;
-                const canEmerge       = Configs.bar.compactNotch && root.onFocusedMonitor && root.barVisible && root.hasBarShape && (root.snappedPanelDepth === 0 || (!root.resizingToButton && root.alignedToButton && panelName === stateController.displayedPanel));
+                const panelName          = stateController.activePanel;
+                const targetWidth        = notchMetrics.panelWidthFor(panelName);
+                const targetLeft         = notchMetrics.panelLeftFor(panelName, targetWidth, stateController.anchorXFor(panelName));
+                const targetOverhangs    = targetLeft < notchMetrics.barLeft || (targetLeft + targetWidth) > notchMetrics.barRight;
+                const canMorphFromButton = root.snappedPanelDepth === 0 && Configs.bar.compactNotch && root.onFocusedMonitor && root.barVisible && root.hasBarShape && root.computeButtonTarget(panelName, targetOverhangs);
 
-                root.resizingToButton = false;
-                if (canEmerge && root.computeButtonTarget(panelName, targetOverhangs) && (Math.abs(targetLeft - root.buttonTargetLeft) > 1 || Math.abs(targetWidth - root.buttonTargetWidth) > 1)) {
-                    root.openingFromButton = true;
-                    root.alignedToButton   = true;
-                    root.panelOpenTarget   = true;
-                    // Defer past Behavior's synchronous stop-then-start retargeting.
-                    Qt.callLater(root.finishBarOpenIfIdle);
+                if (canMorphFromButton) {
+                    root.animatePanelGeometry = false;
+                    root.useButtonTarget      = true;
+                    root.animatePanelGeometry = true;
+                    root.useButtonTarget      = false;
                 } else {
-                    root.openingFromButton = false;
-                    root.alignedToButton   = false;
-                    root.panelOpenTarget   = true;
+                    root.animatePanelGeometry = root.snappedPanelDepth > 0;
+                    root.useButtonTarget      = false;
                 }
+                root.panelOpenTarget = true;
                 return;
             }
-            if (root.openingFromButton) {
-                root.openingFromButton = false;
-                root.resizingToButton  = false;
-                root.alignedToButton   = true;
-                root.panelOpenTarget   = false;
-                return;
-            }
-            if (Configs.bar.compactNotch && root.onFocusedMonitor && root.barVisible && root.hasBarShape && root.hasPanelShape && root.computeButtonTarget(stateController.displayedPanel, root.panelOverhangsBar) && (Math.abs(root.snappedPanelLeft - root.buttonTargetLeft) > 1 || Math.abs(root.snappedPanelWidth - root.buttonTargetWidth) > 1)) {
-                root.closingHoldDepth  = root.animatedPanelDepth;
-                root.openingFromButton = false;
-                root.resizingToButton  = true;
-                root.alignedToButton   = true;
-                root.panelOpenTarget   = false;
-                // Defer past Behavior's synchronous stop-then-start retargeting.
-                Qt.callLater(root.finishBarResizeIfIdle);
+            if (Configs.bar.compactNotch && root.onFocusedMonitor && root.barVisible && root.hasBarShape && root.hasPanelShape && root.computeButtonTarget(stateController.displayedPanel, root.panelOverhangsBar)) {
+                root.animatePanelGeometry = true;
+                root.useButtonTarget      = true;
+                root.panelOpenTarget      = false;
             } else {
-                root.openingFromButton = false;
-                root.resizingToButton  = false;
-                root.alignedToButton   = false;
-                root.panelOpenTarget   = false;
+                root.useButtonTarget = false;
+                root.panelOpenTarget = false;
             }
         }
     }
@@ -435,7 +386,7 @@ Item {
 
         color: Qt.alpha(ColorsService.m3Colors.m3OutlineVariant, 0.45)
         height: 1
-        opacity: root.barVisible && stateController.isExpanded && !root.openingFromButton && width > 0 ? 1 : 0
+        opacity: root.barVisible && stateController.isExpanded && width > 0 ? 1 : 0
         visible: opacity > 0
         width: Math.max(0, overlapRight - overlapLeft - Appearance.margin.normal * 2)
         x: overlapLeft + Appearance.margin.normal - root.x
@@ -459,14 +410,12 @@ Item {
 
         NotchPanelHost {
             id: panelHost
-
             activeCornerRadius: root.panelCornerRadius
             anchors.fill: parent
             controller: stateController
             maxPanelHeight: notchMetrics.maxPanelHeight
             maxPanelWidth: notchMetrics.maxNotchWidth
             metrics: notchMetrics
-            revealed: stateController.isExpanded && !root.openingFromButton
         }
     }
 

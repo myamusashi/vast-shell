@@ -49,7 +49,7 @@ FocusScope {
 
         eligible: controller.eligible
         hole: root.border.holeBounds
-        panelAnchorY: controller.displayedWidget === "" ? hole.top + panelMargin : railBody.y + rail.y + rail.tileCenter(controller.displayedWidget)
+        panelAnchorY: root.activeTileBounds.height > 0 ? railBody.y + rail.y + root.activeTileBounds.y + root.activeTileBounds.height / 2 : hole.top + panelMargin
         panelCloseHeight: root.activeTileBounds.height
         panelCloseTop: root.activeTileBounds.height > 0 ? railBody.y + rail.y + root.activeTileBounds.y : 0
         panelContentHeight: details.implicitHeight
