@@ -44,6 +44,7 @@ install_system_packages() {
 		findutils grep sed gawk util-linux libnotify
 		polkit wl-clipboard ffmpeg foot hyprland xdg-desktop-portal
 		spirv-tools vulkan-headers cli11 cpptrace jemalloc libdrm mesa libxcb glib2
+		tesseract leptonica
 	)
 
 	log "Checking system dependencies..."
