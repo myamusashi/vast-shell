@@ -17,6 +17,7 @@ vastctl
 ├── clipboard list / status / remove <id> / clear / search <query>
 ├── color generate <image-path>                           # --mode, --scheme, --tinted, --out, --raw
 │       from <hex-color>
+│       pick                                             # --format (hex, rgb, hsl, hsv, oklch)
 │       render                                           # --template, --wallpaper, --palette
 ├── volume system get / set [+|-]<%> / mute / unmute / toggle-mute
 │       app list / set <id> [+|-]<%> / mute <id> / unmute <id> / toggle-mute <id>
@@ -156,7 +157,7 @@ hyprctl dispatch global quickshell:<target>
 hyprctl dispatch 'hl.dsp.global("quickshell:<target>")'
 ```
 
-Targets: `wallpaperSwitcher`, `bar`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `systemMonitor`, `clipboard`, `recordingPanel`, `dragAndDrop`.
+Targets: `wallpaperSwitcher`, `bar`, `launcher`, `quickSettings`, `session`, `weather`, `settings`, `systemMonitor`, `clipboard`, `recordingPanel`, `dragAndDrop`, `colorPicker`.
 
 List what your compositor knows with `vastctl hypr shortcuts list`.
 
@@ -186,3 +187,4 @@ qs -c <shell directory> ipc call <target> <function> # otherwise
 | `dragAndDrop` | `start()`, `stop()`, `toggle()`, `status(): bool` |
 | `clipboardHistory` | `list(): string`, `status(): string`, `remove(id: int)`, `clear(): bool`, `search(query: string)` |
 | `color` | `generate(imagePath: string, mode: string, scheme: string): string`, `generateTinted(imagePath: string, mode: string, scheme: string): string`, `generateFromColor(colorHex: string, mode: string, scheme: string): string`, `generateFromColorTinted(colorHex: string, mode: string, scheme: string): string` |
+| `colorPicker` | `pick(format: string)`, `close()` |

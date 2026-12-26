@@ -178,7 +178,7 @@ Scope {
     }
 
     function                 screenshotSelection(action) {
-        if (GlobalStates.isSelectionOpen || regionSelector.isOpen)
+        if (GlobalStates.isColorPickerOpen || GlobalStates.isSelectionOpen || regionSelector.isOpen)
             return;
         delayTimer.running   = false;
         delayTimer.pendingFn = null;

@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import qs.Core.Configs
 import qs.Core.Utils
 import qs.Services.Bluetooth
+import qs.Services.Capture
 import qs.Services.Hyprland
 import qs.Services.QuickSettings
 
@@ -18,7 +19,7 @@ ScrollView {
     readonly property alias               firstTile: bluetoothTile
     readonly property QuickTileCard       focusedTile: tiles.find(tile => tile.activeFocus) ?? null
     readonly property string              hoveredWidget: tiles.find(tile => tile.detailName !== "" && tile.previewHovered)?.detailName ?? ""
-    readonly property list<QuickTileCard> tiles: [bluetoothTile, wifiTile, ethernetTile, vpnTile, mediaTile, nightLightTile, brightnessTile]
+    readonly property list<QuickTileCard> tiles: [bluetoothTile, wifiTile, ethernetTile, vpnTile, mediaTile, nightLightTile, brightnessTile, colorPickerTile]
     readonly property Flickable           viewport: root.contentItem as Flickable
 
     signal                                widgetClicked(string widget)
@@ -135,6 +136,18 @@ ScrollView {
 
             detailName: "brightness"
             selected: root.activeWidget === detailName
+            onClicked: root.widgetClicked(detailName)
+        }
+
+        QuickTileCard {
+            id: colorPickerTile
+
+            detailName: "colorPicker"
+            emphasized: ColorPickerService.isOpen
+            glyph: IconMap.colorize
+            selected: root.activeWidget === detailName
+            statusText: ColorPickerService.latestColorFormatted !== "" ? ColorPickerService.latestColorFormatted : qsTr("Pick a color")
+            text: qsTr("Color Picker")
             onClicked: root.widgetClicked(detailName)
         }
     }

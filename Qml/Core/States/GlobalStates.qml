@@ -34,6 +34,7 @@ Singleton {
     property bool            isBarDropHovered: false
     property bool            isBarOpen: Configs.bar.alwaysOpenBar
     property alias           isClipboardOpen: panel.isClipboardOpen
+    property bool            isColorPickerOpen: false
     property alias           isDashboardOpen: panel.isDashboardOpen
     property bool            isDragAndDropActive: false
     property bool            isEditTodoListOpen: false

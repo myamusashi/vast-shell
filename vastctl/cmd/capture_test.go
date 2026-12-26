@@ -8,6 +8,8 @@ func TestCaptureActions(t *testing.T) {
 		args []string
 		want []string
 	}{
+		{"all defaults to copy", []string{"captureScreenImage", "all"}, []string{"captureScreenImage", "all", "copy"}},
+		{"all save", []string{"captureScreenImage", "all", "save"}, []string{"captureScreenImage", "all", "save"}},
 		{"screen defaults to copy", []string{"captureScreenImage", "screen"}, []string{"captureScreenImage", "screen", "copy"}},
 		{"region defaults to copy", []string{"captureScreenImage", "region"}, []string{"captureScreenImage", "region", "copy"}},
 		{"window defaults to copy", []string{"captureScreenImage", "window"}, []string{"captureScreenImage", "window", "copy"}},

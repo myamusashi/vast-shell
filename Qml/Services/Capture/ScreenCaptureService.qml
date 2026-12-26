@@ -59,6 +59,12 @@ Singleton {
                     "name": qsTr("Selection"),
                     "icon": "select",
                     "action": () => ScreenshotService.screenshotSelection("save+copy")
+                },
+                {
+                    "id": "color-picker",
+                    "name": qsTr("Color picker"),
+                    "icon": "colorize",
+                    "action": () => ColorPickerService.open("")
                 }
             ];
 

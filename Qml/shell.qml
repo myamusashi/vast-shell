@@ -26,8 +26,12 @@ import qs.Modules.Wallpaper
 import qs.Modules.Settings
 import qs.Modules.DynamicIslandHost
 import qs.Modules.Toast
+import qs.Services.Capture
 
 ShellRoot {
+    Component.onCompleted: {
+        void ScreenshotService;
+    }
 
     Lockscreen {}
 

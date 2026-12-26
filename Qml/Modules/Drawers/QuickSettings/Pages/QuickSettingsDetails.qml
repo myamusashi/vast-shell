@@ -78,6 +78,8 @@ Item {
                     return nightLightDetails;
                 case "brightness":
                     return brightnessDetails;
+                case "colorPicker":
+                    return colorPickerDetails;
                 default:
                     return null;
                 }
@@ -148,5 +150,11 @@ Item {
         id: brightnessDetails
 
         BrightnessControls {}
+    }
+
+    Component {
+        id: colorPickerDetails
+
+        ColorPickerPanel {}
     }
 }

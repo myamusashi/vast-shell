@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 
 import qs.Modules.Drawers.CaptureScreen
+import qs.Services.Hyprland
 import qs.Services.Notifications
 
 Singleton {
@@ -79,6 +80,10 @@ Singleton {
 
     IpcHandler {
 
+        function all(action: string): void {
+            root.screenshotAllOutputs(action);
+        }
+
         function ocr(): void {
             root.ocrSelection();
         }
@@ -88,7 +93,7 @@ Singleton {
         }
 
         function screen(action: string): void {
-            root.screenshotOutput(Quickshell.screens[0]?.name ?? "", action);
+            root.screenshotOutput(HyprlandService.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "", action);
         }
 
         function window(action: string): void {

@@ -188,6 +188,10 @@ Singleton {
         material: "code"
         phosphor: "code"
     }
+    readonly property IconPair colorize: IconPair {
+        material: "colorize"
+        phosphor: "eyedropper"
+    }
     readonly property IconPair compress: IconPair {
         material: "compress"
         phosphor: "arrows-in-line-vertical"

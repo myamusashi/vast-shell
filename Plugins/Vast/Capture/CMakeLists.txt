@@ -4,6 +4,14 @@ vast_module(vast-capture
     URI Vast.Capture
     SOURCES
         CaptureTypes.hpp
+        ColorMagnifierView.hpp
+        ColorMagnifierView.cpp
+        ColorPickerController.hpp
+        ColorPickerController.cpp
+        ColorPickerFormatter.hpp
+        ColorPickerFormatter.cpp
+        ColorPickerStore.hpp
+        ColorPickerStore.cpp
         OcrEngine.hpp
         OcrEngine.cpp
         OcrLanguageManager.hpp

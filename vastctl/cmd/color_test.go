@@ -106,6 +106,34 @@ func TestColorFromRendersTree(t *testing.T) {
 	}
 }
 
+func TestColorPick(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		args []string
+		want []string
+	}{
+		{
+			name: "default format",
+			args: []string{"color", "pick"},
+			want: []string{"colorPicker", "pick", ""},
+		},
+		{
+			name: "explicit rgb format",
+			args: []string{"color", "pick", "--format", "rgb"},
+			want: []string{"colorPicker", "pick", "rgb"},
+		},
+		{
+			name: "shorthand format flag",
+			args: []string{"color", "pick", "-f", "oklch"},
+			want: []string{"colorPicker", "pick", "oklch"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			runCall(t, tc.want, tc.args...)
+		})
+	}
+}
+
 func TestColorRequiresExactlyOneSource(t *testing.T) {
 	for _, tc := range []struct {
 		name string

@@ -11,6 +11,15 @@ var captureCmd = &cobra.Command{
 	Long:    "Capture the screen, a region, or a window via vast-shell's screenshot service (captureScreenImage).",
 }
 
+var captureAllCmd = &cobra.Command{
+	Use:   "all [action]",
+	Short: "Screenshot all monitors",
+	Args:  cobra.MaximumNArgs(1),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return ipcCallVoid("captureScreenImage", "all", actionOrDefault(args, "copy"))
+	},
+}
+
 var captureScreenCmd = &cobra.Command{
 	Use:   "screen [action]",
 	Short: "Screenshot the active screen",
@@ -49,6 +58,7 @@ var captureWindowCmd = &cobra.Command{
 
 func init() {
 	rootCmd.AddCommand(captureCmd)
+	captureCmd.AddCommand(captureAllCmd)
 	captureCmd.AddCommand(captureScreenCmd)
 	captureCmd.AddCommand(captureRegionCmd)
 	captureCmd.AddCommand(captureWindowCmd)

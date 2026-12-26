@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 
 import qs.Core.States
+import qs.Services.Capture
 import qs.Services.Hyprland
 
 Scope {
@@ -42,6 +43,11 @@ Scope {
     function                      activateWidget(widget: string): void {
         if (!root.eligible)
             return;
+        if (widget === "colorPicker") {
+            root.dismiss();
+            ColorPickerService.openFromQuickSettings();
+            return;
+        }
         if (!root.panelFits || root.holdingDetail)
             return;
         if (root.latched && root.selectedWidget === widget) {

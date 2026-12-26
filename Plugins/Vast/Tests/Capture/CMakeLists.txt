@@ -37,3 +37,18 @@ target_link_libraries(tst_ocr PRIVATE
 )
 add_test(NAME tst_ocr COMMAND tst_ocr ${VAST_TEST_ARGS})
 set_tests_properties(tst_ocr PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(tst_colorpicker
+    tst_colorpicker.cpp
+)
+target_link_libraries(tst_colorpicker PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
+    Qt6::Test
+    vast-capture
+)
+add_test(NAME tst_colorpicker COMMAND tst_colorpicker ${VAST_TEST_ARGS})
+
+vast_pch(tst_colorpicker)

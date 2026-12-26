@@ -67,6 +67,19 @@ var colorFromCmd = &cobra.Command{
 	},
 }
 
+var colorPickCmd = &cobra.Command{
+	Use:   "pick",
+	Short: "Pick a color from the screen with magnifier and copy it",
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		format, err := cmd.Flags().GetString("format")
+		if err != nil {
+			return fmt.Errorf("read format flag: %w", err)
+		}
+		return ipcCallVoid("colorPicker", "pick", format)
+	},
+}
+
 func writeColorOut(cmd *cobra.Command, output string) error {
 	if colorOut != "" {
 		if err := os.WriteFile(colorOut, []byte(output+"\n"), 0o644); err != nil {
@@ -89,7 +102,9 @@ func init() {
 	colorCmd.PersistentFlags().StringVar(&colorScheme, "scheme", "tonal-spot", "Material scheme (tonal-spot, neutral, vibrant, expressive, fruit-salad, monochrome, rainbow, fidelity, content)")
 	colorCmd.PersistentFlags().Bool("tinted", false, "Infuse dark and light surfaces with the primary color")
 	colorCmd.PersistentFlags().StringVar(&colorOut, "out", "", "Write JSON to file instead of stdout")
+	colorPickCmd.Flags().StringP("format", "f", "", "Color format override (hex, rgb, hsl, hsv, oklch)")
 	colorCmd.AddCommand(colorGenerateCmd)
 	colorCmd.AddCommand(colorFromCmd)
+	colorCmd.AddCommand(colorPickCmd)
 	rootCmd.AddCommand(colorCmd)
 }
